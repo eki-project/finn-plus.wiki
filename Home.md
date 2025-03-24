@@ -1,1 +1,1 @@
-Welcome to the FINN+ wiki! If this is your first time here, take a look at the [[Installation|Installation.md]] and [[Configuration|Configuration.md]] wiki pages to get started!
+Welcome to the FINN+ wiki! If this is your first time here, take a look at the [Installation](https://github.com/eki-project/finn-plus/wiki/Installation) and [Configuration](https://github.com/eki-project/finn-plus/wiki/Configuration) wiki pages to get started!
