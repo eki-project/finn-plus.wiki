@@ -1,4 +1,4 @@
-Here we will explain how to configure FINN+, so that it works in every environment.
+Here we will explain how to configure FINN+, so that it works in every environment. It is a good idea to read this before executing FINN+ but not required.
 
 ## Location of `settings.yaml`
 FINN+ checks the following locations in order to find a file named `settings.yaml`:
@@ -6,6 +6,7 @@ FINN+ checks the following locations in order to find a file named `settings.yam
 - The directory where FINN is installed (`FINN_ROOT`). This is useful for having multiple development versions with different settings
 - `~/.finn/`
 - `~/.config/`
+
 If you don't have one yet, you can create a template settings file by running: 
 
 ```
@@ -28,6 +29,7 @@ FINN+ checks the dependency directory in this order:
 - (If defined) Path given in the environment variable `FINN_DEPS`
 - Value loaded from the key `FINN_DEPS` if found in `settings.yaml`
 - The fallback path coded into `finn` itself: `~/.finn/deps`
+
 If a relative path is given, it is searched for from the location where FINN itself is located.
 
 ## Location of the build files directory
@@ -36,6 +38,7 @@ FINN produces a large amount of files while running. The location where these ar
 - (If defined) Path given in the environment variable `FINN_BUILD_DIR`
 - If defined in `settings.yaml`, it is read from the key `FINN_BUILD_DIR`
 - If no other command is given, the build files get stored in a directory called `FINN_TMP` in the same directory as the build flow file 
+
 If the given path is relative, it is searched for from the location of the build file.
 
 ## Running FINN for the first time
