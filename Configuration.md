@@ -7,7 +7,7 @@ FINN+ checks the following locations in order to find a file named `settings.yam
 - `~/.finn/`
 - `~/.config/`
 
-If you don't have one yet, you can create a template settings file by running: 
+If you don't have one yet, you can create a template settings file by running (Make sure all parent elements of the path already exist. If you want to place your config in `~/A/B/C`, you need to make sure A, B and C exist): 
 
 ```
 finn config create <path>
