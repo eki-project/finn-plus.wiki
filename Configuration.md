@@ -19,6 +19,7 @@ This is however not strictly necessary. Further down we explain what the default
 Keys that can be set in your `settings.yaml` are:
 - `FINN_DEPS`
 - `FINN_BUILD_DIR`
+- `AUTOMATIC_DEPENDENCY_UPDATES`
 
 (This list will likely get longer the future!)
 
@@ -50,3 +51,12 @@ FINN_DEPS: ./deps
 ```
 
 into your settings file. For both usage and development it is useful to keep the temporary build files next to the build flow file, which is the default.
+
+## Skipping dependency updates
+When running several hundred flows in parallel, you may not want them to update all dependencies always. You might also just not have internet, and don't want to wait for the git timeout. In this case you can pass `--skip-dep-update / -s` to skip this. Although not recommended, you can also make this permanent by setting
+
+```YAML
+AUTOMATIC_DEPENDENCY_UPDATES: false
+```
+
+in your `settings.yaml` file. In this case you then need to update manually using `finn deps update`.
