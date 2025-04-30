@@ -60,3 +60,6 @@ AUTOMATIC_DEPENDENCY_UPDATES: false
 ```
 
 in your `settings.yaml` file. In this case you then need to update manually using `finn deps update`.
+
+## Restart from a given step
+If you kept your `FINN_BUILD_DIR` complete and used `saved_intermediate_models: true`, you can make changes to the config or the FINN source code and can start from an already reached step. Either set `start_step` and `stop_step` in your config, or simply pass `--start` and/or `--stop` to `finn`. If the field in your config is not set, this will overwrite it and execute the specified steps. A common flow is to execute the flow until one of the last steps is reached and then use `--start` to quickly iterate a certain step in the middle of the flow without having to do the slow steps again (like for example IPGen).
