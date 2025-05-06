@@ -1,7 +1,7 @@
 Make sure you have Python, git, make, cmake and the synthesis tools (optional) set up and ready.
 
 ## Installation for normal use
-Simply clone this repository to a location of your choice. We assume you have Poetry installed. If not, install it now. Keep in mind that the Python version for your Poetry tool doesn't need to be the same as for FINN itself. For detailed installation instructions and recommendations, check the [Poetry Installation Guide](https://python-poetry.org/docs/#installation).
+Simply clone this repository to a location of your choice. We assume you have Poetry installed. If not, install it now. Keep in mind that the Python version for your Poetry tool doesn't need to be the same as for FINN itself. For detailed installation instructions and recommendations, check the [Poetry Installation Guide](https://python-poetry.org/docs/#installation). If you get errors regarding wrong fields in your `pyproject.toml` or have issues installing the dynamic versioning plugin for Poetry, your version might be outdated. 
 
 At the beginning, jump into your cloned repository and execute:
 
