@@ -20,6 +20,7 @@ Keys that can be set in your `settings.yaml` are:
 - `FINN_DEPS`
 - `FINN_BUILD_DIR`
 - `AUTOMATIC_DEPENDENCY_UPDATES`
+- `NUM_DEFAULT_WORKERS`
 
 (This list will likely get longer the future!)
 
