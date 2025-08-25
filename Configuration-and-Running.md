@@ -1,5 +1,23 @@
 Here we will explain how to configure FINN+, so that it works in every environment. It is a good idea to read this before executing FINN+ but not required.
 
+## What happens if you call `finn`?
+Due to the large number of different modules, dependencies and systems working together, there is quite a lot of configuration necessary. Starting at the top, we have `src/finn/interface/run_finn.py` which is the entrypoint for the `finn` command and sets everything in motion.
+> [!WARNING]
+> Since `finn` is not called during testing, you will have to change some things. Take a look into the [Development](https://github.com/eki-project/finn-plus/wiki/Development) wiki page for futher information.
+
+`run_finn.py` reads the `settings.yaml` file, which contains general settings for usage of FINN+. You may have multiple files, for example for seperate FINN+ installations, and global ones as well. How they are resolved is explained below.
+
+From `settings.yaml` and some environment variables, FINN+ knows where to look for the dependencies. FINN+ has two types of dependencies:
+- The ones installed per `poetry`, listed in `pyproject.toml`
+- The ones configured in `src/finn/interface/manage_deps.py`, such as board packages or external tools
+
+The location of the second type of dependency is set in the environment variable `FINN_DEPS` during runtime. How it is resolved is explained below. 
+
+The other major point is the `FINN_BUILD_DIR` environment variable, which points to where FINN places the files generated during a run. These are useful for debugging, manually modifying the generated FINN kernel, etc. How this location is resolved is also explained below.
+
+After having read `settings.yaml`, existing environment variables and the `finn` command line arguments, all information is read, and the final resolved values for all settings are written into their respective environment variables. Afterwards the run/build configuration is read, a `DataflowBuildConfig` object instantiated, and the flow is started.
+
+
 ## Location of `settings.yaml`
 FINN+ checks the following locations in order to find a file named `settings.yaml`:
 - (If defined) Path given in the environment variable `FINN_SETTINGS`
@@ -32,7 +50,8 @@ FINN+ checks the dependency directory in this order:
 - Value loaded from the key `FINN_DEPS` if found in `settings.yaml`
 - The fallback path coded into `finn` itself: `~/.finn/deps`
 
-If a relative path is given, it is searched for from the location where FINN itself is located.
+> [!NOTE]
+> If a relative path is given, it is searched for from the location where __FINN itself__ is located.
 
 ## Location of the build files directory
 FINN produces a large amount of files while running. The location where these are stored is resolved in this order:
@@ -41,10 +60,15 @@ FINN produces a large amount of files while running. The location where these ar
 - If defined in `settings.yaml`, it is read from the key `FINN_BUILD_DIR`
 - If no other command is given, the build files get stored in a directory called `FINN_TMP` in the same directory as the build flow file 
 
-If the given path is relative, it is searched for from the location of the build file.
+> [!NOTE]
+> If the given path is relative, it is searched for from the location of the __build file__.
 
 ## Running FINN for the first time
-The way configuration is set up means that when you first start FINN+ without any changes, it will set the dependency location to `~/.finn/deps`, which is a good idea for people who only want to use FINN. __Beware that if you have a small HOME directory, you should first create a settings file to change this permanently, since the dependency directory can be several GB large!__
+The way configuration is set up means that when you first start FINN+ without any changes, it will set the dependency location to `~/.finn/deps`, which is a good idea for people who only want to use FINN. 
+
+> [!WARNING]
+> Beware that if you have a small HOME directory, you should first create a settings file to change this permanently, since the dependency directory can be several GB large!
+
 If you are a developer, it is a good idea to store both `settings.yaml` and your dependencies in your local installation. Since you can give relative paths in your `settings.yaml`, you can simply put 
 
 ```YAML
