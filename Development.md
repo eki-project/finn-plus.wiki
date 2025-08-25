@@ -9,6 +9,9 @@ To begin, you need an `.env` file that has values for all environment variables 
 
 Specifically, you will need to set the following keys:
 
+> [!CAUTION]
+> This is work-in-progress, and the list here might not be complete. If a variable is missing, `pytest`s test-collection will tell you which one.
+
 ```
 FINN_ROOT             (your repository)
 FINN_BUILD_DIR        (where to put temporary files - important for development)
@@ -17,8 +20,8 @@ NUM_DEFAULT_WORKERS   (number of workers used for parallel transformations)
 VIVADO_PATH           (path to your vivado directory - such as .../Vivado/2023.1) 
 VITIS_PATH            (same as above but for vitis)
 HLS_PATH              (same as above but for vitis_hls)
-VERILATOR_ROOT        (path to your verilator directory - if you used the defaults this is likely ~/.finn/deps/verilator) 
 ```
+
 > [!TIP]
 > For more information about these variables, take a look at the [Configuration](https://github.com/eki-project/finn-plus/wiki/Configuration-and-Running) page in our Wiki!
 
