@@ -31,6 +31,9 @@ HLS_PATH              (same as above but for vitis_hls)
 > [!IMPORTANT]
 > You need to call `finn deps update` atleast once manually, since the test setups do __not__ execute the default FINN starting process, and therefore don't automatically fetch all dependencies.
 
+> [!IMPORTANT]
+> In testing, `FINN_BUILD_DIR` determines where the files generated during the tests are placed. When setting the variable, consider the [resolution order](https://github.com/eki-project/finn-plus/wiki/Configuration-and-Running#location-of-the-build-files-directory) for the build directory. 
+
 ### 2. Setting up debugging
 You can use VS Code's built-in debugger, both freely and to run tests. Just configure `launch.json` as seen in the documentation. With this example configuration you can simply run any `finn` command with all debugger features (If you have selected your poetry environment's interpreter).
 
@@ -69,3 +72,8 @@ An example configuration snippet could look like this.
     "python.testing.pytestEnabled": true,
 ```
 This configuration would enable `pytest`, use it to discover tests in `tests` and in `src/finn/...`. In order to recognize the doctests in the `src` directory, `--doctest-modules` needs to be passed.
+
+> [!TIP]
+> You can provide two environment variables to further configure how testing is done: If `FINN_TESTS_ISOLATE_BUILD_DIRS` (default: 1) is set to 1, for each test a new directory in the directory in `FINN_BUILD_DIR` is created. As an example, this might give you `/tmp/FINN_TESTS/test_operator_a`, `/tmp/FINN_TESTS/test_operator_b`, ... and so on. Additionally, if the flag is set, __during__ the test, `FINN_BUILD_DIR` is set to the test directory (so in our example, `/tmp/FINN_TESTS/test_operator_b`) instead of `/tmp/FINN_TESTS/`. This is reverted after the test is run. 
+>
+> If `FINN_TESTS_CLEANUP_BUILD_DIRS` (default: 0) is set to 1, the build directory of the test is removed after execution. This requires `FINN_TESTS_ISOLATE_BUILD_DIRS=1`. Setting this flag saves you from having to manually clean up your testing directory once in a while, but removes any possibility to debug the generated data after the test is run, which is why we default it to `0`.   
