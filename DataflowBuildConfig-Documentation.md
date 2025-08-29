@@ -4,68 +4,6 @@ Build configuration to be passed to the build_dataflow function. Can be
 serialized into or de-serialized from JSON files for persistence.
 See list of attributes below for more information on the build configuration.
 
-## Table of Contents
-
-1. [Enumerations](#enumerations)
-   - [AutoFIFOSizingMethod](#autofifosizingmethod)
-   - [DataflowOutputType](#dataflowoutputtype)
-   - [FpgaMemoryType](#fpgamemorytype)
-   - [LargeFIFOMemStyle](#largefifomemstyle)
-   - [LogLevel](#loglevel)
-   - [ShellFlowType](#shellflowtype)
-   - [VerificationStepType](#verificationsteptype)
-   - [VitisOptStrategy](#vitisoptstrategy)
-2. [Configuration Fields](#configuration-fields)
-   - [`auto_fifo_depths`](#auto_fifo_depths)
-   - [`auto_fifo_strategy`](#auto_fifo_strategy)
-   - [`board`](#board)
-   - [`console_log_level`](#console_log_level)
-   - [`cpp_driver_version`](#cpp_driver_version)
-   - [`default_swg_exception`](#default_swg_exception)
-   - [`enable_build_pdb_debug`](#enable_build_pdb_debug)
-   - [`enable_hw_debug`](#enable_hw_debug)
-   - [`enable_instrumentation`](#enable_instrumentation)
-   - [`fifosim_input_throttle`](#fifosim_input_throttle)
-   - [`fifosim_save_waveform`](#fifosim_save_waveform)
-   - [`folding_config_file`](#folding_config_file)
-   - [`folding_two_pass_relaxation`](#folding_two_pass_relaxation)
-   - [`fpga_memory`](#fpga_memory)
-   - [`fpga_part`](#fpga_part)
-   - [`generate_outputs`](#generate_outputs)
-   - [`hls_clk_period_ns`](#hls_clk_period_ns)
-   - [`large_fifo_mem_style`](#large_fifo_mem_style)
-   - [`live_fifo_sizing`](#live_fifo_sizing)
-   - [`max_multithreshold_bit_width`](#max_multithreshold_bit_width)
-   - [`minimize_bit_width`](#minimize_bit_width)
-   - [`mvau_wwidth_max`](#mvau_wwidth_max)
-   - [`output_dir`](#output_dir)
-   - [`rtlsim_batch_size`](#rtlsim_batch_size)
-   - [`rtlsim_use_vivado_comps`](#rtlsim_use_vivado_comps)
-   - [`save_intermediate_models`](#save_intermediate_models)
-   - [`shell_flow_type`](#shell_flow_type)
-   - [`signature`](#signature)
-   - [`specialize_layers_config_file`](#specialize_layers_config_file)
-   - [`split_large_fifos`](#split_large_fifos)
-   - [`standalone_thresholds`](#standalone_thresholds)
-   - [`start_step`](#start_step)
-   - [`steps`](#steps)
-   - [`stitched_ip_gen_dcp`](#stitched_ip_gen_dcp)
-   - [`stop_step`](#stop_step)
-   - [`synth_clk_period_ns`](#synth_clk_period_ns)
-   - [`target_fps`](#target_fps)
-   - [`validation_dataset`](#validation_dataset)
-   - [`verbose`](#verbose)
-   - [`verify_expected_output_npy`](#verify_expected_output_npy)
-   - [`verify_input_npy`](#verify_input_npy)
-   - [`verify_save_full_context`](#verify_save_full_context)
-   - [`verify_save_rtlsim_waveforms`](#verify_save_rtlsim_waveforms)
-   - [`verify_steps`](#verify_steps)
-   - [`vitis_floorplan_file`](#vitis_floorplan_file)
-   - [`vitis_opt_strategy`](#vitis_opt_strategy)
-   - [`vitis_platform`](#vitis_platform)
-   - [`vivado_power_simulate_activity`](#vivado_power_simulate_activity)
-   - [`vivado_power_simulation_type`](#vivado_power_simulation_type)
-
 ## Enumerations
 
 ### 🏷️ AutoFIFOSizingMethod
@@ -177,8 +115,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`AutoFIFOSizingMethod`](#autofifosizingmethod)`]` |
-| **Default** | [`AutoFIFOSizingMethod`](#autofifosizingmethod)`.LARGEFIFO_RTLSIM` |
+| **Type** | `Optional[`[`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod)`]` |
+| **Default** | [`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod)`.LARGEFIFO_RTLSIM` |
 | **Description** | When `auto_fifo_depths = True`, select which method will be used for setting the FIFO sizes. |
 
 ---
@@ -197,8 +135,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`LogLevel`](#loglevel)`]` |
-| **Default** | [`LogLevel`](#loglevel)`.ERROR` |
+| **Type** | `Optional[`[`LogLevel`](#%EF%B8%8F-loglevel)`]` |
+| **Default** | [`LogLevel`](#%EF%B8%8F-loglevel)`.ERROR` |
 | **Description** | Log level to be used on the command line for finn-plus internal logging. This is different from the log level used for build_dataflow.log, which is controlled using the verbose flag. |
 
 ---
@@ -297,8 +235,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`FpgaMemoryType`](#fpgamemorytype)`]` |
-| **Default** | [`FpgaMemoryType`](#fpgamemorytype)`.DEFAULT` |
+| **Type** | `Optional[`[`FpgaMemoryType`](#%EF%B8%8F-fpgamemorytype)`]` |
+| **Default** | [`FpgaMemoryType`](#%EF%B8%8F-fpgamemorytype)`.DEFAULT` |
 | **Description** | FPGA memory type Can be used to use host memory for input/output data instead of DDR or HBM memory |
 
 ---
@@ -317,9 +255,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[`[`DataflowOutputType`](#dataflowoutputtype)`]]` |
+| **Type** | `Optional[List[`[`DataflowOutputType`](#%EF%B8%8F-dataflowoutputtype)`]]` |
 | **Default** | `None` |
-| **Description** | Which output(s) to generate from the build flow.  See documentation of [`DataflowOutputType`](#dataflowoutputtype) for available options. |
+| **Description** | Which output(s) to generate from the build flow.  See documentation of [`DataflowOutputType`](#🏷️-dataflowoutputtype) for available options. |
 
 ---
 
@@ -337,8 +275,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`LargeFIFOMemStyle`](#largefifomemstyle)`]` |
-| **Default** | [`LargeFIFOMemStyle`](#largefifomemstyle)`.AUTO` |
+| **Type** | `Optional[`[`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`]` |
+| **Default** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`.AUTO` |
 | **Description** | Memory resource type for large FIFOs Only relevant when `auto_fifo_depths = True` |
 
 ---
@@ -427,9 +365,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`ShellFlowType`](#shellflowtype)`]` |
+| **Type** | `Optional[`[`ShellFlowType`](#%EF%B8%8F-shellflowtype)`]` |
 | **Default** | `None` |
-| **Description** | Target shell flow, only needed for generating full bitfiles where the FINN design is integrated into a shell. See documentation of [`ShellFlowType`](#shellflowtype) for options. |
+| **Description** | Target shell flow, only needed for generating full bitfiles where the FINN design is integrated into a shell. See documentation of [`ShellFlowType`](#🏷️-shellflowtype) for options. |
 
 ---
 
@@ -597,9 +535,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[`[`VerificationStepType`](#verificationsteptype)`]]` |
+| **Type** | `Optional[List[`[`VerificationStepType`](#%EF%B8%8F-verificationsteptype)`]]` |
 | **Default** | `None` |
-| **Description** | (Optional) At which steps the generated intermediate output model will be verified. See documentation of [`VerificationStepType`](#verificationsteptype) for available options. |
+| **Description** | (Optional) At which steps the generated intermediate output model will be verified. See documentation of [`VerificationStepType`](#🏷️-verificationsteptype) for available options. |
 
 ---
 
@@ -609,7 +547,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Description** | Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
 
 ---
 
@@ -617,9 +555,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`VitisOptStrategy`](#vitisoptstrategy)`]` |
-| **Default** | [`VitisOptStrategy`](#vitisoptstrategy)`.DEFAULT` |
-| **Description** | Vitis optimization strategy Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` |
+| **Type** | `Optional[`[`VitisOptStrategy`](#%EF%B8%8F-vitisoptstrategy)`]` |
+| **Default** | [`VitisOptStrategy`](#%EF%B8%8F-vitisoptstrategy)`.DEFAULT` |
+| **Description** | Vitis optimization strategy Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` |
 
 ---
 
@@ -629,7 +567,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Which Vitis platform will be used. Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` e.g. "xilinx_u250_xdma_201830_2" If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board |
+| **Description** | Which Vitis platform will be used. Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` e.g. "xilinx_u250_xdma_201830_2" If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board |
 
 ---
 
@@ -656,5 +594,5 @@ the FINN-generated accelerator.
 
 
 ---
-*Last updated: 2025-08-29 12:27:42 UTC by GitHub Actions*
-*Generated from commit: 3fea2827e2f83301f6dde349b91ce4259a7aa513*
+*Last updated: 2025-08-29 12:38:02 UTC by GitHub Actions*
+*Generated from commit: d1468e69955cada3952ab85453450b5609cacebf*
