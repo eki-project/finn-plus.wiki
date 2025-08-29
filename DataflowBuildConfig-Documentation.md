@@ -16,6 +16,55 @@ See list of attributes below for more information on the build configuration.
    - [LargeFIFOMemStyle](#largefifomemstyle)
    - [VerificationStepType](#verificationsteptype)
 2. [Configuration Fields](#configuration-fields)
+   - [`output_dir`](#output_dir)
+   - [`synth_clk_period_ns`](#synth_clk_period_ns)
+   - [`generate_outputs`](#generate_outputs)
+   - [`specialize_layers_config_file`](#specialize_layers_config_file)
+   - [`folding_config_file`](#folding_config_file)
+   - [`target_fps`](#target_fps)
+   - [`folding_two_pass_relaxation`](#folding_two_pass_relaxation)
+   - [`verify_steps`](#verify_steps)
+   - [`verify_input_npy`](#verify_input_npy)
+   - [`verify_expected_output_npy`](#verify_expected_output_npy)
+   - [`verify_save_full_context`](#verify_save_full_context)
+   - [`verify_save_rtlsim_waveforms`](#verify_save_rtlsim_waveforms)
+   - [`stitched_ip_gen_dcp`](#stitched_ip_gen_dcp)
+   - [`signature`](#signature)
+   - [`mvau_wwidth_max`](#mvau_wwidth_max)
+   - [`standalone_thresholds`](#standalone_thresholds)
+   - [`minimize_bit_width`](#minimize_bit_width)
+   - [`board`](#board)
+   - [`shell_flow_type`](#shell_flow_type)
+   - [`fpga_part`](#fpga_part)
+   - [`auto_fifo_depths`](#auto_fifo_depths)
+   - [`live_fifo_sizing`](#live_fifo_sizing)
+   - [`split_large_fifos`](#split_large_fifos)
+   - [`auto_fifo_strategy`](#auto_fifo_strategy)
+   - [`large_fifo_mem_style`](#large_fifo_mem_style)
+   - [`fifosim_input_throttle`](#fifosim_input_throttle)
+   - [`fifosim_save_waveform`](#fifosim_save_waveform)
+   - [`hls_clk_period_ns`](#hls_clk_period_ns)
+   - [`default_swg_exception`](#default_swg_exception)
+   - [`vitis_platform`](#vitis_platform)
+   - [`vitis_floorplan_file`](#vitis_floorplan_file)
+   - [`vitis_opt_strategy`](#vitis_opt_strategy)
+   - [`fpga_memory`](#fpga_memory)
+   - [`save_intermediate_models`](#save_intermediate_models)
+   - [`enable_hw_debug`](#enable_hw_debug)
+   - [`enable_instrumentation`](#enable_instrumentation)
+   - [`enable_build_pdb_debug`](#enable_build_pdb_debug)
+   - [`verbose`](#verbose)
+   - [`console_log_level`](#console_log_level)
+   - [`steps`](#steps)
+   - [`start_step`](#start_step)
+   - [`stop_step`](#stop_step)
+   - [`max_multithreshold_bit_width`](#max_multithreshold_bit_width)
+   - [`rtlsim_batch_size`](#rtlsim_batch_size)
+   - [`rtlsim_use_vivado_comps`](#rtlsim_use_vivado_comps)
+   - [`cpp_driver_version`](#cpp_driver_version)
+   - [`validation_dataset`](#validation_dataset)
+   - [`vivado_power_simulate_activity`](#vivado_power_simulate_activity)
+   - [`vivado_power_simulation_type`](#vivado_power_simulation_type)
 
 ## Enumerations
 
@@ -509,5 +558,5 @@ Steps at which FINN ONNX execution can be launched for verification.
 
 
 ---
-*Last updated: 2025-08-29 12:03:59 UTC by GitHub Actions*
-*Generated from commit: 121fb658df006ea1c59d222f626979c24eb36249*
+*Last updated: 2025-08-29 12:08:57 UTC by GitHub Actions*
+*Generated from commit: 68c84559f9105b7b96f12850daeb6d64bf4fd908*
