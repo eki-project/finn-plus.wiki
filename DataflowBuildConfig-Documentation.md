@@ -7,105 +7,82 @@ See list of attributes below for more information on the build configuration.
 ## Table of Contents
 
 1. [Enumerations](#enumerations)
-   - [LogLevel](#loglevel)
    - [AutoFIFOSizingMethod](#autofifosizingmethod)
-   - [ShellFlowType](#shellflowtype)
    - [DataflowOutputType](#dataflowoutputtype)
-   - [VitisOptStrategy](#vitisoptstrategy)
    - [FpgaMemoryType](#fpgamemorytype)
    - [LargeFIFOMemStyle](#largefifomemstyle)
+   - [LogLevel](#loglevel)
+   - [ShellFlowType](#shellflowtype)
    - [VerificationStepType](#verificationsteptype)
+   - [VitisOptStrategy](#vitisoptstrategy)
 2. [Configuration Fields](#configuration-fields)
-   - [`output_dir`](#output_dir)
-   - [`synth_clk_period_ns`](#synth_clk_period_ns)
-   - [`generate_outputs`](#generate_outputs)
-   - [`specialize_layers_config_file`](#specialize_layers_config_file)
-   - [`folding_config_file`](#folding_config_file)
-   - [`target_fps`](#target_fps)
-   - [`folding_two_pass_relaxation`](#folding_two_pass_relaxation)
-   - [`verify_steps`](#verify_steps)
-   - [`verify_input_npy`](#verify_input_npy)
-   - [`verify_expected_output_npy`](#verify_expected_output_npy)
-   - [`verify_save_full_context`](#verify_save_full_context)
-   - [`verify_save_rtlsim_waveforms`](#verify_save_rtlsim_waveforms)
-   - [`stitched_ip_gen_dcp`](#stitched_ip_gen_dcp)
-   - [`signature`](#signature)
-   - [`mvau_wwidth_max`](#mvau_wwidth_max)
-   - [`standalone_thresholds`](#standalone_thresholds)
-   - [`minimize_bit_width`](#minimize_bit_width)
-   - [`board`](#board)
-   - [`shell_flow_type`](#shell_flow_type)
-   - [`fpga_part`](#fpga_part)
    - [`auto_fifo_depths`](#auto_fifo_depths)
-   - [`live_fifo_sizing`](#live_fifo_sizing)
-   - [`split_large_fifos`](#split_large_fifos)
    - [`auto_fifo_strategy`](#auto_fifo_strategy)
-   - [`large_fifo_mem_style`](#large_fifo_mem_style)
-   - [`fifosim_input_throttle`](#fifosim_input_throttle)
-   - [`fifosim_save_waveform`](#fifosim_save_waveform)
-   - [`hls_clk_period_ns`](#hls_clk_period_ns)
+   - [`board`](#board)
+   - [`console_log_level`](#console_log_level)
+   - [`cpp_driver_version`](#cpp_driver_version)
    - [`default_swg_exception`](#default_swg_exception)
-   - [`vitis_platform`](#vitis_platform)
-   - [`vitis_floorplan_file`](#vitis_floorplan_file)
-   - [`vitis_opt_strategy`](#vitis_opt_strategy)
-   - [`fpga_memory`](#fpga_memory)
-   - [`save_intermediate_models`](#save_intermediate_models)
+   - [`enable_build_pdb_debug`](#enable_build_pdb_debug)
    - [`enable_hw_debug`](#enable_hw_debug)
    - [`enable_instrumentation`](#enable_instrumentation)
-   - [`enable_build_pdb_debug`](#enable_build_pdb_debug)
-   - [`verbose`](#verbose)
-   - [`console_log_level`](#console_log_level)
-   - [`steps`](#steps)
-   - [`start_step`](#start_step)
-   - [`stop_step`](#stop_step)
+   - [`fifosim_input_throttle`](#fifosim_input_throttle)
+   - [`fifosim_save_waveform`](#fifosim_save_waveform)
+   - [`folding_config_file`](#folding_config_file)
+   - [`folding_two_pass_relaxation`](#folding_two_pass_relaxation)
+   - [`fpga_memory`](#fpga_memory)
+   - [`fpga_part`](#fpga_part)
+   - [`generate_outputs`](#generate_outputs)
+   - [`hls_clk_period_ns`](#hls_clk_period_ns)
+   - [`large_fifo_mem_style`](#large_fifo_mem_style)
+   - [`live_fifo_sizing`](#live_fifo_sizing)
    - [`max_multithreshold_bit_width`](#max_multithreshold_bit_width)
+   - [`minimize_bit_width`](#minimize_bit_width)
+   - [`mvau_wwidth_max`](#mvau_wwidth_max)
+   - [`output_dir`](#output_dir)
    - [`rtlsim_batch_size`](#rtlsim_batch_size)
    - [`rtlsim_use_vivado_comps`](#rtlsim_use_vivado_comps)
-   - [`cpp_driver_version`](#cpp_driver_version)
+   - [`save_intermediate_models`](#save_intermediate_models)
+   - [`shell_flow_type`](#shell_flow_type)
+   - [`signature`](#signature)
+   - [`specialize_layers_config_file`](#specialize_layers_config_file)
+   - [`split_large_fifos`](#split_large_fifos)
+   - [`standalone_thresholds`](#standalone_thresholds)
+   - [`start_step`](#start_step)
+   - [`steps`](#steps)
+   - [`stitched_ip_gen_dcp`](#stitched_ip_gen_dcp)
+   - [`stop_step`](#stop_step)
+   - [`synth_clk_period_ns`](#synth_clk_period_ns)
+   - [`target_fps`](#target_fps)
    - [`validation_dataset`](#validation_dataset)
+   - [`verbose`](#verbose)
+   - [`verify_expected_output_npy`](#verify_expected_output_npy)
+   - [`verify_input_npy`](#verify_input_npy)
+   - [`verify_save_full_context`](#verify_save_full_context)
+   - [`verify_save_rtlsim_waveforms`](#verify_save_rtlsim_waveforms)
+   - [`verify_steps`](#verify_steps)
+   - [`vitis_floorplan_file`](#vitis_floorplan_file)
+   - [`vitis_opt_strategy`](#vitis_opt_strategy)
+   - [`vitis_platform`](#vitis_platform)
    - [`vivado_power_simulate_activity`](#vivado_power_simulate_activity)
    - [`vivado_power_simulation_type`](#vivado_power_simulation_type)
 
 ## Enumerations
 
-### LogLevel
+### 🏷️ AutoFIFOSizingMethod
 
-Log levels printed on the commandline for the build process.
+> Select the type of automatic FIFO sizing strategy.
 
-| Name | Value |
-|------|-------|
-| `NONE` | 'NONE' |
-| `DEBUG` | 'DEBUG' |
-| `INFO` | 'INFO' |
-| `WARNING` | 'WARNING' |
-| `ERROR` | 'ERROR' |
-| `CRITICAL` | 'CRITICAL' |
-
-### AutoFIFOSizingMethod
-
-Select the type of automatic FIFO sizing strategy.
-
-| Name | Value |
-|------|-------|
+| Option | Value |
+|--------|-------|
 | `CHARACTERIZE` | 'characterize' |
 | `LARGEFIFO_RTLSIM` | 'largefifo_rtlsim' |
 
-### ShellFlowType
+### 🏷️ DataflowOutputType
 
-For builds that produce a bitfile, select the shell flow that will integrate
-the FINN-generated accelerator.
+> Output product types that can be generated by build_dataflow
 
-| Name | Value |
-|------|-------|
-| `VIVADO_ZYNQ` | 'vivado_zynq' |
-| `VITIS_ALVEO` | 'vitis_alveo' |
-
-### DataflowOutputType
-
-Output product types that can be generated by build_dataflow
-
-| Name | Value |
-|------|-------|
+| Option | Value |
+|--------|-------|
 | `STITCHED_IP` | 'stitched_ip' |
 | `ESTIMATE_REPORTS` | 'estimate_reports' |
 | `OOC_SYNTH` | 'out_of_context_synth' |
@@ -115,45 +92,55 @@ Output product types that can be generated by build_dataflow
 | `CPP_DRIVER` | 'cpp_driver' |
 | `DEPLOYMENT_PACKAGE` | 'deployment_package' |
 
-### VitisOptStrategy
+### 🏷️ FpgaMemoryType
 
-Values applicable to VitisBuild optimization strategy.
+> Memory Type used by the FPGA to store input/output data
 
-| Name | Value |
-|------|-------|
-| `DEFAULT` | '0' |
-| `POWER` | '1' |
-| `PERFORMANCE` | '2' |
-| `PERFORMANCE_BEST` | '3' |
-| `SIZE` | 's' |
-| `BUILD_SPEED` | 'quick' |
-
-### FpgaMemoryType
-
-Memory Type used by the FPGA to store input/output data
-
-| Name | Value |
-|------|-------|
+| Option | Value |
+|--------|-------|
 | `DEFAULT` | 'default' |
 | `HOST_MEM` | 'host_memory' |
 
-### LargeFIFOMemStyle
+### 🏷️ LargeFIFOMemStyle
 
-Type of memory resource to use for large FIFOs.
+> Type of memory resource to use for large FIFOs.
 
-| Name | Value |
-|------|-------|
+| Option | Value |
+|--------|-------|
 | `AUTO` | 'auto' |
 | `BRAM` | 'block' |
 | `LUTRAM` | 'distributed' |
 | `URAM` | 'ultra' |
 
-### VerificationStepType
+### 🏷️ LogLevel
 
-Steps at which FINN ONNX execution can be launched for verification.
+> Log levels printed on the commandline for the build process.
 
-| Name | Value |
-|------|-------|
+| Option | Value |
+|--------|-------|
+| `NONE` | 'NONE' |
+| `DEBUG` | 'DEBUG' |
+| `INFO` | 'INFO' |
+| `WARNING` | 'WARNING' |
+| `ERROR` | 'ERROR' |
+| `CRITICAL` | 'CRITICAL' |
+
+### 🏷️ ShellFlowType
+
+> For builds that produce a bitfile, select the shell flow that will integrate
+the FINN-generated accelerator.
+
+| Option | Value |
+|--------|-------|
+| `VIVADO_ZYNQ` | 'vivado_zynq' |
+| `VITIS_ALVEO` | 'vitis_alveo' |
+
+### 🏷️ VerificationStepType
+
+> Steps at which FINN ONNX execution can be launched for verification.
+
+| Option | Value |
+|--------|-------|
 | `QONNX_TO_FINN_PYTHON` | 'finn_onnx_python' |
 | `TIDY_UP_PYTHON` | 'initial_python' |
 | `STREAMLINED_PYTHON` | 'streamlined_python' |
@@ -161,402 +148,513 @@ Steps at which FINN ONNX execution can be launched for verification.
 | `NODE_BY_NODE_RTLSIM` | 'node_by_node_rtlsim' |
 | `STITCHED_IP_RTLSIM` | 'stitched_ip_rtlsim' |
 
+### 🏷️ VitisOptStrategy
+
+> Values applicable to VitisBuild optimization strategy.
+
+| Option | Value |
+|--------|-------|
+| `DEFAULT` | '0' |
+| `POWER` | '1' |
+| `PERFORMANCE` | '2' |
+| `PERFORMANCE_BEST` | '3' |
+| `SIZE` | 's' |
+| `BUILD_SPEED` | 'quick' |
+
 ## Configuration Fields
 
-### `output_dir`
+### 📝 `auto_fifo_depths`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Directory where the final build outputs will be written into |
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | Whether FIFO depths will be set automatically. Involves running stitched rtlsim and can take a long time. If set to False, the folding_config_file can be used to specify sizes for each FIFO. |
 
-### `synth_clk_period_ns`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[float]` |
-| Default Value | `None` |
-| Description | Target clock frequency (in nanoseconds) for Vivado synthesis. e.g. synth_clk_period_ns=5.0 will target a 200 MHz clock. If hls_clk_period_ns is not specified it will default to this value. |
-
-### `generate_outputs`
+### 📝 `auto_fifo_strategy`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[List[DataflowOutputType]]` |
-| Default Value | `None` |
-| Description | Which output(s) to generate from the build flow.  See documentation of DataflowOutputType for available options. |
+| **Type** | `Optional[`[`AutoFIFOSizingMethod`](#autofifosizingmethod)`]` |
+| **Default** | [`AutoFIFOSizingMethod`](#autofifosizingmethod)`.LARGEFIFO_RTLSIM` |
+| **Description** | When `auto_fifo_depths = True`, select which method will be used for setting the FIFO sizes. |
 
-### `specialize_layers_config_file`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | (Optional) Path to configuration JSON file in which user can specify a preferred implementation style (HLS or RTL) for each node. The SpecializeLayers transformation picks up these settings and if possible fulfills the desired implementation style for each layer by converting the node into its HLS or RTL variant. Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
-
-### `folding_config_file`
+### 📝 `board`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | (Optional) Path to configuration JSON file. May include parallelization, FIFO sizes, RAM and implementation style attributes and so on. If the parallelization attributes (PE, SIMD) are part of the config, this will override the automatically generated parallelization attributes inferred from target_fps (if any) Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Target board, only needed for generating full bitfiles where the FINN design is integrated into a shell. e.g. "Pynq-Z1" or "U250" |
 
-### `target_fps`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[int]` |
-| Default Value | `None` |
-| Description | (Optional) Target inference performance in frames per second. Note that target may not be achievable due to specific layer constraints, or due to resource limitations of the FPGA. If parallelization attributes are specified as part of folding_config_file that will override the target_fps setting here. |
-
-### `folding_two_pass_relaxation`
+### 📝 `console_log_level`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | (Optional) Use two-pass relaxation for folding, only relevant if target_fps is set. If enabled, parallelization will internally run a second time if the target cycles from the first pass could not be achieved, instead using the achievable target to obtain a balanced pipeline. If disabled, this can be useful for decreasing the latency (even though throughput won't increase). |
+| **Type** | `Optional[`[`LogLevel`](#loglevel)`]` |
+| **Default** | [`LogLevel`](#loglevel)`.ERROR` |
+| **Description** | Log level to be used on the command line for finn-plus internal logging. This is different from the log level used for build_dataflow.log, which is controlled using the verbose flag. |
 
-### `verify_steps`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[List[VerificationStepType]]` |
-| Default Value | `None` |
-| Description | (Optional) At which steps the generated intermediate output model will be verified. See documentation of VerificationStepType for available options. |
-
-### `verify_input_npy`
+### 📝 `cpp_driver_version`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `'input.npy'` |
-| Description | (Optional) Name of .npy file that will be used as the input for verification. Only required if verify_steps is not empty. |
+| **Type** | `Optional[str]` |
+| **Default** | `'latest'` |
+| **Description** | Determine if the C++ driver should be generated instead of the PYNQ driver If set to latest newest version will be used If set to commit hash specified version will be used |
 
-### `verify_expected_output_npy`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `'expected_output.npy'` |
-| Description | (Optional) Name of .npy file that will be used as the expected output for verification. Only required if verify_steps is not empty. |
-
-### `verify_save_full_context`
+### 📝 `default_swg_exception`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | (Optional) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Call CapConvolutionFIFODepths in InsertAndSetFIFODepths transform to make convolution FIFOs smaller where appropriate |
 
-### `verify_save_rtlsim_waveforms`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | (Optional) Save .vcd waveforms from rtlsim under reports. By default, waveforms won't be saved. |
-
-### `stitched_ip_gen_dcp`
+### 📝 `enable_build_pdb_debug`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | (Optional) Run synthesis to generate a .dcp for the stitched-IP output product. This can make it easier to treat it as a standalone artifact without requiring the full list of layer IP build directories. By default, synthesis will not run. |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Whether pdb postmortem debuggig will be launched when the build fails |
 
-### `signature`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[List[int]]` |
-| Default Value | `None` |
-| Description | Insert a signature node to the stitched-IP to read/write information to the design: e.g. Customer signature, application signature, version |
-
-### `mvau_wwidth_max`
+### 📝 `enable_hw_debug`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[int]` |
-| Default Value | `36` |
-| Description | (Optional) Control the maximum width of the per-PE MVAU stream while exploring the parallelization attributes to reach target_fps Only relevant if target_fps is specified. Set this to a large value (e.g. 10000) if targeting full unfolding or very high performance. |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Whether hardware debugging will be enabled (e.g. ILA cores inserted to debug signals in the generated hardware) |
 
-### `standalone_thresholds`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | (Optional) Whether thresholding layers (which implement quantized activations in FINN) will be implemented as stand-alone HW layers, instead of being part of MatrixVectorActivation layer. This gives larger flexibility, and makes it possible to have runtime-writable thresholds. |
-
-### `minimize_bit_width`
+### 📝 `enable_instrumentation`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | (Optional) Whether optimizations that minimize the bit width of the weights and accumulator will be applied. Because this optimization relies on the the values of the weights, it will only be applied if runtime- writeable weights is not enabled. |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Whether the accelerator will be simulated and synthesized with an instrumentation wrapper attached to accurately measure performance. |
 
-### `board`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Target board, only needed for generating full bitfiles where the FINN design is integrated into a shell. e.g. "Pynq-Z1" or "U250" |
-
-### `shell_flow_type`
+### 📝 `fifosim_input_throttle`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[ShellFlowType]` |
-| Default Value | `None` |
-| Description | Target shell flow, only needed for generating full bitfiles where the FINN design is integrated into a shell. See documentation of ShellFlowType for options. |
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | Enable input throttling for simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
 
-### `fpga_part`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Target Xilinx FPGA part. Only needed when board is not specified. e.g. "xc7z020clg400-1" |
-
-### `auto_fifo_depths`
+### 📝 `fifosim_save_waveform`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | Whether FIFO depths will be set automatically. Involves running stitched rtlsim and can take a long time. If set to False, the folding_config_file can be used to specify sizes for each FIFO. |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Enable saving waveforms from simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
 
-### `live_fifo_sizing`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Enables experimental live FIFO sizing on the FPGA. |
-
-### `split_large_fifos`
+### 📝 `folding_config_file`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the folding_config_file. |
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | (Optional) Path to configuration JSON file. May include parallelization, FIFO sizes, RAM and implementation style attributes and so on. If the parallelization attributes (PE, SIMD) are part of the config, this will override the automatically generated parallelization attributes inferred from target_fps (if any) Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
 
-### `auto_fifo_strategy`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[AutoFIFOSizingMethod]` |
-| Default Value | `AutoFIFOSizingMethod.LARGEFIFO_RTLSIM` |
-| Description | When `auto_fifo_depths = True`, select which method will be used for setting the FIFO sizes. |
-
-### `large_fifo_mem_style`
+### 📝 `folding_two_pass_relaxation`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[LargeFIFOMemStyle]` |
-| Default Value | `LargeFIFOMemStyle.AUTO` |
-| Description | Memory resource type for large FIFOs Only relevant when `auto_fifo_depths = True` |
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | (Optional) Use two-pass relaxation for folding, only relevant if target_fps is set. If enabled, parallelization will internally run a second time if the target cycles from the first pass could not be achieved, instead using the achievable target to obtain a balanced pipeline. If disabled, this can be useful for decreasing the latency (even though throughput won't increase). |
 
-### `fifosim_input_throttle`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | Enable input throttling for simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
-
-### `fifosim_save_waveform`
+### 📝 `fpga_memory`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Enable saving waveforms from simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
+| **Type** | `Optional[`[`FpgaMemoryType`](#fpgamemorytype)`]` |
+| **Default** | [`FpgaMemoryType`](#fpgamemorytype)`.DEFAULT` |
+| **Description** | FPGA memory type Can be used to use host memory for input/output data instead of DDR or HBM memory |
 
-### `hls_clk_period_ns`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[float]` |
-| Default Value | `None` |
-| Description | Target clock frequency (in nanoseconds) for Vitis HLS synthesis. e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock. If not specified it will default to synth_clk_period_ns |
-
-### `default_swg_exception`
+### 📝 `fpga_part`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Call CapConvolutionFIFODepths in InsertAndSetFIFODepths transform to make convolution FIFOs smaller where appropriate |
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Target Xilinx FPGA part. Only needed when board is not specified. e.g. "xc7z020clg400-1" |
 
-### `vitis_platform`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Which Vitis platform will be used. Only relevant when `shell_flow_type = ShellFlowType.VITIS_ALVEO` e.g. "xilinx_u250_xdma_201830_2" If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board |
-
-### `vitis_floorplan_file`
+### 📝 `generate_outputs`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = ShellFlowType.VITIS_ALVEO` Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Type** | `Optional[List[`[`DataflowOutputType`](#dataflowoutputtype)`]]` |
+| **Default** | `None` |
+| **Description** | Which output(s) to generate from the build flow.  See documentation of [`DataflowOutputType`](#dataflowoutputtype) for available options. |
 
-### `vitis_opt_strategy`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[VitisOptStrategy]` |
-| Default Value | `VitisOptStrategy.DEFAULT` |
-| Description | Vitis optimization strategy Only relevant when `shell_flow_type = ShellFlowType.VITIS_ALVEO` |
-
-### `fpga_memory`
+### 📝 `hls_clk_period_ns`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[FpgaMemoryType]` |
-| Default Value | `FpgaMemoryType.DEFAULT` |
-| Description | FPGA memory type Can be used to use host memory for input/output data instead of DDR or HBM memory |
+| **Type** | `Optional[float]` |
+| **Default** | `None` |
+| **Description** | Target clock frequency (in nanoseconds) for Vitis HLS synthesis. e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock. If not specified it will default to synth_clk_period_ns |
 
-### `save_intermediate_models`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | Whether intermediate ONNX files will be saved during the build process. These can be useful for debugging if the build fails. |
-
-### `enable_hw_debug`
+### 📝 `large_fifo_mem_style`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Whether hardware debugging will be enabled (e.g. ILA cores inserted to debug signals in the generated hardware) |
+| **Type** | `Optional[`[`LargeFIFOMemStyle`](#largefifomemstyle)`]` |
+| **Default** | [`LargeFIFOMemStyle`](#largefifomemstyle)`.AUTO` |
+| **Description** | Memory resource type for large FIFOs Only relevant when `auto_fifo_depths = True` |
 
-### `enable_instrumentation`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Whether the accelerator will be simulated and synthesized with an instrumentation wrapper attached to accurately measure performance. |
-
-### `enable_build_pdb_debug`
+### 📝 `live_fifo_sizing`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | Whether pdb postmortem debuggig will be launched when the build fails |
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Enables experimental live FIFO sizing on the FPGA. |
 
-### `verbose`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `False` |
-| Description | When True, additional information (level = DEBUG) will be written to the log file. Otherwise, this additional information will be suppressed (level = INFO). |
-
-### `console_log_level`
+### 📝 `max_multithreshold_bit_width`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[LogLevel]` |
-| Default Value | `LogLevel.ERROR` |
-| Description | Log level to be used on the command line for finn-plus internal logging. This is different from the log level used for build_dataflow.log, which is controlled using the verbose flag. |
+| **Type** | `Optional[int]` |
+| **Default** | `8` |
+| **Description** | The optional argument `max_multithreshold_bit_width` affects which Quant nodes of the QONNX format get converted to the MultiThreshold nodes of FINN. This only affects Quant nodes in the activation path. Quant nodes, which define a bit width larger than `max_multithreshold_bit_width` are not converted to MultiThreshold nodes and a warning is raised instead. If not given `max_multithreshold_bit_width` defaults to 8. |
 
-### `steps`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[List[Any]]` |
-| Default Value | `None` |
-| Description | If given, only run the steps in the list. If not, run default steps. See `default_build_dataflow_steps` for the default list of steps. When specified: Each item can either be a string, or a function (does not apply to json serialized configs) and does the following: - strings are resolved to functions from the default list - functions are called with (model, DataflowBuildConfig) as args |
-
-### `start_step`
+### 📝 `minimize_bit_width`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | If given, start from this step, loading the intermediate model generated from the previous step (save_intermediate_models must be enabled) |
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | (Optional) Whether optimizations that minimize the bit width of the weights and accumulator will be applied. Because this optimization relies on the the values of the weights, it will only be applied if runtime- writeable weights is not enabled. |
 
-### `stop_step`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | If given, stop at this step. |
-
-### `max_multithreshold_bit_width`
+### 📝 `mvau_wwidth_max`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[int]` |
-| Default Value | `8` |
-| Description | The optional argument `max_multithreshold_bit_width` affects which Quant nodes of the QONNX format get converted to the MultiThreshold nodes of FINN. This only affects Quant nodes in the activation path. Quant nodes, which define a bit width larger than `max_multithreshold_bit_width` are not converted to MultiThreshold nodes and a warning is raised instead. If not given `max_multithreshold_bit_width` defaults to 8. |
+| **Type** | `Optional[int]` |
+| **Default** | `36` |
+| **Description** | (Optional) Control the maximum width of the per-PE MVAU stream while exploring the parallelization attributes to reach target_fps Only relevant if target_fps is specified. Set this to a large value (e.g. 10000) if targeting full unfolding or very high performance. |
 
-### `rtlsim_batch_size`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[int]` |
-| Default Value | `1` |
-| Description | Override the number of inputs for rtlsim performance measurement. |
-
-### `rtlsim_use_vivado_comps`
+### 📝 `output_dir`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | If set to True, FIFOs with impl_style=vivado will be kept during rtlsim, otherwise they will be replaced by RTL implementations. |
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Directory where the final build outputs will be written into |
 
-### `cpp_driver_version`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `'latest'` |
-| Description | Determine if the C++ driver should be generated instead of the PYNQ driver If set to latest newest version will be used If set to commit hash specified version will be used |
-
-### `validation_dataset`
+### 📝 `rtlsim_batch_size`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `None` |
-| Description | Specify validation dataset to be used for deployment of the PYNQ driver |
+| **Type** | `Optional[int]` |
+| **Default** | `1` |
+| **Description** | Override the number of inputs for rtlsim performance measurement. |
 
-### `vivado_power_simulate_activity`
+---
 
-| Property | Value |
-|----------|-------|
-| Type | `Optional[bool]` |
-| Default Value | `True` |
-| Description | Whether to simulate the switching activity of the design for Vivado power estimation If set to False, use only a fixed set of static toggle rates and static probabilities If set to True, use simulated activity to generate an additonal power report |
-
-### `vivado_power_simulation_type`
+### 📝 `rtlsim_use_vivado_comps`
 
 | Property | Value |
 |----------|-------|
-| Type | `Optional[str]` |
-| Default Value | `'functional'` |
-| Description | Whether to use "functional" or "timing" simulation for Vivado power estimation, only relevant if vivado_power_simulate_activity is True. |
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | If set to True, FIFOs with impl_style=vivado will be kept during rtlsim, otherwise they will be replaced by RTL implementations. |
+
+---
+
+### 📝 `save_intermediate_models`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | Whether intermediate ONNX files will be saved during the build process. These can be useful for debugging if the build fails. |
+
+---
+
+### 📝 `shell_flow_type`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[`[`ShellFlowType`](#shellflowtype)`]` |
+| **Default** | `None` |
+| **Description** | Target shell flow, only needed for generating full bitfiles where the FINN design is integrated into a shell. See documentation of [`ShellFlowType`](#shellflowtype) for options. |
+
+---
+
+### 📝 `signature`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[List[int]]` |
+| **Default** | `None` |
+| **Description** | Insert a signature node to the stitched-IP to read/write information to the design: e.g. Customer signature, application signature, version |
+
+---
+
+### 📝 `specialize_layers_config_file`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | (Optional) Path to configuration JSON file in which user can specify a preferred implementation style (HLS or RTL) for each node. The SpecializeLayers transformation picks up these settings and if possible fulfills the desired implementation style for each layer by converting the node into its HLS or RTL variant. Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+
+---
+
+### 📝 `split_large_fifos`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the folding_config_file. |
+
+---
+
+### 📝 `standalone_thresholds`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | (Optional) Whether thresholding layers (which implement quantized activations in FINN) will be implemented as stand-alone HW layers, instead of being part of MatrixVectorActivation layer. This gives larger flexibility, and makes it possible to have runtime-writable thresholds. |
+
+---
+
+### 📝 `start_step`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | If given, start from this step, loading the intermediate model generated from the previous step (save_intermediate_models must be enabled) |
+
+---
+
+### 📝 `steps`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[List[Any]]` |
+| **Default** | `None` |
+| **Description** | If given, only run the steps in the list. If not, run default steps. See `default_build_dataflow_steps` for the default list of steps. When specified: Each item can either be a string, or a function (does not apply to json serialized configs) and does the following: - strings are resolved to functions from the default list - functions are called with (model, DataflowBuildConfig) as args |
+
+---
+
+### 📝 `stitched_ip_gen_dcp`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | (Optional) Run synthesis to generate a .dcp for the stitched-IP output product. This can make it easier to treat it as a standalone artifact without requiring the full list of layer IP build directories. By default, synthesis will not run. |
+
+---
+
+### 📝 `stop_step`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | If given, stop at this step. |
+
+---
+
+### 📝 `synth_clk_period_ns`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[float]` |
+| **Default** | `None` |
+| **Description** | Target clock frequency (in nanoseconds) for Vivado synthesis. e.g. synth_clk_period_ns=5.0 will target a 200 MHz clock. If hls_clk_period_ns is not specified it will default to this value. |
+
+---
+
+### 📝 `target_fps`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[int]` |
+| **Default** | `None` |
+| **Description** | (Optional) Target inference performance in frames per second. Note that target may not be achievable due to specific layer constraints, or due to resource limitations of the FPGA. If parallelization attributes are specified as part of folding_config_file that will override the target_fps setting here. |
+
+---
+
+### 📝 `validation_dataset`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Specify validation dataset to be used for deployment of the PYNQ driver |
+
+---
+
+### 📝 `verbose`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | When True, additional information (level = DEBUG) will be written to the log file. Otherwise, this additional information will be suppressed (level = INFO). |
+
+---
+
+### 📝 `verify_expected_output_npy`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `'expected_output.npy'` |
+| **Description** | (Optional) Name of .npy file that will be used as the expected output for verification. Only required if verify_steps is not empty. |
+
+---
+
+### 📝 `verify_input_npy`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `'input.npy'` |
+| **Description** | (Optional) Name of .npy file that will be used as the input for verification. Only required if verify_steps is not empty. |
+
+---
+
+### 📝 `verify_save_full_context`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | (Optional) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. |
+
+---
+
+### 📝 `verify_save_rtlsim_waveforms`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | (Optional) Save .vcd waveforms from rtlsim under reports. By default, waveforms won't be saved. |
+
+---
+
+### 📝 `verify_steps`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[List[`[`VerificationStepType`](#verificationsteptype)`]]` |
+| **Default** | `None` |
+| **Description** | (Optional) At which steps the generated intermediate output model will be verified. See documentation of [`VerificationStepType`](#verificationsteptype) for available options. |
+
+---
+
+### 📝 `vitis_floorplan_file`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+
+---
+
+### 📝 `vitis_opt_strategy`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[`[`VitisOptStrategy`](#vitisoptstrategy)`]` |
+| **Default** | [`VitisOptStrategy`](#vitisoptstrategy)`.DEFAULT` |
+| **Description** | Vitis optimization strategy Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` |
+
+---
+
+### 📝 `vitis_platform`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | Which Vitis platform will be used. Only relevant when `shell_flow_type = [`ShellFlowType`](#shellflowtype).VITIS_ALVEO` e.g. "xilinx_u250_xdma_201830_2" If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board |
+
+---
+
+### 📝 `vivado_power_simulate_activity`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `True` |
+| **Description** | Whether to simulate the switching activity of the design for Vivado power estimation If set to False, use only a fixed set of static toggle rates and static probabilities If set to True, use simulated activity to generate an additonal power report |
+
+---
+
+### 📝 `vivado_power_simulation_type`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `'functional'` |
+| **Description** | Whether to use "functional" or "timing" simulation for Vivado power estimation, only relevant if vivado_power_simulate_activity is True. |
+
+---
 
 
 
 ---
-*Last updated: 2025-08-29 12:08:57 UTC by GitHub Actions*
-*Generated from commit: 68c84559f9105b7b96f12850daeb6d64bf4fd908*
+*Last updated: 2025-08-29 12:27:42 UTC by GitHub Actions*
+*Generated from commit: 3fea2827e2f83301f6dde349b91ce4259a7aa513*
