@@ -4,7 +4,7 @@ This guide will get you up and running with FINN+ in under 10 minutes. We'll wal
 
 ## Prerequisites
 
-- **Python 3.8+** with pip or Poetry
+- **Python 3.10** with pip or Poetry
 - **Git** for repository management
 - **Basic understanding** of neural networks and ONNX format
 - **FPGA development tools** (optional for initial exploration)
@@ -16,7 +16,7 @@ This guide will get you up and running with FINN+ in under 10 minutes. We'll wal
 ```bash
 # Create a virtual environment (strongly recommended)
 python -m venv finn-env
-source finn-env/bin/activate  # On Windows: finn-env\Scripts\activate
+source finn-env/bin/activate
 
 # Install FINN+
 pip install finn-plus
@@ -41,9 +41,6 @@ poetry shell
 ```bash
 # Check that FINN+ is installed correctly
 finn --help
-
-# Create a template configuration
-finn config create ./my-finn-config
 ```
 
 ## Step 3: Prepare Your Model 🧠
@@ -106,24 +103,19 @@ Now run the FINN+ build process:
 ```bash
 # Build the accelerator
 finn build config.yaml my_model.onnx
-
-# This will:
-# 1. Parse your ONNX model
-# 2. Apply optimizations
-# 3. Generate hardware description
-# 4. Estimate resource usage
-# 5. Create deployment artifacts
 ```
+This will:
+1. Parse your ONNX model
+2. Apply optimizations to the graph
+3. Generate hardware components
+4. Estimate resource usage
+5. Create deployment artifacts (Stitched IP, complete accelerator, driver configuration, etc.)
+
 
 ### Expected Output
 
-During the build, you'll see progress through these steps:
-- ✅ Model parsing and validation
-- ✅ Dataflow transformations
-- ✅ Hardware specialization
-- ✅ Performance optimization
-- ✅ Resource estimation
-- ✅ Hardware generation
+During the build, you'll see progress through the steps configured in your build configuration.
+Keep an eye on the output, since it might contain hints or warnings helping you to improve and troubleshoot your flow!
 
 ## Step 6: Review Results 📊
 
@@ -171,10 +163,16 @@ build_output/
 
 Congratulations! You've built your first FINN+ accelerator. Here's what to explore next:
 
-1. **🔧 [Advanced Configuration](Build-Configuration)** - Fine-tune the build process
-2. **📊 [Performance Optimization](DataflowBuildConfig-Documentation)** - Configure FINN+ to your usecase
-3. **🛠️ [Custom Transformations](Writing-your-own-FINN-transformations-and-steps)** - Extend FINN+
-4. **🏭 [Advanced Settings](Configuration-and-Running)** - Using FINN+ in your personal setup
+**🔧 [Advanced Configuration](Build-Configuration)** - Fine-tune your build configuration
+
+- 📊 [Build Flow Configuration Options](DataflowBuildConfig-Documentation) - An overview of all available build configuration options
+
+**🏭 [Advanced Settings](Configuration-and-Running)** - Configuring FINN+ itself for usage and/or development
+
+**🛠️ [Development Setup](Development)** - Setting FINN+ up for development
+
+- 🛠️ [Custom Transformations](Writing-your-own-FINN-transformations-and-steps) - Extending FINN+ with custom transformations and steps
+
 
 ## Example Projects 💡
 
