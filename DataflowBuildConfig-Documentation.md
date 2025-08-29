@@ -1,5 +1,3 @@
-# DataflowBuildConfig Documentation
-
 Build configuration to be passed to the build_dataflow function. Can be
 serialized into or de-serialized from JSON files for persistence.
 See list of attributes below for more information on the build configuration.
@@ -593,6 +591,5 @@ the FINN-generated accelerator.
 
 
 
----
-*Last updated: 2025-08-29 12:38:02 UTC by GitHub Actions*
-*Generated from commit: d1468e69955cada3952ab85453450b5609cacebf*
+*Last updated: 2025-08-29 12:43:23 UTC by GitHub Actions*
+*Generated from commit: 54acdd7ee9e16eaa47126adac0d7fa93b1293981*
