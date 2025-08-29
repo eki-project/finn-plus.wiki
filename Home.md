@@ -15,6 +15,10 @@ Additional subcommands available in `finn` are:
 
 Run any command with `--help` to get more information!
 
+### Using FINN+
+
+For more informations on how you can configure the `finn run` command to build your neural network refer to our section on [Build Configuration](Build-Configuration).
+
 ### Available Configuration Options
 
 For available configuration options to be used in combination with the `run` and `build` subcommands please have a look [here](DataflowBuildConfig-Documentation).
