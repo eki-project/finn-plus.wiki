@@ -12,6 +12,7 @@
 
 - [Build Configuration](Build-Configuration)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
+- [Migration Guide](Migrating-from-FINN)
 
 ## 🛠️ Development
 
