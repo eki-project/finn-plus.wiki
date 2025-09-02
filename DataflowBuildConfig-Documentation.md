@@ -591,5 +591,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2025-08-29 12:43:23 UTC by GitHub Actions*
-*Generated from commit: 54acdd7ee9e16eaa47126adac0d7fa93b1293981*
+*Last updated: 2025-09-02 09:40:30 UTC by GitHub Actions*
+*Generated from commit: 983282755b73a242ff7192a15b9cb11a0a08592c*
