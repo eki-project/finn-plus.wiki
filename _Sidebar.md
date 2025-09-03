@@ -10,9 +10,9 @@
 
 ## 📖 User Guide
 
+- [Migration Guide](Migrating-from-FINN)
 - [Build Configuration](Build-Configuration)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
-- [Migration Guide](Migrating-from-FINN)
 
 ## 🛠️ Development
 
