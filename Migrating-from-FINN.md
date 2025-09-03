@@ -1,4 +1,4 @@
-Migrating your existing workflow or build config from FINN should be relatively easy. There are two parts to adapt: The setup and the build configuration.
+Migrating your existing workflow or build config from FINN is not complicated. There are two parts to adapt: The setup and the build configuration.
 
 ## The Build Configuration
 Coming from FINN, you usually have a `build.py`or similarly named script, in which everything is configured: Output directory, accelerator details, etc. Likely, you create a `DataflowBuildConfig` object and run the `build_dataflow()` method on it. 
