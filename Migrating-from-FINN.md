@@ -20,6 +20,7 @@ finn build fast_config.yaml model2.onnx &
 > [!TIP]
 > To easily convert your existing configuration, you can simply change your build script to emit the YAML/JSON for the `DataflowBuildConfig` that you construct. Refer to the [Getting Started Guide](https://github.com/Fatal1ty/mashumaro) of the serialization library we use. `DataflowBuildConfig` implements both `DataClassYAMLMixin` and `DataClassJSONMixin`. You can then finetune your config and remove keys that are set to their default values.
 
+You can find general information for the YAML build config [here](https://github.com/eki-project/finn-plus/wiki/Build-Configuration). All possible configurations options are documented [here](https://github.com/eki-project/finn-plus/wiki/DataflowBuildConfig-Documentation).
 ## The Setup
 ### File Structure
 File organization should be almost the same. A recommended way would be something like
