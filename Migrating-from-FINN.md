@@ -3,7 +3,7 @@ Migrating your existing workflow or build config from FINN is not complicated. T
 ## The Build Configuration
 Coming from FINN, you usually have a `build.py`or similarly named script, in which everything is configured: Output directory, accelerator details, etc. Likely, you create a `DataflowBuildConfig` object and run the `build_dataflow()` method on it. 
 
-If you have a complex flow with specific pre- and post-flow tasks, you can still use FINN this way, through the `finn run <script>` option. However we recommend, if you can, to switch to the YAML / JSON based way (note that you might be able to use JSON in original FINN as well).
+If you have a complex flow with specific pre- and post-flow tasks, you can still use FINN this way, using the `finn run <script>` option. However we recommend, to switch to the YAML / JSON based way.
 
 > [!TIP]
 > Note that we __do__ support custom steps anyways. Simply add another step to your YAML, by specifying it's module and name. It just has to be importable on the default Python import paths. Then, for example, add: `- custom_steps.my_very_important_step` to your YAML.
