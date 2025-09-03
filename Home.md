@@ -61,6 +61,8 @@ target_fps: 1000
 finn build config.yaml model.onnx
 ```
 
+We also have a more in-depth [Quick-start guide](Quick-Start), which covers a lot of the most common problems!
+
 ## 📚 Documentation Overview
 
 | Section | Description |
