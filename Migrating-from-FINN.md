@@ -6,7 +6,7 @@ Coming from FINN, you usually have a `build.py`or similarly named script, in whi
 If you have a complex flow with specific pre- and post-flow tasks, you can still use FINN this way, using the `finn run <script>` option. However we recommend, to switch to the YAML / JSON based way.
 
 > [!TIP]
-> Note that we __do__ support custom steps anyways. Simply add another step to your YAML, by specifying it's module and name. It just has to be importable on the default Python import paths. Then, for example, add: `- custom_steps.my_very_important_step` to your YAML.
+> Note that we __do__ support custom steps anyways. Simply add another step to your YAML, by specifying it's module and name. It just has to be importable on the default Python import paths. Then, for example, add: `- 'custom_steps.my_very_important_step'` to your YAML.
 
 In this case, you will start the flow with `finn build <config> <model>`. This has several advantages:
 - YAML is easier to read at a glance than code
