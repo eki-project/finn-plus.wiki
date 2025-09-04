@@ -49,7 +49,7 @@ HLS_PATH              (same as above but for vitis_hls)
 > You need to call `finn deps update` atleast once manually, since the test setups do __not__ execute the default FINN starting process, and therefore don't automatically fetch all dependencies.
 
 > [!IMPORTANT]
-> In testing, `FINN_BUILD_DIR` determines where the files generated during the tests are placed. When setting the variable, consider the [resolution order](https://github.com/eki-project/finn-plus/wiki/Configuration-and-Running#location-of-the-build-files-directory) for the build directory. 
+> In testing, `FINN_BUILD_DIR` determines where the files generated during the tests are placed. When setting the variable, consider the [resolution order](https://github.com/eki-project/finn-plus/wiki/Settings#location-of-the-build-files-directory) for the build directory. 
 
 ### 2. Setting up debugging
 You can use VS Code's built-in debugger, both freely and to run tests. Just configure `launch.json` as seen in the documentation. With this example configuration you can simply run any `finn` command with all debugger features (If you have selected your poetry environment's interpreter).
