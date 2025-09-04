@@ -40,7 +40,7 @@ HLS_PATH              (same as above but for vitis_hls)
 ```
 
 > [!TIP]
-> For more information about these variables, take a look at the [Configuration](https://github.com/eki-project/finn-plus/wiki/Configuration-and-Running) page in our Wiki!
+> For more information about these variables, take a look at the [Settings](Settings) page in our Wiki!
 
 > [!NOTE]
 > For testing and development we would recommend something like `FINN_BUILD_DIR=/tmp/FINN_TEST_BUILD_DIR`, since you will want to delete this directory regularly before it gets too large.
