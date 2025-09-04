@@ -36,23 +36,3 @@ where `output` is generated/named in your `config.yaml`, `FINN_BUILD_DIR` create
 > [!TIP]
 > For more information on how to configure where for example `FINN_BUILD_DIR` is placed, visit our [Settings](Settings) wiki page!
 
-### FINN Configuration
-FINN is configured through a number of environment variables. By transitioning to FINN+, some of them were renamed or deleted, and some new ones created and some moved to the new `settings.yaml` file:
-
-> [!CAUTION]
-> Table is work in progress!
-
-| FINN          | FINN+                                	| Comment 	|
-|--------------	|-----------------------------------	|--------------	|
-| FINN_BUILD_DIR  	| FINN_BUILD_DIR    | Path to place generated files during a build |
-| - | FINN_DEPS | Path to place non-Python dependencies | 
-| - | FINN_RTLLIB, FINN_NOTEBOOKS, FINN_QNN_DATA, FINN_TESTS, ... | Paths to FINN components |
-| FINN_ROOT | FINN_ROOT (__deprecated__) | Was deprecated and replaced by the custom variables for reasons related to packaging |
-| FINN_SKIP_DEB_REPOS | AUTOMATIC_DEPENDENCY_UPDATES (__Settings only__, __default: True__) | Determines whether dependencies are updated before launching FINN itself |
-| - | FINN_SETTINGS | Where `settings.yaml` is located. If not given, is resolved in the order specified in [Configuration](Configuration-and-Running) |
-| FINN_HOST_BUILD_DIR | - | |
-| FINN_XILINX_PATH, FINN_XILINX_VERSION | XILINX_VIVADO, XILINX_VIITS, XILINX_HLS | Paths to the Xilinx tools. XILINX_VIVADO etc. are made available automatically, if the tools are sourced in your environment. | 
-| FINN_DOCKER_* | - | |
-| FINN_SINGULARITY | - | |
-| NUM_DEFAULT_WORKERS | NUM_DEFAULT_WORKERS | Variable is the same, but in FINN+, if not given, is automatically calculated to be 75% of the core count returned by Pythons `psutil` package, instead of being hardcoded to 4 |
-
