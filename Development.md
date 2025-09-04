@@ -4,7 +4,7 @@ To debug the FINN+ command line interface, you can pass `FINN_DEBUG=1` with your
 ## What happens if you call `finn`?
 Due to the large number of different modules, dependencies and systems working together, there is quite a lot of configuration necessary. Starting at the top, we have `src/finn/interface/run_finn.py` which is the entrypoint for the `finn` command and sets everything in motion.
 > [!WARNING]
-> Since `finn` is not called during testing, you will have to change some things. Take a look into the [Development](https://github.com/eki-project/finn-plus/wiki/Development) wiki page for futher information.
+> Since `finn` is not called during testing, you will have to change some things. Take a look at the [VSCode Integration](https://github.com/eki-project/finn-plus/wiki/Development) section for futher information.
 
 `run_finn.py` reads the `settings.yaml` file, which contains general settings for usage of FINN+. You may have multiple files, for example for seperate FINN+ installations, and global ones as well. How they are resolved is explained below.
 
