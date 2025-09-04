@@ -34,7 +34,7 @@ my_project
 where `output` is generated/named in your `config.yaml`, `FINN_BUILD_DIR` created by FINN, and `finn` itself is either installed via pip in some environment, or placed somewhere else. 
 
 > [!TIP]
-> For more information on how to configure where for example `FINN_BUILD_DIR` is placed, visit our [Configuration](Configuration-and-Running) wiki page!
+> For more information on how to configure where for example `FINN_BUILD_DIR` is placed, visit our [Settings](Settings) wiki page!
 
 ### FINN Configuration
 FINN is configured through a number of environment variables. By transitioning to FINN+, some of them were renamed or deleted, and some new ones created and some moved to the new `settings.yaml` file:
