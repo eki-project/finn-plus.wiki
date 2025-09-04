@@ -6,7 +6,7 @@
 
 - [Quick Start Guide](Quick-Start)
 - [Installation](Installation)
-- [Configuration and Running](Configuration-and-Running)
+- [Settings](Configuration-and-Running)
 
 ## 📖 User Guide
 
