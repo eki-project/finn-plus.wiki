@@ -47,7 +47,7 @@ poetry build
 and use the wheel or sdist produced in `/dist`.
 
 ### After the setup
-If you plan to use FINN+ like a normal tool on your everyday device, you can leave everything to their defaults. If you want to configure FINN+, check out the [configuration wiki page](https://github.com/eki-project/finn-plus/wiki/Configuration).
+If you plan to use FINN+ like a normal tool on your everyday device, you can leave everything to their defaults. If you want to configure FINN+, check out the [Settings](Settings).
 
 ## Installation for development use
 Just as for normal use, you once have to install all packages into the Poetry environment. __Consider setting your Poetry cache directory somewhere else than the default if you have limited space!__
