@@ -155,7 +155,7 @@ build_output/
 
 ### Getting Help
 
-- 📖 Check the detailed [Configuration documentation](DataflowBuildConfig-Documentation)
+- 📖 Check the detailed [Build Configuration Documentation](DataflowBuildConfig-Documentation)
 - 🐛 Search [existing issues](https://github.com/eki-project/finn-plus/issues)
 - 💬 Ask questions in discussions
 
@@ -167,7 +167,7 @@ Congratulations! You've built your first FINN+ accelerator. Here's what to explo
 
 - 📊 [Build Flow Configuration Options](DataflowBuildConfig-Documentation) - An overview of all available build configuration options
 
-**🏭 [Advanced Settings](Configuration-and-Running)** - Configuring FINN+ itself for usage and/or development
+**🏭 [Settings](Settings)** - Configuring FINN+ itself for usage and/or development
 
 **🛠️ [Development Setup](Development)** - Setting FINN+ up for development
 
