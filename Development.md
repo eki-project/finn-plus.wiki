@@ -1,6 +1,8 @@
 ## General
 To debug the FINN+ command line interface, you can pass `FINN_DEBUG=1` with your `finn` command. Additionally, if you want to build your own steps and transformations, you can add debug outputs depending on the variable as well (although for more detailed output, the `verbose` flag in the DataflowBuildConfig should be used!)
 
+
+
 ## VS Code Integration
 To fully utilize VS Code for development, some things have to be adjusted beforehand. We will describe the steps in detail here. Other IDEs are not covered, but you should be able to configure them very similarly.
 
