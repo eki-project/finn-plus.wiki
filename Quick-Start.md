@@ -201,7 +201,7 @@ build_output/
 
 Congratulations! You've built your first FINN+ accelerator. Here's what to explore next:
 
-**🔧 [Advanced Configuration](Build-Configuration)** - Fine-tune your build configuration
+**🔧 [Building an Accelerator](Building-an-Accelerator)** - Learn to tune your accelerator and build process
 
 - 📊 [Build Flow Configuration Options](DataflowBuildConfig-Documentation) - An overview of all available build configuration options
 

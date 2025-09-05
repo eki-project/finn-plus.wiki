@@ -10,7 +10,7 @@
 ## 📖 User Guide
 
 - [Migration Guide](Migrating-from-FINN)
-- [Build Configuration](Build-Configuration)
+- [Building an Accelerator](Building-an-Accelerator)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
 
 ## 🛠️ Development
@@ -22,8 +22,8 @@
 
 ### CLI Commands
 
-- `finn build` - Build neural network
-- `finn run` - Run FINN+
+- `finn build` - Build neural network (yml + onnx)
+- `finn run` - Run FINN+ (legacy)
 - `finn config` - Configuration management
 - `finn test` - Run tests
 - `finn deps` - Dependency management

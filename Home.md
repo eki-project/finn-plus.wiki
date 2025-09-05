@@ -67,8 +67,7 @@ finn build config.yaml model.onnx
 
 | Section | Description |
 |---------|-------------|
-| **[Configuration](Configuration-and-Running)** | Environment and runtime configuration |
-| **[Build Configuration](Build-Configuration)** | How to configure your accelerator builds |
+| **[Building an Accelerator](Building-an-Accelerator)** | How to configure your accelerator builds |
 | **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete reference for all configuration options |
 | **[Development Guide](Development-Guide)** | Contributing and development IDE setup |
 
