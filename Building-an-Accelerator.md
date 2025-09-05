@@ -100,7 +100,7 @@ By default, FINN+ executes these steps during compilation:
 
 You can customize the build process using the `steps` option in your configuration. This allows you to:
 - Add or remove steps
-- Include custom steps
+- Include custom steps (by adding 'my_costum_step_folder.my_new_step' to the steps list. Make sure, that your steps is located in the Python search path for modules!)
 - Use steps from the [custom steps library](https://github.com/eki-project/finn-plus/tree/main/src/finn/builder/custom_step_library)
 
 To create your own custom steps, see [Writing your own FINN transformations and steps](Writing-your-own-FINN-transformations-and-steps).
