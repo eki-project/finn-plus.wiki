@@ -1,5 +1,3 @@
-# FINN+ Development Guide
-
 ## Debugging FINN+
 
 To enable debug mode for the FINN+ command line interface:
