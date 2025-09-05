@@ -1,5 +1,57 @@
 # FINN+ Development Guide
 
+## Installation for Development Use
+
+Just as for normal use, you need to install all packages into the Poetry environment:
+
+```
+poetry install
+```
+
+> [!TIP]
+> Consider setting your Poetry cache directory somewhere else than the default if you have limited space!
+
+We recommend sourcing the environment. Usually, its location can be found by running `poetry env info`. If you have issues here, please check out the Poetry documentation.
+
+Now that the environment is sourced:
+
+1. In your IDE of choice (e.g., VS Code), select the interpreter from the environment for your workspace
+2. This ensures you get the correct hints and autocompletes
+
+If you need to edit another package as part of your development, change the package to editable in the `pyproject.toml`. Further information is found in the Poetry documentation.
+
+Before running FINN+ for the first time, we recommend running:
+
+```
+finn config create .
+```
+
+This creates a template config in your cloned FINN+ repository. In this configuration, set:
+
+```YAML
+FINN_DEPS: ./deps
+```
+
+This places all dependencies local to your FINN+ repository, enabling you to work on multiple FINN versions simultaneously. If you don't plan on changing dependencies, you can leave this to the default value to maintain a single shared dependency directory.
+
+If you want your temporary build files to stay local to your repository as well, add the **absolute** path to your `settings.yaml`:
+
+```YAML
+FINN_BUILD_DIR: <path>
+```
+
+For more information about configuration, check the [Settings](Settings) wiki page.
+
+You can now start `finn` using:
+
+```
+finn run build.py
+
+# or
+
+finn build cfg.yaml model.onnx
+```
+
 ## Debugging FINN+
 
 To enable debug mode for the FINN+ command line interface:
