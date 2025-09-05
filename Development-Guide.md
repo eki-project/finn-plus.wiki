@@ -1,5 +1,3 @@
-# FINN+ Development Guide
-
 ## Installation for Development Use
 
 Just as for normal use, you need to install all packages into the Poetry environment:
