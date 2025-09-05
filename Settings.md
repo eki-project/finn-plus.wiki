@@ -18,14 +18,6 @@ finn config create <path>
 
 This is however not strictly necessary. Further down we explain what the default values for everything are.
 
-### Settings Keys
-Keys that can be set in your `settings.yaml` are:
-- `FINN_DEPS`
-- `FINN_BUILD_DIR`
-- `AUTOMATIC_DEPENDENCY_UPDATES`
-- `NUM_DEFAULT_WORKERS`
-
-(This list will likely get longer the future!)
 
 ## Location of the build files directory
 FINN produces a large amount of files while running. The location where these are stored is resolved in this order:
