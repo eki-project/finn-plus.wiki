@@ -71,7 +71,7 @@ We also have a more in-depth [Quick-start guide](Quick-Start), which covers a lo
 | **[Configuration](Configuration-and-Running)** | Environment and runtime configuration |
 | **[Build Configuration](Build-Configuration)** | How to configure your accelerator builds |
 | **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete reference for all configuration options |
-| **[Development](Development)** | Contributing and development setup |
+| **[Development Guide](Development-Guide)** | Contributing and development IDE setup |
 
 ## 🎯 Use Cases
 
@@ -109,7 +109,7 @@ We also have a more in-depth [Quick-start guide](Quick-Start), which covers a lo
 - 📖 **Documentation**: This wiki contains comprehensive guides
 - 🐛 **Issues**: [Report bugs](https://github.com/eki-project/finn-plus/issues) on GitHub
 - 💬 **Discussions**: Join the community discussions
-- 🔧 **Contributing**: See our [Development](Development) guide
+- 🔧 **Contributing**: See our [Development](Development-Guide) guide
 
 ## 🔗 Related Projects
 
