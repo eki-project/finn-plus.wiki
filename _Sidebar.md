@@ -16,7 +16,7 @@
 
 ## 🛠️ Development
 
-- [Development](Development)
+- [Development Guide](Development-Guide)
 - [Writing Custom Transformations](Writing-your-own-FINN-transformations-and-steps)
 
 ## 📋 Quick Reference
