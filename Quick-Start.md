@@ -1,20 +1,24 @@
 # Quick Start Guide
 
-This guide will get you up and running with FINN+ in under 10 minutes. We'll walk through building your first FPGA accelerator from a simple quantized neural network.
+This guide will get you up and running with FINN+ in under 20 minutes. We'll walk through installation and building your first FPGA accelerator from a simple quantized neural network.
 
 ## Prerequisites
 
 - **Python 3.10** with pip or Poetry
 - **Git** for repository management
+- **Make** and **CMake** for building components
+- **Vitis & Vivado** (optional for hardware generation)
 - **Basic understanding** of neural networks and ONNX format
-- **FPGA development tools** (optional for initial exploration)
 
 ## Step 1: Installation 🔧
+
+> [!CAUTION]
+> We **strongly** recommend installing FINN+ in a virtual environment, as it pulls many dependencies at specific versions.
 
 ### Option A: Using pip (Recommended for users)
 
 ```bash
-# Create a virtual environment (strongly recommended)
+# Create a virtual environment
 python -m venv finn-env
 source finn-env/bin/activate
 
@@ -22,7 +26,7 @@ source finn-env/bin/activate
 pip install finn-plus
 ```
 
-### Option B: Using Poetry (Recommended for developers)
+### Option B: Using Poetry for development
 
 ```bash
 # Clone the repository
@@ -32,18 +36,52 @@ cd finn-plus
 # Install with Poetry
 poetry install
 
-# Activate the environment
-poetry shell
+#Activate the Environment
+finn --help # Run your finn commands
 ```
 
-## Step 2: Verify Installation ✅
+> [!TIP]
+> If you're using the direct run method, you can find your Poetry environment location with `poetry env info` and source it in your shell configuration for convenience.
+
+### Option C: Building from source
+
+```bash
+# Clone the repository
+git clone https://github.com/eki-project/finn-plus.git
+cd finn-plus
+
+# Build a package to install elsewhere
+poetry build
+
+# Install the wheel file
+pip install dist/finn_plus-*.whl
+```
+
+This method is useful when you want to install a modified version of FINN+ or distribute it to other systems.
+
+## Step 2: Configure FINN+ (Optional) ⚙️
+
+FINN+ works with default settings, but you may want to customize:
+
+```bash
+# Create a template configuration file
+finn config create .
+```
+
+This creates a `settings.yaml` file where you can set:
+- `FINN_DEPS`: Path for dependencies (default: `~/.finn/deps`)
+- `FINN_BUILD_DIR`: Path for temporary build files
+
+For more configuration options, see the [Settings](Settings) page.
+
+## Step 3: Verify Installation ✅
 
 ```bash
 # Check that FINN+ is installed correctly
 finn --help
 ```
 
-## Step 3: Prepare Your Model 🧠
+## Step 4: Prepare Your Model 🧠
 
 For this tutorial, we'll assume you have a Brevitas-trained model. If you don't have one, you can:
 
@@ -65,7 +103,7 @@ dummy_input = torch.randn(1, 3, 224, 224)  # Adjust dimensions
 export_qonnx(model, dummy_input, "my_model.onnx")
 ```
 
-## Step 4: Create Build Configuration 📋
+## Step 5: Create Build Configuration 📋
 
 Create a YAML configuration file for your build:
 
@@ -96,7 +134,7 @@ output_dir: ./build_output
 | `synth_clk_period_ns` | Clock period in ns | `10.0` (100MHz), `5.0` (200MHz) |
 | `target_fps` | Target throughput | `1000`, `10000` |
 
-## Step 5: Build Your Accelerator 🚀
+## Step 6: Build Your Accelerator 🚀
 
 Now run the FINN+ build process:
 
@@ -117,7 +155,7 @@ This will:
 During the build, you'll see progress through the steps configured in your build configuration.
 Keep an eye on the output, since it might contain hints or warnings helping you to improve and troubleshoot your flow!
 
-## Step 6: Review Results 📊
+## Step 7: Review Results 📊
 
 After a successful build, check your output directory:
 
@@ -169,7 +207,7 @@ Congratulations! You've built your first FINN+ accelerator. Here's what to explo
 
 **🏭 [Settings](Settings)** - Configuring FINN+ itself for usage and/or development
 
-**🛠️ [Development Setup](Development)** - Setting FINN+ up for development
+**🛠️ [Development Setup](Development-Guide)** - Setting FINN+ up for development
 
 - 🛠️ [Custom Transformations](Writing-your-own-FINN-transformations-and-steps) - Extending FINN+ with custom transformations and steps
 

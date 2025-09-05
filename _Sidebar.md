@@ -4,8 +4,7 @@
 
 ## 🚀 Getting Started
 
-- [Quick Start Guide](Quick-Start)
-- [Installation](Installation)
+- [Quick Start Guide & Installation](Quick-Start)
 - [Settings](Settings)
 
 ## 📖 User Guide

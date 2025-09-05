@@ -61,13 +61,12 @@ target_fps: 1000
 finn build config.yaml model.onnx
 ```
 
-We also have a more in-depth [Quick-start guide](Quick-Start), which covers a lot of the most common problems!
+**Check out our [Quick-start guide](Quick-Start) page for detailed setup instructions!**
 
 ## 📚 Documentation Overview
 
 | Section | Description |
 |---------|-------------|
-| **[Installation](Installation)** | Complete setup guide for different use cases |
 | **[Configuration](Configuration-and-Running)** | Environment and runtime configuration |
 | **[Build Configuration](Build-Configuration)** | How to configure your accelerator builds |
 | **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete reference for all configuration options |
