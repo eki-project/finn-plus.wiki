@@ -1,5 +1,3 @@
-# Building an FPGA Accelerator with FINN+
-
 FINN+ transforms quantized neural networks into optimized FPGA accelerators. This guide explains the build process and configuration options.
 
 ## Getting Started
