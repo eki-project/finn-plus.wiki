@@ -1,4 +1,6 @@
-# finn.interface.interface\_globals
+# 📦 finn.interface.interface\_globals
+
+---
 
 <a id="finn.interface.interface_globals.set_settings"></a>
 
@@ -52,3 +54,9 @@ Return whether the dependency update should be skipped. Reads the settings for t
 Dep updates will NOT be skipped, unless specified otherwise
 
 <a id="finn.transformation.util"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

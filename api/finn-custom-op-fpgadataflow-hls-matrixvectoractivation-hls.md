@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls"></a>
 
@@ -47,3 +49,9 @@ Returns the template parameter values according to input, output and weight
 data types.
 
 <a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

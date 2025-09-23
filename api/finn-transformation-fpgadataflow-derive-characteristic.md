@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.derive\_characteristic
+# 📦 finn.transformation.fpgadataflow.derive\_characteristic
+
+---
 
 <a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveCharacteristic"></a>
 
@@ -39,3 +41,9 @@ nodes.
   NodeLocalTransformation for more details.
 
 <a id="finn.transformation.fpgadataflow.replicate_stream"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

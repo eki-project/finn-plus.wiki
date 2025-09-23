@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl
+# 📦 finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl
+
+---
 
 <a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl.FMPadding_rtl"></a>
 
@@ -34,3 +36,9 @@ def code_generation_ipi()
 Constructs and returns the TCL for node instantiation in Vivado IPI.
 
 <a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

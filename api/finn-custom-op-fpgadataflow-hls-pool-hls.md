@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.pool\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.pool\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.pool_hls.Pool_hls"></a>
 
@@ -27,3 +29,9 @@ Output shape (BatchSize,OutImgDim,OutImgDim,Channels)
   Channels can be folded using PE (SIMD from the input perspective)
 
 <a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

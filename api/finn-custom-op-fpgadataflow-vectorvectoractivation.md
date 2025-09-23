@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.vectorvectoractivation
+# 📦 finn.custom\_op.fpgadataflow.vectorvectoractivation
+
+---
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU"></a>
 
@@ -138,3 +140,9 @@ of weights.
   * weight_file_name : filename for the weight file to be generated
 
 <a id="finn.custom_op.fpgadataflow.templates"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

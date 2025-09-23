@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.vivado\_power\_estimation
+# 📦 finn.transformation.fpgadataflow.vivado\_power\_estimation
+
+---
 
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation"></a>
 
@@ -13,3 +15,9 @@ simulate_switching_activity: False = use a fixed set of toggle rates and static 
 True = additionally simulate the switching activity of the design for power estimation.
 
 <a id="finn.transformation.fpgadataflow.vitis_build"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

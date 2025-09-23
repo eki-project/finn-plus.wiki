@@ -1,4 +1,6 @@
-# finn.benchmarking.bench
+# 📦 finn.benchmarking.bench
+
+---
 
 <a id="finn.benchmarking.bench.PrefixPrinter"></a>
 
@@ -11,3 +13,9 @@ class PrefixPrinter(object)
 Create a custom stream handler that adds a prefix
 
 <a id="finn.benchmarking.dut.transformer"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

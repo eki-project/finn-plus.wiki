@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.prepare\_rtlsim
+# 📦 finn.transformation.fpgadataflow.prepare\_rtlsim
+
+---
 
 <a id="finn.transformation.fpgadataflow.prepare_rtlsim.PrepareRTLSim"></a>
 
@@ -21,3 +23,9 @@ finn.core.onnx_exec
   NodeLocalTransformation for more details.
 
 <a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

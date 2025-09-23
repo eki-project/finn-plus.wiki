@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.prepare\_ip
+# 📦 finn.transformation.fpgadataflow.prepare\_ip
+
+---
 
 <a id="finn.transformation.fpgadataflow.prepare_ip.PrepareIP"></a>
 
@@ -30,3 +32,9 @@ that contains:
   module during IP stitching.
 
 <a id="finn.transformation.fpgadataflow.make_driver"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

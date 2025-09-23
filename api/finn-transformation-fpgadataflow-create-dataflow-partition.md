@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.create\_dataflow\_partition
+# 📦 finn.transformation.fpgadataflow.create\_dataflow\_partition
+
+---
 
 <a id="finn.transformation.fpgadataflow.create_dataflow_partition.CreateDataflowPartition"></a>
 
@@ -15,3 +17,9 @@ that indicates the filename for the second graph that only contains
 dataflow nodes. No action is taken if there are no dataflow nodes.
 
 <a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

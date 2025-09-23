@@ -1,4 +1,6 @@
-# finn.builder.build\_dataflow
+# 📦 finn.builder.build\_dataflow
+
+---
 
 <a id="finn.builder.build_dataflow.PrintLogger"></a>
 
@@ -55,3 +57,9 @@ Entry point for dataflow builds. Invokes `build_dataflow_directory` using
 command line arguments
 
 <a id="finn.builder.custom_step_library.transformer"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

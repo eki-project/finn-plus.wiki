@@ -1,4 +1,6 @@
-# finn.core.onnx\_exec
+# 📦 finn.core.onnx\_exec
+
+---
 
 <a id="finn.core.onnx_exec.execute_onnx"></a>
 
@@ -52,3 +54,9 @@ Executes two ONNX models and compare their outputs using given function.
 compare_fxn should take in two tensors and return a Boolean
 
 <a id="finn.core"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

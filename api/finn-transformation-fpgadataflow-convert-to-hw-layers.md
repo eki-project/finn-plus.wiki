@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.convert\_to\_hw\_layers
+# 📦 finn.transformation.fpgadataflow.convert\_to\_hw\_layers
+
+---
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen"></a>
 
@@ -184,3 +186,9 @@ a depthwise convolution. Any immediately following MultiThreshold
 layers will also be absorbed into the VVAU.
 
 <a id="finn.transformation.move_reshape"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

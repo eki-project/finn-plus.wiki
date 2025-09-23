@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.labelselect
+# 📦 finn.custom\_op.fpgadataflow.labelselect
+
+---
 
 <a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect"></a>
 
@@ -51,3 +53,9 @@ def get_outstream_width(ind=0)
 Returns output stream width.
 
 <a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

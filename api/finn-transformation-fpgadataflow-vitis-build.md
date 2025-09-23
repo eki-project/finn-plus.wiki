@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.vitis\_build
+# 📦 finn.transformation.fpgadataflow.vitis\_build
+
+---
 
 <a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
 
@@ -54,3 +56,9 @@ otherwise just synthesize them independently.
 - `fpga_memory_type`: Specify whether Host or FPGA memory such as DDR/HBM should be used
 
 <a id="finn.transformation.fpgadataflow.cleanup"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

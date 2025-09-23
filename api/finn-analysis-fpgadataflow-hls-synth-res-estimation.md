@@ -1,4 +1,6 @@
-# finn.analysis.fpgadataflow.hls\_synth\_res\_estimation
+# 📦 finn.analysis.fpgadataflow.hls\_synth\_res\_estimation
+
+---
 
 <a id="finn.analysis.fpgadataflow.hls_synth_res_estimation.hls_synth_res_estimation"></a>
 
@@ -17,3 +19,9 @@ visible in the results.
 Returns {node name : resources_dict}.
 
 <a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

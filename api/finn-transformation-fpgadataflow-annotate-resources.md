@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.annotate\_resources
+# 📦 finn.transformation.fpgadataflow.annotate\_resources
+
+---
 
 <a id="finn.transformation.fpgadataflow.annotate_resources.AnnotateResources"></a>
 
@@ -18,3 +20,9 @@ No annotations can be provided unless the relevant transformation for the
 chosen mode (e.g. HLSSynthIP for hls) was previously run.
 
 <a id="finn.transformation.fpgadataflow.templates"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.util.data\_packing
+# 📦 finn.util.data\_packing
+
+---
 
 <a id="finn.util.data_packing.array2hexstring"></a>
 
@@ -221,3 +223,9 @@ Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
 <a id="finn.util.create"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

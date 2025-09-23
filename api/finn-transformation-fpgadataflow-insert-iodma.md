@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.insert\_iodma
+# 📦 finn.transformation.fpgadataflow.insert\_iodma
+
+---
 
 <a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA"></a>
 
@@ -29,3 +31,9 @@ addr = 1: [(pe-1,simd*2-1),.......(0,simd+1),(0,simd)]
 .
 
 <a id="finn.transformation.fpgadataflow.annotate_resources"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.core.rtlsim\_exec
+# 📦 finn.core.rtlsim\_exec
+
+---
 
 <a id="finn.core.rtlsim_exec.rtlsim_exec_cppxsi"></a>
 
@@ -63,3 +65,9 @@ sim object as their first argument:
 - post_hook : hook function to be called after sim end
 
 <a id="finn.core.onnx_exec"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

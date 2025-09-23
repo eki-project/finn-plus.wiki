@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.channelwise\_op
+# 📦 finn.custom\_op.fpgadataflow.channelwise\_op
+
+---
 
 <a id="finn.custom_op.fpgadataflow.channelwise_op.get_smallest_possible"></a>
 
@@ -53,3 +55,9 @@ def get_output_datatype(ind=0)
 Returns FINN DataType of output.
 
 <a id="finn.custom_op.fpgadataflow.squeeze"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

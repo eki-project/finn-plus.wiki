@@ -1,4 +1,6 @@
-# finn.util.visualization
+# 📦 finn.util.visualization
+
+---
 
 <a id="finn.util.visualization.showInNetron"></a>
 
@@ -25,3 +27,9 @@ the ONNX model.  Defaults to 8081.
 `IPython.lib.display.IFrame`: The IFrame displaying the ONNX model.
 
 <a id="finn.builder.build_dataflow_steps"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.make\_driver
+# 📦 finn.transformation.fpgadataflow.make\_driver
+
+---
 
 <a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
 
@@ -54,3 +56,9 @@ value. If any layers use runtime-writable parameters, those will be gathered
 under the runtime_weights/ subfolder of the pynq_driver_dir.
 
 <a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

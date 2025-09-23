@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.rtlbackend
+# 📦 finn.custom\_op.fpgadataflow.rtlbackend
+
+---
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend"></a>
 
@@ -47,3 +49,9 @@ def get_rtl_file_list(abspath=False)
 Returns list of rtl files. Needs to be filled by each node.
 
 <a id="finn.custom_op.fpgadataflow.streamingeltwise"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

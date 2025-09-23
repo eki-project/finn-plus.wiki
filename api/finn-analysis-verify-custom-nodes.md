@@ -1,4 +1,6 @@
-# finn.analysis.verify\_custom\_nodes
+# 📦 finn.analysis.verify\_custom\_nodes
+
+---
 
 <a id="finn.analysis.verify_custom_nodes.verify_nodes"></a>
 
@@ -17,3 +19,9 @@ Returns {node op_type : info_messages}
 * info_messages: is list of strings about the result of the verification.
 
 <a id="finn.analysis"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

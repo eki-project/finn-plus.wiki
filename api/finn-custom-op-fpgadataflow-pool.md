@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.pool
+# 📦 finn.custom\_op.fpgadataflow.pool
+
+---
 
 <a id="finn.custom_op.fpgadataflow.pool.Pool"></a>
 
@@ -47,3 +49,9 @@ def get_output_datatype(ind=0)
 Returns FINN DataType of output.
 
 <a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

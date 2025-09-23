@@ -1,4 +1,6 @@
-# finn.util.basic
+# 📦 finn.util.basic
+
+---
 
 Basic utility functions and classes for FINN.
 
@@ -253,3 +255,9 @@ architecture for proper resource utilization and optimization.
   - "DSP48E2" for UltraScale/UltraScale+ FPGAs
 
 <a id="finn.util.logging"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

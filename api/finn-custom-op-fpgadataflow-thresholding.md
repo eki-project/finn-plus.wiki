@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.thresholding
+# 📦 finn.custom\_op.fpgadataflow.thresholding
+
+---
 
 <a id="finn.custom_op.fpgadataflow.thresholding.Thresholding"></a>
 
@@ -66,3 +68,9 @@ def calc_tmem()
 Calculates and returns TMEM.
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.set\_fifo\_depths
+# 📦 finn.transformation.fpgadataflow.set\_fifo\_depths
+
+---
 
 <a id="finn.transformation.fpgadataflow.set_fifo_depths.RemoveShallowFIFOs"></a>
 
@@ -142,3 +144,9 @@ Split large FIFOs before implementation, for two reasons:
   this up into two FIFOs of depth 8192 + 4.
 
 <a id="finn.transformation.fpgadataflow.instrumentation"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

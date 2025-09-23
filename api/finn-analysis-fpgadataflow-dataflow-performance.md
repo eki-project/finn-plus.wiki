@@ -1,4 +1,6 @@
-# finn.analysis.fpgadataflow.dataflow\_performance
+# 📦 finn.analysis.fpgadataflow.dataflow\_performance
+
+---
 
 <a id="finn.analysis.fpgadataflow.dataflow_performance.dataflow_performance"></a>
 
@@ -25,3 +27,9 @@ Preconditions:
   - critical_path_cycles : pessimistic expected latency from input to output
 
 <a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

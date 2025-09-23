@@ -1,4 +1,6 @@
-# finn.util.test
+# 📦 finn.util.test
+
+---
 
 <a id="finn.util.test.get_test_model"></a>
 
@@ -129,3 +131,9 @@ def crop_center(size, img)
 Crop central size*size window out of a PIL image.
 
 <a id="finn.util.fpgadataflow"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.set\_folding
+# 📦 finn.transformation.fpgadataflow.set\_folding
+
+---
 
 <a id="finn.transformation.fpgadataflow.set_folding.SetFolding"></a>
 
@@ -44,3 +46,9 @@ or spatial reduction ops (Pool_Batch):
   unfolded before SIMD is increased
 
 <a id="finn.transformation.fpgadataflow.attention"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

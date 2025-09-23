@@ -1,4 +1,6 @@
-# finn.transformation.qonnx.qonnx\_activation\_handlers
+# 📦 finn.transformation.qonnx.qonnx\_activation\_handlers
+
+---
 
 <a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler"></a>
 
@@ -86,3 +88,9 @@ This handler also takes care of quantized HardTanh activations, because
 these are equivalent to quantized identity activations.
 
 <a id="finn.transformation.qonnx.fold_quant_weights"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

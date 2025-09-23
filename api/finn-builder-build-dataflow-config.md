@@ -1,4 +1,6 @@
-# finn.builder.build\_dataflow\_config
+# 📦 finn.builder.build\_dataflow\_config
+
+---
 
 Dataflow build configuration module for FINN.
 
@@ -551,3 +553,9 @@ Whether to use "functional" or "timing" simulation for Vivado power estimation,
 only relevant if vivado_power_simulate_activity is True.
 
 <a id="finn.builder.build_dataflow"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

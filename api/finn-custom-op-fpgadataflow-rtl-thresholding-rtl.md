@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl
+# 📦 finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl
+
+---
 
 <a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl.Thresholding_rtl"></a>
 
@@ -144,3 +146,9 @@ run-time reconfig of weights.
   * weight_file_name : filename for the weight file to be generated
 
 <a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

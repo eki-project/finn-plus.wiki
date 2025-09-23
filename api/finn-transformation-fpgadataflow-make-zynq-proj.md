@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.make\_zynq\_proj
+# 📦 finn.transformation.fpgadataflow.make\_zynq\_proj
+
+---
 
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject"></a>
 
@@ -32,3 +34,9 @@ Best-effort attempt at building the accelerator for Zynq.
 It assumes the model has only fpgadataflow nodes
 
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

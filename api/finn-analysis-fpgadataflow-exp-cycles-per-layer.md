@@ -1,4 +1,6 @@
-# finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
+# 📦 finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
+
+---
 
 <a id="finn.analysis.fpgadataflow.exp_cycles_per_layer.exp_cycles_per_layer"></a>
 
@@ -16,3 +18,9 @@ visible in the results.
 Returns {node name : cycle estimation}.
 
 <a id="finn.analysis.verify_custom_nodes"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

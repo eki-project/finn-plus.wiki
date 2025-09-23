@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.convolutioninputgenerator
+# 📦 finn.custom\_op.fpgadataflow.convolutioninputgenerator
+
+---
 
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator"></a>
 
@@ -42,3 +44,9 @@ Returns stream width, input and output stream width are equal for
 the sliding window function
 
 <a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

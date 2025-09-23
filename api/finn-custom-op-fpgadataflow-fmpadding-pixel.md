@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.fmpadding\_pixel
+# 📦 finn.custom\_op.fpgadataflow.fmpadding\_pixel
+
+---
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel"></a>
 
@@ -39,3 +41,9 @@ def get_output_datatype(ind=0)
 Returns FINN DataType of output. (Same as input datatype)
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

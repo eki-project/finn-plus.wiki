@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.checksum\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.checksum\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls"></a>
 
@@ -31,3 +33,9 @@ def get_output_datatype(ind=0)
 Returns FINN DataType of output.
 
 <a id="finn.custom_op.fpgadataflow.hls.pool_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

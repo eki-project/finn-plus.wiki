@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.insert\_fifo
+# 📦 finn.transformation.fpgadataflow.insert\_fifo
+
+---
 
 <a id="finn.transformation.fpgadataflow.insert_fifo.InsertFIFO"></a>
 
@@ -34,3 +36,9 @@ The other node attributes necessary to create a FIFO node are taken from the
 node the FIFO node is inserted after: 'folded_shape' and 'dtype'
 
 <a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

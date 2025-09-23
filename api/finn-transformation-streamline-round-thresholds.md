@@ -1,4 +1,6 @@
-# finn.transformation.streamline.round\_thresholds
+# 📦 finn.transformation.streamline.round\_thresholds
+
+---
 
 <a id="finn.transformation.streamline.round_thresholds.RoundAndClipThresholds"></a>
 
@@ -16,3 +18,9 @@ annotation). Runs InferDataTypes() afterward to propagate any changes to the
 quantization data types.
 
 <a id="finn.transformation.streamline.collapse_repeated"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

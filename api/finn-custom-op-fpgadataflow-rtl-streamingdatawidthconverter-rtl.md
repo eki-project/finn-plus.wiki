@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl
+# 📦 finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl
+
+---
 
 <a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl.StreamingDataWidthConverter_rtl"></a>
 
@@ -22,3 +24,9 @@ def code_generation_ipi()
 Constructs and returns the TCL for node instantiation in Vivado IPI.
 
 <a id="finn.custom_op.fpgadataflow.rtl"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

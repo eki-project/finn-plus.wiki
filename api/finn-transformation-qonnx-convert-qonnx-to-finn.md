@@ -1,4 +1,6 @@
-# finn.transformation.qonnx.convert\_qonnx\_to\_finn
+# 📦 finn.transformation.qonnx.convert\_qonnx\_to\_finn
+
+---
 
 <a id="finn.transformation.qonnx.convert_qonnx_to_finn.ConvertQONNXtoFINN"></a>
 
@@ -31,3 +33,9 @@ Quant nodes, which have a bit width of larger than 8.
 Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 
 <a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

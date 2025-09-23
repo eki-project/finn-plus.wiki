@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls"></a>
 
@@ -58,3 +60,9 @@ a form suitable for passing to the hlslib call:
 * reshape into (PE, TMEM) and return
 
 <a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.create\_stitched\_ip
+# 📦 finn.transformation.fpgadataflow.create\_stitched\_ip
+
+---
 
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
 
@@ -21,3 +23,9 @@ which is called to instantiate the per-layer IPs and stitch them together.
 The packaged block design IP can be found under the ip subdirectory.
 
 <a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

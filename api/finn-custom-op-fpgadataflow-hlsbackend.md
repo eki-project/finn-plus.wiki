@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hlsbackend
+# 📦 finn.custom\_op.fpgadataflow.hlsbackend
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend"></a>
 
@@ -301,3 +303,9 @@ def timeout_read_stream()
 Set reading output stream procedure for HLS functions defined for one clock cycle
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

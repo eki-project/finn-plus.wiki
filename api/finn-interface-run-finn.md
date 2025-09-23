@@ -1,4 +1,6 @@
-# finn.interface.run\_finn
+# 📦 finn.interface.run\_finn
+
+---
 
 <a id="finn.interface.run_finn.prepare_finn"></a>
 
@@ -19,3 +21,9 @@ Prepare a FINN environment by:
 2. Setting all environment vars
 
 <a id="finn.interface.manage_deps"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

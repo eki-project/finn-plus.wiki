@@ -1,4 +1,6 @@
-# finn.transformation.streamline.collapse\_repeated
+# 📦 finn.transformation.streamline.collapse\_repeated
+
+---
 
 <a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedOp"></a>
 
@@ -33,3 +35,9 @@ class CollapseRepeatedMul(CollapseRepeatedOp)
 Collapse repeated multiplier node into a single operation.
 
 <a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

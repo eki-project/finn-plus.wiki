@@ -1,4 +1,6 @@
-# finn.transformation.streamline.reorder
+# 📦 finn.transformation.streamline.reorder
+
+---
 
 <a id="finn.transformation.streamline.reorder.MoveAddPastMul"></a>
 
@@ -270,3 +272,9 @@ class MoveAffinePastJoinConcat(MoveIdenticalOpPastJoinOp)
 Applies to scalar linear or channelwise affine ops with the same parameter value
 
 <a id="finn.transformation.streamline.remove"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

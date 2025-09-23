@@ -1,4 +1,6 @@
-# finn.util.exception
+# 📦 finn.util.exception
+
+---
 
 FINNError is the base class for all errors.
 FINNUserError is a purely user-facing error that has nothing to do with FINNs internals
@@ -58,3 +60,9 @@ class FINNDataflowError(FINNInternalError)
 Errors regarding the dataflow, dataflow config, step resolution, etc.
 
 <a id="finn.util.hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

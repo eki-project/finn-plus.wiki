@@ -1,4 +1,6 @@
-# finn.util.fpgadataflow
+# 📦 finn.util.fpgadataflow
+
+---
 
 <a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
 
@@ -31,3 +33,9 @@ def is_rtl_node(node)
 Returns True if given node is rtl node. Otherwise False.
 
 <a id="finn.util.visualization"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

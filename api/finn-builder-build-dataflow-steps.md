@@ -1,4 +1,6 @@
-# finn.builder.build\_dataflow\_steps
+# 📦 finn.builder.build\_dataflow\_steps
+
+---
 
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>
 
@@ -250,3 +252,9 @@ Create a deployment package including the driver and bitfile.
 map step name strings to step functions
 
 <a id="finn.builder"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

@@ -1,4 +1,6 @@
-# finn.util.platforms
+# 📦 finn.util.platforms
+
+---
 
 <a id="finn.util.platforms.DEFAULT_AVG_CONSTRAINTS"></a>
 
@@ -25,3 +27,9 @@ def map_device_to_slr(idx)
 Given a global SLR index, return device id and local slr index
 
 <a id="finn.util.deps"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

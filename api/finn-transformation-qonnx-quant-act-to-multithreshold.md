@@ -1,4 +1,6 @@
-# finn.transformation.qonnx.quant\_act\_to\_multithreshold
+# 📦 finn.transformation.qonnx.quant\_act\_to\_multithreshold
+
+---
 
 <a id="finn.transformation.qonnx.quant_act_to_multithreshold.default_filter_function_generator"></a>
 
@@ -41,3 +43,9 @@ Quant nodes, which have a bit width of larger than 8.
 Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 
 <a id="finn.benchmarking.util"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

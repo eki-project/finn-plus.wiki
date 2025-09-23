@@ -1,4 +1,6 @@
-# finn.interface.interface\_utils
+# 📦 finn.interface.interface\_utils
+
+---
 
 <a id="finn.interface.interface_utils.error"></a>
 
@@ -130,3 +132,9 @@ Try writing the given data to a yaml file. If this fails, return false otherwise
 true
 
 <a id="finn.interface.interface_globals"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

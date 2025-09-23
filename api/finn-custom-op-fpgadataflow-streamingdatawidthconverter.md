@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.streamingdatawidthconverter
+# 📦 finn.custom\_op.fpgadataflow.streamingdatawidthconverter
+
+---
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter"></a>
 
@@ -41,3 +43,9 @@ def lut_estimation()
 Calculates resource estimations for LUTs
 
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

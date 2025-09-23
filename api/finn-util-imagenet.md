@@ -1,4 +1,6 @@
-# finn.util.imagenet
+# 📦 finn.util.imagenet
+
+---
 
 <a id="finn.util.imagenet.get_val_images"></a>
 
@@ -44,3 +46,9 @@ def measure_topk(n_images, fxn_pre, fxn_exec, fxn_post, verbose=True, k=5)
 Do top-k accuracy measurement on ILSVRC2012 with given functions.
 
 <a id="finn.util.platforms"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

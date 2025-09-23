@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl
+# 📦 finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl
+
+---
 
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl"></a>
 
@@ -118,3 +120,9 @@ runtime. Stride and dilation can also be changed. Certain restrictions
 apply (e.g. component must be synthesized for largest buffer size).
 
 <a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

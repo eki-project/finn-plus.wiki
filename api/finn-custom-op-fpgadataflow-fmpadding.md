@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.fmpadding
+# 📦 finn.custom\_op.fpgadataflow.fmpadding
+
+---
 
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding"></a>
 
@@ -42,3 +44,9 @@ def get_output_datatype(ind=0)
 Returns FINN DataType of output. (Same as input datatype)
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

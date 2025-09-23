@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hwcustomop
+# 📦 finn.custom\_op.fpgadataflow.hwcustomop
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp"></a>
 
@@ -352,3 +354,9 @@ def derive_characteristic_fxns(period, override_rtlsim_dict=None)
 Return the unconstrained characteristic functions for this node.
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

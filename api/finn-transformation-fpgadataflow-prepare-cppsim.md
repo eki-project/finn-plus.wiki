@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.prepare\_cppsim
+# 📦 finn.transformation.fpgadataflow.prepare\_cppsim
+
+---
 
 <a id="finn.transformation.fpgadataflow.prepare_cppsim.PrepareCppSim"></a>
 
@@ -17,3 +19,9 @@ that contains generated C++ code that can be used to simulate node using cppsim.
 The subsequent transformation is CompileCppSim
 
 <a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

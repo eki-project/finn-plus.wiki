@@ -1,4 +1,6 @@
-# finn.interface.manage\_deps
+# 📦 finn.interface.manage\_deps
+
+---
 
 Manage dependencies. Called by run_finn.py
 
@@ -45,3 +47,9 @@ def update_dependencies(location: Path) -> None
 Update dependencies at the given path. Display live status
 
 <a id="finn.interface.interface_utils"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

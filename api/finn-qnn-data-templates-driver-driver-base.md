@@ -1,4 +1,6 @@
-# finn.qnn-data.templates.driver.driver\_base
+# 📦 finn.qnn-data.templates.driver.driver\_base
+
+---
 
 <a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay"></a>
 
@@ -196,3 +198,9 @@ Run accelerator with empty inputs to measure throughput and other metrics.
 Returns dictionary with various metrics.
 
 <a id="finn.qnn-data.cybsec-mlp.validate-unsw-nb15"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

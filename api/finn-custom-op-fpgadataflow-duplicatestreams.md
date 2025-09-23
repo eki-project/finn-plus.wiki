@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.duplicatestreams
+# 📦 finn.custom\_op.fpgadataflow.duplicatestreams
+
+---
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams"></a>
 
@@ -51,3 +53,9 @@ def get_outstream_width(ind=0)
 Returns output stream width.
 
 <a id="finn.custom_op.fpgadataflow.replicate_stream"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

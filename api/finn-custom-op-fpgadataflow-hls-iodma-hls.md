@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.iodma\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.iodma\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls"></a>
 
@@ -41,3 +43,9 @@ def get_ap_int_max_w()
 Return the maximum width of any ap_int used in this module.
 
 <a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

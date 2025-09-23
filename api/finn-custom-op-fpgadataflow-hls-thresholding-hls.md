@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.thresholding\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.thresholding\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls"></a>
 
@@ -82,3 +84,9 @@ def ipgen_extra_directives()
 Return a list of extra tcl directives for HLS synthesis.
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingeltwise_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

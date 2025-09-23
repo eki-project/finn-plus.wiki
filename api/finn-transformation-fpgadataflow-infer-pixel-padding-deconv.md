@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv
+# 📦 finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv
+
+---
 
 <a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv.InferPixelPaddingDeconv"></a>
 
@@ -16,3 +18,9 @@ after applying this transformation and the resulting transpose nodes need to be 
 See deconv test case under tests/fpgadataflow for an example.
 
 <a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

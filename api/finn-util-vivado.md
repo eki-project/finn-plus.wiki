@@ -1,4 +1,6 @@
-# finn.util.vivado
+# 📦 finn.util.vivado
+
+---
 
 <a id="finn.util.vivado.out_of_context_synth"></a>
 
@@ -15,3 +17,9 @@ def out_of_context_synth(verilog_dir,
 Run out-of-context Vivado synthesis, return resources and slack.
 
 <a id="finn.util.imagenet"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

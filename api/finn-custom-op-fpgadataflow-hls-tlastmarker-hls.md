@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls
+# 📦 finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls
+
+---
 
 <a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls"></a>
 
@@ -16,3 +18,9 @@ This node  may be needed at the end of the network to signal a DMA write
 from DMA read.
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

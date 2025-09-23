@@ -1,4 +1,6 @@
-# finn.analysis.fpgadataflow.res\_estimation
+# 📦 finn.analysis.fpgadataflow.res\_estimation
+
+---
 
 <a id="finn.analysis.fpgadataflow.res_estimation.res_estimation"></a>
 
@@ -32,3 +34,9 @@ visible in the results.
 Returns {node name : [resource estimation(s)]}.
 
 <a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

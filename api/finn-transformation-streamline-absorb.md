@@ -1,4 +1,6 @@
-# finn.transformation.streamline.absorb
+# 📦 finn.transformation.streamline.absorb
+
+---
 
 <a id="finn.transformation.streamline.absorb.AbsorbSignBiasIntoMultiThreshold"></a>
 
@@ -123,3 +125,9 @@ For (NCHWTranspose -> Resize) move Transpose past Resize and
 change the Resize node's attributes accordingly.
 
 <a id="finn.transformation.streamline"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

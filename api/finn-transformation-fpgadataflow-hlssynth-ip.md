@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.hlssynth\_ip
+# 📦 finn.transformation.fpgadataflow.hlssynth\_ip
+
+---
 
 <a id="finn.transformation.fpgadataflow.hlssynth_ip.HLSSynthIP"></a>
 
@@ -22,3 +24,9 @@ some time (minutes to hours depending on configuration).
   NodeLocalTransformation for more details.
 
 <a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

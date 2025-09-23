@@ -1,4 +1,6 @@
-# finn.util.hls
+# 📦 finn.util.hls
+
+---
 
 <a id="finn.util.hls.CallHLS"></a>
 
@@ -43,3 +45,9 @@ To guarantee the generation in the correct folder the bash script contains a
 cd command.
 
 <a id="finn.util"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

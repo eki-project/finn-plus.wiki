@@ -1,4 +1,6 @@
-# finn.custom\_op.fpgadataflow.streamingfifo
+# 📦 finn.custom\_op.fpgadataflow.streamingfifo
+
+---
 
 <a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO"></a>
 
@@ -39,3 +41,9 @@ def lut_estimation()
 Calculates resource estimations for LUTs
 
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*

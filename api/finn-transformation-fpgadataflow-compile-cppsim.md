@@ -1,4 +1,6 @@
-# finn.transformation.fpgadataflow.compile\_cppsim
+# 📦 finn.transformation.fpgadataflow.compile\_cppsim
+
+---
 
 <a id="finn.transformation.fpgadataflow.compile_cppsim.CompileCppSim"></a>
 
@@ -20,3 +22,9 @@ finn.core.onnx_exec
   NodeLocalTransformation for more details.
 
 <a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+
+---
+
+📚 **Navigation**: [← Back to API Documentation](API-Documentation)
+
+*This page was generated automatically from source code documentation.*
