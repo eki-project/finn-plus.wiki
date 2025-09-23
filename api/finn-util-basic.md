@@ -134,7 +134,7 @@ populated using the various setter and append methods before calling build().
 
 Instance variables initialized:
     include_paths (list): List of include directory paths
-    cpp_files (list): List of C++ source file paths  
+    cpp_files (list): List of C++ source file paths
     executable_path (str): Path where the compiled executable will be placed
     code_gen_dir (str): Directory for code generation
     compile_components (list): List of compilation command components
