@@ -1,5 +1,3 @@
-# 📚 FINN+ API Documentation
-
 Welcome to the comprehensive API reference for the FINN+ framework.
 This documentation is generated automatically from source code.
 
@@ -18,6 +16,6 @@ The FINN+ framework is organized into the following main components:
 - 🛠️ **[Util](finn.util)**
 ---
 
-*Last updated: 2025-09-24 11:14:43 UTC*
+*Last updated: 2025-09-24 11:24:31 UTC*
 *Generated from branch: 106/merge*
-*Commit: [596ecae87a0ce542c26afa6ccc7cb048e9e791e0](https://github.com/eki-project/finn-plus/commit/596ecae87a0ce542c26afa6ccc7cb048e9e791e0)*
+*Commit: [d7e15834fa210bb7d97ecaca7cba4329e61e0be4](https://github.com/eki-project/finn-plus/commit/d7e15834fa210bb7d97ecaca7cba4329e61e0be4)*
