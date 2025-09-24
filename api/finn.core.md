@@ -1,7 +1,3 @@
-# 📦 finn.core
-
----
-
 ## finn.core.throughput\_test
 
 <a id="finn.core.throughput_test.throughput_test_rtlsim"></a>

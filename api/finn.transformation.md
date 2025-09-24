@@ -1,7 +1,3 @@
-# 📦 finn.transformation
-
----
-
 ## finn.transformation.fpgadataflow.floorplan
 
 <a id="finn.transformation.fpgadataflow.floorplan.Floorplan"></a>

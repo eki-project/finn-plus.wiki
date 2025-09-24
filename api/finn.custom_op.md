@@ -1,7 +1,3 @@
-# 📦 finn.custom\_op
-
----
-
 ## finn.custom\_op.fpgadataflow.split
 
 <a id="finn.custom_op.fpgadataflow.split.StreamingSplit"></a>

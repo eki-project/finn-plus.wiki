@@ -1,7 +1,3 @@
-# 📦 finn.builder
-
----
-
 ## finn.builder.build\_dataflow\_steps
 
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>

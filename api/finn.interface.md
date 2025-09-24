@@ -1,7 +1,3 @@
-# 📦 finn.interface
-
----
-
 ## finn.interface.manage\_tests
 
 <a id="finn.interface.manage_tests.run_test"></a>

@@ -1,7 +1,3 @@
-# 📦 finn.analysis
-
----
-
 ## finn.analysis.fpgadataflow.res\_estimation
 
 <a id="finn.analysis.fpgadataflow.res_estimation.res_estimation"></a>

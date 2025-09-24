@@ -1,7 +1,3 @@
-# 📦 finn.util
-
----
-
 ## finn.util.basic
 
 Basic utility functions and classes for FINN.

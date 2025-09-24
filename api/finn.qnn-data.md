@@ -1,7 +1,3 @@
-# 📦 finn.qnn-data
-
----
-
 ## finn.qnn-data.templates.driver.driver\_base
 
 <a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay"></a>

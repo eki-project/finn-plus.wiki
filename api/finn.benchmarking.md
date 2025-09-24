@@ -1,7 +1,3 @@
-# 📦 finn.benchmarking
-
----
-
 ## finn.benchmarking.bench
 
 <a id="finn.benchmarking.bench.PrefixPrinter"></a>
