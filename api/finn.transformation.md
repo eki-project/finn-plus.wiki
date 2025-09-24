@@ -1,99 +1,113 @@
-## finn.transformation.fpgadataflow.floorplan
+# finn.transformation - API Reference
 
-<a id="finn.transformation.fpgadataflow.floorplan.Floorplan"></a>
+This page contains the complete API reference for all modules in the `finn.transformation` package.
 
-## Floorplan Objects
+## Table of Contents
 
-```python
-class Floorplan(Transformation)
-```
-
-Perform Floorplanning of the dataflow design:
-
-floorplan: path to a JSON containing a dictionary with SLR assignments
-           for each node in the ONNX graph. Must be parse-able by
-           the ApplyConfig transform.
-
-The transform applies the properties in the supplied JSON then:
--Separates DMAs into their own partitions IDs,
--If not explicitly assigned, assigns DWCs to SLRs to minimize SLLs required
--If not explicitly assigned, assigns FIFOs to the SLR of the upstream node
-
-<a id="finn.transformation.fpgadataflow.insert_hook"></a>
-
----
-
-## finn.transformation.fpgadataflow.insert\_hook
-
-<a id="finn.transformation.fpgadataflow.insert_hook.InsertHook"></a>
-
-## InsertHook Objects
-
-```python
-class InsertHook(Transformation)
-```
-
-Inserting hook layer after each layer that has the node attribute
-'output_hook' specified
-
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
-
----
-
-## finn.transformation.fpgadataflow.minimize\_accumulator\_width
-
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width.MinimizeAccumulatorWidth"></a>
-
-## MinimizeAccumulatorWidth Objects
-
-```python
-class MinimizeAccumulatorWidth(Transformation)
-```
-
-For relevant nodes, call the accumulator width minimization
-functions to save on resources. May alter tensor DataType for
-certain nodes if they produce an accumulator as result.
-
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+- [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotatecycles)
+- [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotateresources)
+- [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
+- [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompilecppsim)
+- [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconverttohwlayers)
+- [finn.transformation.fpgadataflow.create\_dataflow\_partition](#finntransformationfpgadataflowcreatedataflowpartition)
+- [finn.transformation.fpgadataflow.create\_stitched\_ip](#finntransformationfpgadataflowcreatestitchedip)
+- [finn.transformation.fpgadataflow.derive\_characteristic](#finntransformationfpgadataflowderivecharacteristic)
+- [finn.transformation.fpgadataflow.externalize\_params](#finntransformationfpgadataflowexternalizeparams)
+- [finn.transformation.fpgadataflow.floorplan](#finntransformationfpgadataflowfloorplan)
+- [finn.transformation.fpgadataflow.hlssynth\_ip](#finntransformationfpgadataflowhlssynthip)
+- [finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv](#finntransformationfpgadataflowinferpixelpaddingdeconv)
+- [finn.transformation.fpgadataflow.insert\_dwc](#finntransformationfpgadataflowinsertdwc)
+- [finn.transformation.fpgadataflow.insert\_fifo](#finntransformationfpgadataflowinsertfifo)
+- [finn.transformation.fpgadataflow.insert\_hook](#finntransformationfpgadataflowinserthook)
+- [finn.transformation.fpgadataflow.insert\_iodma](#finntransformationfpgadataflowinsertiodma)
+- [finn.transformation.fpgadataflow.insert\_tlastmarker](#finntransformationfpgadataflowinserttlastmarker)
+- [finn.transformation.fpgadataflow.make\_driver](#finntransformationfpgadataflowmakedriver)
+- [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmakezynqproj)
+- [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimizeaccumulatorwidth)
+- [finn.transformation.fpgadataflow.minimize\_weight\_bit\_width](#finntransformationfpgadataflowminimizeweightbitwidth)
+- [finn.transformation.fpgadataflow.prepare\_cppsim](#finntransformationfpgadataflowpreparecppsim)
+- [finn.transformation.fpgadataflow.prepare\_ip](#finntransformationfpgadataflowprepareip)
+- [finn.transformation.fpgadataflow.prepare\_rtlsim](#finntransformationfpgadataflowpreparertlsim)
+- [finn.transformation.fpgadataflow.replace\_verilog\_relpaths](#finntransformationfpgadataflowreplaceverilogrelpaths)
+- [finn.transformation.fpgadataflow.set\_exec\_mode](#finntransformationfpgadataflowsetexecmode)
+- [finn.transformation.fpgadataflow.set\_fifo\_depths](#finntransformationfpgadataflowsetfifodepths)
+- [finn.transformation.fpgadataflow.set\_folding](#finntransformationfpgadataflowsetfolding)
+- [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecializelayers)
+- [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynthooc)
+- [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitisbuild)
+- [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivadopowerestimation)
+- [finn.transformation.move\_reshape](#finntransformationmovereshape)
+- [finn.transformation.qonnx.convert\_qonnx\_to\_finn](#finntransformationqonnxconvertqonnxtofinn)
+- [finn.transformation.qonnx.fold\_quant\_weights](#finntransformationqonnxfoldquantweights)
+- [finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d](#finntransformationqonnxinferquantavgpool2d)
+- [finn.transformation.qonnx.qonnx\_activation\_handlers](#finntransformationqonnxqonnxactivationhandlers)
+- [finn.transformation.qonnx.quant\_act\_to\_multithreshold](#finntransformationqonnxquantacttomultithreshold)
+- [finn.transformation.streamline](#finntransformationstreamline)
+- [finn.transformation.streamline.absorb](#finntransformationstreamlineabsorb)
+- [finn.transformation.streamline.collapse\_repeated](#finntransformationstreamlinecollapserepeated)
+- [finn.transformation.streamline.reorder](#finntransformationstreamlinereorder)
+- [finn.transformation.streamline.round\_thresholds](#finntransformationstreamlineroundthresholds)
+- [finn.transformation.streamline.sign\_to\_thres](#finntransformationstreamlinesigntothres)
 
 ---
 
-## finn.transformation.fpgadataflow.minimize\_weight\_bit\_width
+## finn.transformation.fpgadataflow.annotate\_cycles {#finntransformationfpgadataflowannotatecycles}
 
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width.MinimizeWeightBitWidth"></a>
+<a id="finn.transformation.fpgadataflow.annotate_cycles.AnnotateCycles"></a>
 
-## MinimizeWeightBitWidth Objects
+## AnnotateCycles Objects
 
 ```python
-class MinimizeWeightBitWidth(Transformation)
+class AnnotateCycles(Transformation)
 ```
 
-For relevant nodes, call the weight bit width minimization
-functions to save on resources. May alter tensor weightDataType
-if the node does not have runtime writeable weights.
+Annotate the estimate of clock cycles per sample taken by each fpgadataflow
+node as an attribute on the node.
 
-<a id="finn.transformation.fpgadataflow.attention_heads"></a>
+<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 
 ---
 
-## finn.transformation.fpgadataflow.externalize\_params
+## finn.transformation.fpgadataflow.annotate\_resources {#finntransformationfpgadataflowannotateresources}
 
-<a id="finn.transformation.fpgadataflow.externalize_params.ExternalizeParams"></a>
+<a id="finn.transformation.fpgadataflow.annotate_resources.AnnotateResources"></a>
 
-## ExternalizeParams Objects
+## AnnotateResources Objects
 
 ```python
-class ExternalizeParams(Transformation)
+class AnnotateResources(Transformation)
 ```
 
-Create top-level graph inputs for IODMAs serving layers where weights are
-marked as external using mem_mode="external".
+Annotate the amount of FPGA resources taken by each fpgadataflow
+node as an attribute on the node, depending on the mode parameter:
+* 'estimate' -- use the analytical estimation model
+* 'hls' -- use results from the HLS synthesis report
+* 'synth' -- use post-synthesis (Vivado or Vitis) report
 
-<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+No annotations can be provided unless the relevant transformation for the
+chosen mode (e.g. HLSSynthIP for hls) was previously run.
+
+<a id="finn.transformation.fpgadataflow.templates"></a>
 
 ---
 
-## finn.transformation.fpgadataflow.compile\_cppsim
+## finn.transformation.fpgadataflow.cleanup {#finntransformationfpgadataflowcleanup}
+
+<a id="finn.transformation.fpgadataflow.cleanup.CleanUp"></a>
+
+## CleanUp Objects
+
+```python
+class CleanUp(Transformation)
+```
+
+Remove any generated files for fpgadataflow nodes.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
+
+---
+
+## finn.transformation.fpgadataflow.compile\_cppsim {#finntransformationfpgadataflowcompilecppsim}
 
 <a id="finn.transformation.fpgadataflow.compile_cppsim.CompileCppSim"></a>
 
@@ -118,829 +132,7 @@ finn.core.onnx_exec
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_iodma
-
-<a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA"></a>
-
-## InsertIODMA Objects
-
-```python
-class InsertIODMA(Transformation)
-```
-
-Insert DMA nodes on inputs and outputs, or as specified by filters in
-the constructor.
-
-<a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA.get_mem_init"></a>
-
-#### get\_mem\_init
-
-```python
-def get_mem_init(weights, pe, simd)
-```
-
-Returns matrix ready for pack_innermost_dim_as_hex_string with
-reverse=False (finn.util.data_packing) to return the memory init file
-little endian packed.
-That is, get_mem_init returns:
-elem(pe,simd)
-addr = 0: [(pe-1,simd-1),(pe-1,simd-2),...(0,1),(0,0)]
-addr = 1: [(pe-1,simd*2-1),.......(0,simd+1),(0,simd)]
-.
-
-<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
-
----
-
-## finn.transformation.fpgadataflow.annotate\_resources
-
-<a id="finn.transformation.fpgadataflow.annotate_resources.AnnotateResources"></a>
-
-## AnnotateResources Objects
-
-```python
-class AnnotateResources(Transformation)
-```
-
-Annotate the amount of FPGA resources taken by each fpgadataflow
-node as an attribute on the node, depending on the mode parameter:
-* 'estimate' -- use the analytical estimation model
-* 'hls' -- use results from the HLS synthesis report
-* 'synth' -- use post-synthesis (Vivado or Vitis) report
-
-No annotations can be provided unless the relevant transformation for the
-chosen mode (e.g. HLSSynthIP for hls) was previously run.
-
-<a id="finn.transformation.fpgadataflow.templates"></a>
-
----
-
-## finn.transformation.fpgadataflow.prepare\_ip
-
-<a id="finn.transformation.fpgadataflow.prepare_ip.PrepareIP"></a>
-
-## PrepareIP Objects
-
-```python
-class PrepareIP(Transformation)
-```
-
-Call custom implementation to generate code for single custom node
-and create folder that contains all the generated files.
-All nodes in the graph must have the fpgadataflow backend attribute and
-transformation gets additional arguments:
-
-* fpgapart (string)
-
-* clk in ns (int)
-
-Any nodes that already have a code_gen_dir_ipgen attribute pointing to a valid path
-will be skipped.
-
-Outcome if succesful: Node attribute "code_gen_dir_ipgen" contains path to folder
-that contains:
-
-* For HLS layers: generated C++ code that can be used to generate a Vivado IP block.
-  The necessary subsequent transformation is HLSSynthIP.
-
-* For RTL layers: filled template verilog files that can be used to instantiate as
-  module during IP stitching.
-
-<a id="finn.transformation.fpgadataflow.make_driver"></a>
-
----
-
-## finn.transformation.fpgadataflow.make\_driver
-
-<a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
-
-#### update\_bitfile\_path\_after\_copy
-
-```python
-def update_bitfile_path_after_copy(bitfile_path: str, json_path: str) -> None
-```
-
-Update the xclbinPath in the JSON configuration to point to the new bitfile location.
-
-**Arguments**:
-
-- `json_path` _str_ - Path to the JSON configuration file
-- `bitfile_path` _str_ - New path to the bitfile (.xclbin)
-
-<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver"></a>
-
-## MakeCPPDriver Objects
-
-```python
-class MakeCPPDriver(Transformation)
-```
-
-Create CPP code to correctly interface the generated
-accelerator, including data packing/unpacking. Should be called
-after conversion to HLS layers, folding and the creation of
-dataflow partitions for correct operation.
-platform: has to be "alveo", otherwise an error is thrown
-Outcome if successful: sets the cpp_driver_dir attribute in the ONNX
-ModelProto's metadata_props field, with the created driver dir as the
-value.
-runtime writeable weights not yet supported.
-
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA"></a>
-
-## MakePYNQDriverIODMA Objects
-
-```python
-class MakePYNQDriverIODMA(Transformation)
-```
-
-Create PYNQ Python code to correctly interface the generated
-accelerator, including data packing/unpacking. Should be called
-after conversion to HLS layers, folding and the creation of
-dataflow partitions for correct operation.
-
-platform: one of ["zynq-iodma", "alveo"]
-
-Outcome if successful: sets the pynq_driver_dir attribute in the ONNX
-ModelProto's metadata_props field, with the created driver dir as the
-value. If any layers use runtime-writable parameters, those will be gathered
-under the runtime_weights/ subfolder of the pynq_driver_dir.
-
-<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
-
----
-
-## finn.transformation.fpgadataflow.create\_stitched\_ip
-
-<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
-
-## CreateStitchedIP Objects
-
-```python
-class CreateStitchedIP(Transformation)
-```
-
-Create a Vivado IP Block Design project from all the generated IPs of a
-graph. All nodes in the graph must have the fpgadataflow backend attribute,
-and the PrepareIP transformation must have been previously run on
-the graph. The resulting block design is also packaged as IP. The
-transformation gets the fpgapart as a string.
-
-Outcome if successful: sets the vivado_stitch_proj attribute in the ONNX
-ModelProto's metadata_props field, with the created project dir as the
-value. A make_project.tcl script is also placed under the same folder,
-which is called to instantiate the per-layer IPs and stitch them together.
-The packaged block design IP can be found under the ip subdirectory.
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
-
----
-
-## finn.transformation.fpgadataflow.set\_fifo\_depths
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.RemoveShallowFIFOs"></a>
-
-## RemoveShallowFIFOs Objects
-
-```python
-class RemoveShallowFIFOs(Transformation)
-```
-
-Remove zero-depth FIFOs The threshold used to be 2 instead of 0, but
-with increasing number of FINN RTL components 2-depth FIFOs are still
-important for decoupling..
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.CapConvolutionFIFODepths"></a>
-
-## CapConvolutionFIFODepths Objects
-
-```python
-class CapConvolutionFIFODepths(Transformation)
-```
-
-Make the size of FIFOs for convolution layers smaller where possible.
-
-Will be automatically called from InsertAndSetFIFODepths if the appropriate
-constructor flag is set.
-
-Constructor arguments:
-
-**Arguments**:
-
-- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
-instead of Verilog FIFOs (Q_srl.v)
-
-Assumed input graph properties:
-
-- all nodes are fpgadataflow nodes
-- FIFOs inserted with InsertAndSetFIFODepths
-
-Output:
-
-- graph with smaller-depth FIFOs for convolutions
-
-Background:
-The simulation-based rtlsim_exec tends to overestimate the required depth
-of FIFOs between the ConvolutionInputGenerator (here called SWG) and the
-MatrixVectorActivation (here called MVAU). As the SWG has an internal buffer of 1
-image row, we use this as a rule of thumb to set FIFO depth to be no larger
-than 1 row.
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.xsi_fifosim"></a>
-
-#### xsi\_fifosim
-
-```python
-def xsi_fifosim(model, n_inferences, max_iters=None, throttle_cycles=0)
-```
-
-Create a XSI model of stitched IP and use a simple C++
-driver to drive the input stream. Useful for FIFO sizing, latency
-and throughput measurement. If max_iters is None, use the default
-liveness threshold instead. throttle_cycles can be used for throttling
-the input stream every time a frame is finished.
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.InsertAndSetFIFODepths"></a>
-
-## InsertAndSetFIFODepths Objects
-
-```python
-class InsertAndSetFIFODepths(Transformation)
-```
-
-Insert appropriate-depth StreamingFIFOs through RTLSim that preserve
-
-throughput in the created accelerator.
-
-Constructor arguments:
-
-**Arguments**:
-
-- `clk_ns`: clock period (used for IP preparation)
-- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
-instead of Verilog FIFOs (Q_srl.v)
-- `max_depth`: how deep the "max"-sized FIFOs initially inserted
-will be. If set to None, use the tensor size as the depth
-- `swg_exception`: call CapConvolutionFIFODepths to make convolution FIFOs
-smaller where appropriate
-- `vivado_ram_style`: the StreamingFIFO.ram_style attribute to be used
-for large FIFOs implemented by Vivado afterwards
-- `fifosim_input_throttle`: use input throttling based on dataflow analysis
-while doing simulation-based FIFO sizing
-
-Assumed input graph properties:
-
-- all nodes are fpgadataflow nodes
-- no FIFOs inserted,
-- (inFIFODepths/outFIFODepths attrs will be ignored)
-
-Output:
-
-- graph with appropriate-depth FIFOs inserted
-
-Background:
-Even with all FINN HLS fpgadatflow layers appropriately parallelized, it is
-necessary to insert FIFOs between them to prevent stalls due to bursty
-behavior. The sizes of those FIFOs are hard to predict analytically, so
-we do the following:
-
-- insert deep (=tensor size) FIFOs between all fpgadataflow nodes
-- create stitched design
-- run through rtlsim with stream of multiple random input images (to fill pipeline)
-- keep track of observed maximum occupancy for each FIFO during rtlsim
-- when sim finished, update each FIFO depth to maximum observed occupancy
-  and set inFIFODepths/outFIFODepths attrs to that depth as well
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.get_fifo_split_configs"></a>
-
-#### get\_fifo\_split\_configs
-
-```python
-def get_fifo_split_configs(depth, max_qsrl_depth=256, max_vivado_depth=32768)
-```
-
-Break non-power-of-2 sized FIFO depths into several ones
-
-<a id="finn.transformation.fpgadataflow.set_fifo_depths.SplitLargeFIFOs"></a>
-
-## SplitLargeFIFOs Objects
-
-```python
-class SplitLargeFIFOs(Transformation)
-```
-
-Split large FIFOs before implementation, for two reasons:
-
-- impl_style="vivado" supports a max depth of 32k. Any larger
-  FIFOs must be implemented as a sequence of smaller FIFOs.
-- impl_style="vivado" requires power-of-two depths, which is
-  normally handled by rounding up to the nearest power-of-two.
-  So a FIFO of size 8196 normally gets rounded-up to a depth of
-  16384 and wastes a lot of resources. Here, instead, we split
-  this up into two FIFOs of depth 8192 + 4.
-
-<a id="finn.transformation.fpgadataflow.instrumentation"></a>
-
----
-
-## finn.transformation.fpgadataflow.prepare\_cppsim
-
-<a id="finn.transformation.fpgadataflow.prepare_cppsim.PrepareCppSim"></a>
-
-## PrepareCppSim Objects
-
-```python
-class PrepareCppSim(Transformation)
-```
-
-Call custom implementation to generate code for single custom node
-and create folder that contains all the generated files.
-All nodes in the graph must have the fpgadataflow backend attribute.
-
-Outcome if succesful: Node attribute "code_gen_dir_cppsim" contains path to folder
-that contains generated C++ code that can be used to simulate node using cppsim.
-The subsequent transformation is CompileCppSim
-
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
-
----
-
-## finn.transformation.fpgadataflow.set\_exec\_mode
-
-<a id="finn.transformation.fpgadataflow.set_exec_mode.SetExecMode"></a>
-
-## SetExecMode Objects
-
-```python
-class SetExecMode(Transformation)
-```
-
-Set attribute exec_mode in all fpgadataflow nodes to specify which
-kind of execution should be used ("cppsim" or "rtlsim").
-Note that RTL components do not support cppsim. When cppsim is selected
-for RTL components, by default the execution of the HW op parent is
-executed.
-
-<a id="finn.transformation.fpgadataflow"></a>
-
----
-
-## finn.transformation.fpgadataflow.create\_dataflow\_partition
-
-<a id="finn.transformation.fpgadataflow.create_dataflow_partition.CreateDataflowPartition"></a>
-
-## CreateDataflowPartition Objects
-
-```python
-class CreateDataflowPartition(Transformation)
-```
-
-Split a graph into two graphs; one which contains non-FINN-dataflow nodes
-and a StreamingDataflowPartition node, and another which only contains
-FINN dataflow nodes. The StreamingDataflowPartition has a model attribute
-that indicates the filename for the second graph that only contains
-dataflow nodes. No action is taken if there are no dataflow nodes.
-
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
-
----
-
-## finn.transformation.fpgadataflow.prepare\_rtlsim
-
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim.PrepareRTLSim"></a>
-
-## PrepareRTLSim Objects
-
-```python
-class PrepareRTLSim(NodeLocalTransformation)
-```
-
-For a graph with generated RTL sources (after HLSSynthIP), create an
-emulation library for each node to prepare for rtlsim
-execution and set the rtlsim_so property to the path to the generated
-emulation library.
-
-To use these libraries, exec_mode must be set to "rtlsim" (using
-SetExecMode) and the model has to be executed using execute_onnx() from
-finn.core.onnx_exec
-
-* num_workers (int or None) number of parallel workers, see documentation in
-  NodeLocalTransformation for more details.
-
-<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
-
----
-
-## finn.transformation.fpgadataflow.insert\_fifo
-
-<a id="finn.transformation.fpgadataflow.insert_fifo.InsertFIFO"></a>
-
-## InsertFIFO Objects
-
-```python
-class InsertFIFO(Transformation)
-```
-
-Inserting FIFOs in the beginning and end of the graph as well as
-
-between fpgadataflow nodes.
-
-Takes the setting for the depth from the surrounding nodes by extracting
-node attribute 'outFIFODepths' of the previous and node attribute 'inFIFODepths'
-of the subsequent node. max() of these two values sets the FIFO depth.
-
-Constructor arguments:
-
-**Arguments**:
-
-- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
-instead of Verilog FIFOs (Q_srl.v)
-- `vivado_ram_style`: the StreamingFIFO.ram_style attribute
-to be used for large FIFOs implemented by Vivado
-- `create_shallow_fifos`: Normally, shallow-depth (<=2) FIFOs
-won't be created since HLS streaming interfaces
-    already have a degree of buffering.
-    Override with this parameter.
-
-
-The other node attributes necessary to create a FIFO node are taken from the
-node the FIFO node is inserted after: 'folded_shape' and 'dtype'
-
-<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
-
----
-
-## finn.transformation.fpgadataflow.hlssynth\_ip
-
-<a id="finn.transformation.fpgadataflow.hlssynth_ip.HLSSynthIP"></a>
-
-## HLSSynthIP Objects
-
-```python
-class HLSSynthIP(NodeLocalTransformation)
-```
-
-For each HLS node: generate IP block from code in folder
-that is referenced in node attribute "code_gen_dir_ipgen"
-and save path of generated project in node attribute "ipgen_path".
-All nodes in the graph must have the fpgadataflow backend attribute.
-Any nodes that already have a ipgen_path attribute pointing to a valid path
-will be skipped.
-
-This transformation calls Vitis HLS for synthesis, so it will run for
-some time (minutes to hours depending on configuration).
-
-* num_workers (int or None) number of parallel workers, see documentation in
-  NodeLocalTransformation for more details.
-
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
-
----
-
-## finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv
-
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv.InferPixelPaddingDeconv"></a>
-
-## InferPixelPaddingDeconv Objects
-
-```python
-class InferPixelPaddingDeconv(Transformation)
-```
-
-Lowering and conversion of ConvTranspose (NCHW) nodes to
-FMPadding_Pixel + Im2Col + MatMul (NHWC) surrounded by Transpose nodes
-note: this transformation produces a mix of hw layers and non hw layers
-to implement this on an FPGA the Im2Col and MatMul nodes need to be converted to hw layers
-after applying this transformation and the resulting transpose nodes need to be streamlined.
-See deconv test case under tests/fpgadataflow for an example.
-
-<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
-
----
-
-## finn.transformation.fpgadataflow.insert\_dwc
-
-<a id="finn.transformation.fpgadataflow.insert_dwc.InsertDWC"></a>
-
-## InsertDWC Objects
-
-```python
-class InsertDWC(Transformation)
-```
-
-Add data width converters between layers where necessary.
-
-<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
-
----
-
-## finn.transformation.fpgadataflow.annotate\_cycles
-
-<a id="finn.transformation.fpgadataflow.annotate_cycles.AnnotateCycles"></a>
-
-## AnnotateCycles Objects
-
-```python
-class AnnotateCycles(Transformation)
-```
-
-Annotate the estimate of clock cycles per sample taken by each fpgadataflow
-node as an attribute on the node.
-
-<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
-
----
-
-## finn.transformation.fpgadataflow.synth\_ooc
-
-<a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext"></a>
-
-## SynthOutOfContext Objects
-
-```python
-class SynthOutOfContext(Transformation)
-```
-
-Run out-of-context Vivado synthesis on a stitched IP design.
-
-<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
-
----
-
-## finn.transformation.fpgadataflow.specialize\_layers
-
-<a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers"></a>
-
-## SpecializeLayers Objects
-
-```python
-class SpecializeLayers(Transformation)
-```
-
-Specialize all layers to either HLS or RTL variants
-
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
-
----
-
-## finn.transformation.fpgadataflow.insert\_tlastmarker
-
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker.InsertTLastMarker"></a>
-
-## InsertTLastMarker Objects
-
-```python
-class InsertTLastMarker(Transformation)
-```
-
-Ensure that the graph is started/terminated with a TLastMarker_hls node, inserting
-one if necessary.
-Use constructor args to determine type of TLastMarker to be inserted.
-More information available on the TLastMarker documentation.
-
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
-
----
-
-## finn.transformation.fpgadataflow.replace\_verilog\_relpaths
-
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths.ReplaceVerilogRelPaths"></a>
-
-## ReplaceVerilogRelPaths Objects
-
-```python
-class ReplaceVerilogRelPaths(Transformation)
-```
-
-Convert ./ relative file paths to absolute ones for generated Verilog
-
-<a id="finn.transformation.fpgadataflow.derive_characteristic"></a>
-
----
-
-## finn.transformation.fpgadataflow.derive\_characteristic
-
-<a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveCharacteristic"></a>
-
-## DeriveCharacteristic Objects
-
-```python
-class DeriveCharacteristic(NodeLocalTransformation)
-```
-
-For each node in the graph, run rtlsim to obtain the i/o
-characteristic function for FIFO sizing and set the attribute.
-It is assumed that the PrepareRTLSim transformation was already
-called on the graph.
-
-This transformation performs rtlsim for each node, so it will run for
-some time (minutes to hours depending on configuration).
-
-* period (int) desired period over which the characteristic function
-  will be derived.
-
-* num_workers (int or None) number of parallel workers, see documentation in
-  NodeLocalTransformation for more details.
-
-<a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveFIFOSizes"></a>
-
-## DeriveFIFOSizes Objects
-
-```python
-class DeriveFIFOSizes(NodeLocalTransformation)
-```
-
-Prerequisite: DeriveCharacteristic already called on graph.
-For each node in the graph, use the accumulated I/O characteristic function
-to perform FIFO sizing, setting the in/outFIFODepths attributes of HLSCustomOp
-nodes.
-
-* num_workers (int or None) number of parallel workers, see documentation in
-  NodeLocalTransformation for more details.
-
-<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
-
----
-
-## finn.transformation.fpgadataflow.set\_folding
-
-<a id="finn.transformation.fpgadataflow.set_folding.SetFolding"></a>
-
-## SetFolding Objects
-
-```python
-class SetFolding(Transformation)
-```
-
-Attempt to set parallelism attributes in all nodes to meet a specific
-target expressed as cycles per frame target_cycles_per_frame. For each
-HLSCustomOp node type, the attribute may vary but is typically one of {PE, SIMD},
-and has a certain allowed-maximum value and divisibility constraints,
-which SetFolding will take into account. Note that the algorithm implemented
-by SetFolding is very simple and it is often possible to hand-tune the returned
-parallelism configuration for better results.
-
-In the returned model, each node's
-cycles_estimate attribute will be set to its estimated number of cycles.
-
-If two_pass_relaxation is enabled,
-SetFolding will internally run a second time if the target cycles from the
-first pass could not be achieved, instead using the achievable target (which
-may be constrained by a single node) to obtain a balanced pipeline.
-
-Notable exceptions and special behavior:
-
-When folding dense convolution/FC compute engines ("MVAU"/MatrixVectorActivation),
-which have two attributes (PE and SIMD):
-
-* first increases SIMD while weight stream width per PE is <= mvau_wwidth_max
-  (configurable in the SetFolding initializer, defaults to 36)
-* then increases PE until the target is met or max PE reached
-
-When folding depthwise convolutions ("VVAU"/VectorVectorActivation)
-or spatial reduction ops (Pool_Batch):
-
-* the producer of the node is expected to be a ConvolutionInputGenerator
-  with depthwise=1, whose SIMD value will be set equal to the PE value of
-  its consumer node
-* the VVAU also supports SIMD ("input window") parallelism next to
-  PE ("channels"), but current ConvInpGen limitations require PE to be fully
-  unfolded before SIMD is increased
-
-<a id="finn.transformation.fpgadataflow.attention"></a>
-
----
-
-## finn.transformation.fpgadataflow.make\_zynq\_proj
-
-<a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject"></a>
-
-## MakeZYNQProject Objects
-
-```python
-class MakeZYNQProject(Transformation)
-```
-
-Create a Vivado overlay project (including the shell infrastructure)
-from the already-stitched IP block for this graph.
-All nodes in the graph must have the fpgadataflow backend attribute,
-and the CreateStitchedIP transformation must have been previously run on
-the graph. This is functionally equivalent with MakePYNQProject but does
-not use Pynq infrastructure and instead creates a fully custom block design.
-However, this transform requires DMAs in the accelerator design.
-
-Outcome if successful: sets the vivado_pynq_proj attribute in the ONNX
-ModelProto's metadata_props field, with the created project dir as the
-value.
-
-<a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild"></a>
-
-## ZynqBuild Objects
-
-```python
-class ZynqBuild(Transformation)
-```
-
-Best-effort attempt at building the accelerator for Zynq.
-It assumes the model has only fpgadataflow nodes
-
-<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
-
----
-
-## finn.transformation.fpgadataflow.vivado\_power\_estimation
-
-<a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation"></a>
-
-## VivadoPowerEstimation Objects
-
-```python
-class VivadoPowerEstimation(Transformation)
-```
-
-Run Vivado power estimation on the stitched IP after OOC synthesis.
-simulate_switching_activity: False = use a fixed set of toggle rates and static probabilities.
-True = additionally simulate the switching activity of the design for power estimation.
-
-<a id="finn.transformation.fpgadataflow.vitis_build"></a>
-
----
-
-## finn.transformation.fpgadataflow.vitis\_build
-
-<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
-
-## CreateVitisXO Objects
-
-```python
-class CreateVitisXO(Transformation)
-```
-
-Create a Vitis object file from a stitched FINN ip.
-
-Outcome if successful: sets the vitis_xo attribute in the ONNX
-ModelProto's metadata_props field with the name of the object file as value.
-The object file can be found under the ip subdirectory.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink"></a>
-
-## VitisLink Objects
-
-```python
-class VitisLink(Transformation)
-```
-
-Create an XCLBIN with Vitis.
-
-Outcome if successful: sets the bitfile attribute in the ONNX
-ModelProto's metadata_props field with the XCLBIN full path as value.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild"></a>
-
-## VitisBuild Objects
-
-```python
-class VitisBuild(Transformation)
-```
-
-Best-effort attempt at building the accelerator with Vitis.
-
-It assumes the model has only fpgadataflow nodes
-
-**Arguments**:
-
-- `fpga_part`: string identifying the target FPGA
-- `period_ns`: target clock period
-- `platform`: target Alveo platform, one of ["U50", "U200", "U250", "U280"]
-- `strategy`: Vitis optimization strategy
-- `enable_debug`: add Chipscope to all AXI interfaces
-- `floorplan_file`: path to a JSON containing a dictionary with
-SLR assignments for each node in the ONNX graph.
-Must be parse-able by the ApplyConfig transform.
-- `enable_link`: enable linking kernels (.xo files),
-otherwise just synthesize them independently.
-- `fpga_memory_type`: Specify whether Host or FPGA memory such as DDR/HBM should be used
-
-<a id="finn.transformation.fpgadataflow.cleanup"></a>
-
----
-
-## finn.transformation.fpgadataflow.cleanup
-
-<a id="finn.transformation.fpgadataflow.cleanup.CleanUp"></a>
-
-## CleanUp Objects
-
-```python
-class CleanUp(Transformation)
-```
-
-Remove any generated files for fpgadataflow nodes.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
-
----
-
-## finn.transformation.fpgadataflow.convert\_to\_hw\_layers
+## finn.transformation.fpgadataflow.convert\_to\_hw\_layers {#finntransformationfpgadataflowconverttohwlayers}
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen"></a>
 
@@ -1129,7 +321,868 @@ layers will also be absorbed into the VVAU.
 
 ---
 
-## finn.transformation.move\_reshape
+## finn.transformation.fpgadataflow.create\_dataflow\_partition {#finntransformationfpgadataflowcreatedataflowpartition}
+
+<a id="finn.transformation.fpgadataflow.create_dataflow_partition.CreateDataflowPartition"></a>
+
+## CreateDataflowPartition Objects
+
+```python
+class CreateDataflowPartition(Transformation)
+```
+
+Split a graph into two graphs; one which contains non-FINN-dataflow nodes
+and a StreamingDataflowPartition node, and another which only contains
+FINN dataflow nodes. The StreamingDataflowPartition has a model attribute
+that indicates the filename for the second graph that only contains
+dataflow nodes. No action is taken if there are no dataflow nodes.
+
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+
+---
+
+## finn.transformation.fpgadataflow.create\_stitched\_ip {#finntransformationfpgadataflowcreatestitchedip}
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
+
+## CreateStitchedIP Objects
+
+```python
+class CreateStitchedIP(Transformation)
+```
+
+Create a Vivado IP Block Design project from all the generated IPs of a
+graph. All nodes in the graph must have the fpgadataflow backend attribute,
+and the PrepareIP transformation must have been previously run on
+the graph. The resulting block design is also packaged as IP. The
+transformation gets the fpgapart as a string.
+
+Outcome if successful: sets the vivado_stitch_proj attribute in the ONNX
+ModelProto's metadata_props field, with the created project dir as the
+value. A make_project.tcl script is also placed under the same folder,
+which is called to instantiate the per-layer IPs and stitch them together.
+The packaged block design IP can be found under the ip subdirectory.
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+
+---
+
+## finn.transformation.fpgadataflow.derive\_characteristic {#finntransformationfpgadataflowderivecharacteristic}
+
+<a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveCharacteristic"></a>
+
+## DeriveCharacteristic Objects
+
+```python
+class DeriveCharacteristic(NodeLocalTransformation)
+```
+
+For each node in the graph, run rtlsim to obtain the i/o
+characteristic function for FIFO sizing and set the attribute.
+It is assumed that the PrepareRTLSim transformation was already
+called on the graph.
+
+This transformation performs rtlsim for each node, so it will run for
+some time (minutes to hours depending on configuration).
+
+* period (int) desired period over which the characteristic function
+  will be derived.
+
+* num_workers (int or None) number of parallel workers, see documentation in
+  NodeLocalTransformation for more details.
+
+<a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveFIFOSizes"></a>
+
+## DeriveFIFOSizes Objects
+
+```python
+class DeriveFIFOSizes(NodeLocalTransformation)
+```
+
+Prerequisite: DeriveCharacteristic already called on graph.
+For each node in the graph, use the accumulated I/O characteristic function
+to perform FIFO sizing, setting the in/outFIFODepths attributes of HLSCustomOp
+nodes.
+
+* num_workers (int or None) number of parallel workers, see documentation in
+  NodeLocalTransformation for more details.
+
+<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
+
+---
+
+## finn.transformation.fpgadataflow.externalize\_params {#finntransformationfpgadataflowexternalizeparams}
+
+<a id="finn.transformation.fpgadataflow.externalize_params.ExternalizeParams"></a>
+
+## ExternalizeParams Objects
+
+```python
+class ExternalizeParams(Transformation)
+```
+
+Create top-level graph inputs for IODMAs serving layers where weights are
+marked as external using mem_mode="external".
+
+<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+
+---
+
+## finn.transformation.fpgadataflow.floorplan {#finntransformationfpgadataflowfloorplan}
+
+<a id="finn.transformation.fpgadataflow.floorplan.Floorplan"></a>
+
+## Floorplan Objects
+
+```python
+class Floorplan(Transformation)
+```
+
+Perform Floorplanning of the dataflow design:
+
+floorplan: path to a JSON containing a dictionary with SLR assignments
+           for each node in the ONNX graph. Must be parse-able by
+           the ApplyConfig transform.
+
+The transform applies the properties in the supplied JSON then:
+-Separates DMAs into their own partitions IDs,
+-If not explicitly assigned, assigns DWCs to SLRs to minimize SLLs required
+-If not explicitly assigned, assigns FIFOs to the SLR of the upstream node
+
+<a id="finn.transformation.fpgadataflow.insert_hook"></a>
+
+---
+
+## finn.transformation.fpgadataflow.hlssynth\_ip {#finntransformationfpgadataflowhlssynthip}
+
+<a id="finn.transformation.fpgadataflow.hlssynth_ip.HLSSynthIP"></a>
+
+## HLSSynthIP Objects
+
+```python
+class HLSSynthIP(NodeLocalTransformation)
+```
+
+For each HLS node: generate IP block from code in folder
+that is referenced in node attribute "code_gen_dir_ipgen"
+and save path of generated project in node attribute "ipgen_path".
+All nodes in the graph must have the fpgadataflow backend attribute.
+Any nodes that already have a ipgen_path attribute pointing to a valid path
+will be skipped.
+
+This transformation calls Vitis HLS for synthesis, so it will run for
+some time (minutes to hours depending on configuration).
+
+* num_workers (int or None) number of parallel workers, see documentation in
+  NodeLocalTransformation for more details.
+
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+
+---
+
+## finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv {#finntransformationfpgadataflowinferpixelpaddingdeconv}
+
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv.InferPixelPaddingDeconv"></a>
+
+## InferPixelPaddingDeconv Objects
+
+```python
+class InferPixelPaddingDeconv(Transformation)
+```
+
+Lowering and conversion of ConvTranspose (NCHW) nodes to
+FMPadding_Pixel + Im2Col + MatMul (NHWC) surrounded by Transpose nodes
+note: this transformation produces a mix of hw layers and non hw layers
+to implement this on an FPGA the Im2Col and MatMul nodes need to be converted to hw layers
+after applying this transformation and the resulting transpose nodes need to be streamlined.
+See deconv test case under tests/fpgadataflow for an example.
+
+<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+
+---
+
+## finn.transformation.fpgadataflow.insert\_dwc {#finntransformationfpgadataflowinsertdwc}
+
+<a id="finn.transformation.fpgadataflow.insert_dwc.InsertDWC"></a>
+
+## InsertDWC Objects
+
+```python
+class InsertDWC(Transformation)
+```
+
+Add data width converters between layers where necessary.
+
+<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
+
+---
+
+## finn.transformation.fpgadataflow.insert\_fifo {#finntransformationfpgadataflowinsertfifo}
+
+<a id="finn.transformation.fpgadataflow.insert_fifo.InsertFIFO"></a>
+
+## InsertFIFO Objects
+
+```python
+class InsertFIFO(Transformation)
+```
+
+Inserting FIFOs in the beginning and end of the graph as well as
+
+between fpgadataflow nodes.
+
+Takes the setting for the depth from the surrounding nodes by extracting
+node attribute 'outFIFODepths' of the previous and node attribute 'inFIFODepths'
+of the subsequent node. max() of these two values sets the FIFO depth.
+
+Constructor arguments:
+
+**Arguments**:
+
+- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
+instead of Verilog FIFOs (Q_srl.v)
+- `vivado_ram_style`: the StreamingFIFO.ram_style attribute
+to be used for large FIFOs implemented by Vivado
+- `create_shallow_fifos`: Normally, shallow-depth (<=2) FIFOs
+won't be created since HLS streaming interfaces
+    already have a degree of buffering.
+    Override with this parameter.
+
+
+The other node attributes necessary to create a FIFO node are taken from the
+node the FIFO node is inserted after: 'folded_shape' and 'dtype'
+
+<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
+
+---
+
+## finn.transformation.fpgadataflow.insert\_hook {#finntransformationfpgadataflowinserthook}
+
+<a id="finn.transformation.fpgadataflow.insert_hook.InsertHook"></a>
+
+## InsertHook Objects
+
+```python
+class InsertHook(Transformation)
+```
+
+Inserting hook layer after each layer that has the node attribute
+'output_hook' specified
+
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
+
+---
+
+## finn.transformation.fpgadataflow.insert\_iodma {#finntransformationfpgadataflowinsertiodma}
+
+<a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA"></a>
+
+## InsertIODMA Objects
+
+```python
+class InsertIODMA(Transformation)
+```
+
+Insert DMA nodes on inputs and outputs, or as specified by filters in
+the constructor.
+
+<a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA.get_mem_init"></a>
+
+#### get\_mem\_init
+
+```python
+def get_mem_init(weights, pe, simd)
+```
+
+Returns matrix ready for pack_innermost_dim_as_hex_string with
+reverse=False (finn.util.data_packing) to return the memory init file
+little endian packed.
+That is, get_mem_init returns:
+elem(pe,simd)
+addr = 0: [(pe-1,simd-1),(pe-1,simd-2),...(0,1),(0,0)]
+addr = 1: [(pe-1,simd*2-1),.......(0,simd+1),(0,simd)]
+.
+
+<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
+
+---
+
+## finn.transformation.fpgadataflow.insert\_tlastmarker {#finntransformationfpgadataflowinserttlastmarker}
+
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker.InsertTLastMarker"></a>
+
+## InsertTLastMarker Objects
+
+```python
+class InsertTLastMarker(Transformation)
+```
+
+Ensure that the graph is started/terminated with a TLastMarker_hls node, inserting
+one if necessary.
+Use constructor args to determine type of TLastMarker to be inserted.
+More information available on the TLastMarker documentation.
+
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+
+---
+
+## finn.transformation.fpgadataflow.make\_driver {#finntransformationfpgadataflowmakedriver}
+
+<a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
+
+#### update\_bitfile\_path\_after\_copy
+
+```python
+def update_bitfile_path_after_copy(bitfile_path: str, json_path: str) -> None
+```
+
+Update the xclbinPath in the JSON configuration to point to the new bitfile location.
+
+**Arguments**:
+
+- `json_path` _str_ - Path to the JSON configuration file
+- `bitfile_path` _str_ - New path to the bitfile (.xclbin)
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver"></a>
+
+## MakeCPPDriver Objects
+
+```python
+class MakeCPPDriver(Transformation)
+```
+
+Create CPP code to correctly interface the generated
+accelerator, including data packing/unpacking. Should be called
+after conversion to HLS layers, folding and the creation of
+dataflow partitions for correct operation.
+platform: has to be "alveo", otherwise an error is thrown
+Outcome if successful: sets the cpp_driver_dir attribute in the ONNX
+ModelProto's metadata_props field, with the created driver dir as the
+value.
+runtime writeable weights not yet supported.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA"></a>
+
+## MakePYNQDriverIODMA Objects
+
+```python
+class MakePYNQDriverIODMA(Transformation)
+```
+
+Create PYNQ Python code to correctly interface the generated
+accelerator, including data packing/unpacking. Should be called
+after conversion to HLS layers, folding and the creation of
+dataflow partitions for correct operation.
+
+platform: one of ["zynq-iodma", "alveo"]
+
+Outcome if successful: sets the pynq_driver_dir attribute in the ONNX
+ModelProto's metadata_props field, with the created driver dir as the
+value. If any layers use runtime-writable parameters, those will be gathered
+under the runtime_weights/ subfolder of the pynq_driver_dir.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+
+---
+
+## finn.transformation.fpgadataflow.make\_zynq\_proj {#finntransformationfpgadataflowmakezynqproj}
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject"></a>
+
+## MakeZYNQProject Objects
+
+```python
+class MakeZYNQProject(Transformation)
+```
+
+Create a Vivado overlay project (including the shell infrastructure)
+from the already-stitched IP block for this graph.
+All nodes in the graph must have the fpgadataflow backend attribute,
+and the CreateStitchedIP transformation must have been previously run on
+the graph. This is functionally equivalent with MakePYNQProject but does
+not use Pynq infrastructure and instead creates a fully custom block design.
+However, this transform requires DMAs in the accelerator design.
+
+Outcome if successful: sets the vivado_pynq_proj attribute in the ONNX
+ModelProto's metadata_props field, with the created project dir as the
+value.
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild"></a>
+
+## ZynqBuild Objects
+
+```python
+class ZynqBuild(Transformation)
+```
+
+Best-effort attempt at building the accelerator for Zynq.
+It assumes the model has only fpgadataflow nodes
+
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.minimize\_accumulator\_width {#finntransformationfpgadataflowminimizeaccumulatorwidth}
+
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width.MinimizeAccumulatorWidth"></a>
+
+## MinimizeAccumulatorWidth Objects
+
+```python
+class MinimizeAccumulatorWidth(Transformation)
+```
+
+For relevant nodes, call the accumulator width minimization
+functions to save on resources. May alter tensor DataType for
+certain nodes if they produce an accumulator as result.
+
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+
+---
+
+## finn.transformation.fpgadataflow.minimize\_weight\_bit\_width {#finntransformationfpgadataflowminimizeweightbitwidth}
+
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width.MinimizeWeightBitWidth"></a>
+
+## MinimizeWeightBitWidth Objects
+
+```python
+class MinimizeWeightBitWidth(Transformation)
+```
+
+For relevant nodes, call the weight bit width minimization
+functions to save on resources. May alter tensor weightDataType
+if the node does not have runtime writeable weights.
+
+<a id="finn.transformation.fpgadataflow.attention_heads"></a>
+
+---
+
+## finn.transformation.fpgadataflow.prepare\_cppsim {#finntransformationfpgadataflowpreparecppsim}
+
+<a id="finn.transformation.fpgadataflow.prepare_cppsim.PrepareCppSim"></a>
+
+## PrepareCppSim Objects
+
+```python
+class PrepareCppSim(Transformation)
+```
+
+Call custom implementation to generate code for single custom node
+and create folder that contains all the generated files.
+All nodes in the graph must have the fpgadataflow backend attribute.
+
+Outcome if succesful: Node attribute "code_gen_dir_cppsim" contains path to folder
+that contains generated C++ code that can be used to simulate node using cppsim.
+The subsequent transformation is CompileCppSim
+
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+
+---
+
+## finn.transformation.fpgadataflow.prepare\_ip {#finntransformationfpgadataflowprepareip}
+
+<a id="finn.transformation.fpgadataflow.prepare_ip.PrepareIP"></a>
+
+## PrepareIP Objects
+
+```python
+class PrepareIP(Transformation)
+```
+
+Call custom implementation to generate code for single custom node
+and create folder that contains all the generated files.
+All nodes in the graph must have the fpgadataflow backend attribute and
+transformation gets additional arguments:
+
+* fpgapart (string)
+
+* clk in ns (int)
+
+Any nodes that already have a code_gen_dir_ipgen attribute pointing to a valid path
+will be skipped.
+
+Outcome if succesful: Node attribute "code_gen_dir_ipgen" contains path to folder
+that contains:
+
+* For HLS layers: generated C++ code that can be used to generate a Vivado IP block.
+  The necessary subsequent transformation is HLSSynthIP.
+
+* For RTL layers: filled template verilog files that can be used to instantiate as
+  module during IP stitching.
+
+<a id="finn.transformation.fpgadataflow.make_driver"></a>
+
+---
+
+## finn.transformation.fpgadataflow.prepare\_rtlsim {#finntransformationfpgadataflowpreparertlsim}
+
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim.PrepareRTLSim"></a>
+
+## PrepareRTLSim Objects
+
+```python
+class PrepareRTLSim(NodeLocalTransformation)
+```
+
+For a graph with generated RTL sources (after HLSSynthIP), create an
+emulation library for each node to prepare for rtlsim
+execution and set the rtlsim_so property to the path to the generated
+emulation library.
+
+To use these libraries, exec_mode must be set to "rtlsim" (using
+SetExecMode) and the model has to be executed using execute_onnx() from
+finn.core.onnx_exec
+
+* num_workers (int or None) number of parallel workers, see documentation in
+  NodeLocalTransformation for more details.
+
+<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+
+---
+
+## finn.transformation.fpgadataflow.replace\_verilog\_relpaths {#finntransformationfpgadataflowreplaceverilogrelpaths}
+
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths.ReplaceVerilogRelPaths"></a>
+
+## ReplaceVerilogRelPaths Objects
+
+```python
+class ReplaceVerilogRelPaths(Transformation)
+```
+
+Convert ./ relative file paths to absolute ones for generated Verilog
+
+<a id="finn.transformation.fpgadataflow.derive_characteristic"></a>
+
+---
+
+## finn.transformation.fpgadataflow.set\_exec\_mode {#finntransformationfpgadataflowsetexecmode}
+
+<a id="finn.transformation.fpgadataflow.set_exec_mode.SetExecMode"></a>
+
+## SetExecMode Objects
+
+```python
+class SetExecMode(Transformation)
+```
+
+Set attribute exec_mode in all fpgadataflow nodes to specify which
+kind of execution should be used ("cppsim" or "rtlsim").
+Note that RTL components do not support cppsim. When cppsim is selected
+for RTL components, by default the execution of the HW op parent is
+executed.
+
+<a id="finn.transformation.fpgadataflow"></a>
+
+---
+
+## finn.transformation.fpgadataflow.set\_fifo\_depths {#finntransformationfpgadataflowsetfifodepths}
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.RemoveShallowFIFOs"></a>
+
+## RemoveShallowFIFOs Objects
+
+```python
+class RemoveShallowFIFOs(Transformation)
+```
+
+Remove zero-depth FIFOs The threshold used to be 2 instead of 0, but
+with increasing number of FINN RTL components 2-depth FIFOs are still
+important for decoupling..
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.CapConvolutionFIFODepths"></a>
+
+## CapConvolutionFIFODepths Objects
+
+```python
+class CapConvolutionFIFODepths(Transformation)
+```
+
+Make the size of FIFOs for convolution layers smaller where possible.
+
+Will be automatically called from InsertAndSetFIFODepths if the appropriate
+constructor flag is set.
+
+Constructor arguments:
+
+**Arguments**:
+
+- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
+instead of Verilog FIFOs (Q_srl.v)
+
+Assumed input graph properties:
+
+- all nodes are fpgadataflow nodes
+- FIFOs inserted with InsertAndSetFIFODepths
+
+Output:
+
+- graph with smaller-depth FIFOs for convolutions
+
+Background:
+The simulation-based rtlsim_exec tends to overestimate the required depth
+of FIFOs between the ConvolutionInputGenerator (here called SWG) and the
+MatrixVectorActivation (here called MVAU). As the SWG has an internal buffer of 1
+image row, we use this as a rule of thumb to set FIFO depth to be no larger
+than 1 row.
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.xsi_fifosim"></a>
+
+#### xsi\_fifosim
+
+```python
+def xsi_fifosim(model, n_inferences, max_iters=None, throttle_cycles=0)
+```
+
+Create a XSI model of stitched IP and use a simple C++
+driver to drive the input stream. Useful for FIFO sizing, latency
+and throughput measurement. If max_iters is None, use the default
+liveness threshold instead. throttle_cycles can be used for throttling
+the input stream every time a frame is finished.
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.InsertAndSetFIFODepths"></a>
+
+## InsertAndSetFIFODepths Objects
+
+```python
+class InsertAndSetFIFODepths(Transformation)
+```
+
+Insert appropriate-depth StreamingFIFOs through RTLSim that preserve
+
+throughput in the created accelerator.
+
+Constructor arguments:
+
+**Arguments**:
+
+- `clk_ns`: clock period (used for IP preparation)
+- `max_qsrl_depth`: FIFOs deeper than this will use Vivado IP
+instead of Verilog FIFOs (Q_srl.v)
+- `max_depth`: how deep the "max"-sized FIFOs initially inserted
+will be. If set to None, use the tensor size as the depth
+- `swg_exception`: call CapConvolutionFIFODepths to make convolution FIFOs
+smaller where appropriate
+- `vivado_ram_style`: the StreamingFIFO.ram_style attribute to be used
+for large FIFOs implemented by Vivado afterwards
+- `fifosim_input_throttle`: use input throttling based on dataflow analysis
+while doing simulation-based FIFO sizing
+
+Assumed input graph properties:
+
+- all nodes are fpgadataflow nodes
+- no FIFOs inserted,
+- (inFIFODepths/outFIFODepths attrs will be ignored)
+
+Output:
+
+- graph with appropriate-depth FIFOs inserted
+
+Background:
+Even with all FINN HLS fpgadatflow layers appropriately parallelized, it is
+necessary to insert FIFOs between them to prevent stalls due to bursty
+behavior. The sizes of those FIFOs are hard to predict analytically, so
+we do the following:
+
+- insert deep (=tensor size) FIFOs between all fpgadataflow nodes
+- create stitched design
+- run through rtlsim with stream of multiple random input images (to fill pipeline)
+- keep track of observed maximum occupancy for each FIFO during rtlsim
+- when sim finished, update each FIFO depth to maximum observed occupancy
+  and set inFIFODepths/outFIFODepths attrs to that depth as well
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.get_fifo_split_configs"></a>
+
+#### get\_fifo\_split\_configs
+
+```python
+def get_fifo_split_configs(depth, max_qsrl_depth=256, max_vivado_depth=32768)
+```
+
+Break non-power-of-2 sized FIFO depths into several ones
+
+<a id="finn.transformation.fpgadataflow.set_fifo_depths.SplitLargeFIFOs"></a>
+
+## SplitLargeFIFOs Objects
+
+```python
+class SplitLargeFIFOs(Transformation)
+```
+
+Split large FIFOs before implementation, for two reasons:
+
+- impl_style="vivado" supports a max depth of 32k. Any larger
+  FIFOs must be implemented as a sequence of smaller FIFOs.
+- impl_style="vivado" requires power-of-two depths, which is
+  normally handled by rounding up to the nearest power-of-two.
+  So a FIFO of size 8196 normally gets rounded-up to a depth of
+  16384 and wastes a lot of resources. Here, instead, we split
+  this up into two FIFOs of depth 8192 + 4.
+
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.set\_folding {#finntransformationfpgadataflowsetfolding}
+
+<a id="finn.transformation.fpgadataflow.set_folding.SetFolding"></a>
+
+## SetFolding Objects
+
+```python
+class SetFolding(Transformation)
+```
+
+Attempt to set parallelism attributes in all nodes to meet a specific
+target expressed as cycles per frame target_cycles_per_frame. For each
+HLSCustomOp node type, the attribute may vary but is typically one of {PE, SIMD},
+and has a certain allowed-maximum value and divisibility constraints,
+which SetFolding will take into account. Note that the algorithm implemented
+by SetFolding is very simple and it is often possible to hand-tune the returned
+parallelism configuration for better results.
+
+In the returned model, each node's
+cycles_estimate attribute will be set to its estimated number of cycles.
+
+If two_pass_relaxation is enabled,
+SetFolding will internally run a second time if the target cycles from the
+first pass could not be achieved, instead using the achievable target (which
+may be constrained by a single node) to obtain a balanced pipeline.
+
+Notable exceptions and special behavior:
+
+When folding dense convolution/FC compute engines ("MVAU"/MatrixVectorActivation),
+which have two attributes (PE and SIMD):
+
+* first increases SIMD while weight stream width per PE is <= mvau_wwidth_max
+  (configurable in the SetFolding initializer, defaults to 36)
+* then increases PE until the target is met or max PE reached
+
+When folding depthwise convolutions ("VVAU"/VectorVectorActivation)
+or spatial reduction ops (Pool_Batch):
+
+* the producer of the node is expected to be a ConvolutionInputGenerator
+  with depthwise=1, whose SIMD value will be set equal to the PE value of
+  its consumer node
+* the VVAU also supports SIMD ("input window") parallelism next to
+  PE ("channels"), but current ConvInpGen limitations require PE to be fully
+  unfolded before SIMD is increased
+
+<a id="finn.transformation.fpgadataflow.attention"></a>
+
+---
+
+## finn.transformation.fpgadataflow.specialize\_layers {#finntransformationfpgadataflowspecializelayers}
+
+<a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers"></a>
+
+## SpecializeLayers Objects
+
+```python
+class SpecializeLayers(Transformation)
+```
+
+Specialize all layers to either HLS or RTL variants
+
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
+
+---
+
+## finn.transformation.fpgadataflow.synth\_ooc {#finntransformationfpgadataflowsynthooc}
+
+<a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext"></a>
+
+## SynthOutOfContext Objects
+
+```python
+class SynthOutOfContext(Transformation)
+```
+
+Run out-of-context Vivado synthesis on a stitched IP design.
+
+<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
+
+---
+
+## finn.transformation.fpgadataflow.vitis\_build {#finntransformationfpgadataflowvitisbuild}
+
+<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
+
+## CreateVitisXO Objects
+
+```python
+class CreateVitisXO(Transformation)
+```
+
+Create a Vitis object file from a stitched FINN ip.
+
+Outcome if successful: sets the vitis_xo attribute in the ONNX
+ModelProto's metadata_props field with the name of the object file as value.
+The object file can be found under the ip subdirectory.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink"></a>
+
+## VitisLink Objects
+
+```python
+class VitisLink(Transformation)
+```
+
+Create an XCLBIN with Vitis.
+
+Outcome if successful: sets the bitfile attribute in the ONNX
+ModelProto's metadata_props field with the XCLBIN full path as value.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild"></a>
+
+## VitisBuild Objects
+
+```python
+class VitisBuild(Transformation)
+```
+
+Best-effort attempt at building the accelerator with Vitis.
+
+It assumes the model has only fpgadataflow nodes
+
+**Arguments**:
+
+- `fpga_part`: string identifying the target FPGA
+- `period_ns`: target clock period
+- `platform`: target Alveo platform, one of ["U50", "U200", "U250", "U280"]
+- `strategy`: Vitis optimization strategy
+- `enable_debug`: add Chipscope to all AXI interfaces
+- `floorplan_file`: path to a JSON containing a dictionary with
+SLR assignments for each node in the ONNX graph.
+Must be parse-able by the ApplyConfig transform.
+- `enable_link`: enable linking kernels (.xo files),
+otherwise just synthesize them independently.
+- `fpga_memory_type`: Specify whether Host or FPGA memory such as DDR/HBM should be used
+
+<a id="finn.transformation.fpgadataflow.cleanup"></a>
+
+---
+
+## finn.transformation.fpgadataflow.vivado\_power\_estimation {#finntransformationfpgadataflowvivadopowerestimation}
+
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation"></a>
+
+## VivadoPowerEstimation Objects
+
+```python
+class VivadoPowerEstimation(Transformation)
+```
+
+Run Vivado power estimation on the stitched IP after OOC synthesis.
+simulate_switching_activity: False = use a fixed set of toggle rates and static probabilities.
+True = additionally simulate the switching activity of the design for power estimation.
+
+<a id="finn.transformation.fpgadataflow.vitis_build"></a>
+
+---
+
+## finn.transformation.move\_reshape {#finntransformationmovereshape}
 
 <a id="finn.transformation.move_reshape.RemoveCNVtoFCFlatten"></a>
 
@@ -1147,7 +1200,231 @@ The flatten operation can also be implemented by a reshape node.
 
 ---
 
-## finn.transformation.streamline.absorb
+## finn.transformation.qonnx.convert\_qonnx\_to\_finn {#finntransformationqonnxconvertqonnxtofinn}
+
+<a id="finn.transformation.qonnx.convert_qonnx_to_finn.ConvertQONNXtoFINN"></a>
+
+## ConvertQONNXtoFINN Objects
+
+```python
+class ConvertQONNXtoFINN(Transformation)
+```
+
+Converts QONNX dialect to FINN ONNX dialect.
+
+First the weights are converted using the FoldQuantWeights transformation,
+then the ConvertQuantActToMultiThreshold transformation is used to convert
+the activations.
+If incompatibilities are found a ValueError or RuntimeError is raised.
+
+The optional keyword argument `filter_function`
+presents a way to control which Quant and BipolarQuant nodes in the activation path
+are converted to MultiThreshold nodes. A warning will be emitted when a Quant node
+is not converted to a MultiThreshold node.
+
+**Arguments**:
+
+- `filter_function`: Each candidate Quant and BinaryQant node is first evaluated
+by this function. If the function returns False,
+then the node is not converted to a MultiTrheshold node.
+The function is given the model and candidate node as parameters.
+Per default a filter function is inserted, which disables the conversion of
+Quant nodes, which have a bit width of larger than 8.
+Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
+
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
+
+---
+
+## finn.transformation.qonnx.fold\_quant\_weights {#finntransformationqonnxfoldquantweights}
+
+<a id="finn.transformation.qonnx.fold_quant_weights.FoldQuantWeights"></a>
+
+## FoldQuantWeights Objects
+
+```python
+class FoldQuantWeights(Transformation)
+```
+
+Merges Quant nodes, which are used as weights into the initializer
+of the weight tensor.
+
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
+
+---
+
+## finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d {#finntransformationqonnxinferquantavgpool2d}
+
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncToQuantAvgPool"></a>
+
+## AvgPoolAndTruncToQuantAvgPool Objects
+
+```python
+class AvgPoolAndTruncToQuantAvgPool(Transformation)
+```
+
+Convert a section of nodes of the pattern:
+AveragePool -> Mul (scalar) -> Trunc
+To the FINN op: QuantAvgPool2d
+
+<a id="finn.transformation.qonnx"></a>
+
+---
+
+## finn.transformation.qonnx.qonnx\_activation\_handlers {#finntransformationqonnxqonnxactivationhandlers}
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler"></a>
+
+## QuantActBaseHandler Objects
+
+```python
+class QuantActBaseHandler(ABC)
+```
+
+Base class for converting quantized activation expressed in the QONNX dialect
+
+to the FINN ONNX dialect.
+
+**Arguments**:
+
+- `model` (`class: `qonnx.core.modelwrapper.ModelWrapper``): The model on which this handler should operate.
+- `quant_node`: The Quant node which a given handler should replace.
+- `quant_node_index` (``int``): The index of the Quant node in the given model.
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(model: ModelWrapper, quant_node, quant_node_index: int)
+```
+
+Base class constructor
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.valid_predecessor_op_types"></a>
+
+#### valid\_predecessor\_op\_types
+
+```python
+@classmethod
+def valid_predecessor_op_types()
+```
+
+Defines which op types the preceding node is allowed to have for
+this type of activation.
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.calculate_node_parameters"></a>
+
+#### calculate\_node\_parameters
+
+```python
+def calculate_node_parameters()
+```
+
+Calculate all parameters required for replacing the QONNX style activation
+with a FINN style one.
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.replace_quant_node"></a>
+
+#### replace\_quant\_node
+
+```python
+def replace_quant_node()
+```
+
+Replace the given QONNX style activation with a FINN style one.
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantReluHandler"></a>
+
+## QuantReluHandler Objects
+
+```python
+class QuantReluHandler(QuantActBaseHandler)
+```
+
+Class for converting a quantized relu operation expressed in the QONNX
+dialect to the FINN ONNX dialect.
+
+<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantIdentityHandler"></a>
+
+## QuantIdentityHandler Objects
+
+```python
+class QuantIdentityHandler(QuantActBaseHandler)
+```
+
+Class for converting a quantized identity operation expressed in the QONNX
+dialect to the FINN ONNX dialect.
+This handler also takes care of quantized HardTanh activations, because
+these are equivalent to quantized identity activations.
+
+<a id="finn.transformation.qonnx.fold_quant_weights"></a>
+
+---
+
+## finn.transformation.qonnx.quant\_act\_to\_multithreshold {#finntransformationqonnxquantacttomultithreshold}
+
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold.default_filter_function_generator"></a>
+
+#### default\_filter\_function\_generator
+
+```python
+def default_filter_function_generator(max_multithreshold_bit_width=8)
+```
+
+This function generates the default filter function for the
+ConvertQuantActToMultiThreshold transformation. Per default the returned
+function disables the conversion of Quant nodes which have a bit width above 8 bit.
+
+This function generator can be used as a template to write custom
+filter functions.
+
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold.ConvertQuantActToMultiThreshold"></a>
+
+## ConvertQuantActToMultiThreshold Objects
+
+```python
+class ConvertQuantActToMultiThreshold(Transformation)
+```
+
+Converts Quant nodes in the activation path to MultiThreshold nodes.
+
+The optional keyword argument `filter_function`
+presents a way to control which Quant and BipolarQuant nodes in the activation path
+are converted to MultiThreshold nodes. A warning will be emitted when a Quant node
+is not converted to a MultiThreshold node.
+
+**Arguments**:
+
+- `filter_function`: Each candidate Quant and BinaryQant node is first evaluated
+by this function. If the function returns False,
+then the node is not converted to a MultiTrheshold node.
+The function is given the model and candidate node as parameters.
+Per default a filter function is inserted, which disables the conversion of
+Quant nodes, which have a bit width of larger than 8.
+Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
+
+<a id="finn.benchmarking.util"></a>
+
+---
+
+## finn.transformation.streamline {#finntransformationstreamline}
+
+<a id="finn.transformation.streamline.Streamline"></a>
+
+## Streamline Objects
+
+```python
+class Streamline(Transformation)
+```
+
+Apply the streamlining transform, see arXiv:1709.04060.
+
+<a id="finn.transformation.streamline.sign_to_thres"></a>
+
+---
+
+## finn.transformation.streamline.absorb {#finntransformationstreamlineabsorb}
 
 <a id="finn.transformation.streamline.absorb.AbsorbSignBiasIntoMultiThreshold"></a>
 
@@ -1275,39 +1552,45 @@ change the Resize node's attributes accordingly.
 
 ---
 
-## finn.transformation.streamline
+## finn.transformation.streamline.collapse\_repeated {#finntransformationstreamlinecollapserepeated}
 
-<a id="finn.transformation.streamline.Streamline"></a>
+<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedOp"></a>
 
-## Streamline Objects
+## CollapseRepeatedOp Objects
 
 ```python
-class Streamline(Transformation)
+class CollapseRepeatedOp(Transformation)
 ```
 
-Apply the streamlining transform, see arXiv:1709.04060.
+Collapse repeated consecutive operations with constant parameters into
+a single operation. make_collapsed_param_fxn must take two tensors and
+return a tensor which gives the equivalent result using a single op.
 
-<a id="finn.transformation.streamline.sign_to_thres"></a>
+<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedAdd"></a>
+
+## CollapseRepeatedAdd Objects
+
+```python
+class CollapseRepeatedAdd(CollapseRepeatedOp)
+```
+
+Collapse repeated adder node into a single operation.
+
+<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedMul"></a>
+
+## CollapseRepeatedMul Objects
+
+```python
+class CollapseRepeatedMul(CollapseRepeatedOp)
+```
+
+Collapse repeated multiplier node into a single operation.
+
+<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
 
 ---
 
-## finn.transformation.streamline.sign\_to\_thres
-
-<a id="finn.transformation.streamline.sign_to_thres.ConvertSignToThres"></a>
-
-## ConvertSignToThres Objects
-
-```python
-class ConvertSignToThres(Transformation)
-```
-
-Convert Sign node instances to MultiThreshold with threshold at 0.
-
-<a id="finn.transformation.streamline.streamline_plus"></a>
-
----
-
-## finn.transformation.streamline.reorder
+## finn.transformation.streamline.reorder {#finntransformationstreamlinereorder}
 
 <a id="finn.transformation.streamline.reorder.MoveAddPastMul"></a>
 
@@ -1582,7 +1865,7 @@ Applies to scalar linear or channelwise affine ops with the same parameter value
 
 ---
 
-## finn.transformation.streamline.round\_thresholds
+## finn.transformation.streamline.round\_thresholds {#finntransformationstreamlineroundthresholds}
 
 <a id="finn.transformation.streamline.round_thresholds.RoundAndClipThresholds"></a>
 
@@ -1603,249 +1886,19 @@ quantization data types.
 
 ---
 
-## finn.transformation.streamline.collapse\_repeated
+## finn.transformation.streamline.sign\_to\_thres {#finntransformationstreamlinesigntothres}
 
-<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedOp"></a>
+<a id="finn.transformation.streamline.sign_to_thres.ConvertSignToThres"></a>
 
-## CollapseRepeatedOp Objects
-
-```python
-class CollapseRepeatedOp(Transformation)
-```
-
-Collapse repeated consecutive operations with constant parameters into
-a single operation. make_collapsed_param_fxn must take two tensors and
-return a tensor which gives the equivalent result using a single op.
-
-<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedAdd"></a>
-
-## CollapseRepeatedAdd Objects
+## ConvertSignToThres Objects
 
 ```python
-class CollapseRepeatedAdd(CollapseRepeatedOp)
+class ConvertSignToThres(Transformation)
 ```
 
-Collapse repeated adder node into a single operation.
+Convert Sign node instances to MultiThreshold with threshold at 0.
 
-<a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedMul"></a>
-
-## CollapseRepeatedMul Objects
-
-```python
-class CollapseRepeatedMul(CollapseRepeatedOp)
-```
-
-Collapse repeated multiplier node into a single operation.
-
-<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
-
----
-
-## finn.transformation.qonnx.convert\_qonnx\_to\_finn
-
-<a id="finn.transformation.qonnx.convert_qonnx_to_finn.ConvertQONNXtoFINN"></a>
-
-## ConvertQONNXtoFINN Objects
-
-```python
-class ConvertQONNXtoFINN(Transformation)
-```
-
-Converts QONNX dialect to FINN ONNX dialect.
-
-First the weights are converted using the FoldQuantWeights transformation,
-then the ConvertQuantActToMultiThreshold transformation is used to convert
-the activations.
-If incompatibilities are found a ValueError or RuntimeError is raised.
-
-The optional keyword argument `filter_function`
-presents a way to control which Quant and BipolarQuant nodes in the activation path
-are converted to MultiThreshold nodes. A warning will be emitted when a Quant node
-is not converted to a MultiThreshold node.
-
-**Arguments**:
-
-- `filter_function`: Each candidate Quant and BinaryQant node is first evaluated
-by this function. If the function returns False,
-then the node is not converted to a MultiTrheshold node.
-The function is given the model and candidate node as parameters.
-Per default a filter function is inserted, which disables the conversion of
-Quant nodes, which have a bit width of larger than 8.
-Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
-
-<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
-
----
-
-## finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d
-
-<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncToQuantAvgPool"></a>
-
-## AvgPoolAndTruncToQuantAvgPool Objects
-
-```python
-class AvgPoolAndTruncToQuantAvgPool(Transformation)
-```
-
-Convert a section of nodes of the pattern:
-AveragePool -> Mul (scalar) -> Trunc
-To the FINN op: QuantAvgPool2d
-
-<a id="finn.transformation.qonnx"></a>
-
----
-
-## finn.transformation.qonnx.qonnx\_activation\_handlers
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler"></a>
-
-## QuantActBaseHandler Objects
-
-```python
-class QuantActBaseHandler(ABC)
-```
-
-Base class for converting quantized activation expressed in the QONNX dialect
-
-to the FINN ONNX dialect.
-
-**Arguments**:
-
-- `model` (`class: `qonnx.core.modelwrapper.ModelWrapper``): The model on which this handler should operate.
-- `quant_node`: The Quant node which a given handler should replace.
-- `quant_node_index` (``int``): The index of the Quant node in the given model.
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(model: ModelWrapper, quant_node, quant_node_index: int)
-```
-
-Base class constructor
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.valid_predecessor_op_types"></a>
-
-#### valid\_predecessor\_op\_types
-
-```python
-@classmethod
-def valid_predecessor_op_types()
-```
-
-Defines which op types the preceding node is allowed to have for
-this type of activation.
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.calculate_node_parameters"></a>
-
-#### calculate\_node\_parameters
-
-```python
-def calculate_node_parameters()
-```
-
-Calculate all parameters required for replacing the QONNX style activation
-with a FINN style one.
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.replace_quant_node"></a>
-
-#### replace\_quant\_node
-
-```python
-def replace_quant_node()
-```
-
-Replace the given QONNX style activation with a FINN style one.
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantReluHandler"></a>
-
-## QuantReluHandler Objects
-
-```python
-class QuantReluHandler(QuantActBaseHandler)
-```
-
-Class for converting a quantized relu operation expressed in the QONNX
-dialect to the FINN ONNX dialect.
-
-<a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantIdentityHandler"></a>
-
-## QuantIdentityHandler Objects
-
-```python
-class QuantIdentityHandler(QuantActBaseHandler)
-```
-
-Class for converting a quantized identity operation expressed in the QONNX
-dialect to the FINN ONNX dialect.
-This handler also takes care of quantized HardTanh activations, because
-these are equivalent to quantized identity activations.
-
-<a id="finn.transformation.qonnx.fold_quant_weights"></a>
-
----
-
-## finn.transformation.qonnx.fold\_quant\_weights
-
-<a id="finn.transformation.qonnx.fold_quant_weights.FoldQuantWeights"></a>
-
-## FoldQuantWeights Objects
-
-```python
-class FoldQuantWeights(Transformation)
-```
-
-Merges Quant nodes, which are used as weights into the initializer
-of the weight tensor.
-
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
-
----
-
-## finn.transformation.qonnx.quant\_act\_to\_multithreshold
-
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold.default_filter_function_generator"></a>
-
-#### default\_filter\_function\_generator
-
-```python
-def default_filter_function_generator(max_multithreshold_bit_width=8)
-```
-
-This function generates the default filter function for the
-ConvertQuantActToMultiThreshold transformation. Per default the returned
-function disables the conversion of Quant nodes which have a bit width above 8 bit.
-
-This function generator can be used as a template to write custom
-filter functions.
-
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold.ConvertQuantActToMultiThreshold"></a>
-
-## ConvertQuantActToMultiThreshold Objects
-
-```python
-class ConvertQuantActToMultiThreshold(Transformation)
-```
-
-Converts Quant nodes in the activation path to MultiThreshold nodes.
-
-The optional keyword argument `filter_function`
-presents a way to control which Quant and BipolarQuant nodes in the activation path
-are converted to MultiThreshold nodes. A warning will be emitted when a Quant node
-is not converted to a MultiThreshold node.
-
-**Arguments**:
-
-- `filter_function`: Each candidate Quant and BinaryQant node is first evaluated
-by this function. If the function returns False,
-then the node is not converted to a MultiTrheshold node.
-The function is given the model and candidate node as parameters.
-Per default a filter function is inserted, which disables the conversion of
-Quant nodes, which have a bit width of larger than 8.
-Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
-
-<a id="finn.benchmarking.util"></a>
+<a id="finn.transformation.streamline.streamline_plus"></a>
 
 ---
 

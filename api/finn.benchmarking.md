@@ -1,4 +1,14 @@
-## finn.benchmarking.bench
+# finn.benchmarking - API Reference
+
+This page contains the complete API reference for all modules in the `finn.benchmarking` package.
+
+## Table of Contents
+
+- [finn.benchmarking.bench](#finnbenchmarkingbench)
+
+---
+
+## finn.benchmarking.bench {#finnbenchmarkingbench}
 
 <a id="finn.benchmarking.bench.PrefixPrinter"></a>
 

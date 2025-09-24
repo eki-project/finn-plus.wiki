@@ -1,94 +1,75 @@
-## finn.interface.manage\_tests
+# finn.interface - API Reference
 
-<a id="finn.interface.manage_tests.run_test"></a>
+This page contains the complete API reference for all modules in the `finn.interface` package.
 
-#### run\_test
+## Table of Contents
 
-```python
-def run_test(variant: str, num_workers: str) -> None
-```
-
-Run a given test variant with the given number of workers
-
-<a id="finn.interface"></a>
+- [finn.interface.interface\_globals](#finninterfaceinterfaceglobals)
+- [finn.interface.interface\_utils](#finninterfaceinterfaceutils)
+- [finn.interface.manage\_deps](#finninterfacemanagedeps)
+- [finn.interface.manage\_tests](#finninterfacemanagetests)
+- [finn.interface.run\_finn](#finninterfacerunfinn)
 
 ---
 
-## finn.interface.run\_finn
+## finn.interface.interface\_globals {#finninterfaceinterfaceglobals}
 
-<a id="finn.interface.run_finn.prepare_finn"></a>
+<a id="finn.interface.interface_globals.set_settings"></a>
 
-#### prepare\_finn
+#### set\_settings
 
 ```python
-def prepare_finn(deps: Path | None,
-                 flow_config: Path,
-                 build_dir: Path | None,
-                 num_workers: int,
-                 is_test_run: bool = False,
-                 skip_dep_update: bool = False) -> None
+def set_settings(s: dict) -> None
 ```
 
-Prepare a FINN environment by:
-0. Reading all settings and environment vars
-1. Updating all dependencies
-2. Setting all environment vars
+Update the global setting dict
 
-<a id="finn.interface.manage_deps"></a>
+<a id="finn.interface.interface_globals.write_settings"></a>
+
+#### write\_settings
+
+```python
+def write_settings() -> None
+```
+
+Write settings back to the resolved path. If the path cant be resolved, simply return
+
+<a id="finn.interface.interface_globals.get_settings"></a>
+
+#### get\_settings
+
+```python
+def get_settings(force_update: bool = False) -> dict
+```
+
+Retrieve the settings. If you suspect that settings changed, you can force an update
+
+<a id="finn.interface.interface_globals.settings_found"></a>
+
+#### settings\_found
+
+```python
+def settings_found() -> bool
+```
+
+Try to resolve the settings path. If none is found, return false, else true.
+
+<a id="finn.interface.interface_globals.skip_update_by_default"></a>
+
+#### skip\_update\_by\_default
+
+```python
+def skip_update_by_default() -> bool
+```
+
+Return whether the dependency update should be skipped. Reads the settings for this.
+Dep updates will NOT be skipped, unless specified otherwise
+
+<a id="finn.transformation.util"></a>
 
 ---
 
-## finn.interface.manage\_deps
-
-Manage dependencies. Called by run_finn.py
-
-<a id="finn.interface.manage_deps.check_commit"></a>
-
-#### check\_commit
-
-```python
-def check_commit(repo: Path, commit: str) -> tuple[bool, str]
-```
-
-Return if the given repo has the correct commit and what commit it read
-
-<a id="finn.interface.manage_deps.run_silent"></a>
-
-#### run\_silent
-
-```python
-def run_silent(s: str,
-               loc: str | None | Path,
-               timeout: int | None = None) -> None
-```
-
-Run a command silently directly without shell
-
-<a id="finn.interface.manage_deps.make_status_table"></a>
-
-#### make\_status\_table
-
-```python
-def make_status_table(data: dict[str, tuple[str, str]]) -> Table
-```
-
-Get a dict of the form data[name] = (status, color) and convert it into a table
-
-<a id="finn.interface.manage_deps.update_dependencies"></a>
-
-#### update\_dependencies
-
-```python
-def update_dependencies(location: Path) -> None
-```
-
-Update dependencies at the given path. Display live status
-
-<a id="finn.interface.interface_utils"></a>
-
----
-
-## finn.interface.interface\_utils
+## finn.interface.interface\_utils {#finninterfaceinterfaceutils}
 
 <a id="finn.interface.interface_utils.error"></a>
 
@@ -223,60 +204,93 @@ true
 
 ---
 
-## finn.interface.interface\_globals
+## finn.interface.manage\_deps {#finninterfacemanagedeps}
 
-<a id="finn.interface.interface_globals.set_settings"></a>
+Manage dependencies. Called by run_finn.py
 
-#### set\_settings
+<a id="finn.interface.manage_deps.check_commit"></a>
 
-```python
-def set_settings(s: dict) -> None
-```
-
-Update the global setting dict
-
-<a id="finn.interface.interface_globals.write_settings"></a>
-
-#### write\_settings
+#### check\_commit
 
 ```python
-def write_settings() -> None
+def check_commit(repo: Path, commit: str) -> tuple[bool, str]
 ```
 
-Write settings back to the resolved path. If the path cant be resolved, simply return
+Return if the given repo has the correct commit and what commit it read
 
-<a id="finn.interface.interface_globals.get_settings"></a>
+<a id="finn.interface.manage_deps.run_silent"></a>
 
-#### get\_settings
+#### run\_silent
 
 ```python
-def get_settings(force_update: bool = False) -> dict
+def run_silent(s: str,
+               loc: str | None | Path,
+               timeout: int | None = None) -> None
 ```
 
-Retrieve the settings. If you suspect that settings changed, you can force an update
+Run a command silently directly without shell
 
-<a id="finn.interface.interface_globals.settings_found"></a>
+<a id="finn.interface.manage_deps.make_status_table"></a>
 
-#### settings\_found
+#### make\_status\_table
 
 ```python
-def settings_found() -> bool
+def make_status_table(data: dict[str, tuple[str, str]]) -> Table
 ```
 
-Try to resolve the settings path. If none is found, return false, else true.
+Get a dict of the form data[name] = (status, color) and convert it into a table
 
-<a id="finn.interface.interface_globals.skip_update_by_default"></a>
+<a id="finn.interface.manage_deps.update_dependencies"></a>
 
-#### skip\_update\_by\_default
+#### update\_dependencies
 
 ```python
-def skip_update_by_default() -> bool
+def update_dependencies(location: Path) -> None
 ```
 
-Return whether the dependency update should be skipped. Reads the settings for this.
-Dep updates will NOT be skipped, unless specified otherwise
+Update dependencies at the given path. Display live status
 
-<a id="finn.transformation.util"></a>
+<a id="finn.interface.interface_utils"></a>
+
+---
+
+## finn.interface.manage\_tests {#finninterfacemanagetests}
+
+<a id="finn.interface.manage_tests.run_test"></a>
+
+#### run\_test
+
+```python
+def run_test(variant: str, num_workers: str) -> None
+```
+
+Run a given test variant with the given number of workers
+
+<a id="finn.interface"></a>
+
+---
+
+## finn.interface.run\_finn {#finninterfacerunfinn}
+
+<a id="finn.interface.run_finn.prepare_finn"></a>
+
+#### prepare\_finn
+
+```python
+def prepare_finn(deps: Path | None,
+                 flow_config: Path,
+                 build_dir: Path | None,
+                 num_workers: int,
+                 is_test_run: bool = False,
+                 skip_dep_update: bool = False) -> None
+```
+
+Prepare a FINN environment by:
+0. Reading all settings and environment vars
+1. Updating all dependencies
+2. Setting all environment vars
+
+<a id="finn.interface.manage_deps"></a>
 
 ---
 

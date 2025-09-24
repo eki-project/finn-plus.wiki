@@ -1,4 +1,25 @@
-## finn.util.basic
+# finn.util - API Reference
+
+This page contains the complete API reference for all modules in the `finn.util` package.
+
+## Table of Contents
+
+- [finn.util.basic](#finnutilbasic)
+- [finn.util.create](#finnutilcreate)
+- [finn.util.data\_packing](#finnutildatapacking)
+- [finn.util.deps](#finnutildeps)
+- [finn.util.exception](#finnutilexception)
+- [finn.util.fpgadataflow](#finnutilfpgadataflow)
+- [finn.util.hls](#finnutilhls)
+- [finn.util.imagenet](#finnutilimagenet)
+- [finn.util.platforms](#finnutilplatforms)
+- [finn.util.test](#finnutiltest)
+- [finn.util.visualization](#finnutilvisualization)
+- [finn.util.vivado](#finnutilvivado)
+
+---
+
+## finn.util.basic {#finnutilbasic}
 
 Basic utility functions and classes for FINN.
 
@@ -256,7 +277,34 @@ architecture for proper resource utilization and optimization.
 
 ---
 
-## finn.util.data\_packing
+## finn.util.create {#finnutilcreate}
+
+<a id="finn.util.create.hls_random_mlp_maker"></a>
+
+#### hls\_random\_mlp\_maker
+
+```python
+def hls_random_mlp_maker(layer_spec)
+```
+
+Create an MLP of given specification using HLSCustomOp instances.
+Generate random weights/thresholds of appropriate size.
+
+<a id="finn.util.create.hls_mlp_maker"></a>
+
+#### hls\_mlp\_maker
+
+```python
+def hls_mlp_maker(layer_spec)
+```
+
+Create an MLP of given specification using HLSCustomOp instances.
+
+<a id="finn.util.exception"></a>
+
+---
+
+## finn.util.data\_packing {#finnutildatapacking}
 
 <a id="finn.util.data_packing.array2hexstring"></a>
 
@@ -482,34 +530,24 @@ external parameter tensor.
 
 ---
 
-## finn.util.create
+## finn.util.deps {#finnutildeps}
 
-<a id="finn.util.create.hls_random_mlp_maker"></a>
+<a id="finn.util.deps.get_deps_path"></a>
 
-#### hls\_random\_mlp\_maker
-
-```python
-def hls_random_mlp_maker(layer_spec)
-```
-
-Create an MLP of given specification using HLSCustomOp instances.
-Generate random weights/thresholds of appropriate size.
-
-<a id="finn.util.create.hls_mlp_maker"></a>
-
-#### hls\_mlp\_maker
+#### get\_deps\_path
 
 ```python
-def hls_mlp_maker(layer_spec)
+def get_deps_path() -> Path
 ```
 
-Create an MLP of given specification using HLSCustomOp instances.
+Get the dependency path from the environment variable.
+If it is not set, use the default location
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.test"></a>
 
 ---
 
-## finn.util.exception
+## finn.util.exception {#finnutilexception}
 
 FINNError is the base class for all errors.
 FINNUserError is a purely user-facing error that has nothing to do with FINNs internals
@@ -572,7 +610,43 @@ Errors regarding the dataflow, dataflow config, step resolution, etc.
 
 ---
 
-## finn.util.hls
+## finn.util.fpgadataflow {#finnutilfpgadataflow}
+
+<a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
+
+#### is\_fpgadataflow\_node
+
+```python
+def is_fpgadataflow_node(node)
+```
+
+Returns True if given node is fpgadataflow node. Otherwise False.
+
+<a id="finn.util.fpgadataflow.is_hls_node"></a>
+
+#### is\_hls\_node
+
+```python
+def is_hls_node(node)
+```
+
+Returns True if given node is hls node. Otherwise False.
+
+<a id="finn.util.fpgadataflow.is_rtl_node"></a>
+
+#### is\_rtl\_node
+
+```python
+def is_rtl_node(node)
+```
+
+Returns True if given node is rtl node. Otherwise False.
+
+<a id="finn.util.visualization"></a>
+
+---
+
+## finn.util.hls {#finnutilhls}
 
 <a id="finn.util.hls.CallHLS"></a>
 
@@ -620,27 +694,7 @@ cd command.
 
 ---
 
-## finn.util.vivado
-
-<a id="finn.util.vivado.out_of_context_synth"></a>
-
-#### out\_of\_context\_synth
-
-```python
-def out_of_context_synth(verilog_dir,
-                         top_name,
-                         fpga_part="xczu3eg-sbva484-1-e",
-                         clk_name="ap_clk_0",
-                         clk_period_ns=5.0)
-```
-
-Run out-of-context Vivado synthesis, return resources and slack.
-
-<a id="finn.util.imagenet"></a>
-
----
-
-## finn.util.imagenet
+## finn.util.imagenet {#finnutilimagenet}
 
 <a id="finn.util.imagenet.get_val_images"></a>
 
@@ -689,7 +743,7 @@ Do top-k accuracy measurement on ILSVRC2012 with given functions.
 
 ---
 
-## finn.util.platforms
+## finn.util.platforms {#finnutilplatforms}
 
 <a id="finn.util.platforms.DEFAULT_AVG_CONSTRAINTS"></a>
 
@@ -719,24 +773,7 @@ Given a global SLR index, return device id and local slr index
 
 ---
 
-## finn.util.deps
-
-<a id="finn.util.deps.get_deps_path"></a>
-
-#### get\_deps\_path
-
-```python
-def get_deps_path() -> Path
-```
-
-Get the dependency path from the environment variable.
-If it is not set, use the default location
-
-<a id="finn.util.test"></a>
-
----
-
-## finn.util.test
+## finn.util.test {#finnutiltest}
 
 <a id="finn.util.test.get_test_model"></a>
 
@@ -870,43 +907,7 @@ Crop central size*size window out of a PIL image.
 
 ---
 
-## finn.util.fpgadataflow
-
-<a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
-
-#### is\_fpgadataflow\_node
-
-```python
-def is_fpgadataflow_node(node)
-```
-
-Returns True if given node is fpgadataflow node. Otherwise False.
-
-<a id="finn.util.fpgadataflow.is_hls_node"></a>
-
-#### is\_hls\_node
-
-```python
-def is_hls_node(node)
-```
-
-Returns True if given node is hls node. Otherwise False.
-
-<a id="finn.util.fpgadataflow.is_rtl_node"></a>
-
-#### is\_rtl\_node
-
-```python
-def is_rtl_node(node)
-```
-
-Returns True if given node is rtl node. Otherwise False.
-
-<a id="finn.util.visualization"></a>
-
----
-
-## finn.util.visualization
+## finn.util.visualization {#finnutilvisualization}
 
 <a id="finn.util.visualization.showInNetron"></a>
 
@@ -933,6 +934,26 @@ the ONNX model.  Defaults to 8081.
 `IPython.lib.display.IFrame`: The IFrame displaying the ONNX model.
 
 <a id="finn.builder.build_dataflow_steps"></a>
+
+---
+
+## finn.util.vivado {#finnutilvivado}
+
+<a id="finn.util.vivado.out_of_context_synth"></a>
+
+#### out\_of\_context\_synth
+
+```python
+def out_of_context_synth(verilog_dir,
+                         top_name,
+                         fpga_part="xczu3eg-sbva484-1-e",
+                         clk_name="ap_clk_0",
+                         clk_period_ns=5.0)
+```
+
+Run out-of-context Vivado synthesis, return resources and slack.
+
+<a id="finn.util.imagenet"></a>
 
 ---
 
