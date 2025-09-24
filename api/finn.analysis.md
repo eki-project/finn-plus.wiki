@@ -4,7 +4,7 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ## Table of Contents
 
-- [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflowperformance)
+- [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflow_performance)
 - [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexpcyclesperlayer)
 - [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplanparams)
 - [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhlssynthresestimation)
@@ -16,7 +16,7 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ---
 
-## finn.analysis.fpgadataflow.dataflow\_performance {#finnanalysisfpgadataflowdataflowperformance}
+## finn.analysis.fpgadataflow.dataflow\_performance
 
 <a id="finn.analysis.fpgadataflow.dataflow_performance.dataflow_performance"></a>
 
