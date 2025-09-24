@@ -1,57 +1,55 @@
-# finn.transformation - API Reference
-
 This page contains the complete API reference for all modules in the `finn.transformation` package.
 
 ## Table of Contents
 
-- [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotatecycles)
-- [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotateresources)
+- [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotate_cycles)
+- [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotate_resources)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
-- [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompilecppsim)
-- [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconverttohwlayers)
-- [finn.transformation.fpgadataflow.create\_dataflow\_partition](#finntransformationfpgadataflowcreatedataflowpartition)
-- [finn.transformation.fpgadataflow.create\_stitched\_ip](#finntransformationfpgadataflowcreatestitchedip)
-- [finn.transformation.fpgadataflow.derive\_characteristic](#finntransformationfpgadataflowderivecharacteristic)
-- [finn.transformation.fpgadataflow.externalize\_params](#finntransformationfpgadataflowexternalizeparams)
+- [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
+- [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconvert_to_hw_layers)
+- [finn.transformation.fpgadataflow.create\_dataflow\_partition](#finntransformationfpgadataflowcreate_dataflow_partition)
+- [finn.transformation.fpgadataflow.create\_stitched\_ip](#finntransformationfpgadataflowcreate_stitched_ip)
+- [finn.transformation.fpgadataflow.derive\_characteristic](#finntransformationfpgadataflowderive_characteristic)
+- [finn.transformation.fpgadataflow.externalize\_params](#finntransformationfpgadataflowexternalize_params)
 - [finn.transformation.fpgadataflow.floorplan](#finntransformationfpgadataflowfloorplan)
-- [finn.transformation.fpgadataflow.hlssynth\_ip](#finntransformationfpgadataflowhlssynthip)
-- [finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv](#finntransformationfpgadataflowinferpixelpaddingdeconv)
-- [finn.transformation.fpgadataflow.insert\_dwc](#finntransformationfpgadataflowinsertdwc)
-- [finn.transformation.fpgadataflow.insert\_fifo](#finntransformationfpgadataflowinsertfifo)
-- [finn.transformation.fpgadataflow.insert\_hook](#finntransformationfpgadataflowinserthook)
-- [finn.transformation.fpgadataflow.insert\_iodma](#finntransformationfpgadataflowinsertiodma)
-- [finn.transformation.fpgadataflow.insert\_tlastmarker](#finntransformationfpgadataflowinserttlastmarker)
-- [finn.transformation.fpgadataflow.make\_driver](#finntransformationfpgadataflowmakedriver)
-- [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmakezynqproj)
-- [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimizeaccumulatorwidth)
-- [finn.transformation.fpgadataflow.minimize\_weight\_bit\_width](#finntransformationfpgadataflowminimizeweightbitwidth)
-- [finn.transformation.fpgadataflow.prepare\_cppsim](#finntransformationfpgadataflowpreparecppsim)
-- [finn.transformation.fpgadataflow.prepare\_ip](#finntransformationfpgadataflowprepareip)
-- [finn.transformation.fpgadataflow.prepare\_rtlsim](#finntransformationfpgadataflowpreparertlsim)
-- [finn.transformation.fpgadataflow.replace\_verilog\_relpaths](#finntransformationfpgadataflowreplaceverilogrelpaths)
-- [finn.transformation.fpgadataflow.set\_exec\_mode](#finntransformationfpgadataflowsetexecmode)
-- [finn.transformation.fpgadataflow.set\_fifo\_depths](#finntransformationfpgadataflowsetfifodepths)
-- [finn.transformation.fpgadataflow.set\_folding](#finntransformationfpgadataflowsetfolding)
-- [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecializelayers)
-- [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynthooc)
-- [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitisbuild)
-- [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivadopowerestimation)
-- [finn.transformation.move\_reshape](#finntransformationmovereshape)
-- [finn.transformation.qonnx.convert\_qonnx\_to\_finn](#finntransformationqonnxconvertqonnxtofinn)
-- [finn.transformation.qonnx.fold\_quant\_weights](#finntransformationqonnxfoldquantweights)
-- [finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d](#finntransformationqonnxinferquantavgpool2d)
-- [finn.transformation.qonnx.qonnx\_activation\_handlers](#finntransformationqonnxqonnxactivationhandlers)
-- [finn.transformation.qonnx.quant\_act\_to\_multithreshold](#finntransformationqonnxquantacttomultithreshold)
+- [finn.transformation.fpgadataflow.hlssynth\_ip](#finntransformationfpgadataflowhlssynth_ip)
+- [finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv](#finntransformationfpgadataflowinfer_pixel_padding_deconv)
+- [finn.transformation.fpgadataflow.insert\_dwc](#finntransformationfpgadataflowinsert_dwc)
+- [finn.transformation.fpgadataflow.insert\_fifo](#finntransformationfpgadataflowinsert_fifo)
+- [finn.transformation.fpgadataflow.insert\_hook](#finntransformationfpgadataflowinsert_hook)
+- [finn.transformation.fpgadataflow.insert\_iodma](#finntransformationfpgadataflowinsert_iodma)
+- [finn.transformation.fpgadataflow.insert\_tlastmarker](#finntransformationfpgadataflowinsert_tlastmarker)
+- [finn.transformation.fpgadataflow.make\_driver](#finntransformationfpgadataflowmake_driver)
+- [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmake_zynq_proj)
+- [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimize_accumulator_width)
+- [finn.transformation.fpgadataflow.minimize\_weight\_bit\_width](#finntransformationfpgadataflowminimize_weight_bit_width)
+- [finn.transformation.fpgadataflow.prepare\_cppsim](#finntransformationfpgadataflowprepare_cppsim)
+- [finn.transformation.fpgadataflow.prepare\_ip](#finntransformationfpgadataflowprepare_ip)
+- [finn.transformation.fpgadataflow.prepare\_rtlsim](#finntransformationfpgadataflowprepare_rtlsim)
+- [finn.transformation.fpgadataflow.replace\_verilog\_relpaths](#finntransformationfpgadataflowreplace_verilog_relpaths)
+- [finn.transformation.fpgadataflow.set\_exec\_mode](#finntransformationfpgadataflowset_exec_mode)
+- [finn.transformation.fpgadataflow.set\_fifo\_depths](#finntransformationfpgadataflowset_fifo_depths)
+- [finn.transformation.fpgadataflow.set\_folding](#finntransformationfpgadataflowset_folding)
+- [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecialize_layers)
+- [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynth_ooc)
+- [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitis_build)
+- [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivado_power_estimation)
+- [finn.transformation.move\_reshape](#finntransformationmove_reshape)
+- [finn.transformation.qonnx.convert\_qonnx\_to\_finn](#finntransformationqonnxconvert_qonnx_to_finn)
+- [finn.transformation.qonnx.fold\_quant\_weights](#finntransformationqonnxfold_quant_weights)
+- [finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d](#finntransformationqonnxinfer_quant_avg_pool_2d)
+- [finn.transformation.qonnx.qonnx\_activation\_handlers](#finntransformationqonnxqonnx_activation_handlers)
+- [finn.transformation.qonnx.quant\_act\_to\_multithreshold](#finntransformationqonnxquant_act_to_multithreshold)
 - [finn.transformation.streamline](#finntransformationstreamline)
 - [finn.transformation.streamline.absorb](#finntransformationstreamlineabsorb)
-- [finn.transformation.streamline.collapse\_repeated](#finntransformationstreamlinecollapserepeated)
+- [finn.transformation.streamline.collapse\_repeated](#finntransformationstreamlinecollapse_repeated)
 - [finn.transformation.streamline.reorder](#finntransformationstreamlinereorder)
-- [finn.transformation.streamline.round\_thresholds](#finntransformationstreamlineroundthresholds)
-- [finn.transformation.streamline.sign\_to\_thres](#finntransformationstreamlinesigntothres)
+- [finn.transformation.streamline.round\_thresholds](#finntransformationstreamlineround_thresholds)
+- [finn.transformation.streamline.sign\_to\_thres](#finntransformationstreamlinesign_to_thres)
 
 ---
 
-## finn.transformation.fpgadataflow.annotate\_cycles {#finntransformationfpgadataflowannotatecycles}
+## finn.transformation.fpgadataflow.annotate\_cycles
 
 <a id="finn.transformation.fpgadataflow.annotate_cycles.AnnotateCycles"></a>
 
@@ -68,7 +66,7 @@ node as an attribute on the node.
 
 ---
 
-## finn.transformation.fpgadataflow.annotate\_resources {#finntransformationfpgadataflowannotateresources}
+## finn.transformation.fpgadataflow.annotate\_resources
 
 <a id="finn.transformation.fpgadataflow.annotate_resources.AnnotateResources"></a>
 
@@ -91,7 +89,7 @@ chosen mode (e.g. HLSSynthIP for hls) was previously run.
 
 ---
 
-## finn.transformation.fpgadataflow.cleanup {#finntransformationfpgadataflowcleanup}
+## finn.transformation.fpgadataflow.cleanup
 
 <a id="finn.transformation.fpgadataflow.cleanup.CleanUp"></a>
 
@@ -107,7 +105,7 @@ Remove any generated files for fpgadataflow nodes.
 
 ---
 
-## finn.transformation.fpgadataflow.compile\_cppsim {#finntransformationfpgadataflowcompilecppsim}
+## finn.transformation.fpgadataflow.compile\_cppsim
 
 <a id="finn.transformation.fpgadataflow.compile_cppsim.CompileCppSim"></a>
 
@@ -132,7 +130,7 @@ finn.core.onnx_exec
 
 ---
 
-## finn.transformation.fpgadataflow.convert\_to\_hw\_layers {#finntransformationfpgadataflowconverttohwlayers}
+## finn.transformation.fpgadataflow.convert\_to\_hw\_layers
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen"></a>
 
@@ -321,7 +319,7 @@ layers will also be absorbed into the VVAU.
 
 ---
 
-## finn.transformation.fpgadataflow.create\_dataflow\_partition {#finntransformationfpgadataflowcreatedataflowpartition}
+## finn.transformation.fpgadataflow.create\_dataflow\_partition
 
 <a id="finn.transformation.fpgadataflow.create_dataflow_partition.CreateDataflowPartition"></a>
 
@@ -341,7 +339,7 @@ dataflow nodes. No action is taken if there are no dataflow nodes.
 
 ---
 
-## finn.transformation.fpgadataflow.create\_stitched\_ip {#finntransformationfpgadataflowcreatestitchedip}
+## finn.transformation.fpgadataflow.create\_stitched\_ip
 
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
 
@@ -367,7 +365,7 @@ The packaged block design IP can be found under the ip subdirectory.
 
 ---
 
-## finn.transformation.fpgadataflow.derive\_characteristic {#finntransformationfpgadataflowderivecharacteristic}
+## finn.transformation.fpgadataflow.derive\_characteristic
 
 <a id="finn.transformation.fpgadataflow.derive_characteristic.DeriveCharacteristic"></a>
 
@@ -411,7 +409,7 @@ nodes.
 
 ---
 
-## finn.transformation.fpgadataflow.externalize\_params {#finntransformationfpgadataflowexternalizeparams}
+## finn.transformation.fpgadataflow.externalize\_params
 
 <a id="finn.transformation.fpgadataflow.externalize_params.ExternalizeParams"></a>
 
@@ -428,7 +426,7 @@ marked as external using mem_mode="external".
 
 ---
 
-## finn.transformation.fpgadataflow.floorplan {#finntransformationfpgadataflowfloorplan}
+## finn.transformation.fpgadataflow.floorplan
 
 <a id="finn.transformation.fpgadataflow.floorplan.Floorplan"></a>
 
@@ -453,7 +451,7 @@ The transform applies the properties in the supplied JSON then:
 
 ---
 
-## finn.transformation.fpgadataflow.hlssynth\_ip {#finntransformationfpgadataflowhlssynthip}
+## finn.transformation.fpgadataflow.hlssynth\_ip
 
 <a id="finn.transformation.fpgadataflow.hlssynth_ip.HLSSynthIP"></a>
 
@@ -480,7 +478,7 @@ some time (minutes to hours depending on configuration).
 
 ---
 
-## finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv {#finntransformationfpgadataflowinferpixelpaddingdeconv}
+## finn.transformation.fpgadataflow.infer\_pixel\_padding\_deconv
 
 <a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv.InferPixelPaddingDeconv"></a>
 
@@ -501,7 +499,7 @@ See deconv test case under tests/fpgadataflow for an example.
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_dwc {#finntransformationfpgadataflowinsertdwc}
+## finn.transformation.fpgadataflow.insert\_dwc
 
 <a id="finn.transformation.fpgadataflow.insert_dwc.InsertDWC"></a>
 
@@ -517,7 +515,7 @@ Add data width converters between layers where necessary.
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_fifo {#finntransformationfpgadataflowinsertfifo}
+## finn.transformation.fpgadataflow.insert\_fifo
 
 <a id="finn.transformation.fpgadataflow.insert_fifo.InsertFIFO"></a>
 
@@ -556,7 +554,7 @@ node the FIFO node is inserted after: 'folded_shape' and 'dtype'
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_hook {#finntransformationfpgadataflowinserthook}
+## finn.transformation.fpgadataflow.insert\_hook
 
 <a id="finn.transformation.fpgadataflow.insert_hook.InsertHook"></a>
 
@@ -573,7 +571,7 @@ Inserting hook layer after each layer that has the node attribute
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_iodma {#finntransformationfpgadataflowinsertiodma}
+## finn.transformation.fpgadataflow.insert\_iodma
 
 <a id="finn.transformation.fpgadataflow.insert_iodma.InsertIODMA"></a>
 
@@ -607,7 +605,7 @@ addr = 1: [(pe-1,simd*2-1),.......(0,simd+1),(0,simd)]
 
 ---
 
-## finn.transformation.fpgadataflow.insert\_tlastmarker {#finntransformationfpgadataflowinserttlastmarker}
+## finn.transformation.fpgadataflow.insert\_tlastmarker
 
 <a id="finn.transformation.fpgadataflow.insert_tlastmarker.InsertTLastMarker"></a>
 
@@ -626,7 +624,7 @@ More information available on the TLastMarker documentation.
 
 ---
 
-## finn.transformation.fpgadataflow.make\_driver {#finntransformationfpgadataflowmakedriver}
+## finn.transformation.fpgadataflow.make\_driver
 
 <a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
 
@@ -685,7 +683,7 @@ under the runtime_weights/ subfolder of the pynq_driver_dir.
 
 ---
 
-## finn.transformation.fpgadataflow.make\_zynq\_proj {#finntransformationfpgadataflowmakezynqproj}
+## finn.transformation.fpgadataflow.make\_zynq\_proj
 
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject"></a>
 
@@ -722,7 +720,7 @@ It assumes the model has only fpgadataflow nodes
 
 ---
 
-## finn.transformation.fpgadataflow.minimize\_accumulator\_width {#finntransformationfpgadataflowminimizeaccumulatorwidth}
+## finn.transformation.fpgadataflow.minimize\_accumulator\_width
 
 <a id="finn.transformation.fpgadataflow.minimize_accumulator_width.MinimizeAccumulatorWidth"></a>
 
@@ -740,7 +738,7 @@ certain nodes if they produce an accumulator as result.
 
 ---
 
-## finn.transformation.fpgadataflow.minimize\_weight\_bit\_width {#finntransformationfpgadataflowminimizeweightbitwidth}
+## finn.transformation.fpgadataflow.minimize\_weight\_bit\_width
 
 <a id="finn.transformation.fpgadataflow.minimize_weight_bit_width.MinimizeWeightBitWidth"></a>
 
@@ -758,7 +756,7 @@ if the node does not have runtime writeable weights.
 
 ---
 
-## finn.transformation.fpgadataflow.prepare\_cppsim {#finntransformationfpgadataflowpreparecppsim}
+## finn.transformation.fpgadataflow.prepare\_cppsim
 
 <a id="finn.transformation.fpgadataflow.prepare_cppsim.PrepareCppSim"></a>
 
@@ -780,7 +778,7 @@ The subsequent transformation is CompileCppSim
 
 ---
 
-## finn.transformation.fpgadataflow.prepare\_ip {#finntransformationfpgadataflowprepareip}
+## finn.transformation.fpgadataflow.prepare\_ip
 
 <a id="finn.transformation.fpgadataflow.prepare_ip.PrepareIP"></a>
 
@@ -815,7 +813,7 @@ that contains:
 
 ---
 
-## finn.transformation.fpgadataflow.prepare\_rtlsim {#finntransformationfpgadataflowpreparertlsim}
+## finn.transformation.fpgadataflow.prepare\_rtlsim
 
 <a id="finn.transformation.fpgadataflow.prepare_rtlsim.PrepareRTLSim"></a>
 
@@ -841,7 +839,7 @@ finn.core.onnx_exec
 
 ---
 
-## finn.transformation.fpgadataflow.replace\_verilog\_relpaths {#finntransformationfpgadataflowreplaceverilogrelpaths}
+## finn.transformation.fpgadataflow.replace\_verilog\_relpaths
 
 <a id="finn.transformation.fpgadataflow.replace_verilog_relpaths.ReplaceVerilogRelPaths"></a>
 
@@ -857,7 +855,7 @@ Convert ./ relative file paths to absolute ones for generated Verilog
 
 ---
 
-## finn.transformation.fpgadataflow.set\_exec\_mode {#finntransformationfpgadataflowsetexecmode}
+## finn.transformation.fpgadataflow.set\_exec\_mode
 
 <a id="finn.transformation.fpgadataflow.set_exec_mode.SetExecMode"></a>
 
@@ -877,7 +875,7 @@ executed.
 
 ---
 
-## finn.transformation.fpgadataflow.set\_fifo\_depths {#finntransformationfpgadataflowsetfifodepths}
+## finn.transformation.fpgadataflow.set\_fifo\_depths
 
 <a id="finn.transformation.fpgadataflow.set_fifo_depths.RemoveShallowFIFOs"></a>
 
@@ -1024,7 +1022,7 @@ Split large FIFOs before implementation, for two reasons:
 
 ---
 
-## finn.transformation.fpgadataflow.set\_folding {#finntransformationfpgadataflowsetfolding}
+## finn.transformation.fpgadataflow.set\_folding
 
 <a id="finn.transformation.fpgadataflow.set_folding.SetFolding"></a>
 
@@ -1073,7 +1071,7 @@ or spatial reduction ops (Pool_Batch):
 
 ---
 
-## finn.transformation.fpgadataflow.specialize\_layers {#finntransformationfpgadataflowspecializelayers}
+## finn.transformation.fpgadataflow.specialize\_layers
 
 <a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers"></a>
 
@@ -1089,7 +1087,7 @@ Specialize all layers to either HLS or RTL variants
 
 ---
 
-## finn.transformation.fpgadataflow.synth\_ooc {#finntransformationfpgadataflowsynthooc}
+## finn.transformation.fpgadataflow.synth\_ooc
 
 <a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext"></a>
 
@@ -1105,7 +1103,7 @@ Run out-of-context Vivado synthesis on a stitched IP design.
 
 ---
 
-## finn.transformation.fpgadataflow.vitis\_build {#finntransformationfpgadataflowvitisbuild}
+## finn.transformation.fpgadataflow.vitis\_build
 
 <a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
 
@@ -1164,7 +1162,7 @@ otherwise just synthesize them independently.
 
 ---
 
-## finn.transformation.fpgadataflow.vivado\_power\_estimation {#finntransformationfpgadataflowvivadopowerestimation}
+## finn.transformation.fpgadataflow.vivado\_power\_estimation
 
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation"></a>
 
@@ -1182,7 +1180,7 @@ True = additionally simulate the switching activity of the design for power esti
 
 ---
 
-## finn.transformation.move\_reshape {#finntransformationmovereshape}
+## finn.transformation.move\_reshape
 
 <a id="finn.transformation.move_reshape.RemoveCNVtoFCFlatten"></a>
 
@@ -1200,7 +1198,7 @@ The flatten operation can also be implemented by a reshape node.
 
 ---
 
-## finn.transformation.qonnx.convert\_qonnx\_to\_finn {#finntransformationqonnxconvertqonnxtofinn}
+## finn.transformation.qonnx.convert\_qonnx\_to\_finn
 
 <a id="finn.transformation.qonnx.convert_qonnx_to_finn.ConvertQONNXtoFINN"></a>
 
@@ -1236,7 +1234,7 @@ Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 
 ---
 
-## finn.transformation.qonnx.fold\_quant\_weights {#finntransformationqonnxfoldquantweights}
+## finn.transformation.qonnx.fold\_quant\_weights
 
 <a id="finn.transformation.qonnx.fold_quant_weights.FoldQuantWeights"></a>
 
@@ -1253,7 +1251,7 @@ of the weight tensor.
 
 ---
 
-## finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d {#finntransformationqonnxinferquantavgpool2d}
+## finn.transformation.qonnx.infer\_quant\_avg\_pool\_2d
 
 <a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncToQuantAvgPool"></a>
 
@@ -1271,7 +1269,7 @@ To the FINN op: QuantAvgPool2d
 
 ---
 
-## finn.transformation.qonnx.qonnx\_activation\_handlers {#finntransformationqonnxqonnxactivationhandlers}
+## finn.transformation.qonnx.qonnx\_activation\_handlers
 
 <a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler"></a>
 
@@ -1362,7 +1360,7 @@ these are equivalent to quantized identity activations.
 
 ---
 
-## finn.transformation.qonnx.quant\_act\_to\_multithreshold {#finntransformationqonnxquantacttomultithreshold}
+## finn.transformation.qonnx.quant\_act\_to\_multithreshold
 
 <a id="finn.transformation.qonnx.quant_act_to_multithreshold.default_filter_function_generator"></a>
 
@@ -1408,7 +1406,7 @@ Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 
 ---
 
-## finn.transformation.streamline {#finntransformationstreamline}
+## finn.transformation.streamline
 
 <a id="finn.transformation.streamline.Streamline"></a>
 
@@ -1424,7 +1422,7 @@ Apply the streamlining transform, see arXiv:1709.04060.
 
 ---
 
-## finn.transformation.streamline.absorb {#finntransformationstreamlineabsorb}
+## finn.transformation.streamline.absorb
 
 <a id="finn.transformation.streamline.absorb.AbsorbSignBiasIntoMultiThreshold"></a>
 
@@ -1552,7 +1550,7 @@ change the Resize node's attributes accordingly.
 
 ---
 
-## finn.transformation.streamline.collapse\_repeated {#finntransformationstreamlinecollapserepeated}
+## finn.transformation.streamline.collapse\_repeated
 
 <a id="finn.transformation.streamline.collapse_repeated.CollapseRepeatedOp"></a>
 
@@ -1590,7 +1588,7 @@ Collapse repeated multiplier node into a single operation.
 
 ---
 
-## finn.transformation.streamline.reorder {#finntransformationstreamlinereorder}
+## finn.transformation.streamline.reorder
 
 <a id="finn.transformation.streamline.reorder.MoveAddPastMul"></a>
 
@@ -1865,7 +1863,7 @@ Applies to scalar linear or channelwise affine ops with the same parameter value
 
 ---
 
-## finn.transformation.streamline.round\_thresholds {#finntransformationstreamlineroundthresholds}
+## finn.transformation.streamline.round\_thresholds
 
 <a id="finn.transformation.streamline.round_thresholds.RoundAndClipThresholds"></a>
 
@@ -1886,7 +1884,7 @@ quantization data types.
 
 ---
 
-## finn.transformation.streamline.sign\_to\_thres {#finntransformationstreamlinesigntothres}
+## finn.transformation.streamline.sign\_to\_thres
 
 <a id="finn.transformation.streamline.sign_to_thres.ConvertSignToThres"></a>
 

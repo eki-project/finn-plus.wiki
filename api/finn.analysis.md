@@ -1,18 +1,16 @@
-# finn.analysis - API Reference
-
 This page contains the complete API reference for all modules in the `finn.analysis` package.
 
 ## Table of Contents
 
 - [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflow_performance)
-- [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexpcyclesperlayer)
-- [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplanparams)
-- [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhlssynthresestimation)
-- [finn.analysis.fpgadataflow.op\_and\_param\_counts](#finnanalysisfpgadataflowopandparamcounts)
-- [finn.analysis.fpgadataflow.post\_synth\_res](#finnanalysisfpgadataflowpostsynthres)
-- [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowresestimation)
-- [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupportedlayers)
-- [finn.analysis.verify\_custom\_nodes](#finnanalysisverifycustomnodes)
+- [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexp_cycles_per_layer)
+- [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplan_params)
+- [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhls_synth_res_estimation)
+- [finn.analysis.fpgadataflow.op\_and\_param\_counts](#finnanalysisfpgadataflowop_and_param_counts)
+- [finn.analysis.fpgadataflow.post\_synth\_res](#finnanalysisfpgadataflowpost_synth_res)
+- [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowres_estimation)
+- [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupported_layers)
+- [finn.analysis.verify\_custom\_nodes](#finnanalysisverify_custom_nodes)
 
 ---
 
@@ -46,7 +44,7 @@ Preconditions:
 
 ---
 
-## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer {#finnanalysisfpgadataflowexpcyclesperlayer}
+## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
 
 <a id="finn.analysis.fpgadataflow.exp_cycles_per_layer.exp_cycles_per_layer"></a>
 
@@ -67,7 +65,7 @@ Returns {node name : cycle estimation}.
 
 ---
 
-## finn.analysis.fpgadataflow.floorplan\_params {#finnanalysisfpgadataflowfloorplanparams}
+## finn.analysis.fpgadataflow.floorplan\_params
 
 <a id="finn.analysis.fpgadataflow.floorplan_params.floorplan_params"></a>
 
@@ -85,7 +83,7 @@ Returns {node name : {slr, device id, partition id, memory port}}.
 
 ---
 
-## finn.analysis.fpgadataflow.hls\_synth\_res\_estimation {#finnanalysisfpgadataflowhlssynthresestimation}
+## finn.analysis.fpgadataflow.hls\_synth\_res\_estimation
 
 <a id="finn.analysis.fpgadataflow.hls_synth_res_estimation.hls_synth_res_estimation"></a>
 
@@ -107,7 +105,7 @@ Returns {node name : resources_dict}.
 
 ---
 
-## finn.analysis.fpgadataflow.op\_and\_param\_counts {#finnanalysisfpgadataflowopandparamcounts}
+## finn.analysis.fpgadataflow.op\_and\_param\_counts
 
 <a id="finn.analysis.fpgadataflow.op_and_param_counts.op_and_param_counts"></a>
 
@@ -123,7 +121,7 @@ Return per-node and aggregate op counts per inference.
 
 ---
 
-## finn.analysis.fpgadataflow.post\_synth\_res {#finnanalysisfpgadataflowpostsynthres}
+## finn.analysis.fpgadataflow.post\_synth\_res
 
 <a id="finn.analysis.fpgadataflow.post_synth_res.post_synth_res"></a>
 
@@ -144,7 +142,7 @@ Returns {node name : resources_dict}.
 
 ---
 
-## finn.analysis.fpgadataflow.res\_estimation {#finnanalysisfpgadataflowresestimation}
+## finn.analysis.fpgadataflow.res\_estimation
 
 <a id="finn.analysis.fpgadataflow.res_estimation.res_estimation"></a>
 
@@ -181,7 +179,7 @@ Returns {node name : [resource estimation(s)]}.
 
 ---
 
-## finn.analysis.fpgadataflow.unsupported\_layers {#finnanalysisfpgadataflowunsupportedlayers}
+## finn.analysis.fpgadataflow.unsupported\_layers
 
 <a id="finn.analysis.fpgadataflow.unsupported_layers.unsupported_layers"></a>
 
@@ -198,7 +196,7 @@ connected section of nodes which are supported by the FPGA.
 
 ---
 
-## finn.analysis.verify\_custom\_nodes {#finnanalysisverifycustomnodes}
+## finn.analysis.verify\_custom\_nodes
 
 <a id="finn.analysis.verify_custom_nodes.verify_nodes"></a>
 

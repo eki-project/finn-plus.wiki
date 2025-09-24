@@ -1,63 +1,61 @@
-# finn.custom\_op - API Reference
-
-This page contains the complete API reference for all modules in the `finn.custom\_op` package.
+This page contains the complete API reference for all modules in the `finn.custom_op` package.
 
 ## Table of Contents
 
-- [finn.custom\_op.fpgadataflow.addstreams](#finncustomopfpgadataflowaddstreams)
-- [finn.custom\_op.fpgadataflow.channelwise\_op](#finncustomopfpgadataflowchannelwiseop)
-- [finn.custom\_op.fpgadataflow.concat](#finncustomopfpgadataflowconcat)
-- [finn.custom\_op.fpgadataflow.convolutioninputgenerator](#finncustomopfpgadataflowconvolutioninputgenerator)
-- [finn.custom\_op.fpgadataflow.duplicatestreams](#finncustomopfpgadataflowduplicatestreams)
-- [finn.custom\_op.fpgadataflow.elementwise\_binary](#finncustomopfpgadataflowelementwisebinary)
-- [finn.custom\_op.fpgadataflow.fmpadding](#finncustomopfpgadataflowfmpadding)
-- [finn.custom\_op.fpgadataflow.fmpadding\_pixel](#finncustomopfpgadataflowfmpaddingpixel)
-- [finn.custom\_op.fpgadataflow.globalaccpool](#finncustomopfpgadataflowglobalaccpool)
-- [finn.custom\_op.fpgadataflow.hls.addstreams\_hls](#finncustomopfpgadataflowhlsaddstreamshls)
-- [finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls](#finncustomopfpgadataflowhlschannelwiseophls)
-- [finn.custom\_op.fpgadataflow.hls.checksum\_hls](#finncustomopfpgadataflowhlschecksumhls)
-- [finn.custom\_op.fpgadataflow.hls.concat\_hls](#finncustomopfpgadataflowhlsconcathls)
-- [finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls](#finncustomopfpgadataflowhlsduplicatestreamshls)
-- [finn.custom\_op.fpgadataflow.hls.elementwise\_binary\_hls](#finncustomopfpgadataflowhlselementwisebinaryhls)
-- [finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls](#finncustomopfpgadataflowhlsglobalaccpoolhls)
-- [finn.custom\_op.fpgadataflow.hls.iodma\_hls](#finncustomopfpgadataflowhlsiodmahls)
-- [finn.custom\_op.fpgadataflow.hls.labelselect\_hls](#finncustomopfpgadataflowhlslabelselecthls)
-- [finn.custom\_op.fpgadataflow.hls.lookup\_hls](#finncustomopfpgadataflowhlslookuphls)
-- [finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls](#finncustomopfpgadataflowhlsmatrixvectoractivationhls)
-- [finn.custom\_op.fpgadataflow.hls.pool\_hls](#finncustomopfpgadataflowhlspoolhls)
-- [finn.custom\_op.fpgadataflow.hls.split\_hls](#finncustomopfpgadataflowhlssplithls)
-- [finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls](#finncustomopfpgadataflowhlsstreamingdatawidthconverterhls)
-- [finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls](#finncustomopfpgadataflowhlsstreamingeltwisehls)
-- [finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls](#finncustomopfpgadataflowhlsstreamingfifohls)
-- [finn.custom\_op.fpgadataflow.hls.thresholding\_hls](#finncustomopfpgadataflowhlsthresholdinghls)
-- [finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls](#finncustomopfpgadataflowhlstlastmarkerhls)
-- [finn.custom\_op.fpgadataflow.hls.upsampler\_hls](#finncustomopfpgadataflowhlsupsamplerhls)
-- [finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls](#finncustomopfpgadataflowhlsvectorvectoractivationhls)
-- [finn.custom\_op.fpgadataflow.hlsbackend](#finncustomopfpgadataflowhlsbackend)
-- [finn.custom\_op.fpgadataflow.hwcustomop](#finncustomopfpgadataflowhwcustomop)
-- [finn.custom\_op.fpgadataflow.labelselect](#finncustomopfpgadataflowlabelselect)
-- [finn.custom\_op.fpgadataflow.lookup](#finncustomopfpgadataflowlookup)
-- [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustomopfpgadataflowmatrixvectoractivation)
-- [finn.custom\_op.fpgadataflow.pool](#finncustomopfpgadataflowpool)
-- [finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl](#finncustomopfpgadataflowrtlconvolutioninputgeneratorrtl)
-- [finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl](#finncustomopfpgadataflowrtlfmpaddingrtl)
-- [finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl](#finncustomopfpgadataflowrtlmatrixvectoractivationrtl)
-- [finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl](#finncustomopfpgadataflowrtlstreamingdatawidthconverterrtl)
-- [finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl](#finncustomopfpgadataflowrtlthresholdingrtl)
-- [finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl](#finncustomopfpgadataflowrtlvectorvectoractivationrtl)
-- [finn.custom\_op.fpgadataflow.rtlbackend](#finncustomopfpgadataflowrtlbackend)
-- [finn.custom\_op.fpgadataflow.split](#finncustomopfpgadataflowsplit)
-- [finn.custom\_op.fpgadataflow.streamingdataflowpartition](#finncustomopfpgadataflowstreamingdataflowpartition)
-- [finn.custom\_op.fpgadataflow.streamingdatawidthconverter](#finncustomopfpgadataflowstreamingdatawidthconverter)
-- [finn.custom\_op.fpgadataflow.streamingeltwise](#finncustomopfpgadataflowstreamingeltwise)
-- [finn.custom\_op.fpgadataflow.streamingfifo](#finncustomopfpgadataflowstreamingfifo)
-- [finn.custom\_op.fpgadataflow.thresholding](#finncustomopfpgadataflowthresholding)
-- [finn.custom\_op.fpgadataflow.upsampler](#finncustomopfpgadataflowupsampler)
-- [finn.custom\_op.fpgadataflow.vectorvectoractivation](#finncustomopfpgadataflowvectorvectoractivation)
+- [finn.custom\_op.fpgadataflow.addstreams](#finncustom_opfpgadataflowaddstreams)
+- [finn.custom\_op.fpgadataflow.channelwise\_op](#finncustom_opfpgadataflowchannelwise_op)
+- [finn.custom\_op.fpgadataflow.concat](#finncustom_opfpgadataflowconcat)
+- [finn.custom\_op.fpgadataflow.convolutioninputgenerator](#finncustom_opfpgadataflowconvolutioninputgenerator)
+- [finn.custom\_op.fpgadataflow.duplicatestreams](#finncustom_opfpgadataflowduplicatestreams)
+- [finn.custom\_op.fpgadataflow.elementwise\_binary](#finncustom_opfpgadataflowelementwise_binary)
+- [finn.custom\_op.fpgadataflow.fmpadding](#finncustom_opfpgadataflowfmpadding)
+- [finn.custom\_op.fpgadataflow.fmpadding\_pixel](#finncustom_opfpgadataflowfmpadding_pixel)
+- [finn.custom\_op.fpgadataflow.globalaccpool](#finncustom_opfpgadataflowglobalaccpool)
+- [finn.custom\_op.fpgadataflow.hls.addstreams\_hls](#finncustom_opfpgadataflowhlsaddstreams_hls)
+- [finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls](#finncustom_opfpgadataflowhlschannelwise_op_hls)
+- [finn.custom\_op.fpgadataflow.hls.checksum\_hls](#finncustom_opfpgadataflowhlschecksum_hls)
+- [finn.custom\_op.fpgadataflow.hls.concat\_hls](#finncustom_opfpgadataflowhlsconcat_hls)
+- [finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls](#finncustom_opfpgadataflowhlsduplicatestreams_hls)
+- [finn.custom\_op.fpgadataflow.hls.elementwise\_binary\_hls](#finncustom_opfpgadataflowhlselementwise_binary_hls)
+- [finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls](#finncustom_opfpgadataflowhlsglobalaccpool_hls)
+- [finn.custom\_op.fpgadataflow.hls.iodma\_hls](#finncustom_opfpgadataflowhlsiodma_hls)
+- [finn.custom\_op.fpgadataflow.hls.labelselect\_hls](#finncustom_opfpgadataflowhlslabelselect_hls)
+- [finn.custom\_op.fpgadataflow.hls.lookup\_hls](#finncustom_opfpgadataflowhlslookup_hls)
+- [finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls](#finncustom_opfpgadataflowhlsmatrixvectoractivation_hls)
+- [finn.custom\_op.fpgadataflow.hls.pool\_hls](#finncustom_opfpgadataflowhlspool_hls)
+- [finn.custom\_op.fpgadataflow.hls.split\_hls](#finncustom_opfpgadataflowhlssplit_hls)
+- [finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls](#finncustom_opfpgadataflowhlsstreamingdatawidthconverter_hls)
+- [finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls](#finncustom_opfpgadataflowhlsstreamingeltwise_hls)
+- [finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls](#finncustom_opfpgadataflowhlsstreamingfifo_hls)
+- [finn.custom\_op.fpgadataflow.hls.thresholding\_hls](#finncustom_opfpgadataflowhlsthresholding_hls)
+- [finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls](#finncustom_opfpgadataflowhlstlastmarker_hls)
+- [finn.custom\_op.fpgadataflow.hls.upsampler\_hls](#finncustom_opfpgadataflowhlsupsampler_hls)
+- [finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls](#finncustom_opfpgadataflowhlsvectorvectoractivation_hls)
+- [finn.custom\_op.fpgadataflow.hlsbackend](#finncustom_opfpgadataflowhlsbackend)
+- [finn.custom\_op.fpgadataflow.hwcustomop](#finncustom_opfpgadataflowhwcustomop)
+- [finn.custom\_op.fpgadataflow.labelselect](#finncustom_opfpgadataflowlabelselect)
+- [finn.custom\_op.fpgadataflow.lookup](#finncustom_opfpgadataflowlookup)
+- [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustom_opfpgadataflowmatrixvectoractivation)
+- [finn.custom\_op.fpgadataflow.pool](#finncustom_opfpgadataflowpool)
+- [finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl](#finncustom_opfpgadataflowrtlconvolutioninputgenerator_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl](#finncustom_opfpgadataflowrtlfmpadding_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl](#finncustom_opfpgadataflowrtlmatrixvectoractivation_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl](#finncustom_opfpgadataflowrtlstreamingdatawidthconverter_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl](#finncustom_opfpgadataflowrtlthresholding_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl](#finncustom_opfpgadataflowrtlvectorvectoractivation_rtl)
+- [finn.custom\_op.fpgadataflow.rtlbackend](#finncustom_opfpgadataflowrtlbackend)
+- [finn.custom\_op.fpgadataflow.split](#finncustom_opfpgadataflowsplit)
+- [finn.custom\_op.fpgadataflow.streamingdataflowpartition](#finncustom_opfpgadataflowstreamingdataflowpartition)
+- [finn.custom\_op.fpgadataflow.streamingdatawidthconverter](#finncustom_opfpgadataflowstreamingdatawidthconverter)
+- [finn.custom\_op.fpgadataflow.streamingeltwise](#finncustom_opfpgadataflowstreamingeltwise)
+- [finn.custom\_op.fpgadataflow.streamingfifo](#finncustom_opfpgadataflowstreamingfifo)
+- [finn.custom\_op.fpgadataflow.thresholding](#finncustom_opfpgadataflowthresholding)
+- [finn.custom\_op.fpgadataflow.upsampler](#finncustom_opfpgadataflowupsampler)
+- [finn.custom\_op.fpgadataflow.vectorvectoractivation](#finncustom_opfpgadataflowvectorvectoractivation)
 
 ---
 
-## finn.custom\_op.fpgadataflow.addstreams {#finncustomopfpgadataflowaddstreams}
+## finn.custom\_op.fpgadataflow.addstreams
 
 <a id="finn.custom_op.fpgadataflow.addstreams.AddStreams"></a>
 
@@ -113,7 +111,7 @@ Returns output stream width.
 
 ---
 
-## finn.custom\_op.fpgadataflow.channelwise\_op {#finncustomopfpgadataflowchannelwiseop}
+## finn.custom\_op.fpgadataflow.channelwise\_op
 
 <a id="finn.custom_op.fpgadataflow.channelwise_op.get_smallest_possible"></a>
 
@@ -171,7 +169,7 @@ Returns FINN DataType of output.
 
 ---
 
-## finn.custom\_op.fpgadataflow.concat {#finncustomopfpgadataflowconcat}
+## finn.custom\_op.fpgadataflow.concat
 
 <a id="finn.custom_op.fpgadataflow.concat.StreamingConcat"></a>
 
@@ -188,7 +186,7 @@ Only supports concatenating along the last (channel) axis.
 
 ---
 
-## finn.custom\_op.fpgadataflow.convolutioninputgenerator {#finncustomopfpgadataflowconvolutioninputgenerator}
+## finn.custom\_op.fpgadataflow.convolutioninputgenerator
 
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator"></a>
 
@@ -235,7 +233,7 @@ the sliding window function
 
 ---
 
-## finn.custom\_op.fpgadataflow.duplicatestreams {#finncustomopfpgadataflowduplicatestreams}
+## finn.custom\_op.fpgadataflow.duplicatestreams
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams"></a>
 
@@ -291,7 +289,7 @@ Returns output stream width.
 
 ---
 
-## finn.custom\_op.fpgadataflow.elementwise\_binary {#finncustomopfpgadataflowelementwisebinary}
+## finn.custom\_op.fpgadataflow.elementwise\_binary
 
 <a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation"></a>
 
@@ -315,7 +313,7 @@ Calculates and returns WMEM.
 
 ---
 
-## finn.custom\_op.fpgadataflow.fmpadding {#finncustomopfpgadataflowfmpadding}
+## finn.custom\_op.fpgadataflow.fmpadding
 
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding"></a>
 
@@ -362,7 +360,7 @@ Returns FINN DataType of output. (Same as input datatype)
 
 ---
 
-## finn.custom\_op.fpgadataflow.fmpadding\_pixel {#finncustomopfpgadataflowfmpaddingpixel}
+## finn.custom\_op.fpgadataflow.fmpadding\_pixel
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel"></a>
 
@@ -406,7 +404,7 @@ Returns FINN DataType of output. (Same as input datatype)
 
 ---
 
-## finn.custom\_op.fpgadataflow.globalaccpool {#finncustomopfpgadataflowglobalaccpool}
+## finn.custom\_op.fpgadataflow.globalaccpool
 
 <a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool"></a>
 
@@ -462,7 +460,7 @@ Returns output stream width.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.addstreams\_hls {#finncustomopfpgadataflowhlsaddstreamshls}
+## finn.custom\_op.fpgadataflow.hls.addstreams\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.addstreams_hls.AddStreams_hls"></a>
 
@@ -478,7 +476,7 @@ Class that corresponds to finn-hlslib AddStreams_Batch function.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls {#finncustomopfpgadataflowhlschannelwiseophls}
+## finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls"></a>
 
@@ -541,7 +539,7 @@ a form suitable for passing to the hlslib call:
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.checksum\_hls {#finncustomopfpgadataflowhlschecksumhls}
+## finn.custom\_op.fpgadataflow.hls.checksum\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls"></a>
 
@@ -577,7 +575,7 @@ Returns FINN DataType of output.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.concat\_hls {#finncustomopfpgadataflowhlsconcathls}
+## finn.custom\_op.fpgadataflow.hls.concat\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls"></a>
 
@@ -594,7 +592,7 @@ Only supports concatenating along the last axis.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls {#finncustomopfpgadataflowhlsduplicatestreamshls}
+## finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls"></a>
 
@@ -610,7 +608,7 @@ Class that corresponds to finn-hlslib function of the same name.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.elementwise\_binary\_hls {#finncustomopfpgadataflowhlselementwisebinaryhls}
+## finn.custom\_op.fpgadataflow.hls.elementwise\_binary\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls.ElementwiseBinaryOperation_hls"></a>
 
@@ -635,7 +633,7 @@ Generates c++ code and tcl script for ip generation.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls {#finncustomopfpgadataflowhlsglobalaccpoolhls}
+## finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls"></a>
 
@@ -651,7 +649,7 @@ Class that corresponds to finn-hlslib AccPool_Batch function.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.iodma\_hls {#finncustomopfpgadataflowhlsiodmahls}
+## finn.custom\_op.fpgadataflow.hls.iodma\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls"></a>
 
@@ -697,7 +695,7 @@ Return the maximum width of any ap_int used in this module.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.labelselect\_hls {#finncustomopfpgadataflowhlslabelselecthls}
+## finn.custom\_op.fpgadataflow.hls.labelselect\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls"></a>
 
@@ -713,7 +711,7 @@ Class that corresponds to finn-hlslib LabelSelect_Batch function.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.lookup\_hls {#finncustomopfpgadataflowhlslookuphls}
+## finn.custom\_op.fpgadataflow.hls.lookup\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls"></a>
 
@@ -729,7 +727,7 @@ Streaming elementwise HLS lookup, mapping indices to values.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls {#finncustomopfpgadataflowhlsmatrixvectoractivationhls}
+## finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls"></a>
 
@@ -781,7 +779,7 @@ data types.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.pool\_hls {#finncustomopfpgadataflowhlspoolhls}
+## finn.custom\_op.fpgadataflow.hls.pool\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.pool_hls.Pool_hls"></a>
 
@@ -813,7 +811,7 @@ Output shape (BatchSize,OutImgDim,OutImgDim,Channels)
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.split\_hls {#finncustomopfpgadataflowhlssplithls}
+## finn.custom\_op.fpgadataflow.hls.split\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls"></a>
 
@@ -830,7 +828,7 @@ Only supports splitting along the last axis.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls {#finncustomopfpgadataflowhlsstreamingdatawidthconverterhls}
+## finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls"></a>
 
@@ -847,7 +845,7 @@ function.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls {#finncustomopfpgadataflowhlsstreamingeltwisehls}
+## finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingeltwise_hls.StreamingEltwise_hls"></a>
 
@@ -863,7 +861,7 @@ Class that corresponds to finn-hlslib StreamingEltwise function.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls {#finncustomopfpgadataflowhlsstreamingfifohls}
+## finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls"></a>
 
@@ -879,7 +877,7 @@ HLS-based FIFO implementation. Currently only used as virtual FIFO for live FIFO
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.thresholding\_hls {#finncustomopfpgadataflowhlsthresholdinghls}
+## finn.custom\_op.fpgadataflow.hls.thresholding\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls"></a>
 
@@ -966,7 +964,7 @@ Return a list of extra tcl directives for HLS synthesis.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls {#finncustomopfpgadataflowhlstlastmarkerhls}
+## finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls"></a>
 
@@ -987,7 +985,7 @@ from DMA read.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.upsampler\_hls {#finncustomopfpgadataflowhlsupsamplerhls}
+## finn.custom\_op.fpgadataflow.hls.upsampler\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls"></a>
 
@@ -1005,7 +1003,7 @@ The layer expects square feature maps for the in and output.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls {#finncustomopfpgadataflowhlsvectorvectoractivationhls}
+## finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls"></a>
 
@@ -1057,7 +1055,7 @@ data types.
 
 ---
 
-## finn.custom\_op.fpgadataflow.hlsbackend {#finncustomopfpgadataflowhlsbackend}
+## finn.custom\_op.fpgadataflow.hlsbackend
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend"></a>
 
@@ -1363,7 +1361,7 @@ Set reading output stream procedure for HLS functions defined for one clock cycl
 
 ---
 
-## finn.custom\_op.fpgadataflow.hwcustomop {#finncustomopfpgadataflowhwcustomop}
+## finn.custom\_op.fpgadataflow.hwcustomop
 
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp"></a>
 
@@ -1720,7 +1718,7 @@ Return the unconstrained characteristic functions for this node.
 
 ---
 
-## finn.custom\_op.fpgadataflow.labelselect {#finncustomopfpgadataflowlabelselect}
+## finn.custom\_op.fpgadataflow.labelselect
 
 <a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect"></a>
 
@@ -1776,7 +1774,7 @@ Returns output stream width.
 
 ---
 
-## finn.custom\_op.fpgadataflow.lookup {#finncustomopfpgadataflowlookup}
+## finn.custom\_op.fpgadataflow.lookup
 
 <a id="finn.custom_op.fpgadataflow.lookup.Lookup"></a>
 
@@ -1793,7 +1791,7 @@ mapping indices to values.
 
 ---
 
-## finn.custom\_op.fpgadataflow.matrixvectoractivation {#finncustomopfpgadataflowmatrixvectoractivation}
+## finn.custom\_op.fpgadataflow.matrixvectoractivation
 
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU"></a>
 
@@ -1956,7 +1954,7 @@ of weights.
 
 ---
 
-## finn.custom\_op.fpgadataflow.pool {#finncustomopfpgadataflowpool}
+## finn.custom\_op.fpgadataflow.pool
 
 <a id="finn.custom_op.fpgadataflow.pool.Pool"></a>
 
@@ -2008,7 +2006,7 @@ Returns FINN DataType of output.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl {#finncustomopfpgadataflowrtlconvolutioninputgeneratorrtl}
+## finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl"></a>
 
@@ -2131,7 +2129,7 @@ apply (e.g. component must be synthesized for largest buffer size).
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl {#finncustomopfpgadataflowrtlfmpaddingrtl}
+## finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl.FMPadding_rtl"></a>
 
@@ -2170,7 +2168,7 @@ Constructs and returns the TCL for node instantiation in Vivado IPI.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl {#finncustomopfpgadataflowrtlmatrixvectoractivationrtl}
+## finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl.MVAU_rtl"></a>
 
@@ -2186,7 +2184,7 @@ Class that corresponds to finn-rtl Matrix Vector Unit.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl {#finncustomopfpgadataflowrtlstreamingdatawidthconverterrtl}
+## finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl.StreamingDataWidthConverter_rtl"></a>
 
@@ -2213,7 +2211,7 @@ Constructs and returns the TCL for node instantiation in Vivado IPI.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl {#finncustomopfpgadataflowrtlthresholdingrtl}
+## finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl.Thresholding_rtl"></a>
 
@@ -2362,7 +2360,7 @@ run-time reconfig of weights.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl {#finncustomopfpgadataflowrtlvectorvectoractivationrtl}
+## finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl.VVAU_rtl"></a>
 
@@ -2378,7 +2376,7 @@ Class that corresponds to finn-rtl Vector Vector Unit.
 
 ---
 
-## finn.custom\_op.fpgadataflow.rtlbackend {#finncustomopfpgadataflowrtlbackend}
+## finn.custom\_op.fpgadataflow.rtlbackend
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend"></a>
 
@@ -2430,7 +2428,7 @@ Returns list of rtl files. Needs to be filled by each node.
 
 ---
 
-## finn.custom\_op.fpgadataflow.split {#finncustomopfpgadataflowsplit}
+## finn.custom\_op.fpgadataflow.split
 
 <a id="finn.custom_op.fpgadataflow.split.StreamingSplit"></a>
 
@@ -2447,7 +2445,7 @@ Only supports splitting along the last (channel) axis.
 
 ---
 
-## finn.custom\_op.fpgadataflow.streamingdataflowpartition {#finncustomopfpgadataflowstreamingdataflowpartition}
+## finn.custom\_op.fpgadataflow.streamingdataflowpartition
 
 <a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition"></a>
 
@@ -2466,7 +2464,7 @@ bitfile by itself.
 
 ---
 
-## finn.custom\_op.fpgadataflow.streamingdatawidthconverter {#finncustomopfpgadataflowstreamingdatawidthconverter}
+## finn.custom\_op.fpgadataflow.streamingdatawidthconverter
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter"></a>
 
@@ -2512,7 +2510,7 @@ Calculates resource estimations for LUTs
 
 ---
 
-## finn.custom\_op.fpgadataflow.streamingeltwise {#finncustomopfpgadataflowstreamingeltwise}
+## finn.custom\_op.fpgadataflow.streamingeltwise
 
 <a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise"></a>
 
@@ -2568,7 +2566,7 @@ Returns output stream width.
 
 ---
 
-## finn.custom\_op.fpgadataflow.streamingfifo {#finncustomopfpgadataflowstreamingfifo}
+## finn.custom\_op.fpgadataflow.streamingfifo
 
 <a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO"></a>
 
@@ -2612,7 +2610,7 @@ Calculates resource estimations for LUTs
 
 ---
 
-## finn.custom\_op.fpgadataflow.thresholding {#finncustomopfpgadataflowthresholding}
+## finn.custom\_op.fpgadataflow.thresholding
 
 <a id="finn.custom_op.fpgadataflow.thresholding.Thresholding"></a>
 
@@ -2683,7 +2681,7 @@ Calculates and returns TMEM.
 
 ---
 
-## finn.custom\_op.fpgadataflow.upsampler {#finncustomopfpgadataflowupsampler}
+## finn.custom\_op.fpgadataflow.upsampler
 
 <a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour"></a>
 
@@ -2719,7 +2717,7 @@ Returns FINN DataType of output. (Same as input datatype)
 
 ---
 
-## finn.custom\_op.fpgadataflow.vectorvectoractivation {#finncustomopfpgadataflowvectorvectoractivation}
+## finn.custom\_op.fpgadataflow.vectorvectoractivation
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU"></a>
 

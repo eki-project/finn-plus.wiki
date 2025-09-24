@@ -1,16 +1,14 @@
-# finn.builder - API Reference
-
 This page contains the complete API reference for all modules in the `finn.builder` package.
 
 ## Table of Contents
 
-- [finn.builder.build\_dataflow](#finnbuilderbuilddataflow)
-- [finn.builder.build\_dataflow\_config](#finnbuilderbuilddataflowconfig)
-- [finn.builder.build\_dataflow\_steps](#finnbuilderbuilddataflowsteps)
+- [finn.builder.build\_dataflow](#finnbuilderbuild_dataflow)
+- [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
+- [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
 
 ---
 
-## finn.builder.build\_dataflow {#finnbuilderbuilddataflow}
+## finn.builder.build\_dataflow
 
 <a id="finn.builder.build_dataflow.PrintLogger"></a>
 
@@ -70,7 +68,7 @@ command line arguments
 
 ---
 
-## finn.builder.build\_dataflow\_config {#finnbuilderbuilddataflowconfig}
+## finn.builder.build\_dataflow\_config
 
 This module contains the DataflowBuildConfig class and related functionality for configuring FINN+ dataflow builds.
 
@@ -81,7 +79,7 @@ This module contains the DataflowBuildConfig class and related functionality for
 
 ---
 
-## finn.builder.build\_dataflow\_steps {#finnbuilderbuilddataflowsteps}
+## finn.builder.build\_dataflow\_steps
 
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>
 

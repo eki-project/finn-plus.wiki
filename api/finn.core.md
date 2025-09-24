@@ -1,16 +1,14 @@
-# finn.core - API Reference
-
 This page contains the complete API reference for all modules in the `finn.core` package.
 
 ## Table of Contents
 
-- [finn.core.onnx\_exec](#finncoreonnxexec)
-- [finn.core.rtlsim\_exec](#finncorertlsimexec)
-- [finn.core.throughput\_test](#finncorethroughputtest)
+- [finn.core.onnx\_exec](#finncoreonnx_exec)
+- [finn.core.rtlsim\_exec](#finncorertlsim_exec)
+- [finn.core.throughput\_test](#finncorethroughput_test)
 
 ---
 
-## finn.core.onnx\_exec {#finncoreonnxexec}
+## finn.core.onnx\_exec
 
 <a id="finn.core.onnx_exec.execute_onnx"></a>
 
@@ -67,7 +65,7 @@ compare_fxn should take in two tensors and return a Boolean
 
 ---
 
-## finn.core.rtlsim\_exec {#finncorertlsimexec}
+## finn.core.rtlsim\_exec
 
 <a id="finn.core.rtlsim_exec.rtlsim_exec_cppxsi"></a>
 
@@ -135,7 +133,7 @@ sim object as their first argument:
 
 ---
 
-## finn.core.throughput\_test {#finncorethroughputtest}
+## finn.core.throughput\_test
 
 <a id="finn.core.throughput_test.throughput_test_rtlsim"></a>
 

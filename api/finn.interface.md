@@ -1,18 +1,16 @@
-# finn.interface - API Reference
-
 This page contains the complete API reference for all modules in the `finn.interface` package.
 
 ## Table of Contents
 
-- [finn.interface.interface\_globals](#finninterfaceinterfaceglobals)
-- [finn.interface.interface\_utils](#finninterfaceinterfaceutils)
-- [finn.interface.manage\_deps](#finninterfacemanagedeps)
-- [finn.interface.manage\_tests](#finninterfacemanagetests)
-- [finn.interface.run\_finn](#finninterfacerunfinn)
+- [finn.interface.interface\_globals](#finninterfaceinterface_globals)
+- [finn.interface.interface\_utils](#finninterfaceinterface_utils)
+- [finn.interface.manage\_deps](#finninterfacemanage_deps)
+- [finn.interface.manage\_tests](#finninterfacemanage_tests)
+- [finn.interface.run\_finn](#finninterfacerun_finn)
 
 ---
 
-## finn.interface.interface\_globals {#finninterfaceinterfaceglobals}
+## finn.interface.interface\_globals
 
 <a id="finn.interface.interface_globals.set_settings"></a>
 
@@ -69,7 +67,7 @@ Dep updates will NOT be skipped, unless specified otherwise
 
 ---
 
-## finn.interface.interface\_utils {#finninterfaceinterfaceutils}
+## finn.interface.interface\_utils
 
 <a id="finn.interface.interface_utils.error"></a>
 
@@ -204,7 +202,7 @@ true
 
 ---
 
-## finn.interface.manage\_deps {#finninterfacemanagedeps}
+## finn.interface.manage\_deps
 
 Manage dependencies. Called by run_finn.py
 
@@ -254,7 +252,7 @@ Update dependencies at the given path. Display live status
 
 ---
 
-## finn.interface.manage\_tests {#finninterfacemanagetests}
+## finn.interface.manage\_tests
 
 <a id="finn.interface.manage_tests.run_test"></a>
 
@@ -270,7 +268,7 @@ Run a given test variant with the given number of workers
 
 ---
 
-## finn.interface.run\_finn {#finninterfacerunfinn}
+## finn.interface.run\_finn
 
 <a id="finn.interface.run_finn.prepare_finn"></a>
 

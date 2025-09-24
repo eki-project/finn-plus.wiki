@@ -1,12 +1,10 @@
-# finn.util - API Reference
-
 This page contains the complete API reference for all modules in the `finn.util` package.
 
 ## Table of Contents
 
 - [finn.util.basic](#finnutilbasic)
 - [finn.util.create](#finnutilcreate)
-- [finn.util.data\_packing](#finnutildatapacking)
+- [finn.util.data\_packing](#finnutildata_packing)
 - [finn.util.deps](#finnutildeps)
 - [finn.util.exception](#finnutilexception)
 - [finn.util.fpgadataflow](#finnutilfpgadataflow)
@@ -19,7 +17,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 
 ---
 
-## finn.util.basic {#finnutilbasic}
+## finn.util.basic
 
 Basic utility functions and classes for FINN.
 
@@ -277,7 +275,7 @@ architecture for proper resource utilization and optimization.
 
 ---
 
-## finn.util.create {#finnutilcreate}
+## finn.util.create
 
 <a id="finn.util.create.hls_random_mlp_maker"></a>
 
@@ -304,7 +302,7 @@ Create an MLP of given specification using HLSCustomOp instances.
 
 ---
 
-## finn.util.data\_packing {#finnutildatapacking}
+## finn.util.data\_packing
 
 <a id="finn.util.data_packing.array2hexstring"></a>
 
@@ -530,7 +528,7 @@ external parameter tensor.
 
 ---
 
-## finn.util.deps {#finnutildeps}
+## finn.util.deps
 
 <a id="finn.util.deps.get_deps_path"></a>
 
@@ -547,7 +545,7 @@ If it is not set, use the default location
 
 ---
 
-## finn.util.exception {#finnutilexception}
+## finn.util.exception
 
 FINNError is the base class for all errors.
 FINNUserError is a purely user-facing error that has nothing to do with FINNs internals
@@ -610,7 +608,7 @@ Errors regarding the dataflow, dataflow config, step resolution, etc.
 
 ---
 
-## finn.util.fpgadataflow {#finnutilfpgadataflow}
+## finn.util.fpgadataflow
 
 <a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
 
@@ -646,7 +644,7 @@ Returns True if given node is rtl node. Otherwise False.
 
 ---
 
-## finn.util.hls {#finnutilhls}
+## finn.util.hls
 
 <a id="finn.util.hls.CallHLS"></a>
 
@@ -694,7 +692,7 @@ cd command.
 
 ---
 
-## finn.util.imagenet {#finnutilimagenet}
+## finn.util.imagenet
 
 <a id="finn.util.imagenet.get_val_images"></a>
 
@@ -743,7 +741,7 @@ Do top-k accuracy measurement on ILSVRC2012 with given functions.
 
 ---
 
-## finn.util.platforms {#finnutilplatforms}
+## finn.util.platforms
 
 <a id="finn.util.platforms.DEFAULT_AVG_CONSTRAINTS"></a>
 
@@ -773,7 +771,7 @@ Given a global SLR index, return device id and local slr index
 
 ---
 
-## finn.util.test {#finnutiltest}
+## finn.util.test
 
 <a id="finn.util.test.get_test_model"></a>
 
@@ -907,7 +905,7 @@ Crop central size*size window out of a PIL image.
 
 ---
 
-## finn.util.visualization {#finnutilvisualization}
+## finn.util.visualization
 
 <a id="finn.util.visualization.showInNetron"></a>
 
@@ -937,7 +935,7 @@ the ONNX model.  Defaults to 8081.
 
 ---
 
-## finn.util.vivado {#finnutilvivado}
+## finn.util.vivado
 
 <a id="finn.util.vivado.out_of_context_synth"></a>
 

@@ -1,14 +1,12 @@
-# finn.qnn-data - API Reference
-
 This page contains the complete API reference for all modules in the `finn.qnn-data` package.
 
 ## Table of Contents
 
-- [finn.qnn-data.templates.driver.driver\_base](#finnqnn-datatemplatesdriverdriverbase)
+- [finn.qnn-data.templates.driver.driver\_base](#finnqnn-datatemplatesdriverdriver_base)
 
 ---
 
-## finn.qnn-data.templates.driver.driver\_base {#finnqnn-datatemplatesdriverdriverbase}
+## finn.qnn-data.templates.driver.driver\_base
 
 <a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay"></a>
 
