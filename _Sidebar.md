@@ -17,6 +17,7 @@
 
 - [Development Guide](Development-Guide)
 - [Writing Custom Transformations](Writing-your-own-FINN-transformations-and-steps)
+- [API Documentation](FINN-API-Documentation)
 
 ## 📋 Quick Reference
 
