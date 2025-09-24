@@ -70,6 +70,7 @@ finn build config.yaml model.onnx
 | **[Building an Accelerator](Building-an-Accelerator)** | How to configure your accelerator builds |
 | **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete reference for all configuration options |
 | **[Development Guide](Development-Guide)** | Contributing and development IDE setup |
+| **[API Documentation](FINN-API-Documentation)** | The FINN+ API documentation |
 
 ## 🎯 Use Cases
 
