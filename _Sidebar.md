@@ -17,6 +17,7 @@
 - Build Guides:
     - [Brevitas Export](Brevitas-Export)
     - [Network Preparation](Network-Preparation)
+    - [Hardware Build And Deployment](Hardware-Build-And-Deployment
     - [Functional Verification](Functional-Verification)
     - [Implementation Details](Internals)
 
