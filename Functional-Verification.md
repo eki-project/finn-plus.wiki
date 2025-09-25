@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/eki-project/finn-plus/blob/main/notebooks/end2end_example/bnn-pynq/verification.svg" alt="FINN Stack" width="600"/>
+  <img src="https://github.com/eki-project/finn-plus/blob/main/notebooks/end2end_example/bnn-pynq/verification.svg" alt="FINN Stack" width="650"/>
 </p>
 
 
