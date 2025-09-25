@@ -6,6 +6,7 @@
 
 - [Quick Start Guide & Installation](Quick-Start)
 - [Settings](Settings)
+- [FAQ](Frequently-Asked-Questions)
 
 ## 📖 User Guide
 
