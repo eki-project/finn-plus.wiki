@@ -14,6 +14,7 @@
 - [Migration Guide](Migrating-from-FINN)
 - [Building an Accelerator](Building-an-Accelerator)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
+- [Functional Verification](Functional-Verification)
 
 ## 🛠️ Development
 
