@@ -1,4 +1,7 @@
-![image](../blob/main/notebooks/end2end_example/bnn-pynq/verification.svg)
+<p align="center">
+  <img src="[img/finn-stack.png](https://github.com/eki-project/finn-plus/blob/main/notebooks/end2end_example/bnn-pynq/verification.svg)" alt="FINN Stack" width="400"/>
+</p>
+
 
 This part of the flow is covered by the Jupyter notebook about the verification of a simple fully-connected network, which you can find in the [end2end notebook folder](https://github.com/Xilinx/finn/blob/main/notebooks/end2end_example/bnn-pynq/tfc_end2end_verification.ipynb).
 
