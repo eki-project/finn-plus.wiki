@@ -16,6 +16,7 @@
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
 - [Example Networks](Example-Networks)
 - Build Guides:
+    - [End-to-End Flow](End-to-End-Flow)
     - [Brevitas Export](Brevitas-Export)
     - [Network Preparation](Network-Preparation)
     - [Hardware Build And Deployment](Hardware-Build-And-Deployment)
