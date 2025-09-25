@@ -127,7 +127,7 @@ ModelWrapper contains two helper functions for tensor initializers, one to deter
 model.get_initializer(tensor_list[2])
 ```
 
-ModelWrapper contains more useful functions, if you are interested please have a look at the ModelWrapper module ([`qonnx.core.modelwrapper.ModelWrapper`](source_code/finn.core.md#qonnx.core.modelwrapper.ModelWrapper)) directly.
+ModelWrapper contains more useful functions, if you are interested please have a look at the ModelWrapper module ([`qonnx.core.modelwrapper.ModelWrapper`](https://github.com/fastmachinelearning/qonnx/blob/main/src/qonnx/core/modelwrapper.py)) directly.
 
 ## Analysis Pass
 
