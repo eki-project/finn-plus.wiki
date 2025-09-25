@@ -14,8 +14,12 @@
 - [Migration Guide](Migrating-from-FINN)
 - [Building an Accelerator](Building-an-Accelerator)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
-- [Brevitas Export](Brevitas-Export)
-- [Functional Verification](Functional-Verification)
+- Build Guides:
+    - [Brevitas Export](Brevitas-Export)
+    - [Network Preparation](Network-Preparation)
+    - [Functional Verification](Functional-Verification)
+    - [Implementation Details](Internals)
+
 
 ## 🛠️ Development
 
