@@ -1,6 +1,8 @@
 # Welcome to FINN+ 🚀
 
-**FINN+** is a powerful framework for deploying quantized neural networks on FPGA hardware. Transform your models into high-performance, low-latency accelerators with automated dataflow compilation.
+**FINN+** is a powerful framework for deploying quantized neural networks on FPGA hardware.
+It specifically targets quantized neural networks (QNNs), with emphasis on generating dataflow-style
+architectures customized for each network.
 
 ## 🎯 What is FINN+?
 

@@ -89,6 +89,10 @@ For this tutorial, we'll assume you have a Brevitas-trained model. If you don't 
 2. **Example Jupyter Notebooks**: Explore [Jupyter Notebooks](https://github.com/eki-project/finn-plus/tree/main/notebooks)
 3. **Use example models**: Check the [FINN examples repository](https://github.com/Xilinx/finn-examples)
 
+<p align="center">
+  <img src="img/finn-stack.png" alt="FINN Stack" width="200"/>
+</p>
+
 Export your model to ONNX format:
 
 ```python
