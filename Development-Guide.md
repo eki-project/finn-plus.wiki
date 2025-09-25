@@ -2,7 +2,7 @@
 
 Just as for normal use, you need to install all packages into the Poetry environment:
 
-```
+```bash
 poetry install
 ```
 
@@ -20,7 +20,7 @@ If you need to edit another package as part of your development, change the pack
 
 Before running FINN+ for the first time, we recommend running:
 
-```
+```bash
 finn config create .
 ```
 
@@ -42,7 +42,7 @@ For more information about configuration, check the [Settings](Settings) wiki pa
 
 You can now start `finn` using:
 
-```
+```bash
 finn run build.py
 
 # or
@@ -50,14 +50,71 @@ finn run build.py
 finn build cfg.yaml model.onnx
 ```
 
+## Prerequisites
+
+Before starting to do development on FINN it is a good idea to start
+with understanding the basics as a user. Going through all of the
+[Tutorials](Tutorials) is strongly recommended if you haven’t already done so.
+Additionally, please review the documentation available on [Internals](Internals).
+
+## Repository structure
+
+![image](img/repo-structure.png)
+
+The figure above gives a description of the repositories used by the
+FINN project, and how they are interrelated.
+
+## Branching model
+
+All of the FINN repositories mentioned above use a variant of the
+GitHub flow from [https://guides.github.com/introduction/flow](https://guides.github.com/introduction/flow) as
+further detailed below:
+
+* The master or main branch contains the latest released
+  version, with a version tag.
+* The dev branch is where new feature branches get merged after
+  testing. dev is “almost ready to release” at any time, and is
+  tested with nightly Jenkins builds – including all unit tests
+  and end-to-end tests.
+* New features or fixes are developed in branches that split from
+  dev and are named similar to feature/name_of_feature.
+  Single-commit fixes may be made without feature branches.
+* New features must come with unit tests and docstrings. If
+  applicable, it must also be tested as part of an end-to-end flow,
+  preferably with a new standalone test. Make sure the existing
+  test suite (including end-to-end tests) still pass.
+  When in doubt, consult with the FINN+ maintainers.
+* When a new feature is ready, a pull request (PR) can be opened
+  targeting the dev branch, with a brief description of what the
+  PR changes or introduces.
+* Larger features must be broken down into several, smaller PRs. If
+  your PRs have dependencies on each other please state in which order
+  they should be reviewed and merged.
+
+## Linting
+
+We use a pre-commit hook to auto-format Python code and check for issues.
+See [https://pre-commit.com/](https://pre-commit.com/) for installation. Once you have pre-commit, you can install the hooks into your local clone of the FINN+ repo:
+
+```bash
+pre-commit install
+```
+
+Every time you commit some code, the pre-commit hooks will first run, performing various
+checks and fixes. In some cases pre-commit won’t be able to fix the issues and
+you may have to fix it manually, then run git commit once again.
+The checks are configured in .pre-commit-config.yaml under the repo root.
+
 ## Debugging FINN+
 
 To enable debug mode for the FINN+ command line interface:
+
 ```bash
 FINN_DEBUG=1 finn <your-command>
 ```
 
 When building custom steps and transformations:
+
 - Use the debug environment variable for basic output
 - For more detailed logging, enable the `verbose` flag in the `DataflowBuildConfig`
 
@@ -75,6 +132,7 @@ When you run the `finn` command, the system performs several initialization step
    - `FINN_BUILD_DIR`: Specifies where generated files are stored
 
 After initialization, the system:
+
 1. Creates a `DataflowBuildConfig` object
 2. Starts the build flow
 
@@ -87,7 +145,7 @@ After initialization, the system:
 
 Create an `.env` file with the following variables:
 
-```
+```YAML
 FINN_ROOT             # Your repository path
 FINN_BUILD_DIR        # Temporary files location (e.g., /tmp/FINN_TEST_BUILD_DIR)
 FINN_DEPS             # Dependency location
@@ -123,6 +181,15 @@ Configure VS Code's debugger by adding this to `.vscode/launch.json`:
 ```
 
 ### Testing Configuration
+
+Tests are vital to keep FINN+ running.  All the FINN+ tests can be found in the [test folder](../blob/main/tests).
+These tests can be roughly grouped into three categories:
+
+> * Unit tests: targeting unit functionality, e.g. a single transformation. Example: [tests/transformation/streamline/test_sign_to_thres.py](../blob/main/tests/transformation/streamline/test_sign_to_thres.py) tests the expected behavior of the ConvertSignToThres transformation pass.
+> * Small-scale integration tests: targeting a group of related classes or functions that to test how they behave together. Example: [tests/fpgadataflow/test_convert_to_hls_conv_layer.py](../blob/main/tests/fpgadataflow/test_convert_to_hls_conv_layer.py) sets up variants of ONNX Conv nodes that are first lowered and then converted to FINN HLS layers.
+> * End-to-end tests: testing a typical ‘end-to-end’ compilation flow in FINN, where one end is a trained QNN and the other end is a hardware implementation. These tests can be quite large and are typically broken into several steps that depend on prior ones. Examples: [tests/end2end](../blob/main/tests/end2end)
+
+Additionally, qonnx, brevitas and finn-hlslib also include their own test suites.
 
 Configure VS Code to use pytest by adding this to `.vscode/settings.json`:
 
