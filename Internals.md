@@ -8,29 +8,28 @@ FINN+ uses [ONNX](https://github.com/onnx/onnx) as an intermediate representatio
 
 ## Custom Quantization Annotations
 
-ONNX does not support datatypes smaller than 8-bit integers, whereas in FINN we are interested in smaller integers down to ternary and bipolar. To make this work, FINN-ONNX uses the quantization_annotation field in ONNX to annotate tensors with their FINN DataType ([`qonnx.core.datatype.DataType`](source_code/finn.core.md#qonnx.core.datatype.DataType)) information. However, all tensors are expected to use single-precision floating point (float32) storage in FINN. This means we store even a 1-bit value as floating point for the purposes of representation. The FINN compiler flow is responsible for eventually producing a packed representation for the target hardware, where the 1-bit is actually stored as 1-bit.
+ONNX does not support datatypes smaller than 8-bit integers, whereas in FINN+ we are interested in smaller integers down to ternary and bipolar. To make this work, FINN-ONNX uses the quantization_annotation field in ONNX to annotate tensors with their FINN+ DataType ([`qonnx.core.datatype.DataType`](https://github.com/fastmachinelearning/qonnx/blob/main/src/qonnx/core/datatype.py)) information. However, all tensors are expected to use single-precision floating point (float32) storage in FINN+. This means we store even a 1-bit value as floating point for the purposes of representation. The FINN+ compiler flow is responsible for eventually producing a packed representation for the target hardware, where the 1-bit is actually stored as 1-bit.
 
-Note that FINN uses floating point tensors as a carrier data type to represent integers. Floating point arithmetic can introduce rounding errors, e.g. (int_num \* float_scale) / float_scale is not always equal to int_num.
-When using the custom ONNX execution flow, FINN will attempt to sanitize any rounding errors for integer tensors. See ([`qonnx.util.basic.sanitize_quant_values`](source_code/finn.util.md#qonnx.util.basic.sanitize_quant_values)) for more information.
-This behavior can be disabled (not recommended!) by setting the environment variable SANITIZE_QUANT_TENSORS=0.
+Note that FINN+ uses floating point tensors as a carrier data type to represent integers. Floating point arithmetic can introduce rounding errors, e.g. (int_num \* float_scale) / float_scale is not always equal to int_num.
+When using the custom ONNX execution flow, FINN+ will attempt to sanitize any rounding errors for integer tensors. See ([`qonnx.util.basic.sanitize_quant_values`](https://github.com/fastmachinelearning/qonnx/blob/main/src/qonnx/util/basic.py#L266)) for more information.
 
 > [!TIP]
 >In QONNX the quantization is represented differently, for details please check the [QONNX repository](https://github.com/fastmachinelearning/qonnx) .
 
 ## Custom Operations/Nodes
 
-FINN uses many custom operations (op_type in ONNX NodeProto) that are not defined in the ONNX operator schema. These custom nodes are marked with domain=”finn.\*” or domain=”qonnx.\*” in the protobuf to identify them as such. These nodes can represent specific operations that we need for low-bit networks, or operations that are specific to a particular hardware backend. To get more familiar with custom operations and how they are created, please take a look in the Jupyter notebook about CustomOps (see chapter [Tutorials](tutorials.md#tutorials) for details) or directly in the module `finn.custom_op`.
+FINN+ uses many custom operations (op_type in ONNX NodeProto) that are not defined in the ONNX operator schema. These custom nodes are marked with domain=”finn.\*” or domain=”qonnx.\*” in the protobuf to identify them as such. These nodes can represent specific operations that we need for low-bit networks, or operations that are specific to a particular hardware backend. To get more familiar with custom operations and how they are created, please take a look in the Jupyter notebook about CustomOps (se [Tutorials](Tutorials) for details) or directly in the module [`finn.custom_op`](https://github.com/eki-project/finn-plus/wiki/finn.custom_op).
 
 ## Custom ONNX Execution Flow
 
-To verify correct operation of FINN-ONNX graphs, FINN provides its own ONNX execution flow ([`finn.core.onnx_exec`](source_code/finn.core.md#module-finn.core.onnx_exec)). This flow supports the standard set of ONNX operations as well as the custom FINN operations.
+To verify correct operation of FINN-ONNX graphs, FINN+ provides its own ONNX execution flow ([`finn.core.onnx_exec`](finn.core#finncoreonnx_exec)). This flow supports the standard set of ONNX operations as well as the custom FINN+ operations.
 
 > [!WARNING]
 > This execution flow is only meant for checking the correctness of models after applying transformations, and not for high performance inference.
 
 ## ModelWrapper
 
-FINN provides a ModelWrapper class ([`qonnx.core.modelwrapper.ModelWrapper`](source_code/finn.core.md#qonnx.core.modelwrapper.ModelWrapper)) as a thin wrapper around ONNX to make it easier to analyze and manipulate ONNX graphs. This wrapper provides many helper functions, while still giving full access to the ONNX protobuf representation.
+QONNX provides a ModelWrapper class ([`qonnx.core.modelwrapper.ModelWrapper`](https://github.com/fastmachinelearning/qonnx/blob/main/src/qonnx/core/modelwrapper.py)) as a thin wrapper around ONNX to make it easier to analyze and manipulate ONNX graphs. This wrapper provides many helper functions, while still giving full access to the ONNX protobuf representation.
 
 Some of the helper functions are described in more detail below.
 
