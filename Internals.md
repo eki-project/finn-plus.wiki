@@ -240,7 +240,7 @@ The “default” style also supports a dynamic mode, which provides an interfac
 
 ### Folding
 
-The RTL SWG is supported by the basic automatic folding algorithm in FINN ([`finn.transformation.fpgadataflow.set_folding.SetFolding`](source_code/finn.transformation.fpgadataflow.md#finn.transformation.fpgadataflow.set_folding.SetFolding)). Consider the following implications:
+The RTL SWG is supported by the basic automatic folding algorithm in FINN ([`finn.transformation.fpgadataflow.set_folding.SetFolding`](finn.transformation#finntransformationfpgadataflowset_folding)). Consider the following implications:
 
 **MVAU:** Although it is recommended to unfold SIMD first, SIMD and PE can be set independently. Full (and balanced) parallelism is achieved by using the SWG in parallel window mode and setting MVAU SIMD and PE to their maximum values (SIMD = MW = C_in \* K, PE = MH = C_out).
 
