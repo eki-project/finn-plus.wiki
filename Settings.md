@@ -13,10 +13,17 @@ If you don't have one yet, you can create a template settings file by running (M
 finn config create <path>
 ```
 
+This is however not strictly necessary. Further down we explain what the default values for everything are.
+
+## Location of the dependency directory
+This is the directory where FINN stores all non-python dependencies. This includes boardfiles, third-party tools and others.
+FINN+ checks the dependency directory in this order:
+- Command line parameter given to `finn`. If available, this is chosen
+- (If defined) Path given in the environment variable `FINN_DEPS`
+- Value loaded from the key `FINN_DEPS` if found in `settings.yaml`
+- The fallback path coded into `finn` itself: `~/.finn/deps`
 > [!NOTE]
 > If a relative path is given, it is searched for from the location where __FINN itself__ is located.
-
-This is however not strictly necessary. Further down we explain what the default values for everything are.
 
 
 ## Location of the build files directory
