@@ -203,7 +203,7 @@ def throughput_test()
 Run accelerator with empty inputs to measure throughput and other metrics.
 Returns dictionary with various metrics.
 
-<a id="finn.qnn-data.cybsec-mlp.validate-unsw-nb15"></a>
+<a id="finn.qnn-data.templates.driver.driver_instrumentation"></a>
 
 ---
 

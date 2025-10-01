@@ -10,6 +10,12 @@ This page contains the complete API reference for all modules in the `finn.build
 
 ## finn.builder.build\_dataflow
 
+FINN dataflow build system.
+
+This module provides the main build infrastructure for converting ONNX models
+to FINN dataflow accelerators. It handles step resolution, logging, error handling,
+and the complete build pipeline from ONNX input to hardware accelerator output.
+
 <a id="finn.builder.build_dataflow.PrintLogger"></a>
 
 ## PrintLogger Objects
@@ -18,7 +24,132 @@ This page contains the complete API reference for all modules in the `finn.build
 class PrintLogger(object)
 ```
 
-Create a custom stream handler that writes to both the console and the log file.
+Custom stream handler that writes to both console and log file with timestamps.
+
+<a id="finn.builder.build_dataflow.PrintLogger.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(logger, level, originalstream)
+```
+
+Initialize the print logger with logger, level, and original stream.
+
+<a id="finn.builder.build_dataflow.PrintLogger.write"></a>
+
+#### write
+
+```python
+def write(buf)
+```
+
+Write buffer content to both logger and console with timestamp.
+
+<a id="finn.builder.build_dataflow.PrintLogger.flush"></a>
+
+#### flush
+
+```python
+def flush()
+```
+
+Flush the console stream.
+
+<a id="finn.builder.build_dataflow.resolve_build_steps"></a>
+
+#### resolve\_build\_steps
+
+```python
+def resolve_build_steps(cfg: DataflowBuildConfig,
+                        partial: bool = True) -> list[Callable]
+```
+
+Resolve build step names to callable functions.
+
+Converts string step names to callable functions by looking up in the step registry,
+importing from modules, or using direct callable objects. Supports partial execution
+between start_step and stop_step if specified in config.
+
+**Arguments**:
+
+- `cfg` - Build configuration containing step definitions
+- `partial` - If True, respect start_step/stop_step boundaries
+  
+
+**Returns**:
+
+  List of callable step functions ready for execution
+
+<a id="finn.builder.build_dataflow.resolve_step_filename"></a>
+
+#### resolve\_step\_filename
+
+```python
+def resolve_step_filename(step_name: str,
+                          cfg: DataflowBuildConfig,
+                          step_delta: int = 0)
+```
+
+Resolve the intermediate model filename for a given build step.
+
+**Arguments**:
+
+- `step_name` - Name of the build step
+- `cfg` - Build configuration
+- `step_delta` - Offset from the step (0=current, -1=previous, +1=next)
+  
+
+**Returns**:
+
+  Path to the intermediate model file for the specified step
+
+<a id="finn.builder.build_dataflow.setup_logging"></a>
+
+#### setup\_logging
+
+```python
+def setup_logging(cfg: DataflowBuildConfig)
+```
+
+Configure logging for the build process.
+
+Sets up file logging, console mirroring, and rich console handlers
+based on the build configuration settings.
+
+**Arguments**:
+
+- `cfg` - Build configuration with logging settings
+  
+
+**Returns**:
+
+  Configured logger instance
+
+<a id="finn.builder.build_dataflow.exit_buildflow"></a>
+
+#### exit\_buildflow
+
+```python
+def exit_buildflow(cfg: DataflowBuildConfig,
+                   time_per_step: dict = None,
+                   exit_code: int = 0)
+```
+
+Handle build completion and generate metadata files.
+
+Creates metadata_builder.json and time_per_step.json files with build results.
+
+**Arguments**:
+
+- `cfg` - Build configuration
+- `time_per_step` - Dictionary of step execution times
+- `exit_code` - Build exit code (0=success, non-zero=failure)
+  
+
+**Returns**:
+
+  The provided exit code
 
 <a id="finn.builder.build_dataflow.build_dataflow_cfg"></a>
 
@@ -28,12 +159,20 @@ Create a custom stream handler that writes to both the console and the log file.
 def build_dataflow_cfg(model_filename, cfg: DataflowBuildConfig)
 ```
 
-Best-effort build a dataflow accelerator using the given configuration.
+Build a dataflow accelerator using the given configuration.
+
+Main entry point for building FINN dataflow accelerators. Handles step execution,
+logging, error handling, and intermediate model saving.
 
 **Arguments**:
 
-- `model_filename`: ONNX model filename to build
-- `cfg`: Build configuration
+- `model_filename` - ONNX model filename to build
+- `cfg` - Build configuration specifying steps and options
+  
+
+**Returns**:
+
+  Exit code (0=success, non-zero=failure)
 
 <a id="finn.builder.build_dataflow.build_dataflow_directory"></a>
 
@@ -43,15 +182,20 @@ Best-effort build a dataflow accelerator using the given configuration.
 def build_dataflow_directory(path_to_cfg_dir: str)
 ```
 
-Best-effort build a dataflow accelerator from the specified directory.
+Build a dataflow accelerator from a directory containing model and config.
 
 **Arguments**:
 
-- `path_to_cfg_dir`: Directory containing the model and build config
-The specified directory path_to_cfg_dir must contain the following files:
+- `path_to_cfg_dir` - Directory containing model.onnx and dataflow_build_config.json
+  
 
-* model.onnx : ONNX model to be converted to dataflow accelerator
-* dataflow_build_config.json : JSON file with build configuration
+**Returns**:
+
+  Exit code from build process
+  
+  The directory must contain:
+  - model.onnx: ONNX model to be converted to dataflow accelerator
+  - dataflow_build_config.json: JSON file with build configuration
 
 <a id="finn.builder.build_dataflow.main"></a>
 
@@ -61,10 +205,9 @@ The specified directory path_to_cfg_dir must contain the following files:
 def main()
 ```
 
-Entry point for dataflow builds. Invokes `build_dataflow_directory` using
-command line arguments
+Entry point for dataflow builds using command line arguments.
 
-<a id="finn.builder.custom_step_library.transformer"></a>
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 
@@ -330,7 +473,7 @@ Create a deployment package including the driver and bitfile.
 
 map step name strings to step functions
 
-<a id="finn.builder"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 

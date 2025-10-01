@@ -63,7 +63,7 @@ def skip_update_by_default() -> bool
 Return whether the dependency update should be skipped. Reads the settings for this.
 Dep updates will NOT be skipped, unless specified otherwise
 
-<a id="finn.transformation.util"></a>
+<a id="finn.interface.run_finn"></a>
 
 ---
 
@@ -198,7 +198,7 @@ def write_yaml(data: dict, p: Path) -> bool
 Try writing the given data to a yaml file. If this fails, return false otherwise
 true
 
-<a id="finn.interface.interface_globals"></a>
+<a id="finn.interface"></a>
 
 ---
 
@@ -248,7 +248,7 @@ def update_dependencies(location: Path) -> None
 
 Update dependencies at the given path. Display live status
 
-<a id="finn.interface.interface_utils"></a>
+<a id="finn.benchmarking.dut.transformer"></a>
 
 ---
 
@@ -264,7 +264,7 @@ def run_test(variant: str, num_workers: str) -> None
 
 Run a given test variant with the given number of workers
 
-<a id="finn.interface"></a>
+<a id="finn.interface.interface_utils"></a>
 
 ---
 
@@ -288,7 +288,7 @@ Prepare a FINN environment by:
 1. Updating all dependencies
 2. Setting all environment vars
 
-<a id="finn.interface.manage_deps"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 

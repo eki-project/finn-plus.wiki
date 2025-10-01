@@ -271,7 +271,7 @@ architecture for proper resource utilization and optimization.
   - "DSP48E1" for 7-series FPGAs
   - "DSP48E2" for UltraScale/UltraScale+ FPGAs
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -298,7 +298,7 @@ def hls_mlp_maker(layer_spec)
 
 Create an MLP of given specification using HLSCustomOp instances.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -524,7 +524,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -541,17 +541,14 @@ def get_deps_path() -> Path
 Get the dependency path from the environment variable.
 If it is not set, use the default location
 
-<a id="finn.util.test"></a>
+<a id="finn.util"></a>
 
 ---
 
 ## finn.util.exception
 
-FINNError is the base class for all errors.
-FINNUserError is a purely user-facing error that has nothing to do with FINNs internals
-FINNInternalError is a compiler internal error
-
-Every error should subclass FINNUserError or FINNInternalError
+Here we organize FINN+`s exceptions and error handling. It also contains a decorator to
+snapshot FINN+ when it crashes for debugging purposes.
 
 <a id="finn.util.exception.FINNError"></a>
 
@@ -561,7 +558,17 @@ Every error should subclass FINNUserError or FINNInternalError
 class FINNError(Exception)
 ```
 
-Base-class for FINN exceptions. Useful to differentiate exceptions while catching.
+Base-class for all FINN exceptions. Useful to differentiate exceptions while catching.
+
+<a id="finn.util.exception.FINNError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNError.
 
 <a id="finn.util.exception.FINNInternalError"></a>
 
@@ -571,7 +578,17 @@ Base-class for FINN exceptions. Useful to differentiate exceptions while catchin
 class FINNInternalError(FINNError)
 ```
 
-Custom exception class for internal compiler errors
+Custom exception class for internal compiler errors.
+
+<a id="finn.util.exception.FINNInternalError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNInternalError.
 
 <a id="finn.util.exception.FINNUserError"></a>
 
@@ -584,6 +601,16 @@ class FINNUserError(FINNError)
 Custom exception class which should be used to
 print errors without stacktraces if debug is disabled.
 
+<a id="finn.util.exception.FINNUserError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNUserError.
+
 <a id="finn.util.exception.FINNConfigurationError"></a>
 
 ## FINNConfigurationError Objects
@@ -592,7 +619,17 @@ print errors without stacktraces if debug is disabled.
 class FINNConfigurationError(FINNUserError)
 ```
 
-Error emitted when FINN is configured incorrectly
+Error emitted if FINN is configured incorrectly.
+
+<a id="finn.util.exception.FINNConfigurationError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNConfigurationError.
 
 <a id="finn.util.exception.FINNDataflowError"></a>
 
@@ -604,7 +641,67 @@ class FINNDataflowError(FINNInternalError)
 
 Errors regarding the dataflow, dataflow config, step resolution, etc.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.exception.FINNDataflowError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNDataflowError.
+
+<a id="finn.util.exception.snapshot_on_exception"></a>
+
+#### snapshot\_on\_exception
+
+```python
+def snapshot_on_exception(
+    snapshot_finn: bool = False,
+    snapshot_config: bool = True,
+    snapshot_model: bool = True,
+    include_every_modelwrapper: bool = True,
+    snapshot_buildlog: bool = True,
+    snapshot_finn_envvars: bool = True,
+    additional_envvars: list[str] | None = None,
+    build_dir_prefix: str | None = None
+) -> Callable[[StepFunction], StepFunction]
+```
+
+Apply this decorator to any step function with the signature
+```
+@snapshot_on_exception()
+def step_...(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper:
+        ...
+```
+to, in case an exception is raised, snapshot the ONNX model directly after the crash, as
+well as a snapshot of FINN itself, as well as the build config and the dataflow build log.
+
+The items that can be snapshot are these:
+- FINN itself (the source tree)
+- The build config
+- The current ONNX model
+    - (Optionally) every ONNX model in the current scope
+- The build log file
+- FINN specific environment variables
+- Other environment variables
+
+Everything is stored in a new directory in your configured output directory for the run, with a
+timestamp. For example: .../<cfg.output_dir>/crash_reports/crash_<date+time>_<random suffix>/
+
+For the ONNX model, the function first tries to find a ModelWrapper object called model in the
+scope where the exception was raised. If this is not found, the first object of type
+ModelWrapper is used. If this is not available, the ModelWrapper of the step function is used.
+Furthermore, if include_every_modelwrapper is set to True, every ModelWrapper object
+in the scope where the exception was raised will be saved as well.
+
+Keep in mind that when an exception is raised while working on a SDP submodel, the submodel, not
+the parent model, will be saved. The parent model can then be found in intermediate_models, if
+enabled.
+
+additional_envvars can be set to include environment variables that don't natively belong to
+FINN, but might help in debugging
+certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
 ---
 
@@ -640,7 +737,7 @@ def is_rtl_node(node)
 
 Returns True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.visualization"></a>
+<a id="finn.util.imagenet"></a>
 
 ---
 
@@ -688,7 +785,7 @@ Builds the bash script with given parameters and saves it in given folder.
 To guarantee the generation in the correct folder the bash script contains a
 cd command.
 
-<a id="finn.util"></a>
+<a id="finn.util.visualization"></a>
 
 ---
 
@@ -767,7 +864,7 @@ def map_device_to_slr(idx)
 
 Given a global SLR index, return device id and local slr index
 
-<a id="finn.util.deps"></a>
+<a id="finn.util.pytorch"></a>
 
 ---
 
@@ -901,7 +998,7 @@ def crop_center(size, img)
 
 Crop central size*size window out of a PIL image.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -931,7 +1028,7 @@ the ONNX model.  Defaults to 8081.
 
 `IPython.lib.display.IFrame`: The IFrame displaying the ONNX model.
 
-<a id="finn.builder.build_dataflow_steps"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -951,7 +1048,7 @@ def out_of_context_synth(verilog_dir,
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.imagenet"></a>
+<a id="finn.util.deps"></a>
 
 ---
 

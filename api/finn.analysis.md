@@ -61,7 +61,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -79,7 +79,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
@@ -101,7 +101,7 @@ visible in the results.
 
 Returns {node name : resources_dict}.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -117,7 +117,7 @@ def op_and_param_counts(model)
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
@@ -138,7 +138,7 @@ visible in the results.
 
 Returns {node name : resources_dict}.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow"></a>
 
 ---
 
@@ -175,7 +175,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
@@ -192,7 +192,7 @@ def unsupported_layers(model: ModelWrapper)
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -214,7 +214,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.analysis"></a>
+<a id="finn.util.test"></a>
 
 ---
 
