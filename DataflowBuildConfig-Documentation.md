@@ -169,6 +169,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `enable_exception_snapshots`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | When set to true, decorates every step in the build flow with a function that catches exceptions, snapshots the ONNX model, the config and the build log, saves them into the location of FINN_BUILD_DIR, and re-raises the exception for further error handling. By default this does _not_ save FINN itself; however any step can still be manually decorated to do so (see finn/utils/exception.py) |
+
+---
+
 ### 📝 `enable_hw_debug`
 
 | Property | Value |
@@ -591,5 +601,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2025-09-24 12:46:23 UTC by GitHub Actions*
-*Generated from commit: a65cb26a1739aecb4d4a56586559190d0150311a*
+*Last updated: 2025-10-01 11:59:32 UTC by GitHub Actions*
+*Generated from commit: c116b866753c3b5391771fb1e4614dff30f25497*
