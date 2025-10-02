@@ -16,6 +16,16 @@ This module provides the main build infrastructure for converting ONNX models
 to FINN dataflow accelerators. It handles step resolution, logging, error handling,
 and the complete build pipeline from ONNX input to hardware accelerator output.
 
+<a id="finn.builder.build_dataflow.get_logfile_path"></a>
+
+#### get\_logfile\_path
+
+```python
+def get_logfile_path(cfg: DataflowBuildConfig) -> str
+```
+
+Return the path to the logfile in the build dir.
+
 <a id="finn.builder.build_dataflow.PrintLogger"></a>
 
 ## PrintLogger Objects

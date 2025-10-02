@@ -19,6 +19,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.insert\_hook](#finntransformationfpgadataflowinsert_hook)
 - [finn.transformation.fpgadataflow.insert\_iodma](#finntransformationfpgadataflowinsert_iodma)
 - [finn.transformation.fpgadataflow.insert\_tlastmarker](#finntransformationfpgadataflowinsert_tlastmarker)
+- [finn.transformation.fpgadataflow.instrumentation](#finntransformationfpgadataflowinstrumentation)
 - [finn.transformation.fpgadataflow.make\_driver](#finntransformationfpgadataflowmake_driver)
 - [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmake_zynq_proj)
 - [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimize_accumulator_width)
@@ -341,6 +342,31 @@ dataflow nodes. No action is taken if there are no dataflow nodes.
 
 ## finn.transformation.fpgadataflow.create\_stitched\_ip
 
+Transformation to create stitched IP from dataflow graph components.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.is_external_input"></a>
+
+#### is\_external\_input
+
+```python
+def is_external_input(model, node, i)
+```
+
+Determine whether input i of node should be made external.
+
+True only if input is unconnected and has no initializer.
+Only exception is second input of FC layers when mem_mode is external.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.is_external_output"></a>
+
+#### is\_external\_output
+
+```python
+def is_external_output(model, node, i)
+```
+
+Determine whether output i of node should be made external.
+
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
 
 ## CreateStitchedIP Objects
@@ -360,6 +386,100 @@ ModelProto's metadata_props field, with the created project dir as the
 value. A make_project.tcl script is also placed under the same folder,
 which is called to instantiate the per-layer IPs and stitch them together.
 The packaged block design IP can be found under the ip subdirectory.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpgapart,
+             clk_ns,
+             ip_name="finn_design",
+             vitis=False,
+             signature=[])
+```
+
+Initialize CreateStitchedIP transformation with FPGA part and clock settings.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.is_double_pumped"></a>
+
+#### is\_double\_pumped
+
+```python
+def is_double_pumped(node)
+```
+
+Check if node uses double pumped computation.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_clk_rst"></a>
+
+#### connect\_clk\_rst
+
+```python
+def connect_clk_rst(node)
+```
+
+Connect clock and reset signals for the node.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_axi"></a>
+
+#### connect\_axi
+
+```python
+def connect_axi(node)
+```
+
+Connect AXI interfaces for the node.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_m_axis_external"></a>
+
+#### connect\_m\_axis\_external
+
+```python
+def connect_m_axis_external(node, idx=None)
+```
+
+Connect master AXI stream interfaces as external ports.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_s_axis_external"></a>
+
+#### connect\_s\_axis\_external
+
+```python
+def connect_s_axis_external(node, idx=None)
+```
+
+Connect slave AXI stream interfaces as external ports.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_ap_none_external"></a>
+
+#### connect\_ap\_none\_external
+
+```python
+def connect_ap_none_external(node)
+```
+
+Connect ap_none interfaces as external ports.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.insert_signature"></a>
+
+#### insert\_signature
+
+```python
+def insert_signature(checksum_count)
+```
+
+Insert signature block for design identification.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply the CreateStitchedIP transformation to the model.
 
 <a id="finn.transformation.fpgadataflow.specialize_layers"></a>
 
@@ -624,6 +744,114 @@ More information available on the TLastMarker documentation.
 
 ---
 
+## finn.transformation.fpgadataflow.instrumentation
+
+Transformations for generating and simulating instrumentation IP.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.collect_ip_dirs"></a>
+
+#### collect\_ip\_dirs
+
+```python
+def collect_ip_dirs(model, ipstitch_path)
+```
+
+Collect list of all IP directories required by the design.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.GenerateInstrumentationIP"></a>
+
+## GenerateInstrumentationIP Objects
+
+```python
+class GenerateInstrumentationIP(Transformation)
+```
+
+Generate instrumentation IP for performance monitoring.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.GenerateInstrumentationIP.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpga_part, clk_period_ns, format="ip")
+```
+
+Initialize instrumentation IP generation with FPGA part and clock settings.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.GenerateInstrumentationIP.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Generate instrumentation IP core.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.PrepareInstrumentationSim"></a>
+
+## PrepareInstrumentationSim Objects
+
+```python
+class PrepareInstrumentationSim(Transformation)
+```
+
+Prepare simulation environment for instrumentation.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.PrepareInstrumentationSim.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpga_part)
+```
+
+Initialize instrumentation simulation preparation.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.PrepareInstrumentationSim.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Prepare scripts for simulating instrumentation IP.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.RunInstrumentationSim"></a>
+
+## RunInstrumentationSim Objects
+
+```python
+class RunInstrumentationSim(Transformation)
+```
+
+Run instrumentation simulation to collect performance data.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.RunInstrumentationSim.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__()
+```
+
+Initialize instrumentation simulation runner.
+
+<a id="finn.transformation.fpgadataflow.instrumentation.RunInstrumentationSim.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Run instrumentation simulation script.
+
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+
+---
+
 ## finn.transformation.fpgadataflow.make\_driver
 
 <a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
@@ -685,6 +913,18 @@ under the runtime_weights/ subfolder of the pynq_driver_dir.
 
 ## finn.transformation.fpgadataflow.make\_zynq\_proj
 
+Transformation to create Zynq Vivado projects for FINN dataflow designs.
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.collect_ip_dirs"></a>
+
+#### collect\_ip\_dirs
+
+```python
+def collect_ip_dirs(model, ipstitch_path)
+```
+
+Collect list of all IP directories required by the design.
+
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject"></a>
 
 ## MakeZYNQProject Objects
@@ -705,6 +945,26 @@ Outcome if successful: sets the vivado_pynq_proj attribute in the ONNX
 ModelProto's metadata_props field, with the created project dir as the
 value.
 
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform, period_ns, enable_debug=False)
+```
+
+Initialize MakeZYNQProject with platform settings.
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply the transformation to create a Zynq project.
+
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild"></a>
 
 ## ZynqBuild Objects
@@ -715,6 +975,30 @@ class ZynqBuild(Transformation)
 
 Best-effort attempt at building the accelerator for Zynq.
 It assumes the model has only fpgadataflow nodes
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform,
+             period_ns,
+             enable_debug=False,
+             enable_instrumentation=False,
+             partition_model_dir=None)
+```
+
+Initialize ZynqBuild with platform and build settings.
+
+<a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
 <a id="finn.transformation.fpgadataflow.insert_iodma"></a>
 
@@ -1105,6 +1389,8 @@ Run out-of-context Vivado synthesis on a stitched IP design.
 
 ## finn.transformation.fpgadataflow.vitis\_build
 
+Transformation to build FINN dataflow designs for Alveo using Vitis.
+
 <a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
 
 ## CreateVitisXO Objects
@@ -1119,6 +1405,26 @@ Outcome if successful: sets the vitis_xo attribute in the ONNX
 ModelProto's metadata_props field with the name of the object file as value.
 The object file can be found under the ip subdirectory.
 
+<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(ip_name="finn_design")
+```
+
+Initialize CreateVitisXO transformation.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply CreateVitisXO transformation to create Vitis object file.
+
 <a id="finn.transformation.fpgadataflow.vitis_build.VitisLink"></a>
 
 ## VitisLink Objects
@@ -1131,6 +1437,30 @@ Create an XCLBIN with Vitis.
 
 Outcome if successful: sets the bitfile attribute in the ONNX
 ModelProto's metadata_props field with the XCLBIN full path as value.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform,
+             f_mhz=200,
+             strategy=VitisOptStrategy.PERFORMANCE,
+             enable_debug=False,
+             fpga_memory_type="default")
+```
+
+Initialize VitisLink transformation with platform and build settings.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply VitisLink transformation to create XCLBIN.
 
 <a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild"></a>
 
@@ -1157,6 +1487,34 @@ Must be parse-able by the ApplyConfig transform.
 - `enable_link`: enable linking kernels (.xo files),
 otherwise just synthesize them independently.
 - `fpga_memory_type`: Specify whether Host or FPGA memory such as DDR/HBM should be used
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpga_part,
+             period_ns,
+             platform,
+             strategy=VitisOptStrategy.PERFORMANCE,
+             enable_debug=False,
+             floorplan_file=None,
+             enable_link=True,
+             partition_model_dir=None,
+             fpga_memory_type=FpgaMemoryType.DEFAULT)
+```
+
+Initialize VitisBuild transformation with FPGA and build settings.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply VitisBuild transformation to create complete Vitis accelerator.
 
 <a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 

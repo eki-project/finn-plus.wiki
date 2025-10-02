@@ -1057,6 +1057,8 @@ data types.
 
 ## finn.custom\_op.fpgadataflow.hlsbackend
 
+HLS backend implementation for FINN custom operations.
+
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend"></a>
 
 ## HLSBackend Objects
@@ -1069,6 +1071,16 @@ HLSBackend class all custom ops that correspond to a finn-hlslib
 function are using functionality of. Contains different functions every HLS
 custom node should have. Some as abstract methods, these have to be filled
 when writing a new HLS custom op node.
+
+<a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return dictionary of node attribute types and properties.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.get_all_verilog_paths"></a>
 
@@ -1109,7 +1121,7 @@ for this node, sets the rtlsim_so attribute to its path.
 def code_generation_ipgen(model, fpgapart, clk)
 ```
 
-Generates c++ code and tcl script for ip generation.
+Generate C++ code and TCL script for IP generation.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.ipgen_default_directives"></a>
 
@@ -1119,7 +1131,7 @@ Generates c++ code and tcl script for ip generation.
 def ipgen_default_directives()
 ```
 
-Return list of default HLS synthesis directives
+Return list of default HLS synthesis directives.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.ipgen_extra_directives"></a>
 
@@ -1129,7 +1141,7 @@ Return list of default HLS synthesis directives
 def ipgen_extra_directives()
 ```
 
-Return a list of extra tcl directives for HLS synthesis.
+Return a list of extra TCL directives for HLS synthesis.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.ipgen_singlenode_code"></a>
 
@@ -1139,7 +1151,7 @@ Return a list of extra tcl directives for HLS synthesis.
 def ipgen_singlenode_code()
 ```
 
-Builds the bash script for IP generation using the CallHLS utility.
+Build the bash script for IP generation using the CallHLS utility.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.code_generation_cppsim"></a>
 
@@ -1149,7 +1161,7 @@ Builds the bash script for IP generation using the CallHLS utility.
 def code_generation_cppsim(model)
 ```
 
-Generates c++ code for simulation (cppsim).
+Generate C++ code for simulation (cppsim).
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.code_generation_ipi"></a>
 
@@ -1159,7 +1171,7 @@ Generates c++ code for simulation (cppsim).
 def code_generation_ipi()
 ```
 
-Constructs and returns the TCL for node instantiation in Vivado IPI.
+Construct and return the TCL for node instantiation in Vivado IPI.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.compile_singlenode_code"></a>
 
@@ -1169,8 +1181,7 @@ Constructs and returns the TCL for node instantiation in Vivado IPI.
 def compile_singlenode_code()
 ```
 
-Builds the bash script for compilation using the CppBuilder from
-finn.util.basic and executes the script to produce the executable.
+Build bash script for compilation using CppBuilder and execute to produce executable.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.npy_to_dynamic_output"></a>
 
@@ -1180,8 +1191,7 @@ finn.util.basic and executes the script to produce the executable.
 def npy_to_dynamic_output(context)
 ```
 
-Reads the output from an output.npy file generated from cppsim and
-places its content into the context dictionary.
+Read output.npy file generated from cppsim and place into context dictionary.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.exec_precompiled_singlenode_model"></a>
 
@@ -1191,7 +1201,7 @@ places its content into the context dictionary.
 def exec_precompiled_singlenode_model()
 ```
 
-Executes precompiled executable.
+Execute precompiled executable.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.hls_sname"></a>
 
@@ -1203,6 +1213,16 @@ def hls_sname()
 
 Get the naming convention used by Vitis HLS for stream signals
 Example: the TDATA for a stream called "out" would be out_V_TDATA.
+
+<a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node in specified mode (cppsim or rtlsim).
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.global_includes"></a>
 
@@ -1242,8 +1262,8 @@ added.
 def read_npy_data()
 ```
 
-Function to generate the commands for reading data from .npy file in c++,
-might need to be overwritten depending on custom op.
+Generate commands for reading data from .npy file in C++.
+Might need to be overwritten depending on CustomOp.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.strm_decl"></a>
 
@@ -1253,9 +1273,8 @@ might need to be overwritten depending on custom op.
 def strm_decl()
 ```
 
-Function to generate the commands for the stream declaration in c++,
-is member function of HLSBackend class but might need to be filled
-by node.
+Generate commands for stream declaration in C++.
+Might need to be overwritten depending on CustomOp.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.docompute"></a>
 
@@ -1278,9 +1297,8 @@ by every node.
 def dataoutstrm()
 ```
 
-Function to generate the commands for reading out data from c++ and convert
-into npy format, is member function of HLSBackend class might need to be filled
-by node.
+Generate commands for reading out data from C++ and converting to npy format.
+Might need to be overwritten depending on CustomOp.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.save_as_npy"></a>
 
@@ -1290,7 +1308,7 @@ by node.
 def save_as_npy()
 ```
 
-Function to generate the commands for saving data in .npy file in c++
+Generate commands for saving data in .npy file in C++.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.blackboxfunction"></a>
 
@@ -1313,8 +1331,8 @@ by every node.
 def pragmas()
 ```
 
-Function to generate the pragma commands in c++,
-might need to be overwritten depending on custom op.
+Generate pragma commands in C++.
+Might need to be overwritten depending on CustomOp.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.get_ap_int_max_w"></a>
 
@@ -1335,7 +1353,7 @@ AP_INT_MAX_W definition for HLS.
 def timeout_value()
 ```
 
-Set timeout value for HLS functions defined for one clock cycle
+Set timeout value for HLS functions defined for one clock cycle.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.timeout_condition"></a>
 
@@ -1345,7 +1363,7 @@ Set timeout value for HLS functions defined for one clock cycle
 def timeout_condition()
 ```
 
-Set timeout condition for HLS functions defined for one clock cycle
+Set timeout condition for HLS functions defined for one clock cycle.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.timeout_read_stream"></a>
 
@@ -1355,7 +1373,7 @@ Set timeout condition for HLS functions defined for one clock cycle
 def timeout_read_stream()
 ```
 
-Set reading output stream procedure for HLS functions defined for one clock cycle
+Set reading output stream procedure for HLS functions defined for one clock cycle.
 
 <a id="finn.custom_op.fpgadataflow.concat"></a>
 

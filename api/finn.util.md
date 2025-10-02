@@ -743,6 +743,8 @@ Returns True if given node is rtl node. Otherwise False.
 
 ## finn.util.hls
 
+Utilities for Vitis HLS synthesis and IP generation.
+
 <a id="finn.util.hls.CallHLS"></a>
 
 ## CallHLS Objects
@@ -753,37 +755,32 @@ class CallHLS()
 
 Call vitis_hls to run HLS build tcl scripts.
 
-<a id="finn.util.hls.CallHLS.append_tcl"></a>
+<a id="finn.util.hls.CallHLS.__init__"></a>
 
-#### append\_tcl
-
-```python
-def append_tcl(tcl_script)
-```
-
-Sets the tcl script to be executed.
-
-<a id="finn.util.hls.CallHLS.set_ipgen_path"></a>
-
-#### set\_ipgen\_path
+#### \_\_init\_\_
 
 ```python
-def set_ipgen_path(path)
+def __init__(tcl_script: str | Path, code_gen_dir: str | Path,
+             ipgen_path: str | Path) -> None
 ```
 
-Sets member variable ipgen_path to given path.
+Create a new HLS builder.
+
+**Arguments**:
+
+- `tcl_script` - Path to the Tcl script that will be executed to build.
+- `code_gen_dir` - Directory that contains the Tcl script (and sources).
+- `ipgen_path` - Path to the IP Generation project.
 
 <a id="finn.util.hls.CallHLS.build"></a>
 
 #### build
 
 ```python
-def build(code_gen_dir)
+def build() -> None
 ```
 
-Builds the bash script with given parameters and saves it in given folder.
-To guarantee the generation in the correct folder the bash script contains a
-cd command.
+Create and run a shell script to execute the Tcl script in code_gen_dir.
 
 <a id="finn.util.visualization"></a>
 
