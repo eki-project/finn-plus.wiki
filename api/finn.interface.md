@@ -69,6 +69,8 @@ Dep updates will NOT be skipped, unless specified otherwise
 
 ## finn.interface.interface\_utils
 
+Utilities for the FINN command line interface.
+
 <a id="finn.interface.interface_utils.error"></a>
 
 #### error
