@@ -103,7 +103,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
 | **Description** | Whether FIFO depths will be set automatically. Involves running stitched rtlsim and can take a long time. If set to False, the folding_config_file can be used to specify sizes for each FIFO. |
 
@@ -113,9 +113,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod)`]` |
+| **Type** | [`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod) |
 | **Default** | [`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod)`.LARGEFIFO_RTLSIM` |
-| **Description** | When `auto_fifo_depths = True`, select which method will be used for setting the FIFO sizes. |
+| **Description** | (Only relevant when auto_fifo_depths is enabled) Select which method will be used for setting the FIFO sizes. |
 
 ---
 
@@ -125,7 +125,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Target board, only needed for generating full bitfiles where the FINN design is integrated into a shell. e.g. "Pynq-Z1" or "U250" |
+| **Description** | (Only needed for generating full bitfiles with shell integration) Target board, e.g. "Pynq-Z1" or "U250". |
 
 ---
 
@@ -133,7 +133,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`LogLevel`](#%EF%B8%8F-loglevel)`]` |
+| **Type** | [`LogLevel`](#%EF%B8%8F-loglevel) |
 | **Default** | [`LogLevel`](#%EF%B8%8F-loglevel)`.ERROR` |
 | **Description** | Log level to be used on the command line for finn-plus internal logging. This is different from the log level used for build_dataflow.log, which is controlled using the verbose flag. |
 
@@ -143,9 +143,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[str]` |
+| **Type** | `str` |
 | **Default** | `'latest'` |
-| **Description** | Determine if the C++ driver should be generated instead of the PYNQ driver If set to latest newest version will be used If set to commit hash specified version will be used |
+| **Description** | (Only relevant if CPP_DRIVER output product is enabled) Selects C++ driver version. If set to "latest", newest version will be used. If set to commit hash, specified version will be used. |
 
 ---
 
@@ -153,9 +153,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | Call CapConvolutionFIFODepths in InsertAndSetFIFODepths transform to make convolution FIFOs smaller where appropriate |
+| **Description** | (Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM) Call CapConvolutionFIFODepths in InsertAndSetFIFODepths transform to make convolution FIFOs smaller where appropriate. |
 
 ---
 
@@ -163,9 +163,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | Whether pdb postmortem debuggig will be launched when the build fails |
+| **Description** | Whether pdb postmortem debugging will be launched when the build fails. |
 
 ---
 
@@ -173,9 +173,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | When set to true, decorates every step in the build flow with a function that catches exceptions, snapshots the ONNX model, the config and the build log, saves them into the location of FINN_BUILD_DIR, and re-raises the exception for further error handling. By default this does _not_ save FINN itself; however any step can still be manually decorated to do so (see finn/utils/exception.py) |
+| **Description** | When set to true, decorates every step in the build flow with a function that catches exceptions, snapshots the ONNX model, the config and the build log, saves them into the location of FINN_BUILD_DIR, and re-raises the exception for further error handling. By default this does _not_ save FINN itself; however any step can still be manually decorated to do so (see finn/utils/exception.py). |
 
 ---
 
@@ -183,9 +183,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | Whether hardware debugging will be enabled (e.g. ILA cores inserted to debug signals in the generated hardware) |
+| **Description** | Whether hardware debugging will be enabled (e.g. ILA cores inserted to debug signals in the generated hardware). |
 
 ---
 
@@ -193,7 +193,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
 | **Description** | Whether the accelerator will be simulated and synthesized with an instrumentation wrapper attached to accurately measure performance. |
 
@@ -203,9 +203,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | Enable input throttling for simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
+| **Description** | (Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM) Enable input throttling for simulation-based FIFO sizing. |
 
 ---
 
@@ -213,9 +213,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | Enable saving waveforms from simulation-based FIFO sizing Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM |
+| **Description** | (Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM) Enable saving waveforms from simulation-based FIFO sizing. |
 
 ---
 
@@ -233,9 +233,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | (Optional) Use two-pass relaxation for folding, only relevant if target_fps is set. If enabled, parallelization will internally run a second time if the target cycles from the first pass could not be achieved, instead using the achievable target to obtain a balanced pipeline. If disabled, this can be useful for decreasing the latency (even though throughput won't increase). |
+| **Description** | (Only relevant if target_fps is set) Use two-pass relaxation for folding. If enabled, parallelization will internally run a second time if the target cycles from the first pass could not be achieved, instead using the achievable target to obtain a balanced pipeline. If disabled, this can be useful for decreasing the latency (even though throughput won't increase). |
 
 ---
 
@@ -243,9 +243,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`FpgaMemoryType`](#%EF%B8%8F-fpgamemorytype)`]` |
+| **Type** | [`FpgaMemoryType`](#%EF%B8%8F-fpgamemorytype) |
 | **Default** | [`FpgaMemoryType`](#%EF%B8%8F-fpgamemorytype)`.DEFAULT` |
-| **Description** | FPGA memory type Can be used to use host memory for input/output data instead of DDR or HBM memory |
+| **Description** | (Only relevant when shell_flow_type = VITIS_ALVEO) Select FPGA memory type. Can be used to use host memory for input/output data instead of DDR or HBM memory |
 
 ---
 
@@ -255,7 +255,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Target Xilinx FPGA part. Only needed when board is not specified. e.g. "xc7z020clg400-1" |
+| **Description** | (Only needed when board not specified) Target Xilinx FPGA part, e.g. "xc7z020clg400-1". |
 
 ---
 
@@ -263,7 +263,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[`[`DataflowOutputType`](#%EF%B8%8F-dataflowoutputtype)`]]` |
+| **Type** | `Optional[list[`[`DataflowOutputType`](#%EF%B8%8F-dataflowoutputtype)`]]` |
 | **Default** | `None` |
 | **Description** | Which output(s) to generate from the build flow.  See documentation of [`DataflowOutputType`](#🏷️-dataflowoutputtype) for available options. |
 
@@ -275,7 +275,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[float]` |
 | **Default** | `None` |
-| **Description** | Target clock frequency (in nanoseconds) for Vitis HLS synthesis. e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock. If not specified it will default to synth_clk_period_ns |
+| **Description** | (Optional) Target clock frequency (in nanoseconds) for Vitis HLS synthesis. e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock. If not specified it will default to synth_clk_period_ns |
 
 ---
 
@@ -283,9 +283,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`]` |
+| **Type** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle) |
 | **Default** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`.AUTO` |
-| **Description** | Memory resource type for large FIFOs Only relevant when `auto_fifo_depths = True` |
+| **Description** | (Only relevant when auto_fifo_depths is enabled) Memory resource type for large FIFOs. |
 
 ---
 
@@ -293,7 +293,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
 | **Description** | Enables experimental live FIFO sizing on the FPGA. |
 
@@ -303,9 +303,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[int]` |
+| **Type** | `int` |
 | **Default** | `8` |
-| **Description** | The optional argument `max_multithreshold_bit_width` affects which Quant nodes of the QONNX format get converted to the MultiThreshold nodes of FINN. This only affects Quant nodes in the activation path. Quant nodes, which define a bit width larger than `max_multithreshold_bit_width` are not converted to MultiThreshold nodes and a warning is raised instead. If not given `max_multithreshold_bit_width` defaults to 8. |
+| **Description** | Control which Quant nodes of the QONNX format get converted to FINN's MultiThreshold nodes. This only affects Quant nodes in the activation path. Quant nodes, which define a bit width larger than `max_multithreshold_bit_width` are not converted to MultiThreshold nodes and a warning is raised instead. |
 
 ---
 
@@ -313,9 +313,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | (Optional) Whether optimizations that minimize the bit width of the weights and accumulator will be applied. Because this optimization relies on the the values of the weights, it will only be applied if runtime- writeable weights is not enabled. |
+| **Description** | Whether optimizations that minimize the bit width of the weights and accumulator will be applied. Because this optimization relies on the the values of the weights, it will only be applied if runtime- writeable weights is not enabled. |
 
 ---
 
@@ -323,9 +323,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[int]` |
+| **Type** | `int` |
 | **Default** | `36` |
-| **Description** | (Optional) Control the maximum width of the per-PE MVAU stream while exploring the parallelization attributes to reach target_fps Only relevant if target_fps is specified. Set this to a large value (e.g. 10000) if targeting full unfolding or very high performance. |
+| **Description** | (Only relevant if target_fps is set) Control the maximum width of the per-PE MVAU stream while exploring the parallelization attributes to reach target_fps. Set this to a large value (e.g. 10000) if targeting full unfolding or very high performance. |
 
 ---
 
@@ -333,8 +333,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[str]` |
-| **Default** | `None` |
+| **Type** | `str` |
+| **Default** | `'finn_build_output'` |
 | **Description** | Directory where the final build outputs will be written into |
 
 ---
@@ -343,9 +343,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[int]` |
+| **Type** | `int` |
 | **Default** | `1` |
-| **Description** | Override the number of inputs for rtlsim performance measurement. |
+| **Description** | Control the number of input frames for rtlsim performance measurement. |
 
 ---
 
@@ -353,7 +353,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
 | **Description** | If set to True, FIFOs with impl_style=vivado will be kept during rtlsim, otherwise they will be replaced by RTL implementations. |
 
@@ -363,7 +363,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
 | **Description** | Whether intermediate ONNX files will be saved during the build process. These can be useful for debugging if the build fails. |
 
@@ -375,7 +375,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[`[`ShellFlowType`](#%EF%B8%8F-shellflowtype)`]` |
 | **Default** | `None` |
-| **Description** | Target shell flow, only needed for generating full bitfiles where the FINN design is integrated into a shell. See documentation of [`ShellFlowType`](#🏷️-shellflowtype) for options. |
+| **Description** | (Only needed for generating full bitfiles with shell integration) Target shell flow, see documentation of [`ShellFlowType`](#🏷️-shellflowtype) for options. |
 
 ---
 
@@ -383,9 +383,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[int]]` |
+| **Type** | `Optional[list[int]]` |
 | **Default** | `None` |
-| **Description** | Insert a signature node to the stitched-IP to read/write information to the design: e.g. Customer signature, application signature, version |
+| **Description** | (Optional) Insert a signature node to the stitched-IP to read/write information to the design: e.g. Customer signature, application signature, version |
 
 ---
 
@@ -403,7 +403,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
 | **Description** | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the folding_config_file. |
 
@@ -413,9 +413,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | (Optional) Whether thresholding layers (which implement quantized activations in FINN) will be implemented as stand-alone HW layers, instead of being part of MatrixVectorActivation layer. This gives larger flexibility, and makes it possible to have runtime-writable thresholds. |
+| **Description** | Whether thresholding layers (which implement quantized activations in FINN) will be implemented as standalone HW layers, instead of being part of MatrixVectorActivation layer. This gives larger flexibility, and makes it possible to have runtime-writable thresholds. |
 
 ---
 
@@ -425,7 +425,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | If given, start from this step, loading the intermediate model generated from the previous step (save_intermediate_models must be enabled) |
+| **Description** | (Optional) Start build from this step, loading the intermediate model generated from the previous step (save_intermediate_models must be enabled). |
 
 ---
 
@@ -433,9 +433,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[Any]]` |
+| **Type** | `Optional[list[Any]]` |
 | **Default** | `None` |
-| **Description** | If given, only run the steps in the list. If not, run default steps. See `default_build_dataflow_steps` for the default list of steps. When specified: Each item can either be a string, or a function (does not apply to json serialized configs) and does the following: - strings are resolved to functions from the default list - functions are called with (model, DataflowBuildConfig) as args |
+| **Description** | (Optional) Only run the steps in the list. If not set, run default steps. See `default_build_dataflow_steps` for the default list of steps. When specified: Each item can either be a string, or a function (does not apply to json serialized configs) and does the following: - strings are resolved to functions from the default list - functions are called with (model, DataflowBuildConfig) as args |
 
 ---
 
@@ -443,9 +443,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | (Optional) Run synthesis to generate a .dcp for the stitched-IP output product. This can make it easier to treat it as a standalone artifact without requiring the full list of layer IP build directories. By default, synthesis will not run. |
+| **Description** | Run synthesis to generate a .dcp for the stitched-IP output product. This can make it easier to treat it as a standalone artifact without requiring the full list of layer IP build directories. By default, synthesis will not run. |
 
 ---
 
@@ -455,7 +455,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | If given, stop at this step. |
+| **Description** | (Optional) Stop build at this step. |
 
 ---
 
@@ -463,8 +463,8 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[float]` |
-| **Default** | `None` |
+| **Type** | `float` |
+| **Default** | `10.0` |
 | **Description** | Target clock frequency (in nanoseconds) for Vivado synthesis. e.g. synth_clk_period_ns=5.0 will target a 200 MHz clock. If hls_clk_period_ns is not specified it will default to this value. |
 
 ---
@@ -485,7 +485,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Specify validation dataset to be used for deployment of the PYNQ driver |
+| **Description** | (Optional) Specify validation dataset to be used for deployment of the PYNQ driver. |
 
 ---
 
@@ -493,7 +493,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
 | **Description** | When True, additional information (level = DEBUG) will be written to the log file. Otherwise, this additional information will be suppressed (level = INFO). |
 
@@ -503,9 +503,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[str]` |
+| **Type** | `str` |
 | **Default** | `'expected_output.npy'` |
-| **Description** | (Optional) Name of .npy file that will be used as the expected output for verification. Only required if verify_steps is not empty. |
+| **Description** | (Only relevant if verify_steps is set) Name of .npy file that will be used as the expected output for verification. |
 
 ---
 
@@ -513,9 +513,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[str]` |
+| **Type** | `str` |
 | **Default** | `'input.npy'` |
-| **Description** | (Optional) Name of .npy file that will be used as the input for verification. Only required if verify_steps is not empty. |
+| **Description** | (Only relevant if verify_steps is set) Name of .npy file that will be used as the input for verification. |
 
 ---
 
@@ -523,9 +523,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | (Optional) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. |
+| **Description** | (Only relevant if verify_steps is set) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. |
 
 ---
 
@@ -533,9 +533,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | (Optional) Save .vcd waveforms from rtlsim under reports. By default, waveforms won't be saved. |
+| **Description** | (Only relevant if verify_steps is set or RTLSIM_PERFORMANCE output product is enabled) Save .vcd waveforms from rtlsim under reports. By default, waveforms won't be saved. |
 
 ---
 
@@ -543,7 +543,7 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[List[`[`VerificationStepType`](#%EF%B8%8F-verificationsteptype)`]]` |
+| **Type** | `Optional[list[`[`VerificationStepType`](#%EF%B8%8F-verificationsteptype)`]]` |
 | **Default** | `None` |
 | **Description** | (Optional) At which steps the generated intermediate output model will be verified. See documentation of [`VerificationStepType`](#🏷️-verificationsteptype) for available options. |
 
@@ -555,7 +555,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Description** | (Optional, only relevant when shell_flow_type = VITIS_ALVEO) Path to JSON config file assigning each layer to an SLR. Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
 
 ---
 
@@ -563,9 +563,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[`[`VitisOptStrategy`](#%EF%B8%8F-vitisoptstrategy)`]` |
+| **Type** | [`VitisOptStrategy`](#%EF%B8%8F-vitisoptstrategy) |
 | **Default** | [`VitisOptStrategy`](#%EF%B8%8F-vitisoptstrategy)`.DEFAULT` |
-| **Description** | Vitis optimization strategy Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` |
+| **Description** | (Only relevant when shell_flow_type = VITIS_ALVEO) Select Vitis optimization strategy. |
 
 ---
 
@@ -575,7 +575,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | Which Vitis platform will be used. Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` e.g. "xilinx_u250_xdma_201830_2" If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board |
+| **Description** | (Optional, only relevant when shell_flow_type = VITIS_ALVEO) Which Vitis platform will be used, e.g. "xilinx_u250_xdma_201830_2". If not specified but "board" is specified, will use the FINN default (if any) for that Alveo board. |
 
 ---
 
@@ -583,9 +583,9 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[bool]` |
+| **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | Whether to simulate the switching activity of the design for Vivado power estimation If set to False, use only a fixed set of static toggle rates and static probabilities If set to True, use simulated activity to generate an additonal power report |
+| **Description** | (Only relevant if step_vivado_power_estimation is run) Whether to simulate the switching activity of the design for Vivado power estimation. If set to False, use only a fixed set of static toggle rates and static probabilities. If set to True, use simulated activity to generate an additional power report. |
 
 ---
 
@@ -593,13 +593,13 @@ the FINN-generated accelerator.
 
 | Property | Value |
 |----------|-------|
-| **Type** | `Optional[str]` |
+| **Type** | `Literal['timing', 'functional']` |
 | **Default** | `'functional'` |
-| **Description** | Whether to use "functional" or "timing" simulation for Vivado power estimation, only relevant if vivado_power_simulate_activity is True. |
+| **Description** | (Only relevant for step_vivado_power_estimation if vivado_power_simulate_activity is True) Whether to use "functional" or "timing" simulation for Vivado power estimation. |
 
 ---
 
 
 
-*Last updated: 2025-10-01 11:59:32 UTC by GitHub Actions*
-*Generated from commit: c116b866753c3b5391771fb1e4614dff30f25497*
+*Last updated: 2025-10-02 12:46:12 UTC by GitHub Actions*
+*Generated from commit: e11b999d4f65c6d2c98d5829a2f137a9300585df*
