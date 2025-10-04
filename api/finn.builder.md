@@ -234,6 +234,34 @@ This module contains the DataflowBuildConfig class and related functionality for
 
 ## finn.builder.build\_dataflow\_steps
 
+Collection of default build steps for building and verifying a dataflow
+accelerator from an ONNX model.
+
+<a id="finn.builder.build_dataflow_steps.verify_step"></a>
+
+#### verify\_step
+
+```python
+def verify_step(model: ModelWrapper,
+                cfg: DataflowBuildConfig,
+                step_name: str,
+                need_parent: bool,
+                rtlsim_pre_hook=None)
+```
+
+Runs verification of the model after a build step by executing the ONNX
+model a sample inputs and checking against known target outputs.
+
+<a id="finn.builder.build_dataflow_steps.prepare_for_stitched_ip_rtlsim"></a>
+
+#### prepare\_for\_stitched\_ip\_rtlsim
+
+```python
+def prepare_for_stitched_ip_rtlsim(verify_model, cfg)
+```
+
+Prepares the model for execution via RTL simulation as a stitched IP.
+
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>
 
 #### step\_qonnx\_to\_finn
