@@ -3,6 +3,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 ## Table of Contents
 
 - [finn.custom\_op.fpgadataflow.addstreams](#finncustom_opfpgadataflowaddstreams)
+- [finn.custom\_op.fpgadataflow.attention\_heads](#finncustom_opfpgadataflowattention_heads)
 - [finn.custom\_op.fpgadataflow.channelwise\_op](#finncustom_opfpgadataflowchannelwise_op)
 - [finn.custom\_op.fpgadataflow.concat](#finncustom_opfpgadataflowconcat)
 - [finn.custom\_op.fpgadataflow.convolutioninputgenerator](#finncustom_opfpgadataflowconvolutioninputgenerator)
@@ -12,6 +13,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.fmpadding\_pixel](#finncustom_opfpgadataflowfmpadding_pixel)
 - [finn.custom\_op.fpgadataflow.globalaccpool](#finncustom_opfpgadataflowglobalaccpool)
 - [finn.custom\_op.fpgadataflow.hls.addstreams\_hls](#finncustom_opfpgadataflowhlsaddstreams_hls)
+- [finn.custom\_op.fpgadataflow.hls.attention\_hls](#finncustom_opfpgadataflowhlsattention_hls)
 - [finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls](#finncustom_opfpgadataflowhlschannelwise_op_hls)
 - [finn.custom\_op.fpgadataflow.hls.checksum\_hls](#finncustom_opfpgadataflowhlschecksum_hls)
 - [finn.custom\_op.fpgadataflow.hls.concat\_hls](#finncustom_opfpgadataflowhlsconcat_hls)
@@ -24,11 +26,13 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls](#finncustom_opfpgadataflowhlsmatrixvectoractivation_hls)
 - [finn.custom\_op.fpgadataflow.hls.pool\_hls](#finncustom_opfpgadataflowhlspool_hls)
 - [finn.custom\_op.fpgadataflow.hls.split\_hls](#finncustom_opfpgadataflowhlssplit_hls)
+- [finn.custom\_op.fpgadataflow.hls.squeeze\_hls](#finncustom_opfpgadataflowhlssqueeze_hls)
 - [finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls](#finncustom_opfpgadataflowhlsstreamingdatawidthconverter_hls)
 - [finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls](#finncustom_opfpgadataflowhlsstreamingeltwise_hls)
 - [finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls](#finncustom_opfpgadataflowhlsstreamingfifo_hls)
 - [finn.custom\_op.fpgadataflow.hls.thresholding\_hls](#finncustom_opfpgadataflowhlsthresholding_hls)
 - [finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls](#finncustom_opfpgadataflowhlstlastmarker_hls)
+- [finn.custom\_op.fpgadataflow.hls.unsqueeze\_hls](#finncustom_opfpgadataflowhlsunsqueeze_hls)
 - [finn.custom\_op.fpgadataflow.hls.upsampler\_hls](#finncustom_opfpgadataflowhlsupsampler_hls)
 - [finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls](#finncustom_opfpgadataflowhlsvectorvectoractivation_hls)
 - [finn.custom\_op.fpgadataflow.hlsbackend](#finncustom_opfpgadataflowhlsbackend)
@@ -45,11 +49,13 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl](#finncustom_opfpgadataflowrtlvectorvectoractivation_rtl)
 - [finn.custom\_op.fpgadataflow.rtlbackend](#finncustom_opfpgadataflowrtlbackend)
 - [finn.custom\_op.fpgadataflow.split](#finncustom_opfpgadataflowsplit)
+- [finn.custom\_op.fpgadataflow.squeeze](#finncustom_opfpgadataflowsqueeze)
 - [finn.custom\_op.fpgadataflow.streamingdataflowpartition](#finncustom_opfpgadataflowstreamingdataflowpartition)
 - [finn.custom\_op.fpgadataflow.streamingdatawidthconverter](#finncustom_opfpgadataflowstreamingdatawidthconverter)
 - [finn.custom\_op.fpgadataflow.streamingeltwise](#finncustom_opfpgadataflowstreamingeltwise)
 - [finn.custom\_op.fpgadataflow.streamingfifo](#finncustom_opfpgadataflowstreamingfifo)
 - [finn.custom\_op.fpgadataflow.thresholding](#finncustom_opfpgadataflowthresholding)
+- [finn.custom\_op.fpgadataflow.unsqueeze](#finncustom_opfpgadataflowunsqueeze)
 - [finn.custom\_op.fpgadataflow.upsampler](#finncustom_opfpgadataflowupsampler)
 - [finn.custom\_op.fpgadataflow.vectorvectoractivation](#finncustom_opfpgadataflowvectorvectoractivation)
 
@@ -108,6 +114,493 @@ def get_outstream_width(ind=0)
 Returns output stream width.
 
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.attention\_heads
+
+Multi-head attention split and merge operators.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads"></a>
+
+## SplitMultiHeads Objects
+
+```python
+class SplitMultiHeads(HWCustomOp)
+```
+
+Split input tensor into multiple attention heads.
+
+This operator splits the input tensor after input projections to create
+separate attention heads for multi-head attention mechanisms. The output
+can be either packed as a single tensor or split into multiple output tensors.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize the SplitMultiHeads operator.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Get node attribute types for the SplitMultiHeads operator.
+
+Defines the attributes that must be present on this node, including
+the number of attention heads, packing mode, data type, and other
+configuration parameters inherited from the parent HWCustomOp class.
+
+**Returns**:
+
+- `dict` - Dictionary mapping attribute names to their type specifications
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.heads"></a>
+
+#### heads
+
+```python
+@property
+def heads()
+```
+
+Get number of attention heads.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.packed"></a>
+
+#### packed
+
+```python
+@property
+def packed()
+```
+
+Get packed attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.dtype"></a>
+
+#### dtype
+
+```python
+@property
+def dtype()
+```
+
+Get data type attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.num_elems"></a>
+
+#### num\_elems
+
+```python
+@property
+def num_elems()
+```
+
+Get number of elements attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.num_inputs"></a>
+
+#### num\_inputs
+
+```python
+@property
+def num_inputs()
+```
+
+Get number of inputs attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper)
+```
+
+Make an operation compatible with the output shape for shape inference
+Note: Propagates shape forward, i.e., never asks for the shape of the output,
+even if it seems easier.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper)
+```
+
+Infer the datatype of the node output.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute the node.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node attribute/input/output correctness.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Get input data type.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Get output data type.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Get normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Get normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Get folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Get folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Get input stream width.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Get output stream width.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Get the number of expected output values, i.e. how many times read()
+could/should be called on any output stream of this operator
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.SplitMultiHeads.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Derive the expected cycles of the operator given the folding configuration.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads"></a>
+
+## MergeMultiHeads Objects
+
+```python
+class MergeMultiHeads(HWCustomOp)
+```
+
+Merging of attention heads (before output projections) custom operator.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize the operator.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Define attributes which must be present on this node
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.heads"></a>
+
+#### heads
+
+```python
+@property
+def heads()
+```
+
+Get number of attention heads.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.packed"></a>
+
+#### packed
+
+```python
+@property
+def packed()
+```
+
+Get packed attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.dtype"></a>
+
+#### dtype
+
+```python
+@property
+def dtype()
+```
+
+Get data type.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.num_elems"></a>
+
+#### num\_elems
+
+```python
+@property
+def num_elems()
+```
+
+Get number of elements.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.num_inputs"></a>
+
+#### num\_inputs
+
+```python
+@property
+def num_inputs()
+```
+
+Get number of inputs.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.squeezed"></a>
+
+#### squeezed
+
+```python
+@property
+def squeezed()
+```
+
+Get squeezed attribute.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper)
+```
+
+Makes an operation compatible with the output shape for shape inference
+Note: Propagates shape forward, i.e., never asks for the shape of the
+output, even if it seems easier.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper)
+```
+
+Infer the datatype of the node output.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Executes multi-head slicing in simulation (either python c++ or rtl sim).
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node attribute/input/output correctness.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Get input data type.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Get output data type.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Get normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Get normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Get folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Get folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Get input stream width.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Get output stream width.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Gets the number of expected output values, i.e. how many times read()
+could/should be called on any output stream of this operator.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads.MergeMultiHeads.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Derive the expected cycles of the operator given the folding configuration.
+
+<a id="finn.custom_op.fpgadataflow.lookup"></a>
 
 ---
 
@@ -476,6 +969,209 @@ Class that corresponds to finn-hlslib AddStreams_Batch function.
 
 ---
 
+## finn.custom\_op.fpgadataflow.hls.attention\_hls
+
+HLS backend implementation of scaled dot-product attention operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls"></a>
+
+## ScaledDotProductAttention\_hls Objects
+
+```python
+class ScaledDotProductAttention_hls(  # noqa: Class name does not follow
+        # CapWords convention
+        ScaledDotProductAttention,
+        HLSBackend)
+```
+
+HLS Backend specialization of the Scaled Dot-product Attention Operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return node attributes matching the HLS operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return the maximum width of any ap_int used in this operator.
+
+Calculates the maximum bit width required across all inputs, outputs,
+and optional mask elements for use in determining the widest ap_int
+type needed for HLS synthesis.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Generate list of C++ includes to be placed at the top of the generated code.
+
+Adds necessary header files for the attention operator HLS implementation,
+including FINN HLSLIB activation functions and the attention-specific
+HLS implementation header.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.generate_params"></a>
+
+#### generate\_params
+
+```python
+def generate_params(model: ModelWrapper, path)
+```
+
+Generate C++ parameters file including activation function thresholds.
+
+Creates parameter files including activation function thresholds and
+other configuration parameters needed for HLS synthesis. The code
+generation directory is specified as an argument to work for both
+RTL and C++ simulation modes.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Generate C++ code of type alias, global constant and macro definitions.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Generate C++ code for reading data from .npy for testing in C++ simulation.
+
+Creates function calls for reading the input files (q, k, v, and optionally m)
+into the input streams for C++ simulation testing.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Generate C++ code for declaring all streams involved in C++ simulation for testing.
+
+Declares input streams (query, key, value) and output streams, with optional
+mask stream declaration if mask is provided as input.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Generate C++ code for calling the computation part of the operator.
+
+Creates the main HLS computation call with proper RAM style directives
+for thresholds and mask storage, along with necessary pragmas for
+threshold arrays and storage binding.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Generate C++ code for reading the output stream and converting back to numpy format.
+
+Creates function calls for reading from the output stream into the output
+file for testing in C++ simulation.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy()
+```
+
+Generate C++ code for saving the output of C++ simulation to a file in numpy format.
+
+Note: This seems to be empty in ALL HLSCustomOps. Probably it was used
+for something before, which is now integrated into dataoutstrm().
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Generate the head of the C++ function from which the IP block will be generated.
+
+Creates the function signature describing the top level interface of the
+attention operator for HLS synthesis (ipgen).
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Generate C++ pragmas to be inserted into the main function.
+
+Creates HLS interface directives specifying how to create RTL ports for
+the top-level function arguments in both C++ simulation and ipgen-blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return the names of input and output interfaces grouped by protocol.
+
+Collects interface names in a dictionary organized by protocol type
+(clock, reset, AXI stream, etc.) for Verilog module generation.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.prepare_rtlsim"></a>
+
+#### prepare\_rtlsim
+
+```python
+def prepare_rtlsim()
+```
+
+Prepare for RTL simulation.
+
+Currently there is no RTL simulation of the attention operator.
+This attribute must be present anyway, but it is ok if it points
+nowhere as long as execute_node does not try to execute the rtlsim.
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls"></a>
+
+---
+
 ## finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls"></a>
@@ -828,6 +1524,31 @@ Only supports splitting along the last axis.
 
 ---
 
+## finn.custom\_op.fpgadataflow.hls.squeeze\_hls
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls"></a>
+
+## Squeeze\_hls Objects
+
+```python
+@register_custom_op
+class Squeeze_hls(Squeeze, HLSBackend)
+```
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node via generic HLSBackend implementation (cppsim/rtlsim).
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
+
+---
+
 ## finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls"></a>
@@ -982,6 +1703,31 @@ This node  may be needed at the end of the network to signal a DMA write
 from DMA read.
 
 <a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.unsqueeze\_hls
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls"></a>
+
+## Unsqueeze\_hls Objects
+
+```python
+@register_custom_op
+class Unsqueeze_hls(Unsqueeze, HLSBackend)
+```
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node via generic HLSBackend implementation (cppsim/rtlsim).
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
 
 ---
 
@@ -2463,6 +3209,31 @@ Only supports splitting along the last (channel) axis.
 
 ---
 
+## finn.custom\_op.fpgadataflow.squeeze
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze"></a>
+
+## Squeeze Objects
+
+```python
+@register_custom_op
+class Squeeze(HWCustomOp)
+```
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute unsqueeze operation (Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.labelselect"></a>
+
+---
+
 ## finn.custom\_op.fpgadataflow.streamingdataflowpartition
 
 <a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition"></a>
@@ -2696,6 +3467,31 @@ def calc_tmem()
 Calculates and returns TMEM.
 
 <a id="finn.custom_op.fpgadataflow.pool"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.unsqueeze
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze"></a>
+
+## Unsqueeze Objects
+
+```python
+@register_custom_op
+class Unsqueeze(HWCustomOp)
+```
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute unsqueeze operation (Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
 
 ---
 

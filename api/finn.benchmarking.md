@@ -7,6 +7,7 @@ This page contains the complete API reference for all modules in the `finn.bench
 - [finn.benchmarking.dut.mvau](#finnbenchmarkingdutmvau)
 - [finn.benchmarking.dut.synthetic\_nonlinear](#finnbenchmarkingdutsynthetic_nonlinear)
 - [finn.benchmarking.dut.transformer](#finnbenchmarkingduttransformer)
+- [finn.benchmarking.util](#finnbenchmarkingutil)
 
 ---
 
@@ -625,6 +626,87 @@ class bench_transformer(bench)
 Benchmark class for quantized transformer models.
 
 <a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+
+---
+
+## finn.benchmarking.util
+
+Utility functions for benchmarking and report processing.
+
+<a id="finn.benchmarking.util.summarize_table"></a>
+
+#### summarize\_table
+
+```python
+def summarize_table(table)
+```
+
+Summarize table data into a structured dictionary format.
+
+Parses XML table structure to extract headers and row data,
+organizing the information into a summary dictionary for easier
+processing and analysis of benchmarking results.
+
+**Arguments**:
+
+- `table` - XML table element to summarize
+  
+
+**Returns**:
+
+- `dict` - Summary containing headers and processed row data
+
+<a id="finn.benchmarking.util.summarize_section"></a>
+
+#### summarize\_section
+
+```python
+def summarize_section(section)
+```
+
+Summarize report section.
+
+<a id="finn.benchmarking.util.power_xml_to_dict"></a>
+
+#### power\_xml\_to\_dict
+
+```python
+def power_xml_to_dict(xml_path)
+```
+
+Convert power XML to dictionary.
+
+<a id="finn.benchmarking.util.delete_dir_contents"></a>
+
+#### delete\_dir\_contents
+
+```python
+def delete_dir_contents(dir)
+```
+
+Delete directory contents.
+
+<a id="finn.benchmarking.util.merge_dicts"></a>
+
+#### merge\_dicts
+
+```python
+def merge_dicts(a: dict, b: dict)
+```
+
+Merge multiple dictionaries.
+
+<a id="finn.benchmarking.util.merge_logs"></a>
+
+#### merge\_logs
+
+```python
+def merge_logs(log_a, log_b, log_out)
+```
+
+Merge log files.
+
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 

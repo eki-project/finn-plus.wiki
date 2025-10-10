@@ -10,6 +10,17 @@ This page contains the complete API reference for all modules in the `finn.core`
 
 ## finn.core.onnx\_exec
 
+ONNX model execution utilities for FINN.
+
+This module provides enhanced ONNX model execution capabilities that extend
+the base QONNX execution functionality with FINN-specific features, including
+RTL simulation support and model debugging utilities.
+
+Key Functions:
+- execute_onnx: Enhanced ONNX execution with RTL simulation support
+- execute_onnx_and_make_model: Create debug models with intermediate activations
+- compare_execution: Compare outputs between two models
+
 <a id="finn.core.onnx_exec.execute_onnx"></a>
 
 #### execute\_onnx
