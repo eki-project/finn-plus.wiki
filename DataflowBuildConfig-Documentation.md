@@ -499,6 +499,46 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `verification_atol`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `float` |
+| **Default** | `0.001` |
+| **Description** | Set verification tolerance: absolute error per output element. |
+
+---
+
+### 📝 `verification_mean_atol`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `float` |
+| **Default** | `0.001` |
+| **Description** | Set verification tolerance: mean absolute error over output elements of each frame. |
+
+---
+
+### 📝 `verification_mean_rtol`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `float` |
+| **Default** | `0.1` |
+| **Description** | Set verification tolerance: mean relative error over output elements of each frame. |
+
+---
+
+### 📝 `verification_rtol`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `float` |
+| **Default** | `1e-05` |
+| **Description** | Set verification tolerance: relative error per output element. This is added to the absolute tolerance (as computed by numpy.isclose). |
+
+---
+
 ### 📝 `verify_expected_output_npy`
 
 | Property | Value |
@@ -525,7 +565,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `bool` |
 | **Default** | `False` |
-| **Description** | (Only relevant if verify_steps is set) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. |
+| **Description** | (Only relevant if verify_steps is set) Save full execution context for each of the verify_steps. By default, only the top-level graph output is saved. This option also enables detailed activation tensor statistics logging. |
 
 ---
 
@@ -601,5 +641,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2025-10-02 12:46:12 UTC by GitHub Actions*
-*Generated from commit: e11b999d4f65c6d2c98d5829a2f137a9300585df*
+*Last updated: 2025-10-10 14:02:26 UTC by GitHub Actions*
+*Generated from commit: 05504421ea244ccb8cbada6540633cbb0d2812c2*
