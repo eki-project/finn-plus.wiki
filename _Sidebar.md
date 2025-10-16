@@ -14,7 +14,7 @@
 - [Migration Guide](Migrating-from-FINN)
 - [Building an Accelerator](Building-an-Accelerator)
 - [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation)
-- [Example Networks](Example-Networks)
+- [Example Models](Example-Models)
 - Build Guides:
     - [End-to-End Flow](End-to-End-Flow)
     - [Brevitas Export](Brevitas-Export)
