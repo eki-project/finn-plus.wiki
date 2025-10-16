@@ -7,6 +7,8 @@ Automatic testing of the FINN+ compiler is based on three pillars:
 - Regression tests on example models (see ...)
 - Micro-benchmarks of individual back-end components
 
+Extensions are tracked in [this issue](https://github.com/eki-project/finn-plus/issues/76).
+
 ### What runs when?
 | Suite (regression test suites defined in `ci/cfg/`)                                                                                                                       | Push to dev/main | PR to dev | Only manually |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------:|:---------:|:-------------:|
