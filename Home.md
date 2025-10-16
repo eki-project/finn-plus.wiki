@@ -6,7 +6,10 @@ architectures customized for each network.
 
 ## 🎯 What is FINN+?
 
-FINN+ takes your quantized neural networks (in ONNX format) and automatically generates optimized FPGA implementations. Whether you're targeting Zynq SoCs or Alveo data center cards, FINN+ handles the complex hardware generation process for you.
+FINN+ takes your quantized neural networks (in [QONNX format](https://github.com/fastmachinelearning/qonnx)) and automatically generates optimized FPGA implementations. Whether you're targeting Zynq SoCs or Alveo data center cards, FINN+ handles the complex hardware generation process for you.
+
+FINN+ is a fork of AMD's [FINN framework](https://github.com/Xilinx/finn) and is developed as part of the [EKI research project](https://www.eki-project.tech/).
+For additional information on the original FINN framework, we refer to the project website: https://xilinx.github.io/finn/
 
 ## ✨ Key Features
 
