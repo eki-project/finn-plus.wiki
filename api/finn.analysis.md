@@ -181,6 +181,12 @@ Returns {node name : [resource estimation(s)]}.
 
 ## finn.analysis.fpgadataflow.unsupported\_layers
 
+Analysis for detecting unsupported layers in FINN dataflow models.
+
+This module provides functionality to validate that FINN models have a valid
+partition structure where FPGA-supported operations form a single contiguous
+section in the dataflow graph.
+
 <a id="finn.analysis.fpgadataflow.unsupported_layers.unsupported_layers"></a>
 
 #### unsupported\_layers

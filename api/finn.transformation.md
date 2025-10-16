@@ -4,6 +4,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 
 - [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotate_cycles)
 - [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotate_resources)
+- [finn.transformation.fpgadataflow.attention](#finntransformationfpgadataflowattention)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
 - [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconvert_to_hw_layers)
@@ -89,6 +90,60 @@ No annotations can be provided unless the relevant transformation for the
 chosen mode (e.g. HLSSynthIP for hls) was previously run.
 
 <a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
+
+---
+
+## finn.transformation.fpgadataflow.attention
+
+Transformations for converting scaled dot-product attention patterns to FINN hardware layers.
+
+This module provides transformations to detect and convert multi-node ONNX patterns
+representing scaled dot-product attention into single FINN custom hardware operations,
+enabling efficient FPGA implementation of transformer attention mechanisms.
+
+<a id="finn.transformation.fpgadataflow.attention.InferScaledDotProductAttention"></a>
+
+## InferScaledDotProductAttention Objects
+
+```python
+class InferScaledDotProductAttention(Transformation)
+```
+
+Convert the operator pattern corresponding to scaled dot-product attention to
+the hardware custom operator node.
+
+<a id="finn.transformation.fpgadataflow.attention.InferScaledDotProductAttention.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transform to a whole model graph.
+
+<a id="finn.transformation.fpgadataflow.attention.AbsorbMultiThresholdIntoScaledDotProductAttention"></a>
+
+## AbsorbMultiThresholdIntoScaledDotProductAttention Objects
+
+```python
+class AbsorbMultiThresholdIntoScaledDotProductAttention(Transformation)
+```
+
+Absorb a MultiThreshold into ScaledDotProductAttention if there is not
+already an activation included.
+
+<a id="finn.transformation.fpgadataflow.attention.AbsorbMultiThresholdIntoScaledDotProductAttention.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transform to a whole model graph.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
 
 ---
 
@@ -1648,6 +1703,12 @@ or spatial reduction ops (Pool_Batch):
 
 ## finn.transformation.fpgadataflow.specialize\_layers
 
+Transformations for specializing FINN layers to HLS or RTL implementations.
+
+This module provides functionality to automatically select and specialize FINN dataflow
+layers to their optimal hardware implementation variants (HLS or RTL) based on FPGA
+target, layer constraints, and user preferences.
+
 <a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers"></a>
 
 ## SpecializeLayers Objects
@@ -1657,6 +1718,33 @@ class SpecializeLayers(Transformation)
 ```
 
 Specialize all layers to either HLS or RTL variants
+
+<a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpgapart)
+```
+
+Initialize the SpecializeLayers transformation.
+
+**Arguments**:
+
+- `fpgapart` - Target FPGA part string for implementation selection
+
+<a id="finn.transformation.fpgadataflow.specialize_layers.SpecializeLayers.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply layer specialization transformation to model.
+
+Converts all dataflow layers to their optimal HLS or RTL implementation
+variants based on target FPGA and layer constraints.
 
 <a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
 

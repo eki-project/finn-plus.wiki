@@ -1038,6 +1038,7 @@ the ONNX model.  Defaults to 8081.
 ```python
 def out_of_context_synth(verilog_dir,
                          top_name,
+                         float_ip_tcl,
                          fpga_part="xczu3eg-sbva484-1-e",
                          clk_name="ap_clk_0",
                          clk_period_ns=5.0)
