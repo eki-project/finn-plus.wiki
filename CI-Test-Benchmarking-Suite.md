@@ -4,7 +4,7 @@ This page documents the current state of the FINN+ CI suite. It is executed on o
 Automatic testing of the FINN+ compiler is based on three pillars:
 
 - PyTest unit test suite
-- Regression tests on example models (see ...)
+- Regression tests on example models (see [Example models documentation](Example-Models))
 - Micro-benchmarks of individual back-end components
 
 Planned improvements/extensions are tracked in [this issue](https://github.com/eki-project/finn-plus/issues/76).
