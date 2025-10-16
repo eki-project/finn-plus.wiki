@@ -57,13 +57,6 @@ with understanding the basics as a user. Going through all of the
 [Tutorials](Tutorials) is strongly recommended if you haven’t already done so.
 Additionally, please review the documentation available on [Internals](Internals).
 
-## Repository structure
-
-![image](img/repo-structure.png)
-
-The figure above gives a description of the repositories used by the
-FINN project, and how they are interrelated.
-
 ## Branching model
 
 All of the FINN repositories mentioned above use a variant of the
@@ -74,7 +67,7 @@ further detailed below:
   version, with a version tag.
 * The dev branch is where new feature branches get merged after
   testing. dev is “almost ready to release” at any time, and is
-  tested with nightly Jenkins builds – including all unit tests
+  tested with regular Jenkins/GitLab builds – including all unit tests
   and end-to-end tests.
 * New features or fixes are developed in branches that split from
   dev and are named similar to feature/name_of_feature.
