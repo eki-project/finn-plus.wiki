@@ -1654,6 +1654,28 @@ Split large FIFOs before implementation, for two reasons:
 
 ## finn.transformation.fpgadataflow.set\_folding
 
+Automatically sets folding, i.e., parallelism attributes for all FINN operators.
+
+<a id="finn.transformation.fpgadataflow.set_folding.divisors"></a>
+
+#### divisors
+
+```python
+def divisors(num)
+```
+
+Yield divisors of num.
+
+<a id="finn.transformation.fpgadataflow.set_folding.common_divisors"></a>
+
+#### common\_divisors
+
+```python
+def common_divisors(numbers)
+```
+
+Return common divisors of the list of numbers.
+
 <a id="finn.transformation.fpgadataflow.set_folding.SetFolding"></a>
 
 ## SetFolding Objects
@@ -1696,6 +1718,38 @@ or spatial reduction ops (Pool_Batch):
 * the VVAU also supports SIMD ("input window") parallelism next to
   PE ("channels"), but current ConvInpGen limitations require PE to be fully
   unfolded before SIMD is increased
+
+<a id="finn.transformation.fpgadataflow.set_folding.SetFolding.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(target_cycles_per_frame=1000,
+             mvau_wwidth_max=36,
+             two_pass_relaxation=True)
+```
+
+Initializes the folding target and constraints.
+
+<a id="finn.transformation.fpgadataflow.set_folding.SetFolding.optimize_attribute_val"></a>
+
+#### optimize\_attribute\_val
+
+```python
+def optimize_attribute_val(node_inst, max_val, attr_name)
+```
+
+Optimize the folding attribute until the target cycles are met.
+
+<a id="finn.transformation.fpgadataflow.set_folding.SetFolding.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply SetFolding to all supported nodes in the model.
 
 <a id="finn.transformation.fpgadataflow.template_driver"></a>
 
