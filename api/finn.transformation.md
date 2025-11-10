@@ -552,6 +552,16 @@ class InferQuantizedMatrixVectorActivation(Transformation)
 Convert MatMul layers with quantized inputs and weights to
 MatrixVectorActivation layers.
 
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferQuantizedMatrixVectorActivation.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply transformation to convert MatMul to MVAU nodes.
+
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferVectorVectorActivation"></a>
 
 ## InferVectorVectorActivation Objects
@@ -642,6 +652,26 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert elementwise binary operations to FINN custom ops.
 
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSqueeze"></a>
+
+## InferSqueeze Objects
+
+```python
+class InferSqueeze(Transformation)
+```
+
+Converts the Squeeze operation to the corresponding FINN custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSqueeze.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transform to convert Squeeze operations to FINN custom ops.
+
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUnsqueeze"></a>
 
 ## InferUnsqueeze Objects
@@ -661,6 +691,26 @@ def apply(model: ModelWrapper)
 ```
 
 Apply the transform to convert Unsqueeze operations to FINN custom ops.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReshape"></a>
+
+## InferReshape Objects
+
+```python
+class InferReshape(Transformation)
+```
+
+Converts ONNX Reshape operator to the corresponding HWCustomOp.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReshape.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transform to convert Reshape operations hardware.
 
 <a id="finn.transformation.fpgadataflow.make_driver"></a>
 

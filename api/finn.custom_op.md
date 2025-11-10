@@ -41,9 +41,12 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.lookup](#finncustom_opfpgadataflowlookup)
 - [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustom_opfpgadataflowmatrixvectoractivation)
 - [finn.custom\_op.fpgadataflow.pool](#finncustom_opfpgadataflowpool)
+- [finn.custom\_op.fpgadataflow.reshape](#finncustom_opfpgadataflowreshape)
+- [finn.custom\_op.fpgadataflow.rtl](#finncustom_opfpgadataflowrtl)
 - [finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl](#finncustom_opfpgadataflowrtlconvolutioninputgenerator_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl](#finncustom_opfpgadataflowrtlfmpadding_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl](#finncustom_opfpgadataflowrtlmatrixvectoractivation_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.reshape\_rtl](#finncustom_opfpgadataflowrtlreshape_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl](#finncustom_opfpgadataflowrtlstreamingdatawidthconverter_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.thresholding\_rtl](#finncustom_opfpgadataflowrtlthresholding_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.vectorvectoractivation\_rtl](#finncustom_opfpgadataflowrtlvectorvectoractivation_rtl)
@@ -2478,7 +2481,7 @@ def derive_characteristic_fxns(period, override_rtlsim_dict=None)
 
 Return the unconstrained characteristic functions for this node.
 
-<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+<a id="finn.custom_op.fpgadataflow.reshape"></a>
 
 ---
 
@@ -2770,6 +2773,217 @@ Returns FINN DataType of output.
 
 ---
 
+## finn.custom\_op.fpgadataflow.reshape
+
+Hardware operator corresponding to the standard ONNX Reshape.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape"></a>
+
+## Reshape Objects
+
+```python
+@register_custom_op
+class Reshape(HWCustomOp)
+```
+
+Reshape operator, essentially passthrough with different input/output shape.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Custom node attributes with their types and default values.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.inp_shape"></a>
+
+#### inp\_shape
+
+```python
+@property
+def inp_shape()
+```
+
+Input shape attribute.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.out_shape"></a>
+
+#### out\_shape
+
+```python
+@property
+def out_shape()
+```
+
+Output shape attribute.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.dtype"></a>
+
+#### dtype
+
+```python
+@property
+def dtype()
+```
+
+Datatype attribute as QONNX DataType.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.pe"></a>
+
+#### pe
+
+```python
+@property
+def pe()
+```
+
+Parallel elements in the last dimension of the output.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Datatype of the input tensor, same as the output.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Datatype of the output tensor, same as the input.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Regular input shape as seen by the ONNX standard.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Regular output shape as seen by the ONNX standard.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Shape of the folded (PE) input tensor
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Shape of the folded (PE) output tensor
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Widths of the input data stream of the input at index ind
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Widths of the output data stream of the output at index ind
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Expected output values for the operation given the folding.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Expected cycles for the operation given the folding.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper)
+```
+
+Infers the datatype of the node output from the model graph.
+
+<a id="finn.custom_op.fpgadataflow.reshape.Reshape.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute reshape operation (Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl
+
+RTLBackend specializations of HWCustomOps.
+
+<a id="finn.custom_op.fpgadataflow.rtl.register_custom_op"></a>
+
+#### register\_custom\_op
+
+```python
+def register_custom_op(cls)
+```
+
+Registers a class into the custom_op dictionary
+
+<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
+
+---
+
 ## finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl
 
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl"></a>
@@ -2943,6 +3157,90 @@ class MVAU_rtl(MVAU, RTLBackend)
 ```
 
 Class that corresponds to finn-rtl Matrix Vector Unit.
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl.reshape\_rtl
+
+RTLBackend specialization of the Reshape operator.
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl"></a>
+
+## Reshape\_rtl Objects
+
+```python
+@register_custom_op
+class Reshape_rtl(Reshape, RTLBackend)
+```
+
+RTLBackend specialization of the Reshape operator
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Custom node attributes with their types and default values.
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute reshape operation (RTL simulation or Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate HLD code by filling in the verilog template.
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath: bool = False)
+```
+
+Return list of RTL files required for this custom operation.
+
+**Arguments**:
+
+- `abspath` - Whether to return absolute paths (default: False).
+  
+
+**Returns**:
+
+  List of paths pointing to required RTL files.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If code_gen_dir_ipgen or gen_top_module
+  attributes are invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl.Reshape_rtl.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi()
+```
+
+Code generation for IP integration.
 
 <a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
 
