@@ -11,11 +11,11 @@ The FINN+ framework is organized into the following main components:
 - ⚙️ **[Core](finn.core)**
 - 🔧 **[Custom\_Op](finn.custom_op)**
 - 🔌 **[Interface](finn.interface)**
-- 📊 **[Qnn-Data](finn.qnn-data)**
+- 📊 **[Templates](finn.templates)**
 - 🔄 **[Transformation](finn.transformation)**
 - 🛠️ **[Util](finn.util)**
 ---
 
-*Last updated: 2025-11-19 11:26:49 UTC*
+*Last updated: 2025-11-20 10:25:22 UTC*
 *Generated from branch: dev*
-*Commit: [6776da06bc2a60b6f6394c5c97df9f08dacc8e93](https://github.com/eki-project/finn-plus/commit/6776da06bc2a60b6f6394c5c97df9f08dacc8e93)*
+*Commit: [19cbcf68146a98c791a377db3ffa2e18a4f86d72](https://github.com/eki-project/finn-plus/commit/19cbcf68146a98c791a377db3ffa2e18a4f86d72)*

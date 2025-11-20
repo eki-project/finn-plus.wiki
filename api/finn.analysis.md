@@ -220,7 +220,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.util.test"></a>
+<a id="finn.util.basic"></a>
 
 ---
 

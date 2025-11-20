@@ -272,6 +272,11 @@ Run a given test variant with the given number of workers
 
 ## finn.interface.run\_finn
 
+FINN command-line interface.
+
+This module provides the main CLI for FINN, including commands for building,
+running, testing, and managing dependencies and configurations.
+
 <a id="finn.interface.run_finn.prepare_finn"></a>
 
 #### prepare\_finn
@@ -285,10 +290,317 @@ def prepare_finn(deps: Path | None,
                  skip_dep_update: bool = False) -> None
 ```
 
-Prepare a FINN environment by:
-0. Reading all settings and environment vars
-1. Updating all dependencies
-2. Setting all environment vars
+Prepare a FINN environment.
+
+This function:
+0. Reads all settings and environment vars
+1. Updates all dependencies
+2. Sets all environment vars
+
+**Arguments**:
+
+- `deps` - Path to dependencies
+- `flow_config` - File path for context
+- `build_dir` - Build directory path
+- `num_workers` - Number of parallel workers
+- `is_test_run` - Whether this is a test run
+- `skip_dep_update` - Skip dependency update
+
+<a id="finn.interface.run_finn.main_group"></a>
+
+#### main\_group
+
+```python
+@click.group()
+def main_group() -> None
+```
+
+FINN command-line interface main group.
+
+<a id="finn.interface.run_finn.build"></a>
+
+#### build
+
+```python
+@click.command(help="Build a hardware design")
+@click.option("--dependency-path", "-d", default="")
+@click.option("--build-path",
+              "-b",
+              help="Specify a build temp path of your choice",
+              default="")
+@click.option(
+    "--num-workers",
+    "-n",
+    help=
+    "Number of parallel workers for FINN to use. When -1, automatically use 75% of cores",
+    default=-1,
+    show_default=True,
+)
+@click.option(
+    "--skip-dep-update",
+    "-s",
+    is_flag=True,
+    help="Whether to skip the dependency update. Can be changed in settings via"
+    "AUTOMATIC_DEPENDENCY_UPDATES: false",
+)
+@click.option(
+    "--start",
+    default="",
+    help="If no start_step is given in the dataflow build config, "
+    "this starts the flow from the given step.",
+)
+@click.option(
+    "--stop",
+    default="",
+    help="If no stop_step is given in the dataflow build config, "
+    "this stops the flow at the given step.",
+)
+@click.argument("config")
+@click.argument("model")
+def build(dependency_path: str, build_path: str, num_workers: int,
+          skip_dep_update: bool, start: str, stop: str, config: str,
+          model: str) -> None
+```
+
+Build a hardware design from a config and model.
+
+**Arguments**:
+
+- `dependency_path` - Path to FINN dependencies
+- `build_path` - Path for build temporary files
+- `num_workers` - Number of parallel workers (-1 for auto)
+- `skip_dep_update` - Skip dependency update
+- `start` - Starting step for the build flow
+- `stop` - Stopping step for the build flow
+- `config` - Path to build configuration file
+- `model` - Path to model file
+
+<a id="finn.interface.run_finn.run"></a>
+
+#### run
+
+```python
+@click.command(help="Run a script in a FINN environment")
+@click.option("--dependency-path", "-d", default="")
+@click.option("--build-path",
+              "-b",
+              help="Specify a build temp path of your choice",
+              default="")
+@click.option(
+    "--skip-dep-update",
+    "-s",
+    is_flag=True,
+    help="Whether to skip the dependency update. Can be changed in settings via"
+    "AUTOMATIC_DEPENDENCY_UPDATES: false",
+)
+@click.option(
+    "--num-workers",
+    "-n",
+    help=
+    "Number of parallel workers for FINN to use. When -1, automatically use 75% of cores",
+    default=-1,
+    show_default=True,
+)
+@click.argument("script")
+def run(dependency_path: str, build_path: str, skip_dep_update: bool,
+        num_workers: int, script: str) -> None
+```
+
+Run a script in a FINN environment.
+
+**Arguments**:
+
+- `dependency_path` - Path to FINN dependencies
+- `build_path` - Path for build temporary files
+- `skip_dep_update` - Skip dependency update
+- `num_workers` - Number of parallel workers (-1 for auto)
+- `script` - Path to script file to execute
+
+<a id="finn.interface.run_finn.bench"></a>
+
+#### bench
+
+```python
+@click.command(help="Run a given benchmark configuration.")
+@click.option("--bench_config",
+              help="Name or path of experiment configuration file",
+              required=True)
+@click.option("--dependency-path", "-d", default="")
+@click.option("--num-workers", "-n", default=-1, show_default=True)
+@click.option(
+    "--build-path",
+    "-b",
+    help="Specify a build temp path of your choice",
+    default="",
+)
+def bench(bench_config: str, dependency_path: str, num_workers: int,
+          build_path: str) -> None
+```
+
+Run a given benchmark configuration.
+
+**Arguments**:
+
+- `bench_config` - Name or path of experiment configuration file
+- `dependency_path` - Path to FINN dependencies
+- `num_workers` - Number of parallel workers
+- `build_path` - Path for build temporary files
+
+<a id="finn.interface.run_finn.test"></a>
+
+#### test
+
+```python
+@click.command(
+    help="Run a given test. Uses /tmp/FINN_TMP as the temporary file location")
+@click.option(
+    "--variant",
+    "-v",
+    help="Which test to execute (quick, quicktest_ci, full_ci)",
+    default="quick",
+    show_default=True,
+)
+@click.option("--dependency-path", "-d", default="")
+@click.option("--num-workers", "-n", default=-1, show_default=True)
+@click.option("--num-test-workers", "-t", default="auto", show_default=True)
+@click.option(
+    "--build-path",
+    "-b",
+    help="Specify a build temp path of your choice",
+    default="",
+)
+def test(variant: str, dependency_path: str, num_workers: int,
+         num_test_workers: str, build_path: str) -> None
+```
+
+Run a given test variant.
+
+**Arguments**:
+
+- `variant` - Which test to execute (quick, quicktest_ci, full_ci)
+- `dependency_path` - Path to FINN dependencies
+- `num_workers` - Number of parallel workers
+- `num_test_workers` - Number of test workers
+- `build_path` - Path for build temporary files
+
+<a id="finn.interface.run_finn.deps"></a>
+
+#### deps
+
+```python
+@click.group(help="Dependency management")
+def deps() -> None
+```
+
+Dependency management command group.
+
+<a id="finn.interface.run_finn.update"></a>
+
+#### update
+
+```python
+@click.command(help="Update or install dependencies to the given path")
+@click.option(
+    "--path",
+    "-p",
+    help="Path to install to",
+    default="",
+    show_default=True,
+)
+def update(path: str) -> None
+```
+
+Update or install dependencies to the given path.
+
+**Arguments**:
+
+- `path` - Path to install dependencies to
+
+<a id="finn.interface.run_finn.config"></a>
+
+#### config
+
+```python
+@click.group(help="Manage FINN settings")
+def config() -> None
+```
+
+Manage FINN settings command group.
+
+<a id="finn.interface.run_finn.config_list"></a>
+
+#### config\_list
+
+```python
+@click.command("list", help="List the settings files contents")
+def config_list() -> None
+```
+
+List the settings file contents.
+
+<a id="finn.interface.run_finn.config_get"></a>
+
+#### config\_get
+
+```python
+@click.command("get", help="Get a specific key from the settings")
+@click.argument("key")
+def config_get(key: str) -> None
+```
+
+Get a specific key from the settings.
+
+**Arguments**:
+
+- `key` - Setting key to retrieve
+
+<a id="finn.interface.run_finn.config_set"></a>
+
+#### config\_set
+
+```python
+@click.command("set", help="Set a key to a given value")
+@click.argument("key")
+@click.argument("value")
+def config_set(key: str, value: str) -> None
+```
+
+Set a key to a given value.
+
+**Arguments**:
+
+- `key` - Setting key to set
+- `value` - Value to set
+
+<a id="finn.interface.run_finn.config_create"></a>
+
+#### config\_create
+
+```python
+@click.command(
+    "create",
+    help="Create a template settings file. If one exists at the given path, "
+    "its overwritten. Please enter a directory, no filename",
+)
+@click.argument("path", default="~/.finn/")
+def config_create(path: str) -> None
+```
+
+Create a template settings file.
+
+**Arguments**:
+
+- `path` - Directory path where to create the settings file
+
+<a id="finn.interface.run_finn.main"></a>
+
+#### main
+
+```python
+def main() -> None
+```
+
+Entry point for the FINN command-line interface.
 
 <a id="finn.interface.manage_tests"></a>
 

@@ -1250,6 +1250,8 @@ Run instrumentation simulation script.
 
 ## finn.transformation.fpgadataflow.make\_driver
 
+Create C++ and PYNQ drivers for FINN-generated accelerators.
+
 <a id="finn.transformation.fpgadataflow.make_driver.update_bitfile_path_after_copy"></a>
 
 #### update\_bitfile\_path\_after\_copy
@@ -1283,6 +1285,70 @@ ModelProto's metadata_props field, with the created driver dir as the
 value.
 runtime writeable weights not yet supported.
 
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.resolve_dt_name"></a>
+
+#### resolve\_dt\_name
+
+```python
+def resolve_dt_name(s: str) -> str
+```
+
+Resolve datatype name for C++ driver code generation.
+
+**Arguments**:
+
+- `s` - Datatype string to resolve
+  
+
+**Returns**:
+
+  Resolved C++ datatype name
+  
+
+**Raises**:
+
+- `FINNInternalError` - If datatype is unknown
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform: str, version: str, host_mem: str)
+```
+
+Initialize MakeCPPDriver transformation.
+
+**Arguments**:
+
+- `platform` - Target platform (must be "alveo")
+- `version` - Version of finn-cpp-driver to use ("latest" or commit hash)
+- `host_mem` - Memory type (FpgaMemoryType.HOST_MEM or FpgaMemoryType.DEVICE_MEM)
+  
+
+**Raises**:
+
+- `FINNUserError` - If platform is not "alveo"
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> Tuple[ModelWrapper, bool]
+```
+
+Apply the MakeCPPDriver transformation to generate C++ driver code.
+
+**Arguments**:
+
+- `model` - ONNX model wrapper
+  
+
+**Returns**:
+
+  Tuple of (modified model, transformation success flag)
+
 <a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA"></a>
 
 ## MakePYNQDriverIODMA Objects
@@ -1302,6 +1368,94 @@ Outcome if successful: sets the pynq_driver_dir attribute in the ONNX
 ModelProto's metadata_props field, with the created driver dir as the
 value. If any layers use runtime-writable parameters, those will be gathered
 under the runtime_weights/ subfolder of the pynq_driver_dir.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform, validation_datset=None)
+```
+
+Initialize MakePYNQDriverIODMA transformation.
+
+**Arguments**:
+
+- `platform` - Target platform, one of ["zynq-iodma", "alveo"].
+- `validation_datset` - Optional validation dataset. Defaults to None.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA.apply"></a>
+
+#### apply
+
+```python
+def apply(model)
+```
+
+Apply the MakePYNQDriverIODMA transformation.
+
+Creates a PYNQ Python driver package for interfacing with the generated
+accelerator, including data packing/unpacking and runtime weight handling.
+
+**Arguments**:
+
+- `model` - The ONNX model to generate a driver for.
+  
+
+**Returns**:
+
+  Tuple of (modified model, False) indicating transformation applied.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation"></a>
+
+## MakePYNQDriverInstrumentation Objects
+
+```python
+class MakePYNQDriverInstrumentation(Transformation)
+```
+
+Create PYNQ Python driver with instrumentation for performance analysis.
+
+Generates a Python driver for PYNQ platforms that includes instrumentation
+capabilities for measuring performance metrics like throughput and latency.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform, clk_period_ns, live_fifo_sizing)
+```
+
+Initialize MakePYNQDriverInstrumentation transformation.
+
+**Arguments**:
+
+- `platform` - Target platform identifier.
+- `clk_period_ns` - Clock period in nanoseconds for performance calculations.
+- `live_fifo_sizing` - Whether to include live FIFO sizing information.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the MakePYNQDriverInstrumentation transformation.
+
+Generates a PYNQ driver with instrumentation capabilities for measuring
+performance metrics and analyzing FIFO sizing.
+
+**Arguments**:
+
+- `model` - The ONNX model to generate an instrumented driver for.
+  
+
+**Returns**:
+
+  Tuple of (modified model, False) indicating transformation applied.
 
 <a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
 

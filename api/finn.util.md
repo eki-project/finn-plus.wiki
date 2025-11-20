@@ -7,12 +7,10 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.data\_packing](#finnutildata_packing)
 - [finn.util.deps](#finnutildeps)
 - [finn.util.exception](#finnutilexception)
+- [finn.util.execution](#finnutilexecution)
 - [finn.util.fpgadataflow](#finnutilfpgadataflow)
 - [finn.util.hls](#finnutilhls)
-- [finn.util.imagenet](#finnutilimagenet)
 - [finn.util.platforms](#finnutilplatforms)
-- [finn.util.test](#finnutiltest)
-- [finn.util.visualization](#finnutilvisualization)
 - [finn.util.vivado](#finnutilvivado)
 
 ---
@@ -703,6 +701,70 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
+<a id="finn.templates"></a>
+
+---
+
+## finn.util.execution
+
+Utility functions for executing ONNX models in FINN.
+
+This module contains functions for executing parent models containing
+StreamingDataflowPartition nodes and other execution-related utilities.
+
+<a id="finn.util.execution.load_model_checkpoint"></a>
+
+#### load\_model\_checkpoint
+
+```python
+def load_model_checkpoint(filename)
+```
+
+Load given .onnx file and return ModelWrapper.
+
+**Arguments**:
+
+- `filename` _str_ - Path to the ONNX model file
+  
+
+**Returns**:
+
+- `ModelWrapper` - Loaded model
+  
+
+**Raises**:
+
+- `FileNotFoundError` - If the model file doesn't exist
+
+<a id="finn.util.execution.execute_parent"></a>
+
+#### execute\_parent
+
+```python
+def execute_parent(parent_path,
+                   child_path,
+                   input_tensor_npy,
+                   return_full_ctx=False)
+```
+
+Execute parent model containing a single StreamingDataflowPartition by
+replacing it with the model at child_path and return result.
+
+**Arguments**:
+
+- `parent_path` _str_ - Path to the parent ONNX model file
+- `child_path` _str_ - Path to the child ONNX model file to replace the partition
+- `input_tensor_npy` _numpy.ndarray_ - Input tensor data
+- `return_full_ctx` _bool_ - If True, return full execution context,
+  otherwise return only output tensor
+  
+
+**Returns**:
+
+  numpy.ndarray or dict: Output tensor or full execution context
+
+<a id="finn.util.deps"></a>
+
 ---
 
 ## finn.util.fpgadataflow
@@ -737,7 +799,7 @@ def is_rtl_node(node)
 
 Returns True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.imagenet"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -782,56 +844,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.visualization"></a>
-
----
-
-## finn.util.imagenet
-
-<a id="finn.util.imagenet.get_val_images"></a>
-
-#### get\_val\_images
-
-```python
-def get_val_images(n_images=100, interleave_classes=False)
-```
-
-Returns generator over (path_to_jpeg, imagenet_class_id) for the first n_images
-in the ILSVRC2012 validation dataset. The IMAGENET_VAL_PATH environment variable
-must point to the validation dataset folder, containing 1000 folders (one for
-each ImageNet-1K class), in turn each containing 50 test images.
-
-interleave_classes controls the ordering of the picked images. If False
-(default), consecutive images will have the same class until that class has
-no more images. Otherwise, consecutive images will be from classes 0, 1, 2...
-and back to class 0 after the first 1000 images.
-
-For more information on how to prepare the ILSVRC2012 validation dataset,
-please see:
-https://github.com/Xilinx/brevitas/blob/dev/brevitas_examples/imagenet_classification/README.md
-
-<a id="finn.util.imagenet.load_resize_crop"></a>
-
-#### load\_resize\_crop
-
-```python
-def load_resize_crop(img_path, layout=NCHW, dtype=np.float32)
-```
-
-Load, resize and center crop given image for standard ImageNet preprocessing,
-return a numpy array.
-
-<a id="finn.util.imagenet.measure_topk"></a>
-
-#### measure\_topk
-
-```python
-def measure_topk(n_images, fxn_pre, fxn_exec, fxn_post, verbose=True, k=5)
-```
-
-Do top-k accuracy measurement on ILSVRC2012 with given functions.
-
-<a id="finn.util.platforms"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -861,192 +874,35 @@ def map_device_to_slr(idx)
 
 Given a global SLR index, return device id and local slr index
 
-<a id="finn.util.pytorch"></a>
-
----
-
-## finn.util.test
-
-<a id="finn.util.test.get_test_model"></a>
-
-#### get\_test\_model
-
-```python
-def get_test_model(netname, wbits, abits, pretrained)
-```
-
-Returns the model specified by input arguments from the Brevitas BNN-PYNQ
-test networks. Pretrained weights loaded if pretrained is True.
-
-<a id="finn.util.test.get_test_model_trained"></a>
-
-#### get\_test\_model\_trained
-
-```python
-def get_test_model_trained(netname, wbits, abits)
-```
-
-get_test_model with pretrained=True
-
-<a id="finn.util.test.get_test_model_untrained"></a>
-
-#### get\_test\_model\_untrained
-
-```python
-def get_test_model_untrained(netname, wbits, abits)
-```
-
-get_test_model with pretrained=False
-
-<a id="finn.util.test.get_topk"></a>
-
-#### get\_topk
-
-```python
-def get_topk(vec, k)
-```
-
-Return indices of the top-k values in given array vec (treated as 1D).
-
-<a id="finn.util.test.soft_verify_topk"></a>
-
-#### soft\_verify\_topk
-
-```python
-def soft_verify_topk(invec, idxvec, k)
-```
-
-Check that the topK indices provided actually point to the topK largest
-values in the input vector
-
-<a id="finn.util.test.load_test_checkpoint_or_skip"></a>
-
-#### load\_test\_checkpoint\_or\_skip
-
-```python
-def load_test_checkpoint_or_skip(filename)
-```
-
-Try to load given .onnx and return ModelWrapper, else skip current test.
-
-<a id="finn.util.test.get_build_env"></a>
-
-#### get\_build\_env
-
-```python
-def get_build_env(board, target_clk_ns)
-```
-
-Get board-related build environment for testing.
-- board = any from pynq_part_map or alveo_part_map
-
-<a id="finn.util.test.get_example_input"></a>
-
-#### get\_example\_input
-
-```python
-def get_example_input(topology)
-```
-
-Get example numpy input tensor for given topology.
-
-<a id="finn.util.test.get_trained_network_and_ishape"></a>
-
-#### get\_trained\_network\_and\_ishape
-
-```python
-def get_trained_network_and_ishape(topology, wbits, abits)
-```
-
-Return (trained_model, shape) for given BNN-PYNQ test config.
-
-<a id="finn.util.test.execute_parent"></a>
-
-#### execute\_parent
-
-```python
-def execute_parent(parent_path,
-                   child_path,
-                   input_tensor_npy,
-                   return_full_ctx=False)
-```
-
-Execute parent model containing a single StreamingDataflowPartition by
-replacing it with the model at child_path and return result.
-
-<a id="finn.util.test.resize_smaller_side"></a>
-
-#### resize\_smaller\_side
-
-```python
-def resize_smaller_side(target_pixels, img)
-```
-
-Resizes smallest side of image to target pixels and resizes larger side with
-same ratio. Expects a PIL image.
-
-<a id="finn.util.test.crop_center"></a>
-
-#### crop\_center
-
-```python
-def crop_center(size, img)
-```
-
-Crop central size*size window out of a PIL image.
-
-<a id="finn.util.basic"></a>
-
----
-
-## finn.util.visualization
-
-<a id="finn.util.visualization.showInNetron"></a>
-
-#### showInNetron
-
-```python
-def showInNetron(model_filename: str,
-                 localhost_url: str = None,
-                 port: int = None)
-```
-
-Shows a ONNX model file in the Jupyter Notebook using Netron.
-
-**Arguments**:
-
-- `model_filename` (`str`): The path to the ONNX model file.
-- `localhost_url` (`str, optional`): The IP address used by the Jupyter IFrame to show the model.
-Defaults to localhost.
-- `port` (`int, optional`): The port number used by Netron and the Jupyter IFrame to show
-the ONNX model.  Defaults to 8081.
-
-**Returns**:
-
-`IPython.lib.display.IFrame`: The IFrame displaying the ONNX model.
-
-<a id="finn.util.create"></a>
+<a id="finn.util.hls"></a>
 
 ---
 
 ## finn.util.vivado
+
+Vivado-related utility functions for FINN.
+
+This module provides utilities for working with Xilinx Vivado, including
+out-of-context synthesis, project creation, and other Vivado-related operations.
 
 <a id="finn.util.vivado.out_of_context_synth"></a>
 
 #### out\_of\_context\_synth
 
 ```python
-def out_of_context_synth(verilog_dir,
-                         top_name,
-                         float_ip_tcl,
-                         fpga_part="xczu3eg-sbva484-1-e",
-                         clk_name="ap_clk_0",
-                         clk_period_ns=5.0)
+def out_of_context_synth(
+        verilog_dir: str | Path,
+        top_name: str,
+        float_ip_tcl: list[str],
+        fpga_part: str = "xczu3eg-sbva484-1-e",
+        clk_name: str = "ap_clk_0",
+        clk_period_ns: float = 5.0,
+        post_synth_verilog: bool = False) -> dict[str, str | float]
 ```
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.deps"></a>
+<a id="finn.util.execution"></a>
 
 ---
 

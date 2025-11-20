@@ -1,14 +1,33 @@
-This page contains the complete API reference for all modules in the `finn.qnn-data` package.
+This page contains the complete API reference for all modules in the `finn.templates` package.
 
 ## Table of Contents
 
-- [finn.qnn-data.templates.driver.driver\_base](#finnqnn-datatemplatesdriverdriver_base)
+- [finn.templates](#finntemplates)
+- [finn.templates.python\_driver.driver\_base](#finntemplatespython_driverdriver_base)
 
 ---
 
-## finn.qnn-data.templates.driver.driver\_base
+## finn.templates
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay"></a>
+Templates module initialization.
+
+<a id="finn.templates.get_templates_folder"></a>
+
+#### get\_templates\_folder
+
+```python
+def get_templates_folder() -> Path
+```
+
+Return the Path to the finn/templates/ folder.
+
+<a id="finn.templates.python_driver.driver_fifosizing"></a>
+
+---
+
+## finn.templates.python\_driver.driver\_base
+
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay"></a>
 
 ## FINNExampleOverlay Objects
 
@@ -16,7 +35,7 @@ This page contains the complete API reference for all modules in the `finn.qnn-d
 class FINNExampleOverlay(Overlay)
 ```
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.__init__"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.__init__"></a>
 
 #### \_\_init\_\_
 
@@ -52,7 +71,7 @@ download: bool
 runtime_weight_dir: str
     Path to runtime weights folder.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.load_external_weights"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.load_external_weights"></a>
 
 #### load\_external\_weights
 
@@ -66,7 +85,7 @@ during the accelerator build process. The weights directory
 is specified as the class member ``runtime_weight_dir``. External (DRAM)
 weights are one .npy file per layer.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.load_runtime_weights"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.load_runtime_weights"></a>
 
 #### load\_runtime\_weights
 
@@ -88,7 +107,7 @@ flush_accel: bool
 verify: bool
     Whether the written weights will be re-read and verified.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.fold_input"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.fold_input"></a>
 
 #### fold\_input
 
@@ -100,7 +119,7 @@ Reshapes input in desired shape.
 Gets input data (ibuf_normal), checks if data is in expected normal shape.
 Returns folded input.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.pack_input"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.pack_input"></a>
 
 #### pack\_input
 
@@ -111,7 +130,7 @@ def pack_input(ibuf_folded, ind=0)
 Packs folded input and reverses both SIMD dim and endianness.
 Gets input data in folded shape and returns packed input data.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.unpack_output"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.unpack_output"></a>
 
 #### unpack\_output
 
@@ -122,7 +141,7 @@ def unpack_output(obuf_packed, ind=0)
 Unpacks the packed output buffer from accelerator.
 Gets packed output and returns output data in folded shape.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.unfold_output"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.unfold_output"></a>
 
 #### unfold\_output
 
@@ -133,7 +152,7 @@ def unfold_output(obuf_folded, ind=0)
 Unfolds output data to normal shape.
 Gets folded output data and returns output data in normal shape.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.copy_input_data_to_device"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.copy_input_data_to_device"></a>
 
 #### copy\_input\_data\_to\_device
 
@@ -143,7 +162,7 @@ def copy_input_data_to_device(data, ind=0)
 
 Copies given input data to PYNQ buffer.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.copy_output_data_from_device"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.copy_output_data_from_device"></a>
 
 #### copy\_output\_data\_from\_device
 
@@ -153,7 +172,7 @@ def copy_output_data_from_device(data, ind=0)
 
 Copies PYNQ output buffer from device.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.execute_on_buffers"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.execute_on_buffers"></a>
 
 #### execute\_on\_buffers
 
@@ -170,7 +189,7 @@ Blocking behavior depends on the asynch parameter:
 The optional batch_size parameter can be used to execute on a smaller
 batch than the initialized ``self.batch_size``.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.wait_until_finished"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.wait_until_finished"></a>
 
 #### wait\_until\_finished
 
@@ -180,7 +199,7 @@ def wait_until_finished()
 
 Block until all output DMAs have finished writing.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.execute"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.execute"></a>
 
 #### execute
 
@@ -192,7 +211,7 @@ Given a single or a list of input numpy array, first perform necessary
 packing and copying to device buffers, execute on accelerator, then unpack
 output and return output numpy array from accelerator.
 
-<a id="finn.qnn-data.templates.driver.driver_base.FINNExampleOverlay.throughput_test"></a>
+<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.throughput_test"></a>
 
 #### throughput\_test
 
@@ -203,7 +222,7 @@ def throughput_test()
 Run accelerator with empty inputs to measure throughput and other metrics.
 Returns dictionary with various metrics.
 
-<a id="finn.qnn-data.templates.driver.driver_instrumentation"></a>
+<a id="finn.templates.python_driver.driver_instrumentation"></a>
 
 ---
 
