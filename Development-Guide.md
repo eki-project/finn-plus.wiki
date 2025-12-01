@@ -180,6 +180,26 @@ If the error is expected to appear during normal usage, use a subclass of `FINNU
 >     raise FINNUserError("The model does not contain any nodes!")
 > ```
 
+## Pull Request Merge Checklist
+This should provide a short and hopefully helpful overview of things to think about before finalizing a PR:
+
+- Is the new code integrated properly into the codebase? (Reuse of existing files, functions, types, etc.)
+- Is the new functionality documented? (For Transformations this would be the class docstring for example)
+- Is the code itself documented?
+    - Classes
+    - Methods
+    - Functions
+    - Modules
+    - (Variables, if complex)
+- Is the code type-hinted? (Function/Method signatures, variables if necessary)
+- Is the code correctly linted / formatted? (pre-commit will take care of formatting otherwise)
+- Is the new functionality tested (both unit-tested and end-to-end)?
+    - Do all tests pass?
+    - Do all existing tests pass?
+- (If the new code requires configuration in `build_dataflow_config.py`)
+    - Is the new configuration variable documented similar to the others?
+- Did you remove all open TODOs from your code?
+
 ## VS Code Integration
 
 ### Environment Setup
