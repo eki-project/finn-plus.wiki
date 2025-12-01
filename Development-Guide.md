@@ -84,6 +84,28 @@ further detailed below:
   your PRs have dependencies on each other please state in which order
   they should be reviewed and merged.
 
+## Overview of the FINN+ Execution Flow
+
+When you run the `finn` command, the system performs several initialization steps:
+
+1. Entry point: `src/finn/interface/run_finn.py` initializes the execution
+2. Configuration: System reads `settings.yaml` files (local and global)
+3. Dependencies resolution:
+   - Poetry dependencies (from `pyproject.toml`)
+   - External dependencies (configured in `external_dependencies.yaml`, or, depending on the version used, in `src/finn/interface/manage_deps.py`)
+4. Environment setup:
+   - `FINN_DEPS`: Points to dependency location
+   - `FINN_BUILD_DIR`: Specifies where generated files are stored
+
+After initialization, the system:
+
+1. Creates a `DataflowBuildConfig` object
+2. Starts the build flow
+
+> [!WARNING]
+> During testing, `finn` is not called directly. See the [VS Code Integration](#vs-code-integration) section for testing-specific setup.
+
+
 ## Linting
 
 We use a pre-commit hook to auto-format Python code and check for issues.
@@ -98,39 +120,65 @@ checks and fixes. In some cases pre-commit won’t be able to fix the issues and
 you may have to fix it manually, then run git commit once again.
 The checks are configured in .pre-commit-config.yaml under the repo root.
 
-## Debugging FINN+
+The pre-commit hooks use `black`, `isort` and `flake8`. However we also added linting support for `Ruff`,
+which can be found and customized in `pyproject.toml`. This is quite helpful during development.  
 
+## Typing
+It is also a good idea to have a type-checker or LSP available (such as Pylance, pyright or ty). Since FINN
+is a complex multi-repo project, it is helpful to have type annotations available everywhere. We strongly encourage you to
+annotate your own added code with type annotations as well.  
+
+
+## Documentation
+To have a PR merged, it is required that everything is documented using docstrings. Use existing files as a guideline on how the docstrings should look like. (A notable exception for this is `src/finn/builder/build_dataflow_config.py`, which uses a different documentation style.)
+To ensure good formatting, Ruff is quite helpful here as well.
+
+For custom transformations and steps it is common to also describe what the requisites for this transformation are, and what the expected result will be. This can help prevent bugs where transformation B requires transformation A to be run first, but A was not executed before B. (It is however good practice to also check this in code, as far as possible.) 
+
+## Debugging FINN+
+### Command Line Interface
 To enable debug mode for the FINN+ command line interface:
 
 ```bash
 FINN_DEBUG=1 finn <your-command>
 ```
 
+This activates some basic debugging information during FINN+'s CLI initialization stage.
+Feel free, when developing your own CLI extension, to include debugging statements checked by
+`FINN_DEBUG` as well (the `finn.interface` subpackage contains a flag `DEBUG` that you can check).
+
+### In FINN+
+#### General
 When building custom steps and transformations:
 
 - Use the debug environment variable for basic output
 - For more detailed logging, enable the `verbose` flag in the `DataflowBuildConfig`
+- Make use of the logging system. At any point simply run `from finn.util.logging import log`
+    - As a rough guideline use `log.debug` for information the user will never see
+    - `log.info` for detailed information about what FINN is currently doing
+    - `log.warning` for warnings that the user should always see (this can be anything from simply informing the user about a certain decision that was made by the compiler, to important changes that the user might want to object to)
+    - `log.error` for when something goes wrong within the context of the compilation (no solution found for something, incorrect graph, etc.)
+    - `log.fatal` for unexpected or external errors, or when something goes completely wrong (Something could not be parsed, a dependency is missing, etc.)
 
-## FINN+ Execution Flow
+Note that these are only guidelines. Feel free to adjust them to your situation.
 
-When you run the `finn` command, the system performs several initialization steps:
+#### Exceptions
+Furthermore, proper error handling should be done as well. As a developer, if you can expect an error somewhere, you should always catch it, and re-emit a fitting subclass of `FINNError` (a complete list of FINN errors can be found in `src/finn/util/exception.py`). 
 
-1. Entry point: `src/finn/interface/run_finn.py` initializes the execution
-2. Configuration: System reads `settings.yaml` files (local and global)
-3. Dependencies resolution:
-   - Poetry dependencies (from `pyproject.toml`)
-   - External dependencies (configured in `src/finn/interface/manage_deps.py`)
-4. Environment setup:
-   - `FINN_DEPS`: Points to dependency location
-   - `FINN_BUILD_DIR`: Specifies where generated files are stored
+If your error is not expected to appear during normal usage, use a subclass of `FINNInternalError`. This prints out a formatted stack trace and some of the surrounding lines of code for debugging. 
 
-After initialization, the system:
+If the error is expected to appear during normal usage, use a subclass of `FINNUserError` instead. These are errors that directly concern the user and might point to errors in the model or the configuration and can be fixed without knowledge of FINNs internals. These errors will, when emitted, only produce a one-line summary of the error and exit FINN, instead of printing a whole stack trace. 
 
-1. Creates a `DataflowBuildConfig` object
-2. Starts the build flow
-
-> [!WARNING]
-> During testing, `finn` is not called directly. See the [VS Code Integration](#vs-code-integration) section for testing-specific setup.
+> [!IMPORTANT]
+> When possible, avoid using `assert`. Replace `assert` with a check and the matching `FINNError` type. For example replace:
+> ```Python
+> assert len(model.graph.node) != 0
+> ```
+> with
+> ```Python
+> if len(model.graph.node) == 0:
+>     raise FINNUserError("The model does not contain any nodes!")
+> ```
 
 ## VS Code Integration
 
