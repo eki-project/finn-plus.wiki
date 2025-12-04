@@ -5,6 +5,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotate_cycles)
 - [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotate_resources)
 - [finn.transformation.fpgadataflow.attention](#finntransformationfpgadataflowattention)
+- [finn.transformation.fpgadataflow.attention\_heads](#finntransformationfpgadataflowattention_heads)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
 - [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconvert_to_hw_layers)
@@ -144,6 +145,117 @@ def apply(model: ModelWrapper)
 Apply the transform to a whole model graph.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
+
+---
+
+## finn.transformation.fpgadataflow.attention\_heads
+
+Transformations for multi-head attention patterns in FPGA dataflow.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.InferMultiHeads"></a>
+
+## InferMultiHeads Objects
+
+```python
+class InferMultiHeads(Transformation)
+```
+
+Infer multi-head attention patterns and convert to custom operators.
+
+Converts Reshape and Transpose patterns to SplitMultiHeads and
+MergeMultiHeads hardware custom operators.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.InferMultiHeads.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transformation to infer multi-head patterns in the model graph.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.MoveSplitMultiHeadsPastMultiThreshold"></a>
+
+## MoveSplitMultiHeadsPastMultiThreshold Objects
+
+```python
+class MoveSplitMultiHeadsPastMultiThreshold(Transformation)
+```
+
+Move SplitMultiHeads operation past MultiThreshold operation.
+
+Required as a precondition for unrolling attention heads.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.MoveSplitMultiHeadsPastMultiThreshold.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transformation to move SplitMultiHeads past MultiThreshold.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.MoveMergeMultiHeadsPastMultiThreshold"></a>
+
+## MoveMergeMultiHeadsPastMultiThreshold Objects
+
+```python
+class MoveMergeMultiHeadsPastMultiThreshold(Transformation)
+```
+
+Move MergeMultiHeads operation past MultiThreshold operation.
+
+Avoids merging excessively large streams and potentially allows absorbing
+thresholds into the attention operator.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.MoveMergeMultiHeadsPastMultiThreshold.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation to move MergeMultiHeads past MultiThreshold.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.is_multi_head_attention"></a>
+
+#### is\_multi\_head\_attention
+
+```python
+def is_multi_head_attention(node: NodeProto, model: ModelWrapper) -> bool
+```
+
+Detect if a node is part of a multi-head attention pattern.
+
+Returns True if the node is a ScaledDotProductAttention with proper
+SplitMultiHeads and MergeMultiHeads operations.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.UnrollMultiHeadAttention"></a>
+
+## UnrollMultiHeadAttention Objects
+
+```python
+class UnrollMultiHeadAttention(Transformation)
+```
+
+Unroll multiple attention heads for parallel implementation.
+
+Transforms the ONNX graph to implement attention heads in parallel.
+
+<a id="finn.transformation.fpgadataflow.attention_heads.UnrollMultiHeadAttention.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation to unroll multi-head attention.
+
+<a id="finn.transformation.fpgadataflow.derive_characteristic"></a>
 
 ---
 
@@ -2010,6 +2122,18 @@ variants based on target FPGA and layer constraints.
 
 ## finn.transformation.fpgadataflow.synth\_ooc
 
+Transformation for out-of-context Vivado synthesis on stitched IP designs.
+
+<a id="finn.transformation.fpgadataflow.synth_ooc.is_hls_float_op"></a>
+
+#### is\_hls\_float\_op
+
+```python
+def is_hls_float_op(node: NodeProto, model: ModelWrapper) -> bool
+```
+
+Check if a node is an HLS operator with floating-point inputs.
+
 <a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext"></a>
 
 ## SynthOutOfContext Objects
@@ -2019,6 +2143,34 @@ class SynthOutOfContext(Transformation)
 ```
 
 Run out-of-context Vivado synthesis on a stitched IP design.
+
+<a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(part: str,
+             clk_period_ns: float,
+             clk_name: str = "ap_clk") -> None
+```
+
+Initialize the SynthOutOfContext transformation.
+
+**Arguments**:
+
+- `part` - Target FPGA part for synthesis
+- `clk_period_ns` - Clock period in nanoseconds
+- `clk_name` - Clock signal name (default: "ap_clk")
+
+<a id="finn.transformation.fpgadataflow.synth_ooc.SynthOutOfContext.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply out-of-context synthesis transformation to the model.
 
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
 

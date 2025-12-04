@@ -1529,6 +1529,8 @@ Only supports splitting along the last axis.
 
 ## finn.custom\_op.fpgadataflow.hls.squeeze\_hls
 
+HLS backend implementation of the Squeeze operator.
+
 <a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls"></a>
 
 ## Squeeze\_hls Objects
@@ -1538,15 +1540,69 @@ Only supports splitting along the last axis.
 class Squeeze_hls(Squeeze, HLSBackend)
 ```
 
+HLS backend implementation of the Squeeze operator.
+
+Removes single-dimension entries from the shape of a tensor using HLS synthesis.
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the dictionary of node attributes for the HLS Squeeze operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes() -> None
+```
+
+Generate list of C++ includes for the top of the generated code.
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var) -> None
+```
+
+Generate C++ code for type alias, global constant, and macro definitions.
+
 <a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.execute_node"></a>
 
 #### execute\_node
 
 ```python
-def execute_node(context, graph)
+def execute_node(context, graph) -> None
 ```
 
 Execute node via generic HLSBackend implementation (cppsim/rtlsim).
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute() -> None
+```
+
+Generate C++ code for the computation part of the operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls.Squeeze_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction() -> None
+```
+
+Generate the C++ function signature for the IP block generation.
 
 <a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
 
@@ -1711,6 +1767,8 @@ from DMA read.
 
 ## finn.custom\_op.fpgadataflow.hls.unsqueeze\_hls
 
+HLS backend implementation of the Unsqueeze operator.
+
 <a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls"></a>
 
 ## Unsqueeze\_hls Objects
@@ -1720,15 +1778,69 @@ from DMA read.
 class Unsqueeze_hls(Unsqueeze, HLSBackend)
 ```
 
+HLS backend implementation of the Unsqueeze operator.
+
+Inserts single-dimension entries into the shape of a tensor using HLS synthesis.
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the dictionary of node attributes for the HLS Unsqueeze operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes() -> None
+```
+
+Generate list of C++ includes for the top of the generated code.
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var) -> None
+```
+
+Generate C++ code for type alias, global constant, and macro definitions.
+
 <a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.execute_node"></a>
 
 #### execute\_node
 
 ```python
-def execute_node(context, graph)
+def execute_node(context, graph) -> None
 ```
 
 Execute node via generic HLSBackend implementation (cppsim/rtlsim).
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute() -> None
+```
+
+Generate C++ code for the computation part of the operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls.Unsqueeze_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction() -> None
+```
+
+Generate the C++ function signature for the IP block generation.
 
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
 
@@ -3509,6 +3621,8 @@ Only supports splitting along the last (channel) axis.
 
 ## finn.custom\_op.fpgadataflow.squeeze
 
+FPGA dataflow custom operator for Squeeze operation.
+
 <a id="finn.custom_op.fpgadataflow.squeeze.Squeeze"></a>
 
 ## Squeeze Objects
@@ -3518,15 +3632,230 @@ Only supports splitting along the last (channel) axis.
 class Squeeze(HWCustomOp)
 ```
 
+Hardware custom operator for Squeeze operation.
+
+Removes single-dimension entries from the shape of a tensor.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs) -> None
+```
+
+Initialize the Squeeze operator from an ONNX node.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the dictionary of node attributes for the Squeeze operator.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.inp_dtype"></a>
+
+#### inp\_dtype
+
+```python
+@property
+def inp_dtype() -> BaseDataType
+```
+
+Return the input datatype.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.out_dtype"></a>
+
+#### out\_dtype
+
+```python
+@property
+def out_dtype() -> BaseDataType
+```
+
+Return the output datatype.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.inp_shape"></a>
+
+#### inp\_shape
+
+```python
+@property
+def inp_shape()
+```
+
+Return the input shape.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.out_shape"></a>
+
+#### out\_shape
+
+```python
+@property
+def out_shape()
+```
+
+Return the output shape.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.pe"></a>
+
+#### pe
+
+```python
+@property
+def pe()
+```
+
+Return the number of parallel processing elements (PE).
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper) -> NodeProto
+```
+
+Create a shape-compatible operation for ONNX shape inference.
+
+Returns a standard ONNX Squeeze node for shape inference purposes.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper) -> None
+```
+
+Infer and set the datatype of the node output.
+
 <a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.execute_node"></a>
 
 #### execute\_node
 
 ```python
-def execute_node(context, graph)
+def execute_node(context, graph) -> None
 ```
 
 Execute unsqueeze operation (Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify the node attributes, inputs and outputs.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0) -> BaseDataType
+```
+
+Return the datatype of the input at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0) -> BaseDataType
+```
+
+Return the datatype of the output at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return the unfolded input shape at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return the unfolded output shape at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return the folded input shape at the given index.
+
+Applies PE-based folding to the last dimension.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return the folded output shape at the given index.
+
+Applies PE-based folding to the last dimension.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return the width of the input stream in bits at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return the width of the output stream in bits at the given index.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return the number of expected output values from the operator.
+
+<a id="finn.custom_op.fpgadataflow.squeeze.Squeeze.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return the expected number of cycles for the squeeze operation.
 
 <a id="finn.custom_op.fpgadataflow.labelselect"></a>
 
@@ -3770,6 +4099,8 @@ Calculates and returns TMEM.
 
 ## finn.custom\_op.fpgadataflow.unsqueeze
 
+FPGA dataflow custom operator for Unsqueeze operation.
+
 <a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze"></a>
 
 ## Unsqueeze Objects
@@ -3779,15 +4110,230 @@ Calculates and returns TMEM.
 class Unsqueeze(HWCustomOp)
 ```
 
+Hardware custom operator for Unsqueeze operation.
+
+Inserts single-dimension entries into the shape of a tensor.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs) -> None
+```
+
+Initialize the Unsqueeze operator from an ONNX node.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the dictionary of node attributes for the Unsqueeze operator.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.inp_dtype"></a>
+
+#### inp\_dtype
+
+```python
+@property
+def inp_dtype() -> BaseDataType
+```
+
+Return the input datatype.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.out_dtype"></a>
+
+#### out\_dtype
+
+```python
+@property
+def out_dtype() -> BaseDataType
+```
+
+Return the output datatype.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.inp_shape"></a>
+
+#### inp\_shape
+
+```python
+@property
+def inp_shape()
+```
+
+Return the input shape.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.out_shape"></a>
+
+#### out\_shape
+
+```python
+@property
+def out_shape()
+```
+
+Return the output shape.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.pe"></a>
+
+#### pe
+
+```python
+@property
+def pe()
+```
+
+Return the number of parallel processing elements (PE).
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper) -> NodeProto
+```
+
+Create a shape-compatible operation for ONNX shape inference.
+
+Returns a standard ONNX Unsqueeze node for shape inference purposes.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper) -> None
+```
+
+Infer and set the datatype of the node output.
+
 <a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.execute_node"></a>
 
 #### execute\_node
 
 ```python
-def execute_node(context, graph)
+def execute_node(context, graph) -> None
 ```
 
 Execute unsqueeze operation (Python fallback).
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify the node attributes, inputs and outputs.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0) -> BaseDataType
+```
+
+Return the datatype of the input at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0) -> BaseDataType
+```
+
+Return the datatype of the output at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return the unfolded input shape at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return the unfolded output shape at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return the folded input shape at the given index.
+
+Applies PE-based folding to the last dimension.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return the folded output shape at the given index.
+
+Applies PE-based folding to the last dimension.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return the width of the input stream in bits at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return the width of the output stream in bits at the given index.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return the number of expected output values from the operator.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze.Unsqueeze.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return the expected number of cycles for the unsqueeze operation.
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
 
