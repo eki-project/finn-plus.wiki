@@ -199,6 +199,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `experiments_config_path`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | If set, appends experiments_config to settings file during driver generation |
+
+---
+
 ### 📝 `fifosim_input_throttle`
 
 | Property | Value |
@@ -276,6 +286,16 @@ the FINN-generated accelerator.
 | **Type** | `Optional[float]` |
 | **Default** | `None` |
 | **Description** | (Optional) Target clock frequency (in nanoseconds) for Vitis HLS synthesis. e.g. `hls_clk_period_ns=5.0` will target a 200 MHz clock. If not specified it will default to synth_clk_period_ns |
+
+---
+
+### 📝 `instrumentation_no_dma`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[bool]` |
+| **Default** | `False` |
+| **Description** | If enable_instrumentation is True, one can disable the DMA with this flag |
 
 ---
 
@@ -641,5 +661,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2025-10-10 14:02:26 UTC by GitHub Actions*
-*Generated from commit: 05504421ea244ccb8cbada6540633cbb0d2812c2*
+*Last updated: 2025-12-23 15:01:47 UTC by GitHub Actions*
+*Generated from commit: 059b92584baf3a587589e9d173fd213ef2cb0704*
