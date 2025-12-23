@@ -3,7 +3,7 @@ This page contains the complete API reference for all modules in the `finn.templ
 ## Table of Contents
 
 - [finn.templates](#finntemplates)
-- [finn.templates.python\_driver.driver\_base](#finntemplatespython_driverdriver_base)
+- [finn.templates.python\_driver.driver](#finntemplatespython_driverdriver)
 
 ---
 
@@ -21,21 +21,25 @@ def get_templates_folder() -> Path
 
 Return the Path to the finn/templates/ folder.
 
-<a id="finn.templates.python_driver.driver_fifosizing"></a>
+<a id="finn.templates.python_driver.driver"></a>
 
 ---
 
-## finn.templates.python\_driver.driver\_base
+## finn.templates.python\_driver.driver
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay"></a>
+FINN driver for PYNQ.
 
-## FINNExampleOverlay Objects
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay"></a>
+
+## FINNDMAOverlay Objects
 
 ```python
-class FINNExampleOverlay(Overlay)
+class FINNDMAOverlay(Overlay)
 ```
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.__init__"></a>
+FINN overlay for DMA.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.__init__"></a>
 
 #### \_\_init\_\_
 
@@ -47,7 +51,8 @@ def __init__(bitfile_name,
              fclk_mhz=100.0,
              device=None,
              download=True,
-             runtime_weight_dir="runtime_weights/")
+             runtime_weight_dir="runtime_weights/",
+             **kwargs)
 ```
 
 Initialize the FINN accelerator.
@@ -71,7 +76,7 @@ download: bool
 runtime_weight_dir: str
     Path to runtime weights folder.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.load_external_weights"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.load_external_weights"></a>
 
 #### load\_external\_weights
 
@@ -85,7 +90,7 @@ during the accelerator build process. The weights directory
 is specified as the class member ``runtime_weight_dir``. External (DRAM)
 weights are one .npy file per layer.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.load_runtime_weights"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.load_runtime_weights"></a>
 
 #### load\_runtime\_weights
 
@@ -107,7 +112,153 @@ flush_accel: bool
 verify: bool
     Whether the written weights will be re-read and verified.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.fold_input"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.idt"></a>
+
+#### idt
+
+```python
+def idt(ind=0)
+```
+
+Get input data type for specified index.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.odt"></a>
+
+#### odt
+
+```python
+def odt(ind=0)
+```
+
+Get output data type for specified index.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.ishape_normal"></a>
+
+#### ishape\_normal
+
+```python
+def ishape_normal(ind=0)
+```
+
+Get normal input shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.oshape_normal"></a>
+
+#### oshape\_normal
+
+```python
+def oshape_normal(ind=0)
+```
+
+Get normal output shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.ishape_folded"></a>
+
+#### ishape\_folded
+
+```python
+def ishape_folded(ind=0)
+```
+
+Get folded input shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.oshape_folded"></a>
+
+#### oshape\_folded
+
+```python
+def oshape_folded(ind=0)
+```
+
+Get folded output shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.ishape_packed"></a>
+
+#### ishape\_packed
+
+```python
+def ishape_packed(ind=0)
+```
+
+Get packed input shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.oshape_packed"></a>
+
+#### oshape\_packed
+
+```python
+def oshape_packed(ind=0)
+```
+
+Get packed output shape with current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.num_inputs"></a>
+
+#### num\_inputs
+
+```python
+@property
+def num_inputs()
+```
+
+Number of accelerator inputs.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.num_outputs"></a>
+
+#### num\_outputs
+
+```python
+@property
+def num_outputs()
+```
+
+Number of accelerator outputs.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.batch_size"></a>
+
+#### batch\_size
+
+```python
+@property
+def batch_size()
+```
+
+Current batch size.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.io_shape_dict"></a>
+
+#### io\_shape\_dict
+
+```python
+@property
+def io_shape_dict()
+```
+
+Dictionary of I/O shapes and data types.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.io_shape_dict"></a>
+
+#### io\_shape\_dict
+
+```python
+@io_shape_dict.setter
+def io_shape_dict(value)
+```
+
+Set I/O shape dictionary and convert data types.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.batch_size"></a>
+
+#### batch\_size
+
+```python
+@batch_size.setter
+def batch_size(value)
+```
+
+Set batch size and reallocate buffers.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.fold_input"></a>
 
 #### fold\_input
 
@@ -119,7 +270,7 @@ Reshapes input in desired shape.
 Gets input data (ibuf_normal), checks if data is in expected normal shape.
 Returns folded input.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.pack_input"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.pack_input"></a>
 
 #### pack\_input
 
@@ -130,7 +281,7 @@ def pack_input(ibuf_folded, ind=0)
 Packs folded input and reverses both SIMD dim and endianness.
 Gets input data in folded shape and returns packed input data.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.unpack_output"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.unpack_output"></a>
 
 #### unpack\_output
 
@@ -141,7 +292,7 @@ def unpack_output(obuf_packed, ind=0)
 Unpacks the packed output buffer from accelerator.
 Gets packed output and returns output data in folded shape.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.unfold_output"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.unfold_output"></a>
 
 #### unfold\_output
 
@@ -152,7 +303,7 @@ def unfold_output(obuf_folded, ind=0)
 Unfolds output data to normal shape.
 Gets folded output data and returns output data in normal shape.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.copy_input_data_to_device"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.copy_input_data_to_device"></a>
 
 #### copy\_input\_data\_to\_device
 
@@ -162,7 +313,7 @@ def copy_input_data_to_device(data, ind=0)
 
 Copies given input data to PYNQ buffer.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.copy_output_data_from_device"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.copy_output_data_from_device"></a>
 
 #### copy\_output\_data\_from\_device
 
@@ -172,7 +323,7 @@ def copy_output_data_from_device(data, ind=0)
 
 Copies PYNQ output buffer from device.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.execute_on_buffers"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.execute_on_buffers"></a>
 
 #### execute\_on\_buffers
 
@@ -189,7 +340,7 @@ Blocking behavior depends on the asynch parameter:
 The optional batch_size parameter can be used to execute on a smaller
 batch than the initialized ``self.batch_size``.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.wait_until_finished"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.wait_until_finished"></a>
 
 #### wait\_until\_finished
 
@@ -199,7 +350,7 @@ def wait_until_finished()
 
 Block until all output DMAs have finished writing.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.execute"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.execute"></a>
 
 #### execute
 
@@ -211,18 +362,355 @@ Given a single or a list of input numpy array, first perform necessary
 packing and copying to device buffers, execute on accelerator, then unpack
 output and return output numpy array from accelerator.
 
-<a id="finn.templates.python_driver.driver_base.FINNExampleOverlay.throughput_test"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.throughput_test"></a>
 
 #### throughput\_test
 
 ```python
-def throughput_test()
+def throughput_test(**kwargs)
 ```
 
 Run accelerator with empty inputs to measure throughput and other metrics.
 Returns dictionary with various metrics.
 
-<a id="finn.templates.python_driver.driver_instrumentation"></a>
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.validate"></a>
+
+#### validate
+
+```python
+def validate(*args, **kwargs)
+```
+
+Validate accelerator accuracy on dataset.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.idle"></a>
+
+#### idle
+
+```python
+def idle(*args, **kwargs)
+```
+
+Run idle for specified time.
+
+<a id="finn.templates.python_driver.driver.FINNDMAOverlay.run_throughput_test"></a>
+
+#### run\_throughput\_test
+
+```python
+def run_throughput_test(*args, **kwargs)
+```
+
+Run throughput test and save report.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay"></a>
+
+## FINNInstrumentationOverlay Objects
+
+```python
+class FINNInstrumentationOverlay(Overlay)
+```
+
+FINN overlay for instrumentation.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(bitfile_name,
+             platform="zynq",
+             fclk_mhz=100.0,
+             device=None,
+             download=True,
+             seed=1,
+             **kwargs)
+```
+
+Initialize instrumentation overlay.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.instrumentation_read"></a>
+
+#### instrumentation\_read
+
+```python
+def instrumentation_read(name)
+```
+
+Read instrumentation register.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.instrumentation_write"></a>
+
+#### instrumentation\_write
+
+```python
+def instrumentation_write(name, value)
+```
+
+Write instrumentation register.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.reset_accelerator"></a>
+
+#### reset\_accelerator
+
+```python
+def reset_accelerator()
+```
+
+Reset the accelerator.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.start_accelerator"></a>
+
+#### start\_accelerator
+
+```python
+def start_accelerator()
+```
+
+Start the accelerator.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.observe_instrumentation"></a>
+
+#### observe\_instrumentation
+
+```python
+def observe_instrumentation(debug_print=True)
+```
+
+Read and report instrumentation metrics.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.experiment_instrumentation"></a>
+
+#### experiment\_instrumentation
+
+```python
+def experiment_instrumentation(*args, **kwargs)
+```
+
+Run instrumentation experiment and save report.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.idle"></a>
+
+#### idle
+
+```python
+def idle(*args, **kwargs)
+```
+
+Run idle for specified time.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay"></a>
+
+## FINNLiveFIFOOverlay Objects
+
+```python
+class FINNLiveFIFOOverlay(FINNInstrumentationOverlay)
+```
+
+FINN overlay for live FIFO sizing.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(bitfile_name,
+             platform="zynq",
+             fclk_mhz=100.0,
+             device=None,
+             download=True,
+             seed=1,
+             fifo_widths=dict(),
+             **kwargs)
+```
+
+Initialize live FIFO overlay.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.configure_fifo"></a>
+
+#### configure\_fifo
+
+```python
+def configure_fifo(i, mode, depth=2)
+```
+
+Configure virtual FIFO mode and depth.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.total_fifo_size"></a>
+
+#### total\_fifo\_size
+
+```python
+def total_fifo_size(depths)
+```
+
+Calculate total FIFO size in kB.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.size_iteratively"></a>
+
+#### size\_iteratively
+
+```python
+def size_iteratively(start_depth, iteration_runtime, reduction_factor=0.5)
+```
+
+Iteratively reduce FIFO depths to find minimum.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.determine_start_depth"></a>
+
+#### determine\_start\_depth
+
+```python
+def determine_start_depth()
+```
+
+Attempt to determine start depth for all FIFOs automatically.
+If it doesn't find a working setting start depth must be set manually,
+potentially on per-FIFO basis.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.experiment_fifosizing"></a>
+
+#### experiment\_fifosizing
+
+```python
+def experiment_fifosizing(*args, **kwargs)
+```
+
+Run live FIFO sizing experiment and save report.
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay"></a>
+
+## FINNDMAInstrumentationOverlay Objects
+
+```python
+class FINNDMAInstrumentationOverlay(FINNDMAOverlay,
+                                    FINNInstrumentationOverlay)
+```
+
+FINN overlay for DMA and instrumentation (with Switch Block).
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(bitfile_name,
+             io_shape_dict,
+             platform="zynq",
+             fclk_mhz=100.0,
+             device=None,
+             download=True,
+             runtime_weight_dir="runtime_weights/",
+             batch_size=1,
+             seed=1,
+             **kwargs)
+```
+
+Initialize DMA instrumentation overlay.
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.set_current_mode"></a>
+
+#### set\_current\_mode
+
+```python
+def set_current_mode(mode)
+```
+
+Set accelerator mode ('dma' or 'instr').
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.get_current_mode"></a>
+
+#### get\_current\_mode
+
+```python
+def get_current_mode()
+```
+
+Get accelerator mode.
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.throughput_test"></a>
+
+#### throughput\_test
+
+```python
+def throughput_test(**kwargs)
+```
+
+Run throughput test (DMA mode).
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.execute"></a>
+
+#### execute
+
+```python
+def execute(input_npy)
+```
+
+Execute (DMA mode).
+
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.experiment_instrumentation"></a>
+
+#### experiment\_instrumentation
+
+```python
+def experiment_instrumentation(**kwargs)
+```
+
+Run instrumentation experiment (instrumentation mode).
+
+<a id="finn.templates.python_driver.driver.parse_kv"></a>
+
+#### parse\_kv
+
+```python
+def parse_kv(ctx, self, value)
+```
+
+Parse key-value pairs from CLI arguments.
+
+<a id="finn.templates.python_driver.driver.driver_cli"></a>
+
+#### driver\_cli
+
+```python
+@click.command("Example: python driver.py -b ../bitfile/finn-accel.bit "
+               "-s ./settings.json -f experiment_instrumentation "
+               "-ck seed=42 Int -fk runtime=10 Int "
+               "-fk report_dir='./report_dir/' Str")
+@click.option("--bitfile_name", "-b", help="Path to the Bitstream")
+@click.option("--settings", "-s", help="Path to the settings.json")
+@click.option("--function", "-f", help="Function to be executed")
+@click.option(
+    "--ckwarg",
+    "-ck",
+    multiple=True,
+    callback=parse_kv,
+    nargs=2,
+    help=("Keyword argument for the class instance: "
+          "... -ck key1=val1 TYPE -ck key2=val2 TYPE"),
+)
+@click.option(
+    "--fkwarg",
+    "-fk",
+    multiple=True,
+    callback=parse_kv,
+    nargs=2,
+    help=("Keyword argument for the called function: "
+          "... -fk key1=val1 TYPE -fk key2=val2 TYPE"),
+)
+def driver_cli(bitfile_name, settings, function, ckwarg, fkwarg)
+```
+
+CLI tool to instantiate driver and execute functions.
+
+Instantiates a driver class and executes a member function.
+The instantiation implicitly loads a bitstream to the FPGA.
+Requires FINN generated bitstream file and settings.json.
+Driver class is inferred from settings.json, while the called
+member function must be chosen via the function option.
+Kwargs for class instantiation or function call can be input
+via --ckwarg or --fkwarg options respectively.
+Class Kwargs take precedence over settings.json Kwargs.
 
 ---
 

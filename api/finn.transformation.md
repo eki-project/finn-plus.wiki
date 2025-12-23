@@ -35,6 +35,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.set\_folding](#finntransformationfpgadataflowset_folding)
 - [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecialize_layers)
 - [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynth_ooc)
+- [finn.transformation.fpgadataflow.templates](#finntransformationfpgadataflowtemplates)
 - [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitis_build)
 - [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivado_power_estimation)
 - [finn.transformation.move\_reshape](#finntransformationmove_reshape)
@@ -1461,12 +1462,12 @@ Apply the MakeCPPDriver transformation to generate C++ driver code.
 
   Tuple of (modified model, transformation success flag)
 
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA"></a>
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriver"></a>
 
-## MakePYNQDriverIODMA Objects
+## MakePYNQDriver Objects
 
 ```python
-class MakePYNQDriverIODMA(Transformation)
+class MakePYNQDriver(Transformation)
 ```
 
 Create PYNQ Python code to correctly interface the generated
@@ -1481,22 +1482,30 @@ ModelProto's metadata_props field, with the created driver dir as the
 value. If any layers use runtime-writable parameters, those will be gathered
 under the runtime_weights/ subfolder of the pynq_driver_dir.
 
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA.__init__"></a>
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriver.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(platform, validation_datset=None)
+def __init__(platform,
+             driver_type,
+             clk_period_ns=None,
+             validation_datset=None,
+             experiment_info=None)
 ```
 
-Initialize MakePYNQDriverIODMA transformation.
+Initialize PYNQ driver generation.
 
 **Arguments**:
 
 - `platform` - Target platform, one of ["zynq-iodma", "alveo"].
-- `validation_datset` - Optional validation dataset. Defaults to None.
+- `driver_type` - Type/name of the driver to generate
+  (e.g. "FINNDMAOverlay", "FINNDMAInstrumentationOverlay").
+- `clk_period_ns` - Clock period in nanoseconds used for performance calculations.
+- `validation_datset` - Validation dataset path or identifier.
+- `experiment_info` - Path to a JSON file containing experiment metadata.
 
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverIODMA.apply"></a>
+<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriver.apply"></a>
 
 #### apply
 
@@ -1504,7 +1513,7 @@ Initialize MakePYNQDriverIODMA transformation.
 def apply(model)
 ```
 
-Apply the MakePYNQDriverIODMA transformation.
+Apply the MakePYNQDriver transformation.
 
 Creates a PYNQ Python driver package for interfacing with the generated
 accelerator, including data packing/unpacking and runtime weight handling.
@@ -1512,57 +1521,6 @@ accelerator, including data packing/unpacking and runtime weight handling.
 **Arguments**:
 
 - `model` - The ONNX model to generate a driver for.
-  
-
-**Returns**:
-
-  Tuple of (modified model, False) indicating transformation applied.
-
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation"></a>
-
-## MakePYNQDriverInstrumentation Objects
-
-```python
-class MakePYNQDriverInstrumentation(Transformation)
-```
-
-Create PYNQ Python driver with instrumentation for performance analysis.
-
-Generates a Python driver for PYNQ platforms that includes instrumentation
-capabilities for measuring performance metrics like throughput and latency.
-
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(platform, clk_period_ns, live_fifo_sizing)
-```
-
-Initialize MakePYNQDriverInstrumentation transformation.
-
-**Arguments**:
-
-- `platform` - Target platform identifier.
-- `clk_period_ns` - Clock period in nanoseconds for performance calculations.
-- `live_fifo_sizing` - Whether to include live FIFO sizing information.
-
-<a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriverInstrumentation.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply the MakePYNQDriverInstrumentation transformation.
-
-Generates a PYNQ driver with instrumentation capabilities for measuring
-performance metrics and analyzing FIFO sizing.
-
-**Arguments**:
-
-- `model` - The ONNX model to generate an instrumented driver for.
   
 
 **Returns**:
@@ -1612,7 +1570,10 @@ value.
 #### \_\_init\_\_
 
 ```python
-def __init__(platform, period_ns, enable_debug=False)
+def __init__(platform,
+             period_ns,
+             enable_debug=False,
+             enable_finn_switch=False)
 ```
 
 Initialize MakeZYNQProject with platform settings.
@@ -1647,6 +1608,8 @@ def __init__(platform,
              period_ns,
              enable_debug=False,
              enable_instrumentation=False,
+             instrumentation_no_dma=False,
+             live_fifo_sizing=False,
              partition_model_dir=None)
 ```
 
@@ -2067,7 +2030,7 @@ def apply(model)
 
 Apply SetFolding to all supported nodes in the model.
 
-<a id="finn.transformation.fpgadataflow.template_driver"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
 
 ---
 
@@ -2173,6 +2136,14 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 Apply out-of-context synthesis transformation to the model.
 
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.templates
+
+Template strings for FPGA dataflow build scripts.
+
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
 
 ---
 
