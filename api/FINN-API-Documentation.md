@@ -16,6 +16,6 @@ The FINN+ framework is organized into the following main components:
 - 🛠️ **[Util](finn.util)**
 ---
 
-*Last updated: 2026-01-06 15:57:36 UTC*
+*Last updated: 2026-01-10 13:47:24 UTC*
 *Generated from branch: dev*
-*Commit: [c723c8332c4aa07384a8cfcc8b4f7de36a2f2cb2](https://github.com/eki-project/finn-plus/commit/c723c8332c4aa07384a8cfcc8b4f7de36a2f2cb2)*
+*Commit: [2d222fbc23bdfaa6da8e5d1acd4c7cf6bf404a00](https://github.com/eki-project/finn-plus/commit/2d222fbc23bdfaa6da8e5d1acd4c7cf6bf404a00)*
