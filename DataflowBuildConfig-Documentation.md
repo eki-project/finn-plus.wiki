@@ -219,6 +219,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `fifosim_n_inferences`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `int` |
+| **Default** | `2` |
+| **Description** | (Only relevant if auto_fifo_strategy = LARGEFIFO_RTLSIM) Manually specify the number of inferences for simulation-based FIFO sizing |
+
+---
+
 ### 📝 `fifosim_save_waveform`
 
 | Property | Value |
@@ -235,7 +245,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | (Optional) Path to configuration JSON file. May include parallelization, FIFO sizes, RAM and implementation style attributes and so on. If the parallelization attributes (PE, SIMD) are part of the config, this will override the automatically generated parallelization attributes inferred from target_fps (if any) Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Description** | (Optional) Path to configuration JSON file. May include parallelization, FIFO sizes, RAM and implementation style attributes and so on. If the parallelization attributes (PE, SIMD) are part of the config, this will override the automatically generated parallelization attributes inferred from target_fps (if any) Will be applied with :py:mod:`finn.transformation.general.ApplyConfig` |
 
 ---
 
@@ -415,7 +425,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | (Optional) Path to configuration JSON file in which user can specify a preferred implementation style (HLS or RTL) for each node. The SpecializeLayers transformation picks up these settings and if possible fulfills the desired implementation style for each layer by converting the node into its HLS or RTL variant. Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Description** | (Optional) Path to configuration JSON file in which user can specify a preferred implementation style (HLS or RTL) for each node. The SpecializeLayers transformation picks up these settings and if possible fulfills the desired implementation style for each layer by converting the node into its HLS or RTL variant. Will be applied with :py:mod:`finn.transformation.general.ApplyConfig` |
 
 ---
 
@@ -615,7 +625,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | (Optional, only relevant when shell_flow_type = VITIS_ALVEO) Path to JSON config file assigning each layer to an SLR. Will be applied with :py:mod:`qonnx.transformation.general.ApplyConfig` |
+| **Description** | (Optional, only relevant when shell_flow_type = VITIS_ALVEO) Path to JSON config file assigning each layer to an SLR. Only relevant when `shell_flow_type = [`ShellFlowType`](#🏷️-shellflowtype).VITIS_ALVEO` Will be applied with :py:mod:`finn.transformation.general.ApplyConfig` |
 
 ---
 
@@ -661,5 +671,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2025-12-23 15:01:47 UTC by GitHub Actions*
-*Generated from commit: 059b92584baf3a587589e9d173fd213ef2cb0704*
+*Last updated: 2026-01-31 13:03:03 UTC by GitHub Actions*
+*Generated from commit: e7f0633f4e39451d495a259a5715fd7f60340504*
