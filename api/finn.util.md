@@ -3,6 +3,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 ## Table of Contents
 
 - [finn.util.basic](#finnutilbasic)
+- [finn.util.config](#finnutilconfig)
 - [finn.util.create](#finnutilcreate)
 - [finn.util.data\_packing](#finnutildata_packing)
 - [finn.util.deps](#finnutildeps)
@@ -273,6 +274,50 @@ architecture for proper resource utilization and optimization.
 
 ---
 
+## finn.util.config
+
+<a id="finn.util.config.extract_model_config"></a>
+
+#### extract\_model\_config
+
+```python
+def extract_model_config(model, subgraph_hier, attr_names_to_extract)
+```
+
+Create a dictionary with layer name -> attribute mappings extracted from the
+model. The created dictionary can be later applied on a model with
+finn.transform.general.ApplyConfig.
+
+Nodes in subgraphs are prefixed with their parent hierarchy using '_' as separator.
+For example, a node 'Conv_0' inside a subgraph of node 'IfNode_0' will be exported
+as 'IfNode_0_Conv_0' in the config.
+
+<a id="finn.util.config.extract_model_config_to_json"></a>
+
+#### extract\_model\_config\_to\_json
+
+```python
+def extract_model_config_to_json(model, json_filename, attr_names_to_extract)
+```
+
+Create a json file with layer name -> attribute mappings extracted from the
+model. The created json file can be later applied on a model with
+finn.transform.general.ApplyConfig.
+
+<a id="finn.util.config.extract_model_config_consolidate_shuffles"></a>
+
+#### extract\_model\_config\_consolidate\_shuffles
+
+```python
+def extract_model_config_consolidate_shuffles(model, output_file, hw_attrs)
+```
+
+Export flow that takes into consideration how Shuffle operations have been decomposed
+
+<a id="finn.util"></a>
+
+---
+
 ## finn.util.create
 
 <a id="finn.util.create.hls_random_mlp_maker"></a>
@@ -495,21 +540,16 @@ This mode is currently not well-tested, use at your own risk!
 ```python
 def packed_bytearray_to_finnpy(packed_bytearray,
                                dtype,
-                               output_shape=None,
+                               output_shape,
                                reverse_inner=False,
-                               reverse_endian=False,
-                               fast_mode=False)
+                               reverse_endian=False)
 ```
 
 Given a packed numpy uint8 ndarray, unpack it into a FINN array of
 given DataType.
 
-output_shape can be specified to remove padding from the
-packed dimension, or set to None to be inferred from the input.
-
-If fast_mode is enabled, will attempt to use shortcuts (casting) to save
-on runtime for certain cases.
-This mode is currently not well-tested, use at your own risk.
+output_shape must be specified to remove padding from the
+packed dimension
 
 <a id="finn.util.data_packing.to_external_tensor"></a>
 
@@ -539,7 +579,7 @@ def get_deps_path() -> Path
 Get the dependency path from the environment variable.
 If it is not set, use the default location
 
-<a id="finn.util"></a>
+<a id="finn.util.config"></a>
 
 ---
 

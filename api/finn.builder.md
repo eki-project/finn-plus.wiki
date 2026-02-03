@@ -347,6 +347,19 @@ in `specialize_layers` source code) or the user provides a configuration file
 which contains the desired setting. If the user preference cannot be fulfilled,
 a warning will be printed and the implementation style will be set to a default.
 
+<a id="finn.builder.build_dataflow_steps.step_transpose_decomposition"></a>
+
+#### step\_transpose\_decomposition
+
+```python
+def step_transpose_decomposition(model: ModelWrapper,
+                                 cfg: DataflowBuildConfig)
+```
+
+Decomposes a Shuffle into a chain of InnerShuffle and OuterShuffles that
+can be specialised into hardware operators.
+This should be executed after the folding has been configured.
+
 <a id="finn.builder.build_dataflow_steps.step_target_fps_parallelization"></a>
 
 #### step\_target\_fps\_parallelization
@@ -538,7 +551,7 @@ elementwise operations, and various hardware conversion steps.
 #### prepare\_graph
 
 ```python
-def prepare_graph(range_info: RangeInfo)
+def prepare_graph()
 ```
 
 Prepares the graph to be consumed by FINN.

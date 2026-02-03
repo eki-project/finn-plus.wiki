@@ -14,8 +14,9 @@ The FINN+ framework is organized into the following main components:
 - 📊 **[Templates](finn.templates)**
 - 🔄 **[Transformation](finn.transformation)**
 - 🛠️ **[Util](finn.util)**
+- 🔧 **[Xsi](finn.xsi)**
 ---
 
-*Last updated: 2026-01-10 13:47:24 UTC*
+*Last updated: 2026-02-03 21:53:35 UTC*
 *Generated from branch: dev*
-*Commit: [2d222fbc23bdfaa6da8e5d1acd4c7cf6bf404a00](https://github.com/eki-project/finn-plus/commit/2d222fbc23bdfaa6da8e5d1acd4c7cf6bf404a00)*
+*Commit: [698c389b98a8fcec3a73e9088ad7d5bf4ffcd388](https://github.com/eki-project/finn-plus/commit/698c389b98a8fcec3a73e9088ad7d5bf4ffcd388)*

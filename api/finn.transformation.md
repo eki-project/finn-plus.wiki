@@ -36,8 +36,10 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecialize_layers)
 - [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynth_ooc)
 - [finn.transformation.fpgadataflow.templates](#finntransformationfpgadataflowtemplates)
+- [finn.transformation.fpgadataflow.transpose\_decomposition](#finntransformationfpgadataflowtranspose_decomposition)
 - [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitis_build)
 - [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivado_power_estimation)
+- [finn.transformation.general](#finntransformationgeneral)
 - [finn.transformation.move\_reshape](#finntransformationmove_reshape)
 - [finn.transformation.qonnx.convert\_qonnx\_to\_finn](#finntransformationqonnxconvert_qonnx_to_finn)
 - [finn.transformation.qonnx.fold\_quant\_weights](#finntransformationqonnxfold_quant_weights)
@@ -48,6 +50,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.streamline](#finntransformationstreamline)
 - [finn.transformation.streamline.absorb](#finntransformationstreamlineabsorb)
 - [finn.transformation.streamline.collapse\_repeated](#finntransformationstreamlinecollapse_repeated)
+- [finn.transformation.streamline.extract\_norm\_scale\_bias](#finntransformationstreamlineextract_norm_scale_bias)
 - [finn.transformation.streamline.reorder](#finntransformationstreamlinereorder)
 - [finn.transformation.streamline.round\_thresholds](#finntransformationstreamlineround_thresholds)
 - [finn.transformation.streamline.sign\_to\_thres](#finntransformationstreamlinesign_to_thres)
@@ -710,6 +713,28 @@ def apply(model)
 
 Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
 
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferHWSoftmax"></a>
+
+## InferHWSoftmax Objects
+
+```python
+class InferHWSoftmax(Transformation)
+```
+
+Infers a regular softmax node without merging the multithreshold
+and setting the softmax to perform the quantisation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle"></a>
+
+## InferShuffle Objects
+
+```python
+class InferShuffle(Transformation)
+```
+
+Find transpose layers with (optionally) reshape layers around them
+and convert them into a shuffle operator
+
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.lift_to_rank1"></a>
 
 #### lift\_to\_rank1
@@ -764,6 +789,28 @@ def apply(model: ModelWrapper)
 ```
 
 Apply the transform to convert elementwise binary operations to FINN custom ops.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLayerNorm"></a>
+
+## InferLayerNorm Objects
+
+```python
+class InferLayerNorm(Transformation)
+```
+
+Convert LayerNorm into HW, only norming over channel dim.
+This transform is adapted from Brainsmith InferLayerNorm.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferCrop"></a>
+
+## InferCrop Objects
+
+```python
+class InferCrop(Transformation)
+```
+
+Find gather layers that can be converted into a Crop layer
+and replace them with a Crop layer
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSqueeze"></a>
 
@@ -1625,7 +1672,7 @@ def apply(model)
 
 Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
-<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
 
 ---
 
@@ -2147,6 +2194,184 @@ Template strings for FPGA dataflow build scripts.
 
 ---
 
+## finn.transformation.fpgadataflow.transpose\_decomposition
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.shuffle_perfect_loopnest_coeffs"></a>
+
+#### shuffle\_perfect\_loopnest\_coeffs
+
+```python
+def shuffle_perfect_loopnest_coeffs(shape: tuple[int],
+                                    perm: tuple[int]) -> tuple[int]
+```
+
+Given an input shape and permutation matrix calculate the
+coefficients for the perfect loop nest for HLS generation.
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.apply_inner_shuffle_operation"></a>
+
+#### apply\_inner\_shuffle\_operation
+
+```python
+def apply_inner_shuffle_operation(perm: List[int],
+                                  shape: List[int] = None,
+                                  simd: int = 1) -> List[int]
+```
+
+Apply inner_shuffle operation: swap the last two positions
+(..., a, b) -> (..., b, a)
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.apply_outer_shuffle_operation"></a>
+
+#### apply\_outer\_shuffle\_operation
+
+```python
+def apply_outer_shuffle_operation(perm: List[int],
+                                  i: int,
+                                  j: int,
+                                  shape: List[int] = None,
+                                  simd: int = 1) -> Optional[List[int]]
+```
+
+Apply outer_shuffle operation: swap positions i and j
+Constraint: cannot move the very last dimension
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.get_all_possible_moves"></a>
+
+#### get\_all\_possible\_moves
+
+```python
+def get_all_possible_moves(
+        perm: List[int],
+        shape: List[int] = None,
+        simd: int = 1
+) -> List[Tuple[List[int], str, Optional[Tuple[int, int]]]]
+```
+
+Get all possible moves from current permutation.
+Returns list of (new_permutation, operation_type, operation_params) tuples.
+
+Each outer_shuffle move represents a single pairwise swap that doesn't
+involve the last dimension. Complex permutations are built by chaining
+multiple such operations.
+
+operation_type is either 'inner_shuffle' or 'outer_shuffle'
+operation_params is None for inner_shuffle, (i, j) for outer_shuffle
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.is_valid_hardware_permutation"></a>
+
+#### is\_valid\_hardware\_permutation
+
+```python
+def is_valid_hardware_permutation(perm_array: List[int]) -> bool
+```
+
+Check if a permutation array represents a valid hardware operation.
+Valid operations are:
+- inner_shuffle: swap last two elements
+- outer_shuffle: any permutation that doesn't move the last element
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.find_minimal_operation_sequence"></a>
+
+#### find\_minimal\_operation\_sequence
+
+```python
+def find_minimal_operation_sequence(
+        start_perm: List[int],
+        target_perm: List[int],
+        shape: List[int] = None,
+        simd: int = 1
+) -> Optional[List[Tuple[str, Optional[Tuple[int, int]]]]]
+```
+
+Find minimal sequence of operations to transform start_perm into target_perm.
+Uses BFS to find shortest path, ensuring all intermediate permutations
+are hardware-valid.
+Returns list of (operation_type, operation_params) tuples.
+
+
+TODO: We want this to be cost based and include a buffer size cost model.
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.convert_operations_to_permutations"></a>
+
+#### convert\_operations\_to\_permutations
+
+```python
+def convert_operations_to_permutations(start_perm: List[int],
+                                       operations: List[Tuple[
+                                           str, Optional[Tuple[int, int]]]],
+                                       shape: List[int] = None,
+                                       simd: int = 1) -> List[List[int]]
+```
+
+Convert a sequence of operations to a list of permutation arrays.
+Each permutation represents the transformation for that step.
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.can_be_single_operation"></a>
+
+#### can\_be\_single\_operation
+
+```python
+def can_be_single_operation(
+        target_perm: List[int],
+        shape: List[int] = None,
+        simd: int = 1) -> Optional[Tuple[str, Optional[Tuple[int, int]]]]
+```
+
+Check if the target permutation can be achieved with a single operation.
+i.e. no decomposition is required.
+Returns (operation_type, operation_params) or None if not possible.
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.decompose_transpose_with_constraints"></a>
+
+#### decompose\_transpose\_with\_constraints
+
+```python
+def decompose_transpose_with_constraints(
+        target_perm: List[int],
+        shape: List[int] = None,
+        simd: int = 1) -> Tuple[List[List[int]], List[str]]
+```
+
+Decompose a target permutation into a sequence of hardware-constrained
+operations.
+
+inner_shuffle: swaps the last two dimensions
+outer_shuffle: can implement any permutation that doesn't move the last
+               dimension (may require multiple steps)
+
+Returns (permutations, operation_types).
+- permutations: list of permutation arrays for each step
+- operation_types: list of operation types ('inner_shuffle' or
+  'outer_shuffle') for each step
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.ShuffleDecomposition"></a>
+
+## ShuffleDecomposition Objects
+
+```python
+class ShuffleDecomposition(Transformation)
+```
+
+Transformation that decomposes Shuffle nodes into
+a chain of Shuffle ops that can map to InnerShuffle
+and OuterShuffle nodes.
+
+<a id="finn.transformation.fpgadataflow.transpose_decomposition.InferInnerOuterShuffles"></a>
+
+## InferInnerOuterShuffles Objects
+
+```python
+class InferInnerOuterShuffles(Transformation)
+```
+
+Infers Inner and Outer Shuffles from Shuffle operators.
+This should run after the ShuffleDecomposition transformation.
+
+<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+
+---
+
 ## finn.transformation.fpgadataflow.vitis\_build
 
 Transformation to build FINN dataflow designs for Alveo using Vitis.
@@ -2298,6 +2523,32 @@ True = additionally simulate the switching activity of the design for power esti
 
 ---
 
+## finn.transformation.general
+
+<a id="finn.transformation.general.ApplyConfig"></a>
+
+## ApplyConfig Objects
+
+```python
+class ApplyConfig(Transformation)
+```
+
+Applies node properties (attributes) from either a config dict or its JSON
+representation given as a filename.
+The JSON file can specify default values for particular op_types, as well
+as values for nodes with particular names. Example dict::
+
+    {
+    # set kernel_size = 3 for all nodes with op_type=Im2Col
+    "Defaults" : {"kernel_size" : [3, ["Im2Col"]]},
+    # set kernel_size = 7 for the particular node with name Im2Col_0
+    "Im2Col_0" : {"kernel_size" : 7}
+    }
+
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+
+---
+
 ## finn.transformation.move\_reshape
 
 <a id="finn.transformation.move_reshape.RemoveCNVtoFCFlatten"></a>
@@ -2382,6 +2633,30 @@ class AvgPoolAndTruncToQuantAvgPool(Transformation)
 Convert a section of nodes of the pattern:
 AveragePool -> Mul (scalar) -> Trunc
 To the FINN op: QuantAvgPool2d
+
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncv1ToQuantAvgPool"></a>
+
+## AvgPoolAndTruncv1ToQuantAvgPool Objects
+
+```python
+class AvgPoolAndTruncv1ToQuantAvgPool(Transformation)
+```
+
+Convert a section of nodes of the pattern:
+AveragePool -> Mul (scalar) -> Trunc (v1)
+To the FINN op: Div -> QuantAvgPool2d -> Mul
+
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncv2ToQuantAvgPool"></a>
+
+## AvgPoolAndTruncv2ToQuantAvgPool Objects
+
+```python
+class AvgPoolAndTruncv2ToQuantAvgPool(Transformation)
+```
+
+Convert a section of nodes of the pattern:
+AveragePool -> Trunc (v2)
+To the FINN op: Div -> QuantAvgPool2d -> Mul
 
 <a id="finn.transformation.qonnx"></a>
 
@@ -2740,6 +3015,23 @@ Collapse repeated multiplier node into a single operation.
 
 ---
 
+## finn.transformation.streamline.extract\_norm\_scale\_bias
+
+<a id="finn.transformation.streamline.extract_norm_scale_bias.ExtractNormScaleBias"></a>
+
+## ExtractNormScaleBias Objects
+
+```python
+class ExtractNormScaleBias(Transformation)
+```
+
+Extract LayerNormalization scale and bias into separate nodes
+and set initializers to 1 or 0 respectively.
+
+<a id="finn.transformation.streamline.reorder"></a>
+
+---
+
 ## finn.transformation.streamline.reorder
 
 <a id="finn.transformation.streamline.reorder.MoveAddPastMul"></a>
@@ -3048,7 +3340,7 @@ class ConvertSignToThres(Transformation)
 
 Convert Sign node instances to MultiThreshold with threshold at 0.
 
-<a id="finn.transformation.streamline.reorder"></a>
+<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
 
 ---
 
