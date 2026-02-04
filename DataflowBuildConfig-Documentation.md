@@ -83,6 +83,7 @@ the FINN-generated accelerator.
 | `FOLDED_HLS_CPPSIM` | 'folded_hls_cppsim' |
 | `NODE_BY_NODE_RTLSIM` | 'node_by_node_rtlsim' |
 | `STITCHED_IP_RTLSIM` | 'stitched_ip_rtlsim' |
+| `PASSES_FRONTEND` | 'passes_frontend' |
 
 ### 🏷️ VitisOptStrategy
 
@@ -316,6 +317,16 @@ the FINN-generated accelerator.
 | **Type** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle) |
 | **Default** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`.AUTO` |
 | **Description** | (Only relevant when auto_fifo_depths is enabled) Memory resource type for large FIFOs. |
+
+---
+
+### 📝 `layouts_config_file`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | (Optional) Path to configuration YAML file listing layout assumptions and conversion (permutation) for global model inputs and outputs. |
 
 ---
 
@@ -671,5 +682,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-01-31 13:03:03 UTC by GitHub Actions*
-*Generated from commit: e7f0633f4e39451d495a259a5715fd7f60340504*
+*Last updated: 2026-02-04 09:55:28 UTC by GitHub Actions*
+*Generated from commit: fbb9e7c60d0102fc661a696a4865b57af6de4e93*
