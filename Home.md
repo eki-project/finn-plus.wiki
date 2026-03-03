@@ -4,6 +4,9 @@
 It specifically targets quantized neural networks (QNNs), with emphasis on generating dataflow-style
 architectures customized for each network.
 
+## IMPORTANT
+**This Wiki is currently being updated for FINN+ 1.4.0. Some information may be oudated!**
+
 ## 🎯 What is FINN+?
 
 FINN+ takes your quantized neural networks (in [QONNX format](https://github.com/fastmachinelearning/qonnx)) and automatically generates optimized FPGA implementations. Whether you're targeting Zynq SoCs or Alveo data center cards, FINN+ handles the complex hardware generation process for you.
@@ -22,51 +25,7 @@ For additional information on the original FINN framework, we refer to the proje
 - ⚡ **High-Performance C++** - Optimized C++ driver for production deployment
 
 ## 🚀 Quick Start
-
-### 1. Install FINN+
-
-```bash
-# Using pip (recommended)
-pip install finn-plus
-
-# Or using Poetry for development
-git clone https://github.com/eki-project/finn-plus.git
-cd finn-plus
-poetry install
-```
-
-### 2. Prepare Your Model
-
-Train and export your quantized model using [Brevitas](https://github.com/Xilinx/brevitas):
-
-```python
-# Export your Brevitas model to ONNX
-from brevitas.export import export_qonnx
-export_qonnx(model, dummy_input, "model.onnx")
-```
-
-### 3. Create Build Configuration
-
-```yaml
-# config.yaml
-board: U55C
-generate_outputs:
-  - estimate_reports
-  - bitfile
-  - pynq_driver     # Python driver for prototyping
-  - cpp_driver      # C++ driver for production
-shell_flow_type: vitis_alveo
-synth_clk_period_ns: 10.0
-target_fps: 1000
-```
-
-### 4. Build Your Accelerator
-
-```bash
-finn build config.yaml model.onnx
-```
-
-**Check out our [Quick-start guide](Quick-Start) page for detailed setup instructions!**
+**Check out our [Quick-start guide](Quick-Start) page to get started immediately!**
 
 ## 📚 Documentation Overview
 
