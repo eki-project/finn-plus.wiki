@@ -72,11 +72,33 @@ Executes two ONNX models and compare their outputs using given function.
 
 compare_fxn should take in two tensors and return a Boolean
 
-<a id="finn.core.throughput_test"></a>
+<a id="finn.core.rtlsim_exec"></a>
 
 ---
 
 ## finn.core.rtlsim\_exec
+
+Manage execution of RTL based simulation.
+
+<a id="finn.core.rtlsim_exec.prep_rtlsim_io_dict"></a>
+
+#### prep\_rtlsim\_io\_dict
+
+```python
+def prep_rtlsim_io_dict(model, execution_context)
+```
+
+Prepare the input/output dictionary for RTLSim execution.
+
+<a id="finn.core.rtlsim_exec.file_to_basename"></a>
+
+#### file\_to\_basename
+
+```python
+def file_to_basename(x: str | Path) -> str
+```
+
+Given a path return it's name (basename), without any symlinks.
 
 <a id="finn.core.rtlsim_exec.rtlsim_exec_cppxsi"></a>
 
@@ -140,7 +162,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end
 
-<a id="finn.core"></a>
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
 
 ---
 
@@ -157,7 +179,7 @@ def throughput_test_rtlsim(model, clk_ns, batchsize=100)
 Runs a throughput test for the given IP-stitched model. When combined
 with tracing, useful to determine bottlenecks and required FIFO sizes.
 
-<a id="finn.core.rtlsim_exec"></a>
+<a id="finn.core"></a>
 
 ---
 

@@ -5,7 +5,7 @@ This page contains the complete API reference for all modules in the `finn.build
 - [finn.builder.build\_dataflow](#finnbuilderbuild_dataflow)
 - [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
 - [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
-- [finn.builder.custom\_step\_library.transformer](#finnbuildercustom_step_librarytransformer)
+- [finn.builder.passes](#finnbuilderpasses)
 
 ---
 
@@ -32,7 +32,7 @@ Return the path to the logfile in the build dir.
 ## PrintLogger Objects
 
 ```python
-class PrintLogger(object)
+class PrintLogger()
 ```
 
 Custom stream handler that writes to both console and log file with timestamps.
@@ -42,7 +42,8 @@ Custom stream handler that writes to both console and log file with timestamps.
 #### \_\_init\_\_
 
 ```python
-def __init__(logger, level, originalstream)
+def __init__(logger: logging.Logger, level: int,
+             originalstream: TextIO | Any) -> None
 ```
 
 Initialize the print logger with logger, level, and original stream.
@@ -52,7 +53,7 @@ Initialize the print logger with logger, level, and original stream.
 #### write
 
 ```python
-def write(buf)
+def write(buf: str) -> None
 ```
 
 Write buffer content to both logger and console with timestamp.
@@ -62,7 +63,7 @@ Write buffer content to both logger and console with timestamp.
 #### flush
 
 ```python
-def flush()
+def flush() -> None
 ```
 
 Flush the console stream.
@@ -73,7 +74,7 @@ Flush the console stream.
 
 ```python
 def resolve_build_steps(cfg: DataflowBuildConfig,
-                        partial: bool = True) -> list[Callable]
+                        partial: bool = True) -> list[BuildStep]
 ```
 
 Resolve build step names to callable functions.
@@ -99,7 +100,7 @@ between start_step and stop_step if specified in config.
 ```python
 def resolve_step_filename(step_name: str,
                           cfg: DataflowBuildConfig,
-                          step_delta: int = 0)
+                          step_delta: int = 0) -> Path
 ```
 
 Resolve the intermediate model filename for a given build step.
@@ -120,7 +121,7 @@ Resolve the intermediate model filename for a given build step.
 #### setup\_logging
 
 ```python
-def setup_logging(cfg: DataflowBuildConfig)
+def setup_logging(cfg: DataflowBuildConfig) -> logging.Logger
 ```
 
 Configure logging for the build process.
@@ -143,13 +144,11 @@ based on the build configuration settings.
 
 ```python
 def exit_buildflow(cfg: DataflowBuildConfig,
-                   time_per_step: dict = None,
-                   exit_code: int = 0)
+                   time_per_step: dict[str, float] | None = None,
+                   exit_code: int = 0) -> int
 ```
 
-Handle build completion and generate metadata files.
-
-Creates metadata_builder.json and time_per_step.json files with build results.
+Create metadata_builder.json and time_per_step.json files with build results.
 
 **Arguments**:
 
@@ -162,12 +161,24 @@ Creates metadata_builder.json and time_per_step.json files with build results.
 
   The provided exit code
 
+<a id="finn.builder.build_dataflow.create_model_wrapper"></a>
+
+#### create\_model\_wrapper
+
+```python
+def create_model_wrapper(model_filename: str,
+                         cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Create a modelwrapper from the given config and filename. If a start-step
+is given, the ModelWrapper is constructed from a previous intermediate model.
+
 <a id="finn.builder.build_dataflow.build_dataflow_cfg"></a>
 
 #### build\_dataflow\_cfg
 
 ```python
-def build_dataflow_cfg(model_filename, cfg: DataflowBuildConfig)
+def build_dataflow_cfg(model_filename: str, cfg: DataflowBuildConfig) -> int
 ```
 
 Build a dataflow accelerator using the given configuration.
@@ -185,30 +196,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder.build_dataflow.build_dataflow_directory"></a>
-
-#### build\_dataflow\_directory
-
-```python
-def build_dataflow_directory(path_to_cfg_dir: str)
-```
-
-Build a dataflow accelerator from a directory containing model and config.
-
-**Arguments**:
-
-- `path_to_cfg_dir` - Directory containing model.onnx and dataflow_build_config.json
-  
-
-**Returns**:
-
-  Exit code from build process
-  
-  The directory must contain:
-  - model.onnx: ONNX model to be converted to dataflow accelerator
-  - dataflow_build_config.json: JSON file with build configuration
-
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.transformation.squeeze"></a>
 
 ---
 
@@ -428,6 +416,16 @@ def step_hw_ipgen(model: ModelWrapper, cfg: DataflowBuildConfig)
 Run Vitis HLS synthesis on generated code for HLSBackend nodes,
 in order to generate IP blocks. For RTL nodes this step does not do anything.
 
+<a id="finn.builder.build_dataflow_steps.step_insert_dwc"></a>
+
+#### step\_insert\_dwc
+
+```python
+def step_insert_dwc(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Inserts data width converters between layers where necessary.
+
 <a id="finn.builder.build_dataflow_steps.step_set_fifo_depths"></a>
 
 #### step\_set\_fifo\_depths
@@ -530,304 +528,145 @@ Create a deployment package including the driver and bitfile.
 
 map step name strings to step functions
 
-<a id="finn.builder.build_dataflow_config"></a>
+<a id="finn.builder.build_dataflow"></a>
 
 ---
 
-## finn.builder.custom\_step\_library.transformer
+## finn.builder.passes
 
-Transformer-specific build steps for FINN.
+Integrates ONNX Passes and ONNX Script passes into the FINN build steps.
 
-ADAPTED FROM Christoph's radioml-transformer repository, specifically these files:
-build_steps.py
-custom/apply_config.py
+<a id="finn.builder.passes.prepare"></a>
 
-This module contains custom build steps and transformations specifically designed
-for transformer neural network architectures, including attention mechanisms,
-elementwise operations, and various hardware conversion steps.
-
-<a id="finn.builder.custom_step_library.transformer.prepare_graph"></a>
-
-#### prepare\_graph
+#### prepare
 
 ```python
-def prepare_graph()
+def prepare(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Prepares the graph to be consumed by FINN.
+Prepares a model to be processed by ONNX Passes.
 
-Performs graph cleanup, lowers complex operations to basic ones, and converts
-QONNX Quant nodes to MultiThreshold operations.
+<a id="finn.builder.passes.inline"></a>
 
-**Arguments**:
-
-- `range_info` - Range information for seeding range analysis.
-  
-
-**Returns**:
-
-  A wrapped transformation step function that performs graph preparation.
-
-<a id="finn.builder.custom_step_library.transformer.step_streamline"></a>
-
-#### step\_streamline
+#### inline
 
 ```python
-def step_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+def inline(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Applies custom exhaustive streamlining transformations.
+Applies ONNX Passes inlining transformations.
 
-Takes special topology like attention, residuals, splits and transposes into account.
+<a id="finn.builder.passes.streamline"></a>
 
-**Arguments**:
-
-- `model` - The model wrapper containing the ONNX graph.
-- `cfg` - The dataflow build configuration.
-  
-
-**Returns**:
-
-  The streamlined model.
-
-<a id="finn.builder.custom_step_library.transformer.step_convert_attention_to_hw"></a>
-
-#### step\_convert\_attention\_to\_hw
+#### streamline
 
 ```python
-def step_convert_attention_to_hw(model: ModelWrapper, _: DataflowBuildConfig)
+def streamline(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Converts scaled dot-product attention operations to FINN hardware operations.
+Applies ONNX Passes streamlining transformations.
 
-Includes necessary cleanup after converting the pattern, in particular squeezing
-the data layouts throughout the graph.
+<a id="finn.builder.passes._ExportThresholdsToFINN"></a>
 
-**Arguments**:
-
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with attention and multi-heads mapped to hardware operators.
-
-<a id="finn.builder.custom_step_library.transformer.step_convert_elementwise_binary_to_hw"></a>
-
-#### step\_convert\_elementwise\_binary\_to\_hw
+## \_ExportThresholdsToFINN Objects
 
 ```python
-def step_convert_elementwise_binary_to_hw(model: ModelWrapper, _)
+class _ExportThresholdsToFINN(Transformation, RewriteRulePass)
 ```
 
-Converts elementwise binary operations to their hardware implementations.
+Exports MultiThreshold representation from ONNX Passes to FINN format.
 
-**Arguments**:
+<a id="finn.builder.passes._ExportThresholdsToFINN.pattern"></a>
 
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with elementwise operations converted to hardware operators.
-
-<a id="finn.builder.custom_step_library.transformer.step_convert_split_concat_to_hw"></a>
-
-#### step\_convert\_split\_concat\_to\_hw
+#### pattern
 
 ```python
-def step_convert_split_concat_to_hw(model: ModelWrapper, _)
+def pattern(op, x, thresholds, weights)
 ```
 
-Converts Split and Concat operations to hardware custom operators.
+Target pattern to match.
 
-**Arguments**:
+<a id="finn.builder.passes._ExportThresholdsToFINN.check"></a>
 
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with Split and Concat operations converted to hardware layers.
-
-<a id="finn.builder.custom_step_library.transformer.step_convert_lookup_to_hw"></a>
-
-#### step\_convert\_lookup\_to\_hw
+#### check
 
 ```python
-def step_convert_lookup_to_hw(model: ModelWrapper, _)
+def check(op, x, thresholds, weights)
 ```
 
-Converts Gather (index lookup) nodes to their hardware implementations.
+Match condition.
 
-**Arguments**:
+<a id="finn.builder.passes._ExportThresholdsToFINN.rewrite"></a>
 
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with Gather operations converted to Lookup layers.
-
-<a id="finn.builder.custom_step_library.transformer.step_convert_depth_wise_to_hw"></a>
-
-#### step\_convert\_depth\_wise\_to\_hw
+#### rewrite
 
 ```python
-def step_convert_depth_wise_to_hw(model: ModelWrapper, _: DataflowBuildConfig)
+def rewrite(op, x, thresholds, weights)
 ```
 
-Converts depth-wise convolution to hardware operator.
+Replacement pattern.
 
-Calls the InferVectorVectorActivation transformation.
+<a id="finn.builder.passes._ExportIm2ColToFINN"></a>
 
-**Arguments**:
-
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with depth-wise convolutions converted to hardware operators.
-
-<a id="finn.builder.custom_step_library.transformer.step_replicate_streams"></a>
-
-#### step\_replicate\_streams
+## \_ExportIm2ColToFINN Objects
 
 ```python
-def step_replicate_streams(model: ModelWrapper, _)
+class _ExportIm2ColToFINN(Transformation, RewriteRulePass)
 ```
 
-Runs the InferReplicateStream transformation.
+Exports Im2Col representation from ONNX Passes to FINN format.
 
-Properly replicates the stream feeding the query, key and value projections.
+<a id="finn.builder.passes._ExportIm2ColToFINN.pattern"></a>
 
-**Arguments**:
-
-- `model` - The model wrapper containing the ONNX graph.
-- `_` - The dataflow build configuration (unused).
-  
-
-**Returns**:
-
-  The model with replicated streams for attention projections.
-
-<a id="finn.builder.custom_step_library.transformer.set_target_parallelization"></a>
-
-#### set\_target\_parallelization
+#### pattern
 
 ```python
-def set_target_parallelization(seq_len: int, emb_dim: int)
+def pattern(op, x, indices, dilations, kernel_shape, strides)
 ```
 
-Custom step for setting the parallelism to meet the target of T^2 cycles per sequence.
+Target pattern to match.
 
-**Arguments**:
+<a id="finn.builder.passes._ExportIm2ColToFINN.check"></a>
 
-- `seq_len` - The sequence length.
-- `emb_dim` - The embedding dimension (unused but kept for compatibility).
-  
-
-**Returns**:
-
-  A wrapped transformation step function that configures parallelization.
-
-<a id="finn.builder.custom_step_library.transformer.ApplyConfig"></a>
-
-## ApplyConfig Objects
+#### check
 
 ```python
-class ApplyConfig(Transformation)
+def check(op, x, indices, dilations, kernel_shape, strides)
 ```
 
-Applies configuration dictionary to the model graph.
+Match condition.
 
-Transformation that applies operator-specific and node-specific configurations
-from a dictionary to the model graph nodes.
+<a id="finn.builder.passes._ExportIm2ColToFINN.rewrite"></a>
 
-<a id="finn.builder.custom_step_library.transformer.ApplyConfig.__init__"></a>
-
-#### \_\_init\_\_
+#### rewrite
 
 ```python
-def __init__(config)
+def rewrite(op, x, indices, dilations, kernel_shape, strides)
 ```
 
-Initializes the transformation with the configuration dictionary.
+Replacement pattern.
 
-**Arguments**:
+<a id="finn.builder.passes.export"></a>
 
-- `config` - Configuration dictionary containing default and node-specific settings.
-
-<a id="finn.builder.custom_step_library.transformer.ApplyConfig.apply"></a>
-
-#### apply
+#### export
 
 ```python
-def apply(model: ModelWrapper)
+def export(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Applies the transform to a whole model graph.
+Converts the model back to the FINN compatible format.
 
-**Arguments**:
+<a id="finn.builder.passes.step_passes_frontend"></a>
 
-- `model` - The model wrapper containing the ONNX graph.
-  
-
-**Returns**:
-
-  Tuple of (transformed_model, graph_modified_flag).
-
-<a id="finn.builder.custom_step_library.transformer.set_fifo_depths"></a>
-
-#### set\_fifo\_depths
+#### step\_passes\_frontend
 
 ```python
-def set_fifo_depths(seq_len: int, emb_dim: int, uram_threshold: int = 32)
+def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 ```
 
-Custom build step to set appropriate FIFO sizes for the transformer.
+Meta build step calling the ONNX Passes steps in the expected order.
 
-**Arguments**:
-
-- `seq_len` - The sequence length.
-- `emb_dim` - The embedding dimension (unused but kept for compatibility).
-- `uram_threshold` - Threshold depth for using URAM instead of BRAM (default: 32).
-  
-
-**Returns**:
-
-  A wrapped transformation step function that configures FIFO depths.
-
-<a id="finn.builder.custom_step_library.transformer.step_apply_folding_config"></a>
-
-#### step\_apply\_folding\_config
-
-```python
-def step_apply_folding_config(model: ModelWrapper, cfg: DataflowBuildConfig)
-```
-
-Custom step applying custom format of folding configuration to the graph.
-
-Loads and applies folding configuration from YAML file if specified in the
-build configuration.
-
-**Arguments**:
-
-- `model` - The model wrapper containing the ONNX graph.
-- `cfg` - The dataflow build configuration.
-  
-
-**Returns**:
-
-  The model with folding configuration applied.
-
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 

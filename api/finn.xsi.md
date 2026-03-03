@@ -54,7 +54,27 @@ class SimEngine()
 
 Wrapper for finn_xsi.sim_engine.SimEngine.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.xsi.SimEngine.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args, **kwargs)
+```
+
+Create a new SimEngine.
+
+<a id="finn.xsi.SimEngine.__getattr__"></a>
+
+#### \_\_getattr\_\_
+
+```python
+def __getattr__(name)
+```
+
+Get attribute of the given name.
+
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 

@@ -6,12 +6,16 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.config](#finnutilconfig)
 - [finn.util.create](#finnutilcreate)
 - [finn.util.data\_packing](#finnutildata_packing)
-- [finn.util.deps](#finnutildeps)
+- [finn.util.deprecated](#finnutildeprecated)
 - [finn.util.exception](#finnutilexception)
+- [finn.util.exception\_snapshot](#finnutilexception_snapshot)
 - [finn.util.execution](#finnutilexecution)
 - [finn.util.fpgadataflow](#finnutilfpgadataflow)
 - [finn.util.hls](#finnutilhls)
+- [finn.util.logging](#finnutillogging)
+- [finn.util.memutil](#finnutilmemutil)
 - [finn.util.platforms](#finnutilplatforms)
+- [finn.util.settings](#finnutilsettings)
 - [finn.util.vivado](#finnutilvivado)
 
 ---
@@ -200,40 +204,6 @@ Builds the g++ compiler command according to entries in include_paths
 and cpp_files lists. Saves it in bash script in given folder and
 executes it.
 
-<a id="finn.util.basic.get_memutil_alternatives"></a>
-
-#### get\_memutil\_alternatives
-
-```python
-def get_memutil_alternatives(req_mem_spec,
-                             mem_primitives=mem_primitives_versal,
-                             sort_min_waste=True)
-```
-
-Computes how many instances of a memory primitive are necessary to
-implement a desired memory size, where req_mem_spec is the desired
-size and the primitive_spec is the primitve size. The sizes are expressed
-as tuples of (mem_width, mem_depth). Returns a list of tuples of the form
-(primitive_name, (primitive_count, efficiency, waste)) where efficiency in
-range [0,1] indicates how much of the total capacity is utilized, and waste
-indicates how many bits of storage are wasted. If sort_min_waste is True,
-the list is sorted by increasing waste.
-
-<a id="finn.util.basic.memutil"></a>
-
-#### memutil
-
-```python
-def memutil(req_mem_spec, primitive_spec)
-```
-
-Computes how many instances of a memory primitive are necessary to
-implemented a desired memory size, where req_mem_spec is the desired
-size and the primitive_spec is the primitve size. The sizes are expressed
-as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste)
-where efficiency in range [0,1] indicates how much of the total capacity is
-utilized, and waste indicates how many bits of storage are wasted.
-
 <a id="finn.util.basic.is_versal"></a>
 
 #### is\_versal
@@ -270,7 +240,17 @@ architecture for proper resource utilization and optimization.
   - "DSP48E1" for 7-series FPGAs
   - "DSP48E2" for UltraScale/UltraScale+ FPGAs
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.basic.get_driver_shapes"></a>
+
+#### get\_driver\_shapes
+
+```python
+def get_driver_shapes(model: ModelWrapper) -> Dict
+```
+
+Get all the IO shapes for the driver.
+
+<a id="finn.util.execution"></a>
 
 ---
 
@@ -314,7 +294,7 @@ def extract_model_config_consolidate_shuffles(model, output_file, hw_attrs)
 
 Export flow that takes into consideration how Shuffle operations have been decomposed
 
-<a id="finn.util"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -341,7 +321,7 @@ def hls_mlp_maker(layer_spec)
 
 Create an MLP of given specification using HLSCustomOp instances.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -562,31 +542,45 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
-## finn.util.deps
+## finn.util.deprecated
 
-<a id="finn.util.deps.get_deps_path"></a>
+Implements a decorator to mark functions as deprecated.
 
-#### get\_deps\_path
+<a id="finn.util.deprecated.rT"></a>
+
+#### rT
+
+return type  # noqa: N816
+
+<a id="finn.util.deprecated.pT"></a>
+
+#### pT
+
+parameters type # noqa: N816
+
+<a id="finn.util.deprecated.deprecated"></a>
+
+#### deprecated
 
 ```python
-def get_deps_path() -> Path
+def deprecated(func: Callable[pT, rT]) -> Callable[pT, rT]
 ```
 
-Get the dependency path from the environment variable.
-If it is not set, use the default location
+Use this decorator to mark functions as deprecated.
+Every time the decorated function runs, it will emit
+a "deprecation" warning.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.settings"></a>
 
 ---
 
 ## finn.util.exception
 
-Here we organize FINN+`s exceptions and error handling. It also contains a decorator to
-snapshot FINN+ when it crashes for debugging purposes.
+Here we organize FINN+`s exceptions and error handling.
 
 <a id="finn.util.exception.FINNError"></a>
 
@@ -649,6 +643,46 @@ def __init__(*args: object) -> None
 
 Create a new FINNUserError.
 
+<a id="finn.util.exception.FINNDependencyInstallationError"></a>
+
+## FINNDependencyInstallationError Objects
+
+```python
+class FINNDependencyInstallationError(FINNUserError)
+```
+
+Error emitted by the DependencyManager if something fails.
+
+<a id="finn.util.exception.FINNDependencyInstallationError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNValidationError.
+
+<a id="finn.util.exception.FINNValidationError"></a>
+
+## FINNValidationError Objects
+
+```python
+class FINNValidationError(FINNUserError)
+```
+
+Error emitted if the settings could not be properly parsed by Pydantic.
+
+<a id="finn.util.exception.FINNValidationError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNValidationError.
+
 <a id="finn.util.exception.FINNConfigurationError"></a>
 
 ## FINNConfigurationError Objects
@@ -689,7 +723,15 @@ def __init__(*args: object) -> None
 
 Create a new FINNDataflowError.
 
-<a id="finn.util.exception.snapshot_on_exception"></a>
+<a id="finn.util.memutil"></a>
+
+---
+
+## finn.util.exception\_snapshot
+
+Contains a decorator to snapshot FINN+ when it crashes for debugging purposes.
+
+<a id="finn.util.exception_snapshot.snapshot_on_exception"></a>
 
 #### snapshot\_on\_exception
 
@@ -741,7 +783,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.templates"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -803,7 +845,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.deps"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -839,7 +881,7 @@ def is_rtl_node(node)
 
 Returns True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -888,6 +930,150 @@ Create and run a shell script to execute the Tcl script in code_gen_dir.
 
 ---
 
+## finn.util.logging
+
+Logging utilities for FINN using Rich console.
+
+This module provides logging configuration and utilities for FINN,
+including a Rich console for formatted output.
+
+<a id="finn.util.logging.get_console"></a>
+
+#### get\_console
+
+```python
+def get_console() -> Console
+```
+
+Get the global Rich console instance used by the FINN logger.
+
+Returns
+-------
+Console
+    The Rich console instance.
+
+<a id="finn.util.logging.set_console"></a>
+
+#### set\_console
+
+```python
+def set_console(console: Console) -> None
+```
+
+Set the global Rich console instance used by the FINN logger.
+
+Parameters
+----------
+console : Console
+    The Rich console instance to set.
+
+<a id="finn.util.logging.LogDisabledConsole"></a>
+
+## LogDisabledConsole Objects
+
+```python
+class LogDisabledConsole()
+```
+
+Use to get a console to use for Rich formatting without logging enabled.
+
+<a id="finn.util.logging.LogDisabledConsole.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Initialize the context manager and disable logging.
+
+<a id="finn.util.logging.LogDisabledConsole.__enter__"></a>
+
+#### \_\_enter\_\_
+
+```python
+def __enter__() -> Console
+```
+
+Enter the context and return the Rich console.
+
+Returns
+-------
+Console
+    The Rich console instance.
+
+<a id="finn.util.logging.LogDisabledConsole.__exit__"></a>
+
+#### \_\_exit\_\_
+
+```python
+def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
+             tb: TracebackType | None) -> None
+```
+
+Exit the context and re-enable logging.
+
+Parameters
+----------
+tp : type[BaseException] | None
+    Exception type.
+vl : BaseException | None
+    Exception value.
+tb : TracebackType | None
+    Exception traceback.
+
+<a id="finn.util.config"></a>
+
+---
+
+## finn.util.memutil
+
+Memory utility functions for FPGA memory primitives.
+
+This module provides functions for calculating memory primitive utilization
+on Versal FPGAs, including URAM and BRAM configurations.
+
+<a id="finn.util.memutil.get_memutil_alternatives"></a>
+
+#### get\_memutil\_alternatives
+
+```python
+def get_memutil_alternatives(
+        req_mem_spec: tuple[int, int],
+        mem_primitives: dict[str, tuple[int, int]] = mem_primitives_versal,
+        sort_min_waste: bool = True
+) -> list[tuple[str, tuple[int, float, int]]]
+```
+
+Compute how many instances of a memory primitive are necessary to
+implement a desired memory size, where req_mem_spec is the desired
+size and the primitive_spec is the primitve size. The sizes are expressed
+as tuples of (mem_width, mem_depth). Returns a list of tuples of the form
+(primitive_name, (primitive_count, efficiency, waste)) where efficiency in
+range [0,1] indicates how much of the total capacity is utilized, and waste
+indicates how many bits of storage are wasted. If sort_min_waste is True,
+the list is sorted by increasing waste.
+
+<a id="finn.util.memutil.memutil"></a>
+
+#### memutil
+
+```python
+def memutil(req_mem_spec: tuple[int, int],
+            primitive_spec: tuple[int, int]) -> tuple[int, float, int]
+```
+
+Compute how many instances of a memory primitive are necessary to
+implemented a desired memory size, where req_mem_spec is the desired
+size and the primitive_spec is the primitve size. The sizes are expressed
+as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste)
+where efficiency in range [0,1] indicates how much of the total capacity is
+utilized, and waste indicates how many bits of storage are wasted.
+
+<a id="finn.util.basic"></a>
+
+---
+
 ## finn.util.platforms
 
 <a id="finn.util.platforms.DEFAULT_AVG_CONSTRAINTS"></a>
@@ -914,7 +1100,50 @@ def map_device_to_slr(idx)
 
 Given a global SLR index, return device id and local slr index
 
-<a id="finn.util.hls"></a>
+---
+
+## finn.util.settings
+
+Global FINN settings management.
+
+This module provides access to the global FINN settings instance that is
+initialized when FINN is started via run_finn.py.
+
+<a id="finn.util.settings.initialize_dummy_settings"></a>
+
+#### initialize\_dummy\_settings
+
+```python
+def initialize_dummy_settings() -> None
+```
+
+Initialize and set the global settings. This might be useful when for example running
+FINN Transformation outside the FINN CLI context.
+
+Since this constructs a settings object, if the FINN_SETTINGS environment variable is given,
+it is used for the path to the settings file.
+
+<a id="finn.util.settings.get_settings"></a>
+
+#### get\_settings
+
+```python
+def get_settings() -> FINNSettings
+```
+
+Get the global FINN settings instance.
+
+Returns
+-------
+FINNSettings
+    The global FINN settings instance
+
+Raises
+------
+FINNUserError
+    If FINN was not properly started via run_finn.py
+
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -942,7 +1171,7 @@ def out_of_context_synth(
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.execution"></a>
+<a id="finn.util.hls"></a>
 
 ---
 

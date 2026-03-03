@@ -7,6 +7,7 @@ This page contains the complete API reference for all modules in the `finn.analy
 - [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplan_params)
 - [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhls_synth_res_estimation)
 - [finn.analysis.fpgadataflow.op\_and\_param\_counts](#finnanalysisfpgadataflowop_and_param_counts)
+- [finn.analysis.fpgadataflow.partitioning](#finnanalysisfpgadataflowpartitioning)
 - [finn.analysis.fpgadataflow.post\_synth\_res](#finnanalysisfpgadataflowpost_synth_res)
 - [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowres_estimation)
 - [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupported_layers)
@@ -16,12 +17,14 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ## finn.analysis.fpgadataflow.dataflow\_performance
 
+Extract key performance indicators from given model with dataflow nodes.
+
 <a id="finn.analysis.fpgadataflow.dataflow_performance.dataflow_performance"></a>
 
 #### dataflow\_performance
 
 ```python
-def dataflow_performance(model)
+def dataflow_performance(model: "ModelWrapper") -> dict[str, int | str]
 ```
 
 Extract key performance indicators from given model with dataflow nodes.
@@ -61,7 +64,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -101,7 +104,7 @@ visible in the results.
 
 Returns {node name : resources_dict}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
@@ -117,7 +120,246 @@ def op_and_param_counts(model)
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow"></a>
+
+---
+
+## finn.analysis.fpgadataflow.partitioning
+
+ILP-based partitioner for multi-FPGA placement of FINN dataflow graphs.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner"></a>
+
+## ILP\_partitioner Objects
+
+```python
+class ILP_partitioner()
+```
+
+ILP-based partitioner for mapping tasks to FPGAs.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Initialize the ILP partitioner.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.create_model"></a>
+
+#### create\_model
+
+```python
+def create_model(task_requirements: list[list[tuple[int, ...]]],
+                 task_dependencies: list[tuple[int, int]],
+                 task_dependencies_requirements: list[tuple[int, int]],
+                 compute_resources: np.ndarray,
+                 compute_connection_cost: list[list[float]],
+                 compute_connection_resource: list[list[list[float]]],
+                 compute_resource_limits: np.ndarray,
+                 abs_anchors: list[tuple[int, list[int]]] | None = None,
+                 rel_anchors: list[tuple[int, int]] | None = None) -> None
+```
+
+Build the ILP model for task-to-compute-node assignment.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.add_average_of_utilizations_constrain"></a>
+
+#### add\_average\_of\_utilizations\_constrain
+
+```python
+def add_average_of_utilizations_constrain(resource_numbers: list[int],
+                                          limit: float) -> None
+```
+
+Implement average utilization constraints for the specified resource types.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.solve_model"></a>
+
+#### solve\_model
+
+```python
+def solve_model(
+        emphasis: SearchEmphasis = SearchEmphasis.DEFAULT,
+        max_seconds: float = np.inf,
+        max_gap: float = 1e-4,
+        verbose: bool = False) -> tuple[OptimizationStatus, float, int]
+```
+
+Solve the ILP model and return solution status, objective value, and solution count.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.get_optimal_placement"></a>
+
+#### get\_optimal\_placement
+
+```python
+def get_optimal_placement() -> list[list[list[Var]]]
+```
+
+Return optimal placement decision variables.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.get_optimal_connection_matrix"></a>
+
+#### get\_optimal\_connection\_matrix
+
+```python
+def get_optimal_connection_matrix() -> list[list[list[Var]]]
+```
+
+Return optimal connection matrix decision variables.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.get_run_times"></a>
+
+#### get\_run\_times
+
+```python
+def get_run_times() -> tuple[float, float]
+```
+
+Return model creation and solving runtimes in seconds.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.report_best_solution"></a>
+
+#### report\_best\_solution
+
+```python
+def report_best_solution(compute_resources_names: list[str | int]
+                         | None = None,
+                         compute_connection_resource_name: list[str | int]
+                         | None = None,
+                         verbose: bool = True) -> None
+```
+
+Print best solution including resource utilization and connection stats.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.is_infeasible"></a>
+
+#### is\_infeasible
+
+```python
+def is_infeasible() -> bool
+```
+
+Return True if no feasible or optimal solution exists.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.show_edge_stats"></a>
+
+#### show\_edge\_stats
+
+```python
+def show_edge_stats() -> None
+```
+
+Print edge statistics for the best solution.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.get_solution"></a>
+
+#### get\_solution
+
+```python
+def get_solution(solution_num: int = 0) -> list[dict[str, int]] | None
+```
+
+Return the specified solution as a list of device/version assignment dicts.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.show_all_solutions"></a>
+
+#### show\_all\_solutions
+
+```python
+def show_all_solutions(
+        compute_resources_names: list[str | int] | None = None) -> None
+```
+
+Print resource utilization for all available solutions.
+
+<a id="finn.analysis.fpgadataflow.partitioning.ILP_partitioner.draw_tasks_graph"></a>
+
+#### draw\_tasks\_graph
+
+```python
+def draw_tasks_graph(with_labels: bool = True,
+                     node_size: int = 1,
+                     alpha: float = 0.3,
+                     arrows: bool = True) -> None
+```
+
+Draw the task dependency graph using networkx circular layout.
+
+<a id="finn.analysis.fpgadataflow.partitioning.replicate_net"></a>
+
+#### replicate\_net
+
+```python
+def replicate_net(
+    vertices: list[list[tuple[int, ...]]],
+    edges: list[tuple[int, int]],
+    edge_costs: list[tuple[int, int]],
+    abs_anchors: list[tuple[int, list[int]]] | None = None,
+    rel_anchors: list[tuple[int, int]] | None = None,
+    slr_per_device: int = 1,
+    devices: int = 1,
+    replicas: int = 1
+) -> tuple[
+        list[list[tuple[int, ...]]],
+        list[tuple[int, int]],
+        list[tuple[int, int]],
+        list[tuple[int, list[int]]],
+        list[tuple[int, int]],
+]
+```
+
+Duplicate a net, creating a graph with identical disjoint sub-graphs.
+
+<a id="finn.analysis.fpgadataflow.partitioning.res_estimation_complete"></a>
+
+#### res\_estimation\_complete
+
+```python
+def res_estimation_complete(
+        model: ModelWrapper,
+        fpgapart: str,
+        multivariant: bool = True) -> dict[str, list[dict[str, Any]]]
+```
+
+Estimates the resources needed for the given model and all values for
+resource-related switches.
+Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
+transformation) prior to calling this analysis pass to ensure all nodes are
+visible in the results.
+
+Returns {node name : [{config: {}, estimate: resource estimation(s)}]}.
+
+<a id="finn.analysis.fpgadataflow.partitioning.partition"></a>
+
+#### partition
+
+```python
+def partition(
+    model: ModelWrapper,
+    target_clk_ns: float,
+    target_platform: str = "U250",
+    ndevices: int = 1,
+    nreplicas: int = 1,
+    abs_anchors: list[tuple[int, list[int]]] | None = None,
+    rel_anchors: list[tuple[int, int]] | None = None,
+    timeout: int = 300,
+    multivariant: bool = True,
+    linear_cuts: bool = False,
+    limits: np.ndarray = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> list[dict[str, dict[str, Any]]] | None
+```
+
+Partition a FINN model across multiple compute nodes using ILP optimization.
+
+Returns a list of floorplan dicts (one per replica) or None if infeasible.
+
+<a id="finn.core.throughput_test"></a>
 
 ---
 
@@ -138,7 +380,7 @@ visible in the results.
 
 Returns {node name : resources_dict}.
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -175,7 +417,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -198,7 +440,7 @@ def unsupported_layers(model: ModelWrapper)
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
@@ -220,7 +462,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.util.basic"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 

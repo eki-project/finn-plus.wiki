@@ -21,7 +21,7 @@ def get_templates_folder() -> Path
 
 Return the Path to the finn/templates/ folder.
 
-<a id="finn.templates.python_driver.driver"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -464,10 +464,21 @@ Reset the accelerator.
 #### start\_accelerator
 
 ```python
-def start_accelerator()
+def start_accelerator(throttle_interval=0)
 ```
 
-Start the accelerator.
+Start the accelerator. Input is throttled to the specified interval (in cycles)
+by pausing after each FM transmission. A throttle_interval of 0 means no throttling.
+
+<a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.stop_accelerator"></a>
+
+#### stop\_accelerator
+
+```python
+def stop_accelerator()
+```
+
+Stop the accelerator.
 
 <a id="finn.templates.python_driver.driver.FINNInstrumentationOverlay.observe_instrumentation"></a>
 
@@ -521,20 +532,52 @@ def __init__(bitfile_name,
              download=True,
              seed=1,
              fifo_widths=dict(),
+             folding_config_before_lfs=None,
              **kwargs)
 ```
 
 Initialize live FIFO overlay.
 
-<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.configure_fifo"></a>
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.ctrl_set_depth"></a>
 
-#### configure\_fifo
+#### ctrl\_set\_depth
 
 ```python
-def configure_fifo(i, mode, depth=2)
+def ctrl_set_depth(fifo_id, depth=2)
 ```
 
-Configure virtual FIFO mode and depth.
+Set FIFO depth via WRITE_FILL instruction.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.configure_fifos_bounded"></a>
+
+#### configure\_fifos\_bounded
+
+```python
+def configure_fifos_bounded(depths)
+```
+
+Configure all FIFOs with bounded depths.
+Caller can supply a list of depths or a single depth for all FIFOs.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.run_detached"></a>
+
+#### run\_detached
+
+```python
+def run_detached()
+```
+
+Run FIFOs in detached mode to determine bottleneck period.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.run_paced"></a>
+
+#### run\_paced
+
+```python
+def run_paced(throttle_interval=0, runtime_s=1)
+```
+
+Run FIFOs in paced mode to determine bottleneck period.
 
 <a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.total_fifo_size"></a>
 
@@ -546,27 +589,60 @@ def total_fifo_size(depths)
 
 Calculate total FIFO size in kB.
 
-<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.size_iteratively"></a>
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.size_iteratively_binary_search"></a>
 
-#### size\_iteratively
-
-```python
-def size_iteratively(start_depth, iteration_runtime, reduction_factor=0.5)
-```
-
-Iteratively reduce FIFO depths to find minimum.
-
-<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.determine_start_depth"></a>
-
-#### determine\_start\_depth
+#### size\_iteratively\_binary\_search
 
 ```python
-def determine_start_depth()
+def size_iteratively_binary_search(start_depth,
+                                   iteration_runtime,
+                                   throttle_interval=0,
+                                   fifo_order_strategy="largest_first",
+                                   stop_condition="both",
+                                   relaxation=0.0)
 ```
 
-Attempt to determine start depth for all FIFOs automatically.
-If it doesn't find a working setting start depth must be set manually,
-potentially on per-FIFO basis.
+Iteratively reduce FIFO depths using binary search to find minimum for each FIFO.
+
+Parameters
+----------
+start_depth : int or list
+    Initial depth(s) for FIFOs
+iteration_runtime : float
+    Runtime for each test iteration in seconds
+throttle_interval : int
+    Throttle interval in cycles
+fifo_order_strategy : str
+    Strategy for ordering FIFO optimization. Options:
+    - "forward": Topological order (FIFO 0 to N-1)
+    - "reverse": Reverse topological order (FIFO N-1 to 0)
+    - "largest_first": Sort by initial size (depth * width)
+    - "deepest_first": Sort by initial depth
+    - "alternating": Ping-pong between first and last FIFOs
+    - "random": Random shuffle order
+stop_condition : str
+    Metric to use for determining if a FIFO depth is too small. Options:
+    - "interval": Stop if interval degrades from target_interval
+    - "latency": Stop if latency degrades from target_latency
+    - "both": Stop if either interval or latency degrades
+relaxation : float
+    Allowed degradation tolerance (0.0 to 1.0, where 1.0 = 100% degradation allowed).
+    Default 0.0 means no degradation allowed.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.generate_fifosizing_graph"></a>
+
+#### generate\_fifosizing\_graph
+
+```python
+def generate_fifosizing_graph(log_total_fifo_size,
+                              log_min_latency,
+                              log_latency,
+                              log_interval,
+                              report_dir,
+                              stop_condition="interval")
+```
+
+Generate and save FIFO sizing visualization graph.
 
 <a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.experiment_fifosizing"></a>
 
@@ -711,6 +787,8 @@ member function must be chosen via the function option.
 Kwargs for class instantiation or function call can be input
 via --ckwarg or --fkwarg options respectively.
 Class Kwargs take precedence over settings.json Kwargs.
+
+<a id="finn.templates"></a>
 
 ---
 
