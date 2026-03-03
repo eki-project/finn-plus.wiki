@@ -59,29 +59,33 @@ pip install dist/finn_plus-*.whl
 
 This method is useful when you want to install a modified version of FINN+ or distribute it to other systems.
 
-## Step 2: Configure FINN+ (Optional) ⚙️
+## Step 2: Configure FINN+ ⚙️
 
-FINN+ works with default settings, but you may want to customize:
+By default, FINN+ will check whether you already have a settings file. If no such file is found,
+the settings wizard is automatically started. This wizard will guide you through the setup-process.
 
+If you ever want to start the settings wizard again, simply run
 ```bash
-# Create a template configuration file
-finn config create .
+finn wizard settings
+# or
+finn settings create
 ```
-
 This creates a `settings.yaml` file where you can set:
-- `FINN_DEPS`: Path for dependencies (default: `~/.finn/deps`)
-- `FINN_BUILD_DIR`: Path for temporary build files
+- `finn_deps`: Path for dependencies (default: `~/.finn/finn_deps`)
+- `finn_build_dir`: Path for temporary build files
 
 For more configuration options, see the [Settings](Settings) page.
 
-## Step 3: Verify Installation ✅
+If you are sure that you want to use the default settings, simply pass `--accept-defaults`. This will skip the wizard and start FINN+.
 
+To check that everything worked, you can run
 ```bash
-# Check that FINN+ is installed correctly
-finn --help
+finn check
 ```
 
-## Step 4: Prepare Your Model 🧠
+This will load FINN+'s environment and stop before running any flow. If the command exits normally, you have successfully installed FINN+.
+
+## Step 3: Prepare Your Model 🧠
 
 For this tutorial, we'll assume you have a Brevitas-trained model. If you don't have one, you can:
 
@@ -107,7 +111,7 @@ dummy_input = torch.randn(1, 3, 224, 224)  # Adjust dimensions
 export_qonnx(model, dummy_input, "my_model.onnx")
 ```
 
-## Step 5: Create Build Configuration 📋
+## Step 4: Create Build Configuration 📋
 
 Create a YAML configuration file for your build:
 
@@ -138,7 +142,7 @@ output_dir: ./build_output
 | `synth_clk_period_ns` | Clock period in ns | `10.0` (100MHz), `5.0` (200MHz) |
 | `target_fps` | Target throughput | `1000`, `10000` |
 
-## Step 6: Build Your Accelerator 🚀
+## Step 5: Build Your Accelerator 🚀
 
 Now run the FINN+ build process:
 
@@ -153,13 +157,15 @@ This will:
 4. Estimate resource usage
 5. Create deployment artifacts (Stitched IP, complete accelerator, driver configuration, etc.)
 
+> [!TIP]
+> To avoid passing the model every time you execute FINN+, or to simply lock a model to a configuration, you can provide `model: my_model.onnx` in your `config.yaml`. Now, simply start FINN+ using `finn build config.yaml`.
 
 ### Expected Output
 
 During the build, you'll see progress through the steps configured in your build configuration.
 Keep an eye on the output, since it might contain hints or warnings helping you to improve and troubleshoot your flow!
 
-## Step 7: Review Results 📊
+## Step 6: Review Results 📊
 
 After a successful build, check your output directory:
 
@@ -169,7 +175,7 @@ build_output/
 ├── stitched_ip/             # Generated IP core
 ├── bitfile/                 # FPGA bitstream (if generated)
 ├── driver/                  # Python deployment code
-└── intermediate_models/     # Debug information
+└── intermediate_models/     # Intermediate ONNX files
 ```
 
 ### Key Files to Review
