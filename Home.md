@@ -97,16 +97,17 @@ finn build config.yaml model.onnx
 - Quality control systems
 - Process optimization
 
-## 🛠️ CLI Commands Overview
+## 🛠️ CLI Top Level Commands Overview
+These are FINN+'s top level commands. To learn how they are used, simply run them with the `--help` flag.
 
 | Command | Description |
 |---------|-------------|
-| `finn build <config> <model>` | Build FPGA accelerator from ONNX model |
+| `finn build <config> [<model>]` | Build FPGA accelerator from ONNX model |
 | `finn run <flow_file>` | Run custom build flow (legacy) |
-| `finn config create <path>` | Create configuration template |
-| `finn config list` | Show current configuration |
-| `finn deps update` | Update FINN+ dependencies |
-| `finn test` | Run test suite |
+| `finn settings` | Manage your FINN+ settings |
+| `finn deps` | Manage FINN+'s dependencies |
+| `finn wizard` | Get assistance with setting up FINN+ |
+| `finn test` | Run a test suite |
 
 ## 🤝 Community & Support
 
