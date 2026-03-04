@@ -74,9 +74,10 @@ This creates a `settings.yaml` file where you can set:
 - `finn_deps`: Path for dependencies (default: `~/.finn/finn_deps`)
 - `finn_build_dir`: Path for temporary build files
 
-For more configuration options, see the [Settings](Settings) page.
+For more configuration options, see the [Configuration and Settings](Settings) page.
 
-If you are sure that you want to use the default settings, simply pass `--accept-defaults`. This will skip the wizard and start FINN+.
+> [!NOTE]
+> If you are sure that you want to use the default settings, simply pass `--accept-defaults`. This will skip the wizard and start FINN+.
 
 To check that everything worked, you can run
 ```bash
@@ -133,14 +134,8 @@ generate_outputs:
 output_dir: ./build_output
 ```
 
-### Configuration Options Explained
-
-| Option | Description | Example Values |
-|--------|-------------|----------------|
-| `board` | Target FPGA board | `U55C`, `U250`, `Pynq-Z1` |
-| `shell_flow_type` | Integration flow | `vitis_alveo`, `vivado_zynq` |
-| `synth_clk_period_ns` | Clock period in ns | `10.0` (100MHz), `5.0` (200MHz) |
-| `target_fps` | Target throughput | `1000`, `10000` |
+To get an overview of all the different configuration options available, check out the [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation). This documentation is regularly being generated automatically from the source code. 
+  
 
 ## Step 5: Build Your Accelerator 🚀
 
