@@ -1,30 +1,28 @@
-Here we will explain how to configure FINN+, so that it works in every environment. It is a good idea to read this before executing FINN+ but not required.
+While we make an effort to provide a no-hassle works-out-of-the-box FINN+ experience, it might still be beneficial to read this page to get an overview of how FINN+ is configured.
 
-## Location of `settings.yaml`
+## Settings
 FINN+ checks the following locations in order to find a file named `settings.yaml`:
 - (If defined) Path given in the environment variable `FINN_SETTINGS`
-- The directory where FINN is installed (`FINN_ROOT`). This is useful for having multiple development versions with different settings
+- The directory where FINN is installed (formerly `FINN_ROOT`). This is useful for having multiple development versions with different settings
 - `~/.finn/`
 - `~/.config/`
 
-If you don't have one yet, you can create a template settings file by running (Make sure all parent elements of the path already exist. If you want to place your config in `~/A/B/C`, you need to make sure A, B and C exist): 
+If you don't have a settings file, FINN+ will prompt you to create one with a built-in wizard. If you really want to skip this and use the defaults, pass `--accept-defaults`. If you want to run the wizard again, use `finn wizard settings` or `finn settings create`.
 
-```
-finn config create <path>
-```
-
-This is however not strictly necessary. Further down we explain what the default values for everything are.
+To quickly show which settings file is being read, and to what its contents resolve, use `finn settings show`. To edit the settings manually, you can also run `finn settings edit`, which will open the resolved settings file in your editor of choice. 
 
 ## Location of the dependency directory
 This is the directory where FINN stores all non-python dependencies. This includes boardfiles, third-party tools and others.
 FINN+ checks the dependency directory in this order:
 - Command line parameter given to `finn`. If available, this is chosen
 - (If defined) Path given in the environment variable `FINN_DEPS`
-- Value loaded from the key `FINN_DEPS` if found in `settings.yaml`
+- Value loaded from the key `finn_deps` if found in `settings.yaml`
 - The fallback path coded into `finn` itself: `~/.finn/deps`
 > [!NOTE]
 > If a relative path is given, it is searched for from the location where __FINN itself__ is located.
 
+## Dependency Definitions
+The dependencies that FINN+ uses are defined in `finn/external_dependencies.yaml`. You can change any of these to your liking. This is useful to for example use a custom fork of something, or to pin a certain commit. It also enables you to add your own dependencies, if your feature needs those.
 
 ## Location of the build files directory
 FINN produces a large amount of files while running. The location where these are stored is resolved in this order:
