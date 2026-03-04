@@ -52,13 +52,6 @@ board: U55C                    # Target FPGA
 shell_flow_type: vitis_alveo   # Integration flow
 synth_clk_period_ns: 10.0      # 100 MHz clock
 target_fps: 1000               # Target throughput
-
-# Output generation options
-generate_outputs:
-  - estimate_reports
-  - bitfile
-  - pynq_driver
-  - deployment_package
   
 # Build directory
 output_dir: build_dir
@@ -70,17 +63,8 @@ This configuration generates an accelerator for the Alveo U55C FPGA with:
 - Various outputs stored in the `build_dir` directory
 
 ### Output Generation Options
+There is a configuration field `generate_outputs` which is a list of strings detailing which output products (that a step can potentially produce) will be generated. As of `FINN+ v0.1.4.0` this defaults to _all steps_ in order to save users from debugging why their design / report / etc. was not generated. If you however on purpose want to disable some of these output products, simply set the `generate_outputs` field in the settings to a list of `DataflowOutputType`s. To find a list of available output products check out the [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation) 
 
-| Option | Description |
-|--------|-------------|
-| `estimate_reports` | Resource and performance estimates |
-| `stitched_ip` | IP core for integration into larger designs |
-| `out_of_context_synth` | Out-of-context synthesis (requires `stitched_ip`) |
-| `rtlsim_performance` | RTL simulation performance reports (requires `stitched_ip`) |
-| `bitfile` | Complete FPGA bitstream |
-| `pynq_driver` | Python driver for PYNQ-based prototyping |
-| `cpp_driver` | High-performance C++ driver |
-| `deployment_package` | Complete package with bitfile, drivers, and support files |
 
 ### Advanced Configuration
 
