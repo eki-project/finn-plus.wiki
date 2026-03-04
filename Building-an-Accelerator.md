@@ -4,14 +4,33 @@ FINN+ transforms quantized neural networks into optimized FPGA accelerators. Thi
 
 Building an accelerator with FINN+ requires two components:
 
-1. **ONNX Model**: A quantized neural network exported using [Brevitas](https://github.com/Xilinx/brevitas) and QONNX
-2. **Build Configuration**: Settings that control how FINN+ generates your hardware
+1. **Build Configuration**: Settings that control how FINN+ generates your hardware
+2. **ONNX Model**: A quantized neural network exported using [Brevitas](https://github.com/Xilinx/brevitas) and QONNX
+
 
 The basic command structure is:
 
 ```bash
 finn build config.yaml model.onnx
 ```
+
+You can also set the model to be used with this config in your flow configuration:
+
+```yaml
+model: my_model.onnx
+``` 
+
+Afterwards you can simply run
+
+```bash
+finn build config.yaml
+```
+
+In case that your setup is simple and your files have the default names, such as `config.yaml` and `model.onnx`, you can simply run
+```bash
+finn auto
+```
+and let FINN+ figure out which files to use. 
 
 ## Preparing Your Neural Network
 
@@ -63,6 +82,10 @@ This configuration generates an accelerator for the Alveo U55C FPGA with:
 | `cpp_driver` | High-performance C++ driver |
 | `deployment_package` | Complete package with bitfile, drivers, and support files |
 
+### Advanced Configuration
+
+For a complete list of configuration options and advanced settings, see the [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation).
+
 ## Build Process
 
 By default, FINN+ executes these steps during compilation:
@@ -105,6 +128,3 @@ You can customize the build process using the `steps` option in your configurati
 
 To create your own custom steps, see [Writing your own FINN transformations and steps](Writing-your-own-FINN-transformations-and-steps).
 
-## Advanced Configuration
-
-For a complete list of configuration options and advanced settings, see the [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation).
