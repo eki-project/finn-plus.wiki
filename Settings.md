@@ -7,52 +7,85 @@ FINN+ checks the following locations in order to find a file named `settings.yam
 - `~/.finn/`
 - `~/.config/`
 
-If you don't have a settings file, FINN+ will prompt you to create one with a built-in wizard. If you really want to skip this and use the defaults, pass `--accept-defaults`. If you want to run the wizard again, use `finn wizard settings` or `finn settings create`.
+If you don't have a settings file, FINN+ will prompt you to create one with a built-in wizard. If you really want to skip this and use the defaults, pass `--accept-defaults`. If you want to run the wizard again, use
 
-To quickly show which settings file is being read, and to what its contents resolve, use `finn settings show`. To edit the settings manually, you can also run `finn settings edit`, which will open the resolved settings file in your editor of choice. 
+``` bash
+finn wizard settings 
+# or
+finn settings create
+```
 
-## Location of the dependency directory
-This is the directory where FINN stores all non-python dependencies. This includes boardfiles, third-party tools and others.
-FINN+ checks the dependency directory in this order:
+To quickly show which settings file is being read, and to what its contents resolve, use 
+
+```bash
+finn settings show
+```
+
+To edit the settings manually, you can also run
+```bash
+finn settings edit
+```
+which will open the resolved settings file in your editor of choice. 
+
+## Dependencies
+FINN+ has certain dependencies that cannot be installed using Poetry / Python package management. For those dependencies, we have a separate system. FINN+ will read a definition file that contains all dependencies it needs (as well as commit numbers and some other options). This file is by default located in `finn/external_dependencies.yaml` but can be configured by overwriting the `finn_deps_definitions` setting or the `FINN_DEPS_DEFINITIONS` environment variable. Relative paths are resolved relative to the FINN+ root directory.
+
+To resolve the destination of the dependencies, FINN+ checks the dependency directory in this order:
 - Command line parameter given to `finn`. If available, this is chosen
 - (If defined) Path given in the environment variable `FINN_DEPS`
 - Value loaded from the key `finn_deps` if found in `settings.yaml`
-- The fallback path coded into `finn` itself: `~/.finn/deps`
+- The fallback path coded into `finn` itself: `./finn_deps`
 > [!NOTE]
 > If a relative path is given, it is searched for from the location where __FINN itself__ is located.
 
-## Dependency Definitions
-The dependencies that FINN+ uses are defined in `finn/external_dependencies.yaml`. You can change any of these to your liking. This is useful to for example use a custom fork of something, or to pin a certain commit. It also enables you to add your own dependencies, if your feature needs those.
 
-## Location of the build files directory
+> [!WARNING]
+> Beware that if you have a small HOME directory, you should not place the dependencies in your home directory, since the dependency directory can become quite large.
+
+To inspect the currently used dependencies, run
+```bash
+finn deps show
+```
+
+And, as with the settings, to edit them simply run
+```bash
+finn deps edit
+```
+The updated dependency definitions will take effect when you next execute a build flow or run
+```bash
+finn deps update
+``` 
+manually.
+
+### Location of the build files directory
 FINN produces a large amount of files while running. The location where these are stored is resolved in this order:
 - Command line parameter given to `finn`. If available, this is chosen
 - (If defined) Path given in the environment variable `FINN_BUILD_DIR`
-- If defined in `settings.yaml`, it is read from the key `FINN_BUILD_DIR`
+- If defined in `settings.yaml`, it is read from the key `finn_build_dir`
 - If no other command is given, the build files get stored in a directory called `FINN_TMP` in the same directory as the build flow file 
 
 > [!NOTE]
 > If the given path is relative, it is searched for from the location of the __build file__.
 
-## Running FINN for the first time
-The way configuration is set up means that when you first start FINN+ without any changes, it will set the dependency location to `~/.finn/deps`, which is a good idea for people who only want to use FINN. 
 
-> [!WARNING]
-> Beware that if you have a small HOME directory, you should first create a settings file to change this permanently, since the dependency directory can be several GB large!
+## Defaults
+If you started FINN+ with default settings, the following default values will be used:
 
-If you are a developer, it is a good idea to store both `settings.yaml` and your dependencies in your local installation. Since you can give relative paths in your `settings.yaml`, you can simply put 
+| Key                          	| Default                    	|
+|------------------------------	|----------------------------	|
+| automatic_dependency_updates 	| True                       	|
+| deps_git_timeout             	| 100                        	|
+| num_default_workers          	| 75% of available cores     	|
+| finn_build_dir               	| ./FINN_TMP                 	|
+| finn_deps                    	| ./finn_deps                  	|
+| finn_deps_definitions        	| ./external_dependencies.yaml 	|
 
-```YAML
-FINN_DEPS: ./deps
-```
-
-into your settings file. For both usage and development it is useful to keep the temporary build files next to the build flow file, which is the default.
 
 ## Skipping dependency updates
 When running several hundred flows in parallel, you may not want them to update all dependencies always. You might also just not have internet, and don't want to wait for the git timeout. In this case you can pass `--skip-dep-update / -s` to skip this. Although not recommended, you can also make this permanent by setting
 
 ```YAML
-AUTOMATIC_DEPENDENCY_UPDATES: false
+automatic_dependency_updates: false
 ```
 
 in your `settings.yaml` file. In this case you then need to update manually using `finn deps update`.
@@ -70,6 +103,7 @@ FINN is configured through a number of environment variables. By transitioning t
 |--------------	|-----------------------------------	|--------------	|
 | FINN_BUILD_DIR  	| FINN_BUILD_DIR    | Path to place generated files during a build |
 | - | FINN_DEPS | Path to place non-Python dependencies | 
+| - | FINN_DEPS_DEFINITIONS | Path to the dependency definition file |
 | - | FINN_RTLLIB, FINN_NOTEBOOKS, FINN_QNN_DATA, FINN_TESTS, ... | Paths to FINN components |
 | FINN_ROOT | FINN_ROOT (__deprecated__) | Was deprecated and replaced by the custom variables for reasons related to packaging |
 | FINN_SKIP_DEB_REPOS | AUTOMATIC_DEPENDENCY_UPDATES (__Settings only__, __default: True__) | Determines whether dependencies are updated before launching FINN itself |
