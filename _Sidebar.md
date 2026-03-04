@@ -32,13 +32,6 @@
 - [CI Test/Benchmarking Suite](CI-Test-Benchmarking-Suite)
 ## 📋 Quick Reference
 
-### CLI Commands
-
-- `finn build` - Build neural network (yml + onnx)
-- `finn run` - Run FINN+ (legacy)
-- `finn config` - Configuration management
-- `finn test` - Run tests
-- `finn deps` - Dependency management
 
 ### 🔗 External Links
 
