@@ -5,6 +5,7 @@ This page contains the complete API reference for all modules in the `finn.build
 - [finn.builder.build\_dataflow](#finnbuilderbuild_dataflow)
 - [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
 - [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
+- [finn.builder.custom\_step\_library.resnet](#finnbuildercustom_step_libraryresnet)
 - [finn.builder.passes](#finnbuilderpasses)
 
 ---
@@ -529,6 +530,51 @@ Create a deployment package including the driver and bitfile.
 map step name strings to step functions
 
 <a id="finn.builder.build_dataflow"></a>
+
+---
+
+## finn.builder.custom\_step\_library.resnet
+
+Custom build steps for ResNet model processing.
+
+This module provides specialized transformation steps for converting quantized
+ResNet models from QONNX format through various stages of optimization and
+hardware conversion.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet_tidy"></a>
+
+#### step\_resnet\_tidy
+
+```python
+def step_resnet_tidy(model: ModelWrapper,
+                     cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Tidy up ResNet models.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet_streamline"></a>
+
+#### step\_resnet\_streamline
+
+```python
+def step_resnet_streamline(model: ModelWrapper,
+                           cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Streamline ResNet models.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet_convert_to_hw"></a>
+
+#### step\_resnet\_convert\_to\_hw
+
+```python
+def step_resnet_convert_to_hw(model: ModelWrapper,
+                              cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Convert ResNet models to hardware-specific operations.
+
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
