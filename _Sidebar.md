@@ -5,7 +5,7 @@
 ## 🚀 Getting Started
 
 - [Quick Start Guide & Installation](Quick-Start)
-- [Settings](Settings)
+- [Configuration and Settings](Settings)
 - [Tutorials](Tutorials)
 - [FAQ](Frequently-Asked-Questions)
 
