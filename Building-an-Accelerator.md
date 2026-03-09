@@ -32,6 +32,24 @@ finn auto
 ```
 and let FINN+ figure out which files to use. 
 
+### Iterating quickly / Restarting flows
+Often, when for example building a new step, you might want to re-run this step repeatedly. FINN+ steps can take a long time to execute though. To save yourself from waiting 15 minutes just to reach your target step again, you can pass the step from which the flow should start like this:
+
+```bash
+finn build --start <step> config.yaml model.onnx
+```
+
+In order to be able to do this, these have to be given:
+- You have executed the flow to reach the _start_ of `step` at least once
+- You have not moved or deleted your build files and your output directory (specifically the intermediate models)
+- The step is available in the steplist read from the flow configuration
+
+To stop your flow at a certain step simply pass `--stop`:
+
+```bash
+finn build --start <step> --stop <other-step> config.yaml model.onnx
+```
+
 ## Preparing Your Neural Network
 
 FINN+ requires quantized neural networks created with Brevitas. For detailed instructions on training quantized models:
