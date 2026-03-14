@@ -6,6 +6,7 @@ This page contains the complete API reference for all modules in the `finn.build
 - [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
 - [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
 - [finn.builder.custom\_step\_library.resnet](#finnbuildercustom_step_libraryresnet)
+- [finn.builder.custom\_step\_library.transformer\_adhoc](#finnbuildercustom_step_librarytransformer_adhoc)
 - [finn.builder.passes](#finnbuilderpasses)
 
 ---
@@ -574,7 +575,156 @@ def step_resnet_convert_to_hw(model: ModelWrapper,
 
 Convert ResNet models to hardware-specific operations.
 
+<a id="finn.builder.custom_step_library.resnet.step_resnet50_tidy"></a>
+
+#### step\_resnet50\_tidy
+
+```python
+def step_resnet50_tidy(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Tidy up ResNet-50 models (backwards-compatible legacy step).
+
+Applies shape and datatype inference, constant folding, unique naming, and
+inserts a TopK layer at the output.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet50_streamline_linear"></a>
+
+#### step\_resnet50\_streamline\_linear
+
+```python
+def step_resnet50_streamline_linear(model: ModelWrapper,
+                                    cfg: DataflowBuildConfig)
+```
+
+Apply linear streamlining transformations to a ResNet-50 model.
+
+Moves and absorbs scalar linear operations (mul, add) past convolutions and
+matrix multiplications, collapses repeated operations, converts sign nodes
+to thresholds, and absorbs values into multithreshold nodes.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet50_streamline_nonlinear"></a>
+
+#### step\_resnet50\_streamline\_nonlinear
+
+```python
+def step_resnet50_streamline_nonlinear(model: ModelWrapper,
+                                       cfg: DataflowBuildConfig)
+```
+
+Apply non-linear streamlining transformations to a ResNet-50 model.
+
+Moves linear operations past elementwise-add nodes and fork points to
+enable further fusion in subsequent linear streamlining passes.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet50_streamline"></a>
+
+#### step\_resnet50\_streamline
+
+```python
+def step_resnet50_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Streamline a ResNet-50 model (backwards-compatible legacy step).
+
+Iterates linear and non-linear streamlining passes, then lowers convolutions
+to matrix multiplications and absorbs the resulting transpose operations.
+
+<a id="finn.builder.custom_step_library.resnet.step_resnet50_convert_to_hw"></a>
+
+#### step\_resnet50\_convert\_to\_hw
+
+```python
+def step_resnet50_convert_to_hw(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Convert a ResNet-50 model to hardware-specific operations (backwards-compatible legacy step).
+
+Sets the input datatype to UINT8, then sequentially converts channelwise
+linear layers, pooling, matrix-vector activations, thresholding, convolution
+input generators, stream duplication/addition, and label selection to their
+corresponding HLS hardware layer variants.
+
 <a id="finn.builder.custom_step_library"></a>
+
+---
+
+## finn.builder.custom\_step\_library.transformer\_adhoc
+
+Ad-hoc build steps for transformer models, covering hardware conversion and
+folding configuration for operators not yet handled by the standard FINN
+pipeline, in particular scaled dot-product attention.
+
+<a id="finn.builder.custom_step_library.transformer_adhoc.step_convert_to_hw"></a>
+
+#### step\_convert\_to\_hw
+
+```python
+def step_convert_to_hw(model: ModelWrapper,
+                       cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Convert a streamlined transformer ONNX model to FINN hardware operators.
+
+Applies the full sequence of hardware-conversion transformations, including
+split/concat infrastructure, pooling, convolution input generation, fused
+scaled dot-product attention, MVAUs/VVAUs, thresholding, lookup layers, and
+elementwise binary operators.  A cleanup pass (type/shape inference, unique
+node naming) is executed at the end.
+
+**Arguments**:
+
+- `model` - QONNX ``ModelWrapper`` of the streamlined model to convert.
+- `cfg` - FINN ``DataflowBuildConfig`` controlling optional steps such as
+  ``standalone_thresholds``.
+  
+
+**Returns**:
+
+  The transformed ``ModelWrapper`` with all supported operators replaced
+  by FINN HW custom-ops.
+
+<a id="finn.builder.custom_step_library.transformer_adhoc.step_set_folding"></a>
+
+#### step\_set\_folding
+
+```python
+def step_set_folding(model: ModelWrapper,
+                     cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Configure the folding (parallelism) of all dataflow operators in *model*.
+
+When ``cfg`` specifies a throughput target the function first applies
+``_set_folding_attention`` for attention operators and then FINN's
+``SetFolding`` for the remaining operators.  An optional two-pass relaxation
+step re-runs attention folding at the cycle count of the identified
+bottleneck.  When only a ``folding_config_file`` is provided (no FPS
+target), the config is applied directly without any auto-folding.
+
+After auto-folding, the resolved configuration is written to
+``<output_dir>/auto_folding_config.yaml``.  If ``cfg.folding_config_file``
+is also set its entries are applied on top to override resource-style
+defaults (``mem_mode``, ``ram_style``, etc.).
+
+**Arguments**:
+
+- `model` - ``ModelWrapper`` containing the dataflow graph.
+- `cfg` - FINN ``DataflowBuildConfig`` with throughput targets and optional
+  folding overrides.
+  
+
+**Returns**:
+
+  The ``ModelWrapper`` with folding attributes fully configured.
+  
+
+**Raises**:
+
+- `FINNUserError` - If neither a throughput target nor a folding config file
+  is provided.
+
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 

@@ -2310,7 +2310,7 @@ Automatically sets folding, i.e., parallelism attributes for all FINN operators.
 #### divisors
 
 ```python
-def divisors(num)
+def divisors(num: int) -> Generator[int, Any, None]
 ```
 
 Yield divisors of num.
@@ -2320,7 +2320,7 @@ Yield divisors of num.
 #### common\_divisors
 
 ```python
-def common_divisors(numbers)
+def common_divisors(numbers: list[int]) -> np.ndarray
 ```
 
 Return common divisors of the list of numbers.
@@ -2373,19 +2373,20 @@ or spatial reduction ops (Pool_Batch):
 #### \_\_init\_\_
 
 ```python
-def __init__(target_cycles_per_frame=1000,
-             mvau_wwidth_max=36,
-             two_pass_relaxation=True)
+def __init__(target_cycles_per_frame: int = 1000,
+             mvau_wwidth_max: int = 36,
+             two_pass_relaxation: bool = True) -> None
 ```
 
-Initializes the folding target and constraints.
+Initialize the folding target and constraints.
 
 <a id="finn.transformation.fpgadataflow.set_folding.SetFolding.optimize_attribute_val"></a>
 
 #### optimize\_attribute\_val
 
 ```python
-def optimize_attribute_val(node_inst, max_val, attr_name)
+def optimize_attribute_val(node_inst: HWCustomOp, max_val: int,
+                           attr_name: str) -> None
 ```
 
 Optimize the folding attribute until the target cycles are met.
@@ -2395,7 +2396,7 @@ Optimize the folding attribute until the target cycles are met.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 ```
 
 Apply SetFolding to all supported nodes in the model.
