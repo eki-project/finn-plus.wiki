@@ -4,6 +4,12 @@ This page contains the complete API reference for all modules in the `finn.templ
 
 - [finn.templates](#finntemplates)
 - [finn.templates.python\_driver.driver](#finntemplatespython_driverdriver)
+- [finn.templates.validate.cifar.validate](#finntemplatesvalidatecifarvalidate)
+- [finn.templates.validate.imagenet.validate](#finntemplatesvalidateimagenetvalidate)
+- [finn.templates.validate.mnist.validate](#finntemplatesvalidatemnistvalidate)
+- [finn.templates.validate.radioml.validate](#finntemplatesvalidateradiomlvalidate)
+- [finn.templates.validate.run\_validate](#finntemplatesvalidaterun_validate)
+- [finn.templates.validate.unswnb15.validate](#finntemplatesvalidateunswnb15validate)
 
 ---
 
@@ -52,6 +58,7 @@ def __init__(bitfile_name,
              device=None,
              download=True,
              runtime_weight_dir="runtime_weights/",
+             validation_dataset=None,
              **kwargs)
 ```
 
@@ -538,6 +545,26 @@ def __init__(bitfile_name,
 
 Initialize live FIFO overlay.
 
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.ctrl_read"></a>
+
+#### ctrl\_read
+
+```python
+def ctrl_read(opcode=0x00, fifo_id=0x0000, check_success=False)
+```
+
+Read a value from the FIFO controller via AXI-Lite.
+
+<a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.ctrl_write"></a>
+
+#### ctrl\_write
+
+```python
+def ctrl_write(opcode=0x00, fifo_id=0x0000, value=0x00000000)
+```
+
+Write a value to the FIFO controller via AXI-Lite.
+
 <a id="finn.templates.python_driver.driver.FINNLiveFIFOOverlay.ctrl_set_depth"></a>
 
 #### ctrl\_set\_depth
@@ -677,6 +704,7 @@ def __init__(bitfile_name,
              device=None,
              download=True,
              runtime_weight_dir="runtime_weights/",
+             validation_dataset=None,
              batch_size=1,
              seed=1,
              **kwargs)
@@ -734,6 +762,16 @@ def experiment_instrumentation(**kwargs)
 
 Run instrumentation experiment (instrumentation mode).
 
+<a id="finn.templates.python_driver.driver.FINNDMAInstrumentationOverlay.validate"></a>
+
+#### validate
+
+```python
+def validate(*args, **kwargs)
+```
+
+Run validation in DMA mode.
+
 <a id="finn.templates.python_driver.driver.parse_kv"></a>
 
 #### parse\_kv
@@ -788,7 +826,168 @@ Kwargs for class instantiation or function call can be input
 via --ckwarg or --fkwarg options respectively.
 Class Kwargs take precedence over settings.json Kwargs.
 
+<a id="finn.templates.validate.radioml"></a>
+
+---
+
+## finn.templates.validate.cifar.validate
+
+Validation script for CIFAR-10/100 datasets.
+
+<a id="finn.templates.validate.cifar.validate.validate"></a>
+
+#### validate
+
+```python
+def validate(cls_inst, *args, **kwargs)
+```
+
+Run CIFAR dataset validation and report top-1 accuracy.
+
+<a id="finn.templates.validate.run_validate"></a>
+
+---
+
+## finn.templates.validate.imagenet.validate
+
+Validation script for the ImageNet (ILSVRC2012) dataset.
+
+<a id="finn.templates.validate.imagenet.validate.img_resize"></a>
+
+#### img\_resize
+
+```python
+def img_resize(img, size)
+```
+
+Resize an image so its shorter side equals the given size.
+
+<a id="finn.templates.validate.imagenet.validate.img_center_crop"></a>
+
+#### img\_center\_crop
+
+```python
+def img_center_crop(img, size)
+```
+
+Center-crop an image to a square of the given size.
+
+<a id="finn.templates.validate.imagenet.validate.pre_process"></a>
+
+#### pre\_process
+
+```python
+def pre_process(img_np)
+```
+
+Resize and center-crop a numpy image array for ImageNet inference.
+
+<a id="finn.templates.validate.imagenet.validate.setup_dataloader"></a>
+
+#### setup\_dataloader
+
+```python
+def setup_dataloader(val_path,
+                     label_file_path=None,
+                     batch_size=100,
+                     n_images=50000)
+```
+
+Create an image queue for streaming ImageNet validation images.
+
+<a id="finn.templates.validate.imagenet.validate.validate"></a>
+
+#### validate
+
+```python
+def validate(cls_inst, *args, **kwargs)
+```
+
+Run ImageNet validation and report top-1 accuracy.
+
 <a id="finn.templates"></a>
+
+---
+
+## finn.templates.validate.mnist.validate
+
+Validation script for the MNIST dataset.
+
+<a id="finn.templates.validate.mnist.validate.validate"></a>
+
+#### validate
+
+```python
+def validate(cls_inst, *args, **kwargs)
+```
+
+Run MNIST validation and report top-1 accuracy.
+
+<a id="finn.templates.validate.imagenet"></a>
+
+---
+
+## finn.templates.validate.radioml.validate
+
+Validation script for the RadioML 2018.01A dataset.
+
+<a id="finn.templates.validate.radioml.validate.quantize"></a>
+
+#### quantize
+
+```python
+def quantize(data)
+```
+
+Quantize float data to int8 in the range [-2, 2].
+
+<a id="finn.templates.validate.radioml.validate.validate"></a>
+
+#### validate
+
+```python
+def validate(cls_inst, *args, **kwargs)
+```
+
+Run RadioML validation and report accuracy on high-SNR test samples.
+
+<a id="finn.templates.validate.cifar"></a>
+
+---
+
+## finn.templates.validate.run\_validate
+
+Entry point for dispatching dataset-specific validation scripts.
+
+<a id="finn.templates.validate.run_validate.run_validate"></a>
+
+#### run\_validate
+
+```python
+def run_validate(validation_dataset, cls_inst, *args, **kwargs)
+```
+
+Dispatch validation to the appropriate dataset-specific validate function.
+
+<a id="finn.templates.validate.unswnb15"></a>
+
+---
+
+## finn.templates.validate.unswnb15.validate
+
+Validation script for the UNSW-NB15 intrusion detection dataset.
+
+<a id="finn.templates.validate.unswnb15.validate.validate"></a>
+
+#### validate
+
+```python
+def validate(cls_inst, *args, **kwargs)
+```
+
+Run UNSW-NB15 validation and report accuracy.
+
+<a id="finn.templates.validate.mnist"></a>
 
 ---
 

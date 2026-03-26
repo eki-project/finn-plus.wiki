@@ -1725,7 +1725,8 @@ def __init__(platform,
              driver_type,
              clk_period_ns=None,
              validation_datset=None,
-             experiment_info=None)
+             experiment_info=None,
+             board=None)
 ```
 
 Initialize PYNQ driver generation.
