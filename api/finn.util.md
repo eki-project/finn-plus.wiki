@@ -250,7 +250,7 @@ def get_driver_shapes(model: ModelWrapper) -> Dict
 
 Get all the IO shapes for the driver.
 
-<a id="finn.util.execution"></a>
+<a id="finn.xsi.setup"></a>
 
 ---
 
@@ -294,7 +294,7 @@ def extract_model_config_consolidate_shuffles(model, output_file, hw_attrs)
 
 Export flow that takes into consideration how Shuffle operations have been decomposed
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -321,7 +321,7 @@ def hls_mlp_maker(layer_spec)
 
 Create an MLP of given specification using HLSCustomOp instances.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.hls"></a>
 
 ---
 
@@ -574,7 +574,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.settings"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -723,7 +723,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNDataflowError.
 
-<a id="finn.util.memutil"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -783,7 +783,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.data_packing"></a>
 
 ---
 
@@ -845,7 +845,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util"></a>
+<a id="finn.util.settings"></a>
 
 ---
 
@@ -881,7 +881,7 @@ def is_rtl_node(node)
 
 Returns True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -926,7 +926,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -1022,7 +1022,7 @@ vl : BaseException | None
 tb : TracebackType | None
     Exception traceback.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -1070,7 +1070,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.execution"></a>
 
 ---
 
@@ -1099,6 +1099,8 @@ def map_device_to_slr(idx)
 ```
 
 Given a global SLR index, return device id and local slr index
+
+<a id="finn.util"></a>
 
 ---
 
@@ -1143,7 +1145,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -1171,7 +1173,7 @@ def out_of_context_synth(
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 

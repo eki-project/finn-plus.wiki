@@ -162,7 +162,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end
 
-<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
+<a id="finn.analysis"></a>
 
 ---
 
@@ -179,7 +179,7 @@ def throughput_test_rtlsim(model, clk_ns, batchsize=100)
 Runs a throughput test for the given IP-stitched model. When combined
 with tracing, useful to determine bottlenecks and required FIFO sizes.
 
-<a id="finn.core"></a>
+<a id="finn.core.onnx_exec"></a>
 
 ---
 

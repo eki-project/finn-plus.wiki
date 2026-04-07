@@ -27,7 +27,7 @@ def get_templates_folder() -> Path
 
 Return the Path to the finn/templates/ folder.
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.templates.validate.imagenet"></a>
 
 ---
 
@@ -826,7 +826,7 @@ Kwargs for class instantiation or function call can be input
 via --ckwarg or --fkwarg options respectively.
 Class Kwargs take precedence over settings.json Kwargs.
 
-<a id="finn.templates.validate.radioml"></a>
+<a id="finn.transformation"></a>
 
 ---
 
@@ -844,7 +844,7 @@ def validate(cls_inst, *args, **kwargs)
 
 Run CIFAR dataset validation and report top-1 accuracy.
 
-<a id="finn.templates.validate.run_validate"></a>
+<a id="finn.templates.validate.radioml"></a>
 
 ---
 
@@ -905,7 +905,7 @@ def validate(cls_inst, *args, **kwargs)
 
 Run ImageNet validation and report top-1 accuracy.
 
-<a id="finn.templates"></a>
+<a id="finn.templates.validate.unswnb15"></a>
 
 ---
 
@@ -923,7 +923,7 @@ def validate(cls_inst, *args, **kwargs)
 
 Run MNIST validation and report top-1 accuracy.
 
-<a id="finn.templates.validate.imagenet"></a>
+<a id="finn.templates.validate.cifar"></a>
 
 ---
 
@@ -951,7 +951,7 @@ def validate(cls_inst, *args, **kwargs)
 
 Run RadioML validation and report accuracy on high-SNR test samples.
 
-<a id="finn.templates.validate.cifar"></a>
+<a id="finn.templates.python_driver.driver"></a>
 
 ---
 
@@ -969,7 +969,7 @@ def run_validate(validation_dataset, cls_inst, *args, **kwargs)
 
 Dispatch validation to the appropriate dataset-specific validate function.
 
-<a id="finn.templates.validate.unswnb15"></a>
+<a id="finn.templates.validate.mnist"></a>
 
 ---
 
@@ -987,7 +987,7 @@ def validate(cls_inst, *args, **kwargs)
 
 Run UNSW-NB15 validation and report accuracy.
 
-<a id="finn.templates.validate.mnist"></a>
+<a id="finn.templates.validate.run_validate"></a>
 
 ---
 

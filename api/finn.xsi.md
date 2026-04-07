@@ -74,7 +74,7 @@ def __getattr__(name)
 
 Get attribute of the given name.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.interface"></a>
 
 ---
 
