@@ -310,6 +310,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `infer_shuffle_skip_first`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `True` |
+| **Description** | Whether to skip converting the first Transpose node to a Shuffle layer. This is useful for image classification networks where the first transpose converts NCHW to NHWC layout for data preprocessing. Enabled by default. |
+
+---
+
 ### 📝 `instrumentation_no_dma`
 
 | Property | Value |
@@ -350,6 +360,26 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `loop_body_hierarchy`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[List[List[str]]]` |
+| **Default** | `None` |
+| **Description** | A List of strings that specify the PyTorch metadata hierarchy to be used for the loop body hierarchy. Each item in the list should be a string that represents a level in the hierarchy. |
+
+---
+
+### 📝 `loop_body_range`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[List[Any]]` |
+| **Default** | `None` |
+| **Description** | A list of a start and an end node to mark the loop body subgraph For this node range, the PyTorch metadata hierarchy will be simulated TODO: this argument will be replaced or extended when there is a way to preserve node metadata from the PyTorch model (e.g. from dynamo exporter) |
+
+---
+
 ### 📝 `max_multithreshold_bit_width`
 
 | Property | Value |
@@ -367,6 +397,16 @@ the FINN-generated accelerator.
 | **Type** | `bool` |
 | **Default** | `True` |
 | **Description** | Whether optimizations that minimize the bit width of the weights and accumulator will be applied. Because this optimization relies on the the values of the weights, it will only be applied if runtime- writeable weights is not enabled. |
+
+---
+
+### 📝 `mlo`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | If set to True, the FINN compiler tries to create an MLO design based on loop_body_hierarchy and loop_body_range |
 
 ---
 
@@ -702,5 +742,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-03-02 09:46:14 UTC by GitHub Actions*
-*Generated from commit: 5f156d8c71a045b238ed3904fddba3e1708bdd9f*
+*Last updated: 2026-04-17 10:01:48 UTC by GitHub Actions*
+*Generated from commit: e2d2542fcca2b072d15d1a781ab589ef4dca248b*
