@@ -320,6 +320,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `instrumentation_avg_n`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `int` |
+| **Default** | `64` |
+| **Description** | (Only relevant if enable_instrumentation is True) Size of the averaging window (number of frames) used by the instrumentation wrapper for throughput measurement. |
+
+---
+
 ### 📝 `instrumentation_no_dma`
 
 | Property | Value |
@@ -742,5 +752,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-04-17 10:01:48 UTC by GitHub Actions*
-*Generated from commit: e2d2542fcca2b072d15d1a781ab589ef4dca248b*
+*Last updated: 2026-05-28 10:01:26 UTC by GitHub Actions*
+*Generated from commit: 9b1ef5162587e96f2fda079194512b8930dd178f*
