@@ -2,9 +2,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 
 ## Table of Contents
 
-- [finn.custom\_op.fpgadataflow.addstreams](#finncustom_opfpgadataflowaddstreams)
 - [finn.custom\_op.fpgadataflow.attention\_heads](#finncustom_opfpgadataflowattention_heads)
-- [finn.custom\_op.fpgadataflow.channelwise\_op](#finncustom_opfpgadataflowchannelwise_op)
 - [finn.custom\_op.fpgadataflow.concat](#finncustom_opfpgadataflowconcat)
 - [finn.custom\_op.fpgadataflow.convolutioninputgenerator](#finncustom_opfpgadataflowconvolutioninputgenerator)
 - [finn.custom\_op.fpgadataflow.crop](#finncustom_opfpgadataflowcrop)
@@ -13,9 +11,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.fmpadding](#finncustom_opfpgadataflowfmpadding)
 - [finn.custom\_op.fpgadataflow.fmpadding\_pixel](#finncustom_opfpgadataflowfmpadding_pixel)
 - [finn.custom\_op.fpgadataflow.globalaccpool](#finncustom_opfpgadataflowglobalaccpool)
-- [finn.custom\_op.fpgadataflow.hls.addstreams\_hls](#finncustom_opfpgadataflowhlsaddstreams_hls)
 - [finn.custom\_op.fpgadataflow.hls.attention\_hls](#finncustom_opfpgadataflowhlsattention_hls)
-- [finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls](#finncustom_opfpgadataflowhlschannelwise_op_hls)
 - [finn.custom\_op.fpgadataflow.hls.checksum\_hls](#finncustom_opfpgadataflowhlschecksum_hls)
 - [finn.custom\_op.fpgadataflow.hls.concat\_hls](#finncustom_opfpgadataflowhlsconcat_hls)
 - [finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls](#finncustom_opfpgadataflowhlsduplicatestreams_hls)
@@ -29,10 +25,10 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls](#finncustom_opfpgadataflowhlsmatrixvectoractivation_hls)
 - [finn.custom\_op.fpgadataflow.hls.outer\_shuffle\_hls](#finncustom_opfpgadataflowhlsouter_shuffle_hls)
 - [finn.custom\_op.fpgadataflow.hls.pool\_hls](#finncustom_opfpgadataflowhlspool_hls)
+- [finn.custom\_op.fpgadataflow.hls.requant\_hls](#finncustom_opfpgadataflowhlsrequant_hls)
 - [finn.custom\_op.fpgadataflow.hls.split\_hls](#finncustom_opfpgadataflowhlssplit_hls)
 - [finn.custom\_op.fpgadataflow.hls.squeeze\_hls](#finncustom_opfpgadataflowhlssqueeze_hls)
 - [finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls](#finncustom_opfpgadataflowhlsstreamingdatawidthconverter_hls)
-- [finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls](#finncustom_opfpgadataflowhlsstreamingeltwise_hls)
 - [finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls](#finncustom_opfpgadataflowhlsstreamingfifo_hls)
 - [finn.custom\_op.fpgadataflow.hls.thresholding\_hls](#finncustom_opfpgadataflowhlsthresholding_hls)
 - [finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls](#finncustom_opfpgadataflowhlstlastmarker_hls)
@@ -49,13 +45,17 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustom_opfpgadataflowmatrixvectoractivation)
 - [finn.custom\_op.fpgadataflow.outer\_shuffle](#finncustom_opfpgadataflowouter_shuffle)
 - [finn.custom\_op.fpgadataflow.pool](#finncustom_opfpgadataflowpool)
+- [finn.custom\_op.fpgadataflow.requant](#finncustom_opfpgadataflowrequant)
 - [finn.custom\_op.fpgadataflow.reshape](#finncustom_opfpgadataflowreshape)
 - [finn.custom\_op.fpgadataflow.rtl](#finncustom_opfpgadataflowrtl)
 - [finn.custom\_op.fpgadataflow.rtl.convolutioninputgenerator\_rtl](#finncustom_opfpgadataflowrtlconvolutioninputgenerator_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.elementwise\_binary\_rtl](#finncustom_opfpgadataflowrtlelementwise_binary_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.finn\_loop](#finncustom_opfpgadataflowrtlfinn_loop)
 - [finn.custom\_op.fpgadataflow.rtl.fmpadding\_rtl](#finncustom_opfpgadataflowrtlfmpadding_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.inner\_shuffle\_rtl](#finncustom_opfpgadataflowrtlinner_shuffle_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.layernorm\_rtl](#finncustom_opfpgadataflowrtllayernorm_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl](#finncustom_opfpgadataflowrtlmatrixvectoractivation_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.requant\_rtl](#finncustom_opfpgadataflowrtlrequant_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.reshape\_rtl](#finncustom_opfpgadataflowrtlreshape_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl](#finncustom_opfpgadataflowrtlstreamingdatawidthconverter_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.streamingfifo\_rtl](#finncustom_opfpgadataflowrtlstreamingfifo_rtl)
@@ -67,68 +67,11 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.squeeze](#finncustom_opfpgadataflowsqueeze)
 - [finn.custom\_op.fpgadataflow.streamingdataflowpartition](#finncustom_opfpgadataflowstreamingdataflowpartition)
 - [finn.custom\_op.fpgadataflow.streamingdatawidthconverter](#finncustom_opfpgadataflowstreamingdatawidthconverter)
-- [finn.custom\_op.fpgadataflow.streamingeltwise](#finncustom_opfpgadataflowstreamingeltwise)
 - [finn.custom\_op.fpgadataflow.streamingfifo](#finncustom_opfpgadataflowstreamingfifo)
 - [finn.custom\_op.fpgadataflow.thresholding](#finncustom_opfpgadataflowthresholding)
 - [finn.custom\_op.fpgadataflow.unsqueeze](#finncustom_opfpgadataflowunsqueeze)
 - [finn.custom\_op.fpgadataflow.upsampler](#finncustom_opfpgadataflowupsampler)
 - [finn.custom\_op.fpgadataflow.vectorvectoractivation](#finncustom_opfpgadataflowvectorvectoractivation)
-
----
-
-## finn.custom\_op.fpgadataflow.addstreams
-
-<a id="finn.custom_op.fpgadataflow.addstreams.AddStreams"></a>
-
-## AddStreams Objects
-
-```python
-class AddStreams(HWCustomOp)
-```
-
-Abstraction layer for HW implementation of AddStreams.
-
-<a id="finn.custom_op.fpgadataflow.addstreams.AddStreams.get_input_datatype"></a>
-
-#### get\_input\_datatype
-
-```python
-def get_input_datatype(ind=0)
-```
-
-Returns FINN DataType of input.
-
-<a id="finn.custom_op.fpgadataflow.addstreams.AddStreams.get_output_datatype"></a>
-
-#### get\_output\_datatype
-
-```python
-def get_output_datatype(ind=0)
-```
-
-Returns FINN DataType of output.
-
-<a id="finn.custom_op.fpgadataflow.addstreams.AddStreams.get_instream_width"></a>
-
-#### get\_instream\_width
-
-```python
-def get_instream_width(ind=0)
-```
-
-Returns input stream width.
-
-<a id="finn.custom_op.fpgadataflow.addstreams.AddStreams.get_outstream_width"></a>
-
-#### get\_outstream\_width
-
-```python
-def get_outstream_width(ind=0)
-```
-
-Returns output stream width.
-
-<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
 
 ---
 
@@ -615,65 +558,7 @@ def get_exp_cycles()
 
 Derive the expected cycles of the operator given the folding configuration.
 
-<a id="finn.custom_op.fpgadataflow.upsampler"></a>
-
----
-
-## finn.custom\_op.fpgadataflow.channelwise\_op
-
-<a id="finn.custom_op.fpgadataflow.channelwise_op.get_smallest_possible"></a>
-
-#### get\_smallest\_possible
-
-```python
-def get_smallest_possible(vals)
-```
-
-Returns smallest (fewest bits) possible DataType that can represent
-value. Prefers unsigned integers where possible.
-
-<a id="finn.custom_op.fpgadataflow.channelwise_op.ChannelwiseOp"></a>
-
-## ChannelwiseOp Objects
-
-```python
-class ChannelwiseOp(HWCustomOp)
-```
-
-Abstraction layer for HW implementation of ChannelwiseOp.
-
-<a id="finn.custom_op.fpgadataflow.channelwise_op.ChannelwiseOp.calc_tmem"></a>
-
-#### calc\_tmem
-
-```python
-def calc_tmem()
-```
-
-Calculates and returns TMEM, the depth of the memory used
-to store the channelwise op parameters.
-
-<a id="finn.custom_op.fpgadataflow.channelwise_op.ChannelwiseOp.get_input_datatype"></a>
-
-#### get\_input\_datatype
-
-```python
-def get_input_datatype(ind=0)
-```
-
-Returns FINN DataType of input.
-
-<a id="finn.custom_op.fpgadataflow.channelwise_op.ChannelwiseOp.get_output_datatype"></a>
-
-#### get\_output\_datatype
-
-```python
-def get_output_datatype(ind=0)
-```
-
-Returns FINN DataType of output.
-
-<a id="finn.custom_op.fpgadataflow.reshape"></a>
+<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
 
 ---
 
@@ -689,8 +574,6 @@ class StreamingConcat(HWCustomOp)
 
 Abstraction layer for HW implementation of Concat.
 Only supports concatenating along the last (channel) axis.
-
-<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
 
 ---
 
@@ -737,7 +620,7 @@ def get_instream_width(ind=0)
 Returns stream width, input and output stream width are equal for
 the sliding window function
 
-<a id="finn.custom_op.fpgadataflow.fmpadding_pixel"></a>
+<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
 
 ---
 
@@ -753,7 +636,7 @@ class Crop(HWCustomOp)
 
 Abstraction layer for Crop layers.
 
-<a id="finn.custom_op.fpgadataflow.thresholding"></a>
+<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
 
 ---
 
@@ -809,7 +692,7 @@ def get_outstream_width(ind=0)
 
 Returns output stream width.
 
-<a id="finn.custom_op.fpgadataflow.crop"></a>
+<a id="finn.custom_op.fpgadataflow.templates"></a>
 
 ---
 
@@ -833,7 +716,7 @@ def calc_wmem()
 
 Calculates and returns WMEM.
 
-<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
+<a id="finn.custom_op.fpgadataflow.thresholding"></a>
 
 ---
 
@@ -880,7 +763,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.custom_op.fpgadataflow.templates"></a>
+<a id="finn.custom_op.fpgadataflow.lookup"></a>
 
 ---
 
@@ -924,7 +807,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.core"></a>
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
 
 ---
 
@@ -980,23 +863,7 @@ def get_outstream_width(ind=0)
 
 Returns output stream width.
 
-<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
-
----
-
-## finn.custom\_op.fpgadataflow.hls.addstreams\_hls
-
-<a id="finn.custom_op.fpgadataflow.hls.addstreams_hls.AddStreams_hls"></a>
-
-## AddStreams\_hls Objects
-
-```python
-class AddStreams_hls(AddStreams, HLSBackend)
-```
-
-Class that corresponds to finn-hlslib AddStreams_Batch function.
-
-<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+<a id="finn.custom_op.fpgadataflow"></a>
 
 ---
 
@@ -1133,70 +1000,7 @@ Return the names of input and output interfaces grouped by protocol.
 Collects interface names in a dictionary organized by protocol type
 (clock, reset, AXI stream, etc.) for Verilog module generation.
 
-<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
-
----
-
-## finn.custom\_op.fpgadataflow.hls.channelwise\_op\_hls
-
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls"></a>
-
-## ChannelwiseOp\_hls Objects
-
-```python
-class ChannelwiseOp_hls(ChannelwiseOp, HLSBackend)
-```
-
-Class that corresponds to finn-hls Thresholding_Batch function.
-It can implement a variety of channel-wise parametrized operations,
-including Add, Mul and multi-thresholding.
-
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls.bram_estimation"></a>
-
-#### bram\_estimation
-
-```python
-def bram_estimation()
-```
-
-Calculates BRAM cost if resource set to BRAM
-
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls.lut_estimation"></a>
-
-#### lut\_estimation
-
-```python
-def lut_estimation()
-```
-
-Calculates LUT cost, taking memory resource type into account
-
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls.get_template_param_values"></a>
-
-#### get\_template\_param\_values
-
-```python
-def get_template_param_values()
-```
-
-Returns the template parameter values according to input, output and weight
-data types.
-
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls.ChannelwiseOp_hls.get_hls_compatible_parameter_tensor"></a>
-
-#### get\_hls\_compatible\_parameter\_tensor
-
-```python
-def get_hls_compatible_parameter_tensor(orig_param_vector)
-```
-
-Convert the original numpy weight matrix orig_weight_matrix into
-a form suitable for passing to the hlslib call:
-* ensure chn % PE == 0
-* interleave rows between PEs
-* reshape into (PE, TMEM) and return
-
-<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
+<a id="finn.custom_op.fpgadataflow.squeeze"></a>
 
 ---
 
@@ -1232,7 +1036,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
 
 ---
 
@@ -1249,7 +1053,7 @@ class StreamingConcat_hls(StreamingConcat, HLSBackend)
 Streaming concatenation node with dynamically generated HLS.
 Only supports concatenating along the last axis.
 
-<a id="finn.custom_op.fpgadataflow.hls.addstreams_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
 
 ---
 
@@ -1265,7 +1069,7 @@ class DuplicateStreams_hls(DuplicateStreams, HLSBackend)
 
 Class that corresponds to finn-hlslib function of the same name.
 
-<a id="finn.custom_op.fpgadataflow.hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
 
 ---
 
@@ -1320,6 +1124,21 @@ Returns
 -------
 int
     Maximum bit width of any ap_int used in the operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls.ElementwiseBinaryOperation_hls.adapt_for_loop_body"></a>
+
+#### adapt\_for\_loop\_body
+
+```python
+def adapt_for_loop_body(input_types)
+```
+
+Adapt elementwise binary operator for loop body execution.
+
+When an elementwise operator is placed inside a loop, parameters that
+are indexed per iteration (PARAMETER type) need to be received as
+streaming inputs rather than embedded constants. This method changes
+the lhs_style/rhs_style attributes from "const" to "input" as needed.
 
 <a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls.ElementwiseBinaryOperation_hls.code_generation_ipgen"></a>
 
@@ -1725,7 +1544,7 @@ class ElementwiseMax_hls(  # CapWords convention
 
 HLS Implementation of the elementwise max operation.
 
-<a id="finn.custom_op.fpgadataflow.hls.channelwise_op_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
 
 ---
 
@@ -1741,7 +1560,7 @@ class GlobalAccPool_hls(GlobalAccPool, HLSBackend)
 
 Class that corresponds to finn-hlslib AccPool_Batch function.
 
-<a id="finn.custom_op.fpgadataflow.hls.split_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls"></a>
 
 ---
 
@@ -1765,7 +1584,7 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
 
 ---
 
@@ -1811,7 +1630,7 @@ def get_ap_int_max_w()
 
 Return the maximum width of any ap_int used in this module.
 
-<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
 
 ---
 
@@ -1827,7 +1646,7 @@ class LabelSelect_hls(LabelSelect, HLSBackend)
 
 Class that corresponds to finn-hlslib LabelSelect_Batch function.
 
-<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
 
 ---
 
@@ -1851,7 +1670,7 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
 
 ---
 
@@ -1867,7 +1686,7 @@ class Lookup_hls(Lookup, HLSBackend)
 
 Streaming elementwise HLS lookup, mapping indices to values.
 
-<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
 
 ---
 
@@ -1919,7 +1738,23 @@ def get_template_param_values()
 Returns the template parameter values according to input, output and weight
 data types.
 
-<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model)
+```
+
+Minimize weight and threshold datatypes, with HLS-specific adjustments.
+
+The HLS implementation uses the threshold datatype for comparisons.
+When the threshold datatype is narrower than the accumulator datatype,
+accumulator values get truncated, which can cause incorrect results.
+To prevent this, ensure threshold datatype is at least as wide as
+accumulator datatype.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
 
 ---
 
@@ -1954,7 +1789,7 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls.pool_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls"></a>
 
 ---
 
@@ -2059,7 +1894,107 @@ def execute_node(context, graph)
 
 Execute the node in HLS C++ simulation.
 
-<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.requant\_hls
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls"></a>
+
+## Requant\_hls Objects
+
+```python
+class Requant_hls(Requant, HLSBackend)
+```
+
+HLS backend for Requant operation.
+
+Computes: clip(round(x * scale + bias), min, max)
+
+Scale and bias are embedded as constants in the generated HLS code.
+Per-channel scale and bias are supported. When scale=1 and bias=0,
+the generated code skips the unnecessary multiply/add operations.
+
+Note: This backend is primarily for FLOAT32 inputs. For integer inputs,
+prefer Requant_rtl which is more efficient.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Returns expected number of cycles for execution.
+
+Adds a constant offset to account for HLS pipeline initialization overhead.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.generate_params"></a>
+
+#### generate\_params
+
+```python
+def generate_params(model, path)
+```
+
+Generate scale and bias parameter arrays as HLS header file.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Generate code for reading input data from .npy file.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Generate stream declarations for C++ simulation.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Generate code for writing output data to .npy file.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy()
+```
+
+Empty - output saving is handled in dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute the node using cppsim or rtlsim.
+
+Custom implementation that only passes input 0 (data), since scale and
+bias are embedded as parameters in the generated code.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls"></a>
 
 ---
 
@@ -2076,7 +2011,7 @@ class StreamingSplit_hls(StreamingSplit, HLSBackend)
 Streaming split node with dynamically generated HLS.
 Only supports splitting along the last axis.
 
-<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
 
 ---
 
@@ -2157,7 +2092,7 @@ def blackboxfunction() -> None
 
 Generate the C++ function signature for the IP block generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
 
 ---
 
@@ -2174,23 +2109,7 @@ class StreamingDataWidthConverter_hls(StreamingDataWidthConverter, HLSBackend)
 Class that corresponds to finn-hlslib StreamingDataWidthConverter_Batch
 function.
 
-<a id="finn.custom_op.fpgadataflow.hls.streamingeltwise_hls"></a>
-
----
-
-## finn.custom\_op.fpgadataflow.hls.streamingeltwise\_hls
-
-<a id="finn.custom_op.fpgadataflow.hls.streamingeltwise_hls.StreamingEltwise_hls"></a>
-
-## StreamingEltwise\_hls Objects
-
-```python
-class StreamingEltwise_hls(StreamingEltwise, HLSBackend)
-```
-
-Class that corresponds to finn-hlslib StreamingEltwise function.
-
-<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls"></a>
 
 ---
 
@@ -2498,22 +2417,6 @@ Returns
 list[str]
     List of tcl commands for IPI block design generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.get_verilog_top_module_intf_names"></a>
-
-#### get\_verilog\_top\_module\_intf\_names
-
-```python
-def get_verilog_top_module_intf_names(
-) -> dict[str, list[tuple[str, int]] | list[str]]
-```
-
-Get the names of Verilog top module interfaces.
-
-Returns
--------
-dict[str, list[tuple[str, int]] | list[str]]
-    Dictionary mapping interface type to list of interface names.
-
 <a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.get_op_and_param_counts"></a>
 
 #### get\_op\_and\_param\_counts
@@ -2567,7 +2470,23 @@ Returns
 -------
 None
 
-<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model)
+```
+
+Minimize threshold datatype, with HLS-specific adjustments.
+
+The HLS implementation uses the threshold datatype for comparisons.
+When the threshold datatype is narrower than the input datatype,
+input values get truncated, which can cause incorrect results.
+To prevent this, ensure threshold datatype is at least as wide as
+input datatype.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
 
 ---
 
@@ -2588,7 +2507,7 @@ This node  may be needed at the end of the network to signal a DMA write
 (needed by the FINN PYNQ shell) or at the beginning to remove the end-of-burst
 from DMA read.
 
-<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls"></a>
 
 ---
 
@@ -2669,7 +2588,7 @@ def blackboxfunction() -> None
 
 Generate the C++ function signature for the IP block generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls"></a>
 
 ---
 
@@ -2687,7 +2606,7 @@ Corresponds to finn-hlslib UpsampleNearestNeighbour function.
 Upsampling is done with the Nearest Neighbour algorithm.
 The layer expects square feature maps for the in and output.
 
-<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.pool_hls"></a>
 
 ---
 
@@ -2739,7 +2658,23 @@ def get_template_param_values()
 Returns the template parameter values according to input, output and weight
 data types.
 
-<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model)
+```
+
+Minimize weight and threshold datatypes, with HLS-specific adjustments.
+
+The HLS implementation uses the threshold datatype for comparisons.
+When the threshold datatype is narrower than the accumulator datatype,
+accumulator values get truncated, which can cause incorrect results.
+To prevent this, ensure threshold datatype is at least as wide as
+accumulator datatype.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
 
 ---
 
@@ -2836,7 +2771,7 @@ Return a list of extra TCL directives for HLS synthesis.
 #### ipgen\_singlenode\_code
 
 ```python
-def ipgen_singlenode_code()
+def ipgen_singlenode_code(fpgapart=None)
 ```
 
 Build the bash script for IP generation using the CallHLS utility.
@@ -3063,7 +2998,7 @@ def timeout_read_stream()
 
 Set reading output stream procedure for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.elementwise_binary"></a>
+<a id="finn.custom_op.fpgadataflow.pool"></a>
 
 ---
 
@@ -3525,6 +3460,17 @@ def generate_hdl_memstream(fpgapart, pumped_memory=0)
 Helper function to generate verilog code for memstream component.
 Currently utilized by MVAU, VVAU and HLS Thresholding layer.
 
+<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_fetch_weights"></a>
+
+#### generate\_hdl\_fetch\_weights
+
+```python
+def generate_hdl_fetch_weights(fpgapart)
+```
+
+Helper function to generate verilog code for fetch_weights component.
+Currently utilized by MVAU.
+
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_dynload"></a>
 
 #### generate\_hdl\_dynload
@@ -3541,8 +3487,8 @@ Generate HDL for dynamic load wrapper.
 
 ```python
 def derive_characteristic_fxns(period: int,
-                               override_rtlsim_dict: dict | None = None
-                               ) -> None
+                               override_rtlsim_dict: dict | None = None,
+                               pre_hook=None) -> None
 ```
 
 Return the unconstrained characteristic functions for this node.
@@ -3557,7 +3503,34 @@ Return the unconstrained characteristic functions for this node.
 
 - `ValueError` - If period is too short to characterize the node.
 
-<a id="finn.custom_op.fpgadataflow.lookup"></a>
+<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.adapt_for_loop_body"></a>
+
+#### adapt\_for\_loop\_body
+
+```python
+def adapt_for_loop_body(input_types)
+```
+
+Called by LoopRolling transformation to allow operators to adapt their
+attributes when being placed inside a loop body.
+
+This base implementation does nothing. Operators that need to modify
+their behavior when placed in loops should override this method.
+
+**Arguments**:
+
+- `input_types` - List of LoopBodyInputType values for each input,
+  indicating whether inputs are ACTIVATION, CONSTANT,
+  PARAMETER, etc.
+  
+
+**Example**:
+
+  If an operator has a parameter that becomes a streamed input
+  in a loop context (PARAMETER type), it might need to change
+  an attribute like `rhs_style` from "const" to "input".
+
+<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
 
 ---
 
@@ -3593,7 +3566,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop"></a>
 
 ---
 
@@ -3609,7 +3582,22 @@ class InnerShuffle(HWCustomOp)
 
 Abstraction layer for the Parallel 2D transpose.
 
-<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Estimate cycles for the double-buffered InnerShuffle RTL.
+
+The RTL uses two BRAM banks with page_size = I*J/SIMD. The first page
+must be fully written before reads can begin, adding one extra page of
+latency beyond the streaming throughput. Empirically verified to match
+cycles_rtlsim within atol=10.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
 
 ---
 
@@ -3701,7 +3689,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel"></a>
 
 ---
 
@@ -3718,7 +3706,7 @@ class Lookup(HWCustomOp)
 Abstraction layer for HW implementation of streaming elementwise lookup,
 mapping indices to values.
 
-<a id="finn.custom_op.fpgadataflow.replicate_stream"></a>
+<a id="finn.custom_op.fpgadataflow.split"></a>
 
 ---
 
@@ -4081,7 +4069,7 @@ input data types, and size of dot product
 def minimize_weight_bit_width(model)
 ```
 
-Minimize the bit width based on the values of the weights
+Minimize the bit width based on the values of the weights.
 
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.get_hw_compatible_threshold_tensor"></a>
 
@@ -4210,7 +4198,7 @@ Returns
 list of str
     List of TCL commands for Vivado IP integrator
 
-<a id="finn.custom_op.fpgadataflow.split"></a>
+<a id="finn.custom_op.fpgadataflow.replicate_stream"></a>
 
 ---
 
@@ -4227,7 +4215,29 @@ class OuterShuffle(HWCustomOp)
 Abstraction layer for HW OuterShuffle (rearrange and transpose) layers.
 Only permutations that do not effect the inner most dimensions are feasible
 
-<a id="finn.custom_op.fpgadataflow.pool"></a>
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Estimate cycles by simulating the input_gen HLS pipeline.
+
+Derives all parameters from transpose_in_shape, perm, and SIMD:
+- output shape: apply perm to input shape
+- loop coefficients: input strides permuted by perm
+- buffer size: power-of-2 >= max_rp_retract + WP_DELAY + 2
+
+The HLS pipeline has three stall sources:
+1. WP_DELAY (=4): write-pointer pipeline latency before reads begin
+2. Read stalls: consumer waits for data (rp >= wp_delayed)
+3. Write stalls: producer blocked by full buffer (wp - fp >= buf_size)
+
+When buf_size > 262144 (URAM), pipeline II=3 due to read latency.
+
+<a id="finn.custom_op.fpgadataflow.labelselect"></a>
 
 ---
 
@@ -4391,7 +4401,164 @@ def execute_node(context, graph)
 
 Executes the node with inputs from context writing outputs to context.
 
-<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
+<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.requant
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant"></a>
+
+## Requant Objects
+
+```python
+class Requant(HWCustomOp)
+```
+
+Abstraction layer for HW implementation of Requantization.
+
+Requantization computes: clip(round(x * scale + bias), min, max)
+
+This is an alternative to Thresholding for cases where the thresholds
+are uniformly spaced. Instead of comparing against N thresholds, we
+compute the output directly using a multiply-add operation.
+
+Inputs:
+    input[0]: Data tensor to requantize
+    input[1]: Scale tensor (per-channel or scalar, stored as initializer)
+    input[2]: Bias tensor (per-channel or scalar, stored as initializer)
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_scale"></a>
+
+#### get\_scale
+
+```python
+def get_scale(model)
+```
+
+Get scale tensor from model initializer (input[1]).
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_bias"></a>
+
+#### get\_bias
+
+```python
+def get_bias(model)
+```
+
+Get bias tensor from model initializer (input[2]).
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.is_per_channel"></a>
+
+#### is\_per\_channel
+
+```python
+def is_per_channel(model)
+```
+
+Check if scale/bias are per-channel (vs per-tensor).
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Returns FINN DataType of input.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Returns FINN DataType of output.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Returns input shape in format [N, H, W, C] or [N, C].
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Returns output shape.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Returns folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Returns folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Returns expected number of cycles for execution.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute the requant operation.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Returns input stream width.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Returns output stream width.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
 
 ---
 
@@ -4584,7 +4751,7 @@ def execute_node(context, graph)
 
 Execute reshape operation (Python fallback).
 
-<a id="finn.custom_op.fpgadataflow.labelselect"></a>
+<a id="finn.custom_op.fpgadataflow.upsampler"></a>
 
 ---
 
@@ -4602,7 +4769,7 @@ def register_custom_op(cls)
 
 Registers a class into the custom_op dictionary
 
-<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
 
 ---
 
@@ -4877,7 +5044,166 @@ Returns a configuration dict to re-configure FM dimension during
 runtime. Stride and dilation can also be changed. Certain restrictions
 apply (e.g. component must be synthesized for largest buffer size).
 
+<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl.elementwise\_binary\_rtl
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl"></a>
+
+## ElementwiseBinary\_rtl Objects
+
+```python
+class ElementwiseBinary_rtl(ElementwiseBinaryOperation, RTLBackend)
+```
+
+Base CustomOp wrapper for the finn-rtllib eltwisef component.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.adapt_for_loop_body"></a>
+
+#### adapt\_for\_loop\_body
+
+```python
+def adapt_for_loop_body(input_types)
+```
+
+Adapt elementwise binary operator for loop body execution.
+
+When an elementwise operator is placed inside a loop, parameters that
+are indexed per iteration (PARAMETER type) need to be received as
+streaming inputs rather than embedded constants. This method changes
+the lhs_style/rhs_style attributes from "const" to "input" as needed.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return the interface names for the Verilog top module.
+
+For RTL elementwise operations, this includes handling for MLO mode
+where the rhs parameter may be streamed as an input.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi()
+```
+
+Constructs and returns the TCL for node instantiation in Vivado IPI.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseAdd_rtl"></a>
+
+## ElementwiseAdd\_rtl Objects
+
+```python
+class ElementwiseAdd_rtl(ElementwiseBinary_rtl,
+                         elementwise_binary.ElementwiseAdd)
+```
+
+RTL implementation of elementwise addition for FLOAT32.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseSub_rtl"></a>
+
+## ElementwiseSub\_rtl Objects
+
+```python
+class ElementwiseSub_rtl(ElementwiseBinary_rtl,
+                         elementwise_binary.ElementwiseSub)
+```
+
+RTL implementation of elementwise subtraction for FLOAT32.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseMul_rtl"></a>
+
+## ElementwiseMul\_rtl Objects
+
+```python
+class ElementwiseMul_rtl(ElementwiseBinary_rtl,
+                         elementwise_binary.ElementwiseMul)
+```
+
+RTL implementation of elementwise multiplication for FLOAT32.
+
 <a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl.finn\_loop
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop"></a>
+
+## FINNLoop Objects
+
+```python
+class FINNLoop(HWCustomOp, RTLBackend)
+```
+
+Class that corresponds to the meta/container node FINN loop
+which is a placeholder for a group of fpgadataflow nodes that have been separated
+out into a FINN-ONNX model of its own and are meant to be executed in a loop.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_nodeattr"></a>
+
+#### get\_nodeattr
+
+```python
+def get_nodeattr(name)
+```
+
+Get a node attribute by name. Data is stored inside the ONNX node's
+AttributeProto container. Attribute must be part of get_nodeattr_types.
+Default value is returned if attribute is not set.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.set_nodeattr"></a>
+
+#### set\_nodeattr
+
+```python
+def set_nodeattr(name, value)
+```
+
+Set a node attribute by name. Data is stored inside the ONNX node's
+AttributeProto container. Attribute must be part of get_nodeattr_types.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Returns FINN DataType of input.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.prepare_rtlsim"></a>
+
+#### prepare\_rtlsim
+
+```python
+def prepare_rtlsim(behav=False)
+```
+
+Creates a xsi emulation library for the RTL code generated
+for this node, sets the rtlsim_so attribute to its path.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.generate_hdl_stream_tap"></a>
+
+#### generate\_hdl\_stream\_tap
+
+```python
+def generate_hdl_stream_tap()
+```
+
+Helper function to generate verilog code for stream tap components.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl"></a>
 
 ---
 
@@ -5058,7 +5384,7 @@ context : dict
 graph : GraphProto
     ONNX graph containing this node
 
-<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.layernorm"></a>
 
 ---
 
@@ -5095,7 +5421,7 @@ def code_generation_ipi()
 
 Constructs and returns the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
 
 ---
 
@@ -5313,7 +5639,53 @@ Returns
 list of str
     List of directory paths containing Verilog source files
 
-<a id="finn.custom_op.fpgadataflow.squeeze"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl.requant\_rtl
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl"></a>
+
+## Requant\_rtl Objects
+
+```python
+class Requant_rtl(Requant, RTLBackend)
+```
+
+RTL backend for Requant operation using finn-rtllib/requant.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate RTL code for the requant operation.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath=False)
+```
+
+Return list of RTL files needed for this node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute the node, using RTL simulation if exec_mode is rtlsim.
+
+<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
 
 ---
 
@@ -5397,7 +5769,7 @@ def code_generation_ipi()
 
 Code generation for IP integration.
 
-<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
 
 ---
 
@@ -5507,7 +5879,7 @@ def code_generation_ipi()
 
 Constructs and returns the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl"></a>
 
 ---
 
@@ -5701,7 +6073,7 @@ context : dict
 graph : GraphProto
     ONNX graph containing this node
 
-<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl"></a>
 
 ---
 
@@ -5943,7 +6315,22 @@ weight_file_mode : str
 weight_file_name : str
     Filename for the weight file to be generated
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl.Thresholding_rtl.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model)
+```
+
+Minimize threshold datatype, with RTL-specific adjustments.
+
+The RTL implementation saturates inputs to the threshold datatype range
+when the threshold datatype is narrower than the input datatype. To ensure
+correct comparisons at saturation boundaries, the threshold datatype must
+be able to represent [min_threshold - 1 : max_threshold].
+
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
 
 ---
 
@@ -6142,7 +6529,7 @@ def get_verilog_paths() -> list[str]
 
 Get list of Verilog paths required for this node.
 
-<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
 
 ---
 
@@ -6194,7 +6581,7 @@ def get_rtl_file_list(abspath=False)
 
 Returns list of rtl files. Needs to be filled by each node.
 
-<a id="finn.custom_op.fpgadataflow.attention"></a>
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
 
 ---
 
@@ -6249,7 +6636,22 @@ attribute names are referring to.
       │  out_shape
       ▼
 
-<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Estimate cycles by decomposing into Inner/OuterShuffle stages.
+
+Decomposes the transpose into a sequence of hardware-constrained
+operations (inner_shuffle / outer_shuffle), creates temporary nodes
+for each stage, and returns the MAX of their cycle estimates
+(stages are pipelined, so throughput is limited by the slowest).
+
+<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
 
 ---
 
@@ -6266,7 +6668,7 @@ class StreamingSplit(HWCustomOp)
 Abstraction layer for HW implementation of Split.
 Only supports splitting along the last (channel) axis.
 
-<a id="finn.custom_op.fpgadataflow.layernorm"></a>
+<a id="finn.custom_op.fpgadataflow.concat"></a>
 
 ---
 
@@ -6508,7 +6910,7 @@ def get_exp_cycles()
 
 Return the expected number of cycles for the squeeze operation.
 
-<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
+<a id="finn.custom_op.fpgadataflow.requant"></a>
 
 ---
 
@@ -6527,7 +6929,7 @@ which is a placeholder for a group of fpgadataflow nodes that have been separate
 out into a FINN-ONNX model of its own. Note that is does not produce any HLS or
 bitfile by itself.
 
-<a id="finn.custom_op.fpgadataflow.concat"></a>
+<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
 
 ---
 
@@ -6573,63 +6975,7 @@ def lut_estimation()
 
 Calculates resource estimations for LUTs
 
-<a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
-
----
-
-## finn.custom\_op.fpgadataflow.streamingeltwise
-
-<a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise"></a>
-
-## StreamingEltwise Objects
-
-```python
-class StreamingEltwise(HWCustomOp)
-```
-
-Abstraction layer for HW implementation of StreamingEltwise
-
-<a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise.get_input_datatype"></a>
-
-#### get\_input\_datatype
-
-```python
-def get_input_datatype(ind=0)
-```
-
-Returns FINN DataType of input.
-
-<a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise.get_output_datatype"></a>
-
-#### get\_output\_datatype
-
-```python
-def get_output_datatype(ind=0)
-```
-
-Returns FINN DataType of output.
-
-<a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise.get_instream_width"></a>
-
-#### get\_instream\_width
-
-```python
-def get_instream_width(ind=0)
-```
-
-Returns input stream width.
-
-<a id="finn.custom_op.fpgadataflow.streamingeltwise.StreamingEltwise.get_outstream_width"></a>
-
-#### get\_outstream\_width
-
-```python
-def get_outstream_width(ind=0)
-```
-
-Returns output stream width.
-
-<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.crop"></a>
 
 ---
 
@@ -6673,7 +7019,7 @@ def lut_estimation()
 
 Calculates resource estimations for LUTs
 
-<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
+<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
 
 ---
 
@@ -6770,15 +7116,17 @@ def get_output_datatype(ind=0)
 
 Return FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.thresholding.Thresholding.minimize_accumulator_width"></a>
+<a id="finn.custom_op.fpgadataflow.thresholding.Thresholding.minimize_weight_bit_width"></a>
 
-#### minimize\_accumulator\_width
+#### minimize\_weight\_bit\_width
 
 ```python
-def minimize_accumulator_width(model)
+def minimize_weight_bit_width(model)
 ```
 
-Minimize threshold width ('accumulator width' here due to convention).
+Minimize threshold datatype bitwidth based on actual threshold values.
+This function should not round or clip the threshold values,
+that is done in RoundAndClipThresholds.
 
 <a id="finn.custom_op.fpgadataflow.thresholding.Thresholding.get_instream_width"></a>
 
@@ -6957,7 +7305,7 @@ def calc_tmem()
 
 Calculate and returns TMEM.
 
-<a id="finn.custom_op.fpgadataflow.streamingeltwise"></a>
+<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
 
 ---
 
@@ -7199,7 +7547,7 @@ def get_exp_cycles()
 
 Return the expected number of cycles for the unsqueeze operation.
 
-<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.attention"></a>
 
 ---
 
@@ -7235,7 +7583,7 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
 
 ---
 
@@ -7574,7 +7922,7 @@ input data types, and size of dot product
 def minimize_weight_bit_width(model)
 ```
 
-Minimize the bit width based on the values of the weights
+Minimize the bit width based on the values of the weights.
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.get_hw_compatible_threshold_tensor"></a>
 
@@ -7706,7 +8054,7 @@ Generate IP integrator (IPI) commands for hardware synthesis.
 
 - `Exception` - If unrecognized mem_mode is specified
 
-<a id="finn.custom_op.fpgadataflow"></a>
+<a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
 
 ---
 

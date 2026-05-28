@@ -22,6 +22,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.insert\_iodma](#finntransformationfpgadataflowinsert_iodma)
 - [finn.transformation.fpgadataflow.insert\_tlastmarker](#finntransformationfpgadataflowinsert_tlastmarker)
 - [finn.transformation.fpgadataflow.instrumentation](#finntransformationfpgadataflowinstrumentation)
+- [finn.transformation.fpgadataflow.loop\_rolling](#finntransformationfpgadataflowloop_rolling)
 - [finn.transformation.fpgadataflow.make\_driver](#finntransformationfpgadataflowmake_driver)
 - [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmake_zynq_proj)
 - [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimize_accumulator_width)
@@ -29,10 +30,12 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.prepare\_cppsim](#finntransformationfpgadataflowprepare_cppsim)
 - [finn.transformation.fpgadataflow.prepare\_ip](#finntransformationfpgadataflowprepare_ip)
 - [finn.transformation.fpgadataflow.prepare\_rtlsim](#finntransformationfpgadataflowprepare_rtlsim)
+- [finn.transformation.fpgadataflow.raise\_scalar\_to\_rank1](#finntransformationfpgadataflowraise_scalar_to_rank1)
 - [finn.transformation.fpgadataflow.replace\_verilog\_relpaths](#finntransformationfpgadataflowreplace_verilog_relpaths)
 - [finn.transformation.fpgadataflow.set\_exec\_mode](#finntransformationfpgadataflowset_exec_mode)
 - [finn.transformation.fpgadataflow.set\_fifo\_depths](#finntransformationfpgadataflowset_fifo_depths)
 - [finn.transformation.fpgadataflow.set\_folding](#finntransformationfpgadataflowset_folding)
+- [finn.transformation.fpgadataflow.set\_loop\_boundary](#finntransformationfpgadataflowset_loop_boundary)
 - [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecialize_layers)
 - [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynth_ooc)
 - [finn.transformation.fpgadataflow.templates](#finntransformationfpgadataflowtemplates)
@@ -94,7 +97,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Annotate the estimate of clock cycles per sample taken for each layer.
 
-<a id="finn.transformation.fpgadataflow.floorplan"></a>
+<a id="finn.transformation.fpgadataflow.externalize_params"></a>
 
 ---
 
@@ -117,7 +120,7 @@ node as an attribute on the node, depending on the mode parameter:
 No annotations can be provided unless the relevant transformation for the
 chosen mode (e.g. HLSSynthIP for hls) was previously run.
 
-<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
 
 ---
 
@@ -171,7 +174,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to a whole model graph.
 
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
+<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
 
 ---
 
@@ -282,7 +285,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to unroll multi-head attention.
 
-<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
 
 ---
 
@@ -298,7 +301,7 @@ class CleanUp(Transformation)
 
 Remove any generated files for fpgadataflow nodes.
 
-<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
 
 ---
 
@@ -323,7 +326,7 @@ finn.core.onnx_exec
 * num_workers (int or None) number of parallel workers, see documentation in
   NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build"></a>
 
 ---
 
@@ -411,6 +414,37 @@ def apply(model)
 
 Apply the transformation to infer standalone thresholding layers.
 
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferRequantLayer"></a>
+
+## InferRequantLayer Objects
+
+```python
+class InferRequantLayer(Transformation)
+```
+
+Convert MultiThreshold or Quant nodes to Requant.
+
+For MultiThreshold nodes where all channels have uniform (equal-step) thresholds,
+the comparison-based threshold lookup can be replaced with a simpler
+requantization operation:
+
+    output = clip(round(input * scale + bias), min, max)
+
+where:
+    scale = 1.0 / step_size
+    bias = 0.5 - first_threshold / step_size
+
+For Quant nodes with scale=1 and zeropt=0 (after ExtractQuantScaleZeroPt),
+the operation simplifies to:
+
+    output = clip(round(input), min, max)
+
+which is Requant with scale=1 and bias=0.
+
+This transformation is optional and provides an alternative implementation
+to InferThresholdingLayer. The Requant node can then be specialized to
+either HLS or RTL backend.
+
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUpsample"></a>
 
 ## InferUpsample Objects
@@ -439,17 +473,14 @@ Apply the transformation to infer UpsampleNearestNeighbour nodes.
 class InferAddStreamsLayer(Transformation)
 ```
 
-Convert any Add into a AddStreams HW layer.
+DEPRECATED: This transformation is deprecated and now redirects to
+InferElementwiseBinaryOperation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferAddStreamsLayer.apply"></a>
+AddStreams functionality is now covered by ElementwiseAdd operations
+(with both inputs as streaming). This wrapper is kept for backward compatibility.
 
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation to convert Add operations into AddStreams HW layers.
+The ElementwiseBinary operations provide the same functionality with additional
+features like broadcasting support and more operation types.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferDuplicateStreamsLayer"></a>
 
@@ -479,32 +510,14 @@ Apply the transformation to insert DuplicateStreams HW layers where needed.
 class InferChannelwiseLinearLayer(Transformation)
 ```
 
-Convert any channel-wise Add/Mul into a HW layer.
+DEPRECATED: This transformation is deprecated and now redirects to
+InferElementwiseBinaryOperation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferChannelwiseLinearLayer.get_smallest_possible"></a>
+ChannelwiseOp functionality is now covered by ElementwiseBinary operations
+(Add/Mul with const mode). This wrapper is kept for backward compatibility.
 
-#### get\_smallest\_possible
-
-```python
-def get_smallest_possible(vals)
-```
-
-Return smallest (fewest bits) possible DataType that can represent value.
-
-Prefers unsigned integers where possible.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferChannelwiseLinearLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert channel-wise Add/Mul operations to ChannelwiseOp nodes.
-
-This transformation identifies Add and Mul operations that operate channel-wise
-and converts them to FINN's custom ChannelwiseOp nodes for hardware acceleration.
+The ElementwiseBinary operations provide the same functionality with additional
+features like broadcasting support and more operation types.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLabelSelectLayer"></a>
 
@@ -670,19 +683,15 @@ and converts them to FINN's custom StreamingSplit nodes.
 class InferStreamingEltwise(Transformation)
 ```
 
-Convert eltwise Add, Sub or Sub -> Abs to StreamingEltwise layer.
+DEPRECATED: This transformation is deprecated and now redirects to
+InferElementwiseBinaryOperation.
 
-Converts element-wise operations with AddEltwise, SubEltwise or AbsDiffEltwise op.
+StreamingEltwise functionality is now covered by ElementwiseSub and
+ElementwiseAbsDiff operations (with both inputs as streaming).
+This wrapper is kept for backward compatibility.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferStreamingEltwise.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert element-wise operations to StreamingEltwise layers.
+The ElementwiseBinary operations provide the same functionality with additional
+features like broadcasting support and more operation types.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferBinaryMatrixVectorActivation"></a>
 
@@ -808,23 +817,24 @@ def apply(model)
 
 Apply the transformation.
 
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.skip_first_node_transpose"></a>
+
+#### skip\_first\_node\_transpose
+
+```python
+def skip_first_node_transpose(model, node)
+```
+
+Default filter for InferShuffle: skip Transpose if it's the first node in the graph.
+This is useful for image classification networks where the first transpose converts
+NCHW to NHWC layout for data preprocessing.
+
 <a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle"></a>
 
 ## InferShuffle Objects
 
 ```python
 class InferShuffle(Transformation)
-```
-
-Find transpose layers with (optionally) reshape layers around them
-and convert them into a shuffle operator
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__()
 ```
 
 Find transpose layers with (optionally) reshape layers around them
@@ -1059,7 +1069,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert Reshape operations hardware.
 
-<a id="finn.transformation.fpgadataflow.externalize_params"></a>
+<a id="finn.transformation.fpgadataflow.attention_heads"></a>
 
 ---
 
@@ -1079,7 +1089,7 @@ FINN dataflow nodes. The StreamingDataflowPartition has a model attribute
 that indicates the filename for the second graph that only contains
 dataflow nodes. No action is taken if there are no dataflow nodes.
 
-<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
 
 ---
 
@@ -1169,7 +1179,7 @@ Connect clock and reset signals for the node.
 #### connect\_axi
 
 ```python
-def connect_axi(node)
+def connect_axi(node, model)
 ```
 
 Connect AXI interfaces for the node.
@@ -1224,7 +1234,7 @@ def apply(model)
 
 Apply the CreateStitchedIP transformation to the model.
 
-<a id="finn.transformation.qonnx"></a>
+<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
 
 ---
 
@@ -1268,7 +1278,7 @@ nodes.
 * num_workers (int or None) number of parallel workers, see documentation in
   NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
+<a id="finn.transformation.fpgadataflow"></a>
 
 ---
 
@@ -1285,7 +1295,7 @@ class ExternalizeParams(Transformation)
 Create top-level graph inputs for IODMAs serving layers where weights are
 marked as external using mem_mode="external".
 
-<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
+<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
 
 ---
 
@@ -1310,7 +1320,7 @@ The transform applies the properties in the supplied JSON then:
 -If not explicitly assigned, assigns DWCs to SLRs to minimize SLLs required
 -If not explicitly assigned, assigns FIFOs to the SLR of the upstream node
 
-<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
+<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
 
 ---
 
@@ -1337,7 +1347,7 @@ some time (minutes to hours depending on configuration).
 * num_workers (int or None) number of parallel workers, see documentation in
   NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
 
 ---
 
@@ -1358,7 +1368,7 @@ to implement this on an FPGA the Im2Col and MatMul nodes need to be converted to
 after applying this transformation and the resulting transpose nodes need to be streamlined.
 See deconv test case under tests/fpgadataflow for an example.
 
-<a id="finn.transformation.fpgadataflow.attention_heads"></a>
+<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 
 ---
 
@@ -1374,7 +1384,7 @@ class InsertDWC(Transformation)
 
 Add data width converters between layers where necessary.
 
-<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+<a id="finn.transformation.fpgadataflow.insert_hook"></a>
 
 ---
 
@@ -1413,7 +1423,7 @@ won't be created since HLS streaming interfaces
 The other node attributes necessary to create a FIFO node are taken from the
 node the FIFO node is inserted after: 'folded_shape' and 'dtype'
 
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+<a id="finn.transformation.fpgadataflow.loop_rolling"></a>
 
 ---
 
@@ -1430,7 +1440,7 @@ class InsertHook(Transformation)
 Inserting hook layer after each layer that has the node attribute
 'output_hook' specified
 
-<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
 
 ---
 
@@ -1464,7 +1474,7 @@ addr = 0: [(pe-1,simd-1),(pe-1,simd-2),...(0,1),(0,0)]
 addr = 1: [(pe-1,simd*2-1),.......(0,simd+1),(0,simd)]
 .
 
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
+<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
 
 ---
 
@@ -1483,7 +1493,7 @@ one if necessary.
 Use constructor args to determine type of TLastMarker to be inserted.
 More information available on the TLastMarker documentation.
 
-<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
 
 ---
 
@@ -1516,7 +1526,7 @@ Generate instrumentation IP for performance monitoring.
 #### \_\_init\_\_
 
 ```python
-def __init__(fpga_part, clk_period_ns, format="ip")
+def __init__(fpga_part, clk_period_ns, avg_n=64, format="ip")
 ```
 
 Initialize instrumentation IP generation with FPGA part and clock settings.
@@ -1591,7 +1601,43 @@ def apply(model)
 
 Run instrumentation simulation script.
 
-<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
+<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
+
+---
+
+## finn.transformation.fpgadataflow.loop\_rolling
+
+<a id="finn.transformation.fpgadataflow.loop_rolling.get_constant_from_value"></a>
+
+#### get\_constant\_from\_value
+
+```python
+def get_constant_from_value(value)
+```
+
+Get the constant value of a tensor.
+
+<a id="finn.transformation.fpgadataflow.loop_rolling.same_values"></a>
+
+#### same\_values
+
+```python
+def same_values(inputs)
+```
+
+Check if all inputs have the same constant value.
+
+<a id="finn.transformation.fpgadataflow.loop_rolling.LoopRolling"></a>
+
+## LoopRolling Objects
+
+```python
+class LoopRolling(Transformation)
+```
+
+Boilerplate Transformation for loop rolling in fpgadataflow.
+
+<a id="finn.transformation.fpgadataflow.cleanup"></a>
 
 ---
 
@@ -1762,7 +1808,7 @@ accelerator, including data packing/unpacking and runtime weight handling.
 
   Tuple of (modified model, False) indicating transformation applied.
 
-<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+<a id="finn.transformation.fpgadataflow.derive_characteristic"></a>
 
 ---
 
@@ -1845,6 +1891,7 @@ def __init__(platform,
              enable_debug=False,
              enable_instrumentation=False,
              instrumentation_no_dma=False,
+             instrumentation_avg_n=64,
              live_fifo_sizing=False,
              partition_model_dir=None)
 ```
@@ -1861,7 +1908,7 @@ def apply(model)
 
 Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
 
 ---
 
@@ -1879,7 +1926,7 @@ For relevant nodes, call the accumulator width minimization
 functions to save on resources. May alter tensor DataType for
 certain nodes if they produce an accumulator as result.
 
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+<a id="finn.transformation.fpgadataflow.make_driver"></a>
 
 ---
 
@@ -1897,7 +1944,7 @@ For relevant nodes, call the weight bit width minimization
 functions to save on resources. May alter tensor weightDataType
 if the node does not have runtime writeable weights.
 
-<a id="finn.transformation.fpgadataflow.insert_hook"></a>
+<a id="finn.transformation.fpgadataflow.templates"></a>
 
 ---
 
@@ -1919,7 +1966,7 @@ Outcome if succesful: Node attribute "code_gen_dir_cppsim" contains path to fold
 that contains generated C++ code that can be used to simulate node using cppsim.
 The subsequent transformation is CompileCppSim
 
-<a id="finn.transformation.fpgadataflow.cleanup"></a>
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
 
 ---
 
@@ -1954,7 +2001,7 @@ that contains:
 * For RTL layers: filled template verilog files that can be used to instantiate as
   module during IP stitching.
 
-<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
+<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
 
 ---
 
@@ -1980,7 +2027,29 @@ finn.core.onnx_exec
 * num_workers (int or None) number of parallel workers, see documentation in
   NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+
+---
+
+## finn.transformation.fpgadataflow.raise\_scalar\_to\_rank1
+
+<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1.RaiseScalarToRank1"></a>
+
+## RaiseScalarToRank1 Objects
+
+```python
+class RaiseScalarToRank1(Transformation)
+```
+
+Lift all scalar tensors in the model to rank-1 tensors.
+
+Scalars in ONNX are represented with an empty shape. Downstream FINN
+transformations often expect tensors to have at least rank 1. This
+transformation scans all tensors that have shape information attached and
+ensures scalars are reshaped to have shape ``[1]`` while keeping any
+initializer data consistent.
+
+<a id="finn.transformation.fpgadataflow.floorplan"></a>
 
 ---
 
@@ -1996,7 +2065,7 @@ class ReplaceVerilogRelPaths(Transformation)
 
 Convert ./ relative file paths to absolute ones for generated Verilog
 
-<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
 
 ---
 
@@ -2016,7 +2085,7 @@ Note that RTL components do not support cppsim. When cppsim is selected
 for RTL components, by default the execution of the HW op parent is
 executed.
 
-<a id="finn.transformation.fpgadataflow.templates"></a>
+<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
 
 ---
 
@@ -2298,7 +2367,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Split large FIFOs into chains of smaller power-of-two FIFOs.
 
-<a id="finn.transformation.fpgadataflow.derive_characteristic"></a>
+<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
 
 ---
 
@@ -2402,7 +2471,29 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply SetFolding to all supported nodes in the model.
 
-<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+
+---
+
+## finn.transformation.fpgadataflow.set\_loop\_boundary
+
+<a id="finn.transformation.fpgadataflow.set_loop_boundary.SetLoopBoundary"></a>
+
+## SetLoopBoundary Objects
+
+```python
+class SetLoopBoundary(Transformation)
+```
+
+Sets metadata attributes to nodes between defined node or tensor ranges in an ONNX model.
+
+**Arguments**:
+
+- `node_metadata`: Dictionary containing metadata attributes to set on the nodes.
+- `node_range`: Tuple containing start and end node names (start_node, end_node).
+- `tensor_range`: Tuple containing start and end tensor names (start_tensor, end_tensor).
+
+<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
 
 ---
 
@@ -2451,7 +2542,7 @@ Apply layer specialization transformation to model.
 Converts all dataflow layers to their optimal HLS or RTL implementation
 variants based on target FPGA and layer constraints.
 
-<a id="finn.transformation.fpgadataflow.set_folding"></a>
+<a id="finn.transformation.fpgadataflow.attention"></a>
 
 ---
 
@@ -2507,7 +2598,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply out-of-context synthesis transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
 
 ---
 
@@ -2515,7 +2606,7 @@ Apply out-of-context synthesis transformation to the model.
 
 Template strings for FPGA dataflow build scripts.
 
-<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
 
 ---
 
@@ -2693,7 +2784,7 @@ class InferInnerOuterShuffles(Transformation)
 Infers Inner and Outer Shuffles from Shuffle operators.
 This should run after the ShuffleDecomposition transformation.
 
-<a id="finn.transformation.fpgadataflow.attention"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
 
 ---
 
@@ -2826,7 +2917,7 @@ def apply(model)
 
 Apply VitisBuild transformation to create complete Vitis accelerator.
 
-<a id="finn.transformation.fpgadataflow"></a>
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
 
 ---
 
@@ -2844,7 +2935,7 @@ Run Vivado power estimation on the stitched IP after OOC synthesis.
 simulate_switching_activity: False = use a fixed set of toggle rates and static probabilities.
 True = additionally simulate the switching activity of the design for power estimation.
 
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+<a id="finn.transformation.move_reshape"></a>
 
 ---
 
@@ -2906,7 +2997,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the config to the model.
 
-<a id="finn.builder"></a>
+<a id="finn.transformation.streamline.streamline_plus"></a>
 
 ---
 
@@ -2924,7 +3015,7 @@ Removes a flatten node if it is between two fpgadataflow nodes.
 For an NHWC-Conv to FC transition, the preceding transpose is absorbed.
 The flatten operation can also be implemented by a reshape node.
 
-<a id="finn.transformation.general"></a>
+<a id="finn.transformation"></a>
 
 ---
 
@@ -2960,7 +3051,7 @@ Per default a filter function is inserted, which disables the conversion of
 Quant nodes, which have a bit width of larger than 8.
 Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 
-<a id="finn.transformation.squeeze"></a>
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
 
 ---
 
@@ -3019,7 +3110,7 @@ Convert a section of nodes of the pattern:
 AveragePool -> Trunc (v2)
 To the FINN op: Div -> QuantAvgPool2d -> Mul
 
-<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
+<a id="finn.transformation.qonnx"></a>
 
 ---
 
@@ -3110,7 +3201,7 @@ dialect to the FINN ONNX dialect.
 This handler also takes care of quantized HardTanh activations, because
 these are equivalent to quantized identity activations.
 
-<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
+<a id="finn.transformation.squeeze"></a>
 
 ---
 
@@ -3190,7 +3281,7 @@ def apply(model: ModelWrapper)
 
 Apply squeeze transformation to remove size-1 dimensions.
 
-<a id="finn.transformation.streamline"></a>
+<a id="finn.transformation.util"></a>
 
 ---
 
@@ -3218,7 +3309,7 @@ def apply(model)
 
 Collects and applies the default list of streamlining transformations.
 
-<a id="finn.transformation.streamline.streamline_plus"></a>
+<a id="finn.transformation.streamline.remove"></a>
 
 ---
 
@@ -3346,7 +3437,7 @@ class AbsorbTransposeIntoResize(Transformation)
 For (NCHWTranspose -> Resize) move Transpose past Resize and
 change the Resize node's attributes accordingly.
 
-<a id="finn.transformation.streamline.reorder"></a>
+<a id="finn.transformation.streamline.collapse_repeated"></a>
 
 ---
 
@@ -3384,7 +3475,7 @@ class CollapseRepeatedMul(CollapseRepeatedOp)
 
 Collapse repeated multiplier node into a single operation.
 
-<a id="finn.transformation.move_reshape"></a>
+<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
 
 ---
 
@@ -3401,7 +3492,7 @@ class ExtractNormScaleBias(Transformation)
 Extract LayerNormalization scale and bias into separate nodes
 and set initializers to 1 or 0 respectively.
 
-<a id="finn.transformation.streamline.absorb"></a>
+<a id="finn.transformation.streamline.round_thresholds"></a>
 
 ---
 
@@ -3676,7 +3767,7 @@ class MoveAffinePastJoinConcat(MoveIdenticalOpPastJoinOp)
 
 Applies to scalar linear or channelwise affine ops with the same parameter value
 
-<a id="finn.transformation.streamline.collapse_repeated"></a>
+<a id="finn.transformation.streamline"></a>
 
 ---
 
@@ -3692,11 +3783,10 @@ Rounding and clipping of thresholds to integer representations.
 class RoundAndClipThresholds(Transformation)
 ```
 
-For MultiThreshold nodes operating on integer inputs, round up
-thresholds values to the nearest integer. Additionally, if the input
-is unsigned, sets negative thresholds to zero. Type-casts thresholds (back)
-to the float32 container type (this is separate from the quantization
-annotation). Runs InferDataTypes() afterward to propagate any changes to the
+For MultiThreshold, Thresholding, MVAU, and VVAU nodes operating on integer inp/accumulators,
+round up (ceil) threshold values to the nearest integer and clip to valid range.
+Type-casts thresholds (back) to the float32 container type (this is separate from the
+quantization annotation). Runs InferDataTypes() afterward to propagate any changes to the
 quantization data types.
 
 <a id="finn.transformation.streamline.round_thresholds.RoundAndClipThresholds.apply"></a>
@@ -3709,7 +3799,7 @@ def apply(model: ModelWrapper)
 
 Apply the rounding and clipping to all thresholds in the model.
 
-<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
+<a id="finn.transformation.streamline.reorder"></a>
 
 ---
 
@@ -3725,7 +3815,7 @@ class ConvertSignToThres(Transformation)
 
 Convert Sign node instances to MultiThreshold with threshold at 0.
 
-<a id="finn.transformation.streamline.round_thresholds"></a>
+<a id="finn.transformation.fpgadataflow.set_folding"></a>
 
 ---
 
@@ -3894,7 +3984,7 @@ def group_inputs_by_category(node: NodeProto, model: ModelWrapper)
 Group inputs by categories, i.e., groups dynamic inputs first, followed by
 initializers. Keep order of inputs in each category.
 
-<a id="finn.transformation.fpgadataflow.vitis_build"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 

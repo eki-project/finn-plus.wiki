@@ -14,6 +14,8 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.hls](#finnutilhls)
 - [finn.util.logging](#finnutillogging)
 - [finn.util.memutil](#finnutilmemutil)
+- [finn.util.mlo\_sim](#finnutilmlo_sim)
+- [finn.util.onnxscript\_helpers](#finnutilonnxscript_helpers)
 - [finn.util.platforms](#finnutilplatforms)
 - [finn.util.settings](#finnutilsettings)
 - [finn.util.vivado](#finnutilvivado)
@@ -106,6 +108,16 @@ def make_build_dir(prefix: str = "",
 Creates a folder with given prefix to be used as a build dir.
 Use this function instead of tempfile.mkdtemp to ensure any generated files
 will survive on the host after the FINN Docker container exits.
+
+<a id="finn.util.basic.VerboseCalledProcessError"></a>
+
+## VerboseCalledProcessError Objects
+
+```python
+class VerboseCalledProcessError(subprocess.CalledProcessError)
+```
+
+CalledProcessError that includes captured stdout/stderr in its string representation.
 
 <a id="finn.util.basic.launch_process_helper"></a>
 
@@ -250,7 +262,7 @@ def get_driver_shapes(model: ModelWrapper) -> Dict
 
 Get all the IO shapes for the driver.
 
-<a id="finn.xsi.setup"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -294,7 +306,7 @@ def extract_model_config_consolidate_shuffles(model, output_file, hw_attrs)
 
 Export flow that takes into consideration how Shuffle operations have been decomposed
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -321,7 +333,17 @@ def hls_mlp_maker(layer_spec)
 
 Create an MLP of given specification using HLSCustomOp instances.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.create.adjacency_list"></a>
+
+#### adjacency\_list
+
+```python
+def adjacency_list(model, filter_function)
+```
+
+Returns adjacency list of nodes based on filter function.
+
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -542,7 +564,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.execution"></a>
 
 ---
 
@@ -574,7 +596,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.data_packing"></a>
 
 ---
 
@@ -683,6 +705,26 @@ def __init__(*args: object) -> None
 
 Create a new FINNValidationError.
 
+<a id="finn.util.exception.FINNSynthesisError"></a>
+
+## FINNSynthesisError Objects
+
+```python
+class FINNSynthesisError(FINNUserError)
+```
+
+Error emitted if synthesis fails. Contains the path to the Vivado logfile.
+
+<a id="finn.util.exception.FINNSynthesisError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(msg: str, vivado_logfile: Path) -> None
+```
+
+Create a new FINNSynthesisError.
+
 <a id="finn.util.exception.FINNConfigurationError"></a>
 
 ## FINNConfigurationError Objects
@@ -723,7 +765,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNDataflowError.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -783,7 +825,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -845,7 +887,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.settings"></a>
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -881,7 +923,7 @@ def is_rtl_node(node)
 
 Returns True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -926,7 +968,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.mlo_sim"></a>
 
 ---
 
@@ -1022,7 +1064,7 @@ vl : BaseException | None
 tb : TracebackType | None
     Exception traceback.
 
-<a id="finn.util.memutil"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -1070,7 +1112,145 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util.execution"></a>
+<a id="finn.util.settings"></a>
+
+---
+
+## finn.util.mlo\_sim
+
+<a id="finn.util.mlo_sim.is_mlo"></a>
+
+#### is\_mlo
+
+```python
+def is_mlo(model: ModelWrapper) -> bool
+```
+
+Returns True if the model is an MLO model, false otherwise
+
+<a id="finn.util.mlo_sim.mlo_prehook_func_factory"></a>
+
+#### mlo\_prehook\_func\_factory
+
+```python
+def mlo_prehook_func_factory(node) -> Callable[[SimEngine], None]
+```
+
+Factory that will construct a prehook function to
+setup the axi memory mapped interfaces for MLO validation.
+
+<a id="finn.util.config"></a>
+
+---
+
+## finn.util.onnxscript\_helpers
+
+<a id="finn.util.onnxscript_helpers.SubGraphView"></a>
+
+## SubGraphView Objects
+
+```python
+class SubGraphView(ir.GraphView)
+```
+
+Create a read-only view of a subgraph defined by a set of nodes.
+
+**Arguments**:
+
+- `graph` _ir.Graph_ - The parent graph containing the nodes.
+- `name` _str_ - Name of the subgraph.
+- `nodes` _List[ir.Node]_ - List of nodes that make up the subgraph.
+- `include_initializers` _bool_ - Whether to include initializers connected to the
+  subgraph nodes as part of the subgraph.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode"></a>
+
+## PytorchMetadataNode Objects
+
+```python
+class PytorchMetadataNode()
+```
+
+Wrap an ONNX IR node and expose PyTorch exporter metadata.
+
+The Torch ONNX exporter stores per-node metadata describing the originating
+module instance hierarchy and class names. This helper parses the serialized
+metadata strings into Python objects and provides convenience accessors for
+querying instance/class names at different nesting depths.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode"></a>
+
+## PytorchHierarchyNode Objects
+
+```python
+class PytorchHierarchyNode()
+```
+
+Represent a node in the hierarchy reconstructed from PyTorch metadata.
+
+Each instance mirrors a PyTorch module captured by the exporter. It stores
+child modules plus the wrapped ONNX nodes and exposes helpers that let
+callers traverse or query the reconstructed module tree.
+
+Example::
+
+root = PytorchHierarchyNode()
+for ir_node in graph._nodes:
+root.add_node(ir_node)
+
+root.print_hierarchy()
+target_path = ["top_module", "encoder", "layer_0"]
+ir_nodes = root.get_nodes(target_path)
+
+Notes
+-----
+``add_node`` can be called in any order because the structure is built
+incrementally. ``get_nodes`` performs prefix matching so supplying
+``["top_module", "encoder"]`` returns every descendant of that subtree.
+Nodes that are missing exporter metadata are ignored, and the maximum
+depth matches the length of the serialized ``name_scopes`` list.
+
+<a id="finn.util.onnxscript_helpers.direct_convert_ir_graph_to_pattern"></a>
+
+#### direct\_convert\_ir\_graph\_to\_pattern
+
+```python
+def direct_convert_ir_graph_to_pattern(graph)
+```
+
+Convert an IR graph into an ONNX Script ``GraphPattern``.
+
+The conversion walks nodes in order, mapping each IR ``Value`` to the
+corresponding ``ValuePattern``/``NodeOutputPattern`` produced by the
+pattern builder. The resulting pattern preserves input/output ordering and
+captures every constructed operator so it can later drive rewrite rules.
+
+<a id="finn.util.onnxscript_helpers.is_fpgadataflow_onnxir_node"></a>
+
+#### is\_fpgadataflow\_onnxir\_node
+
+```python
+def is_fpgadataflow_onnxir_node(node)
+```
+
+Returns True if given node is fpgadataflow node. Otherwise False.
+
+<a id="finn.util.onnxscript_helpers.ReplacementPatternGraph"></a>
+
+## ReplacementPatternGraph Objects
+
+```python
+class ReplacementPatternGraph(ReplacementPatternFunction)
+```
+
+Instantiate a replacement pattern graph from an ONNX Script IR graph.
+
+The class adapts an ``ir.Graph`` into the replacement side of a rewrite
+rule: when the pattern matches, ``get_replacement`` materialises the stored
+graph inside the active rewrite context while remapping bound values to the
+match result.
+
+<a id="finn.util"></a>
 
 ---
 
@@ -1100,7 +1280,7 @@ def map_device_to_slr(idx)
 
 Given a global SLR index, return device id and local slr index
 
-<a id="finn.util"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -1145,7 +1325,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.vivado"></a>
+<a id="finn.transformation.general"></a>
 
 ---
 
@@ -1173,7 +1353,7 @@ def out_of_context_synth(
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 

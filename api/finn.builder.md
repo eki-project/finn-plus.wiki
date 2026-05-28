@@ -198,7 +198,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder.passes"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 
@@ -307,7 +307,7 @@ def step_convert_to_hw(model: ModelWrapper, cfg: DataflowBuildConfig)
 Convert eligible nodes to `HWCustomOp` subclasses that represent HW
 layers. Which nodes and particular configurations can be converted to HW
 is limited, see the source code of the `convert_to_hw` module for more.
-In the end am empty json file is created which can be used to set user specific
+In the end an empty json file is created which can be used to set user specific
 preferred implementation styles for each node.
 
 <a id="finn.builder.build_dataflow_steps.step_create_dataflow_partition"></a>
@@ -524,13 +524,24 @@ def step_deployment_package(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Create a deployment package including the driver and bitfile.
 
+<a id="finn.builder.build_dataflow_steps.step_loop_rolling"></a>
+
+#### step\_loop\_rolling
+
+```python
+def step_loop_rolling(model, cfg)
+```
+
+Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
+is used to indicate the loop structure.
+
 <a id="finn.builder.build_dataflow_steps.build_dataflow_step_lookup"></a>
 
 #### build\_dataflow\_step\_lookup
 
 map step name strings to step functions
 
-<a id="finn.builder.build_dataflow_config"></a>
+<a id="finn.builder"></a>
 
 ---
 
@@ -645,7 +656,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
@@ -724,7 +735,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.core.rtlsim_exec"></a>
 
 ---
 
@@ -862,7 +873,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 

@@ -72,7 +72,7 @@ Executes two ONNX models and compare their outputs using given function.
 
 compare_fxn should take in two tensors and return a Boolean
 
-<a id="finn.core.rtlsim_exec"></a>
+<a id="finn.core.throughput_test"></a>
 
 ---
 
@@ -162,7 +162,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end
 
-<a id="finn.analysis"></a>
+<a id="finn.core"></a>
 
 ---
 
@@ -179,7 +179,7 @@ def throughput_test_rtlsim(model, clk_ns, batchsize=100)
 Runs a throughput test for the given IP-stitched model. When combined
 with tracing, useful to determine bottlenecks and required FIFO sizes.
 
-<a id="finn.core.onnx_exec"></a>
+<a id="finn.util.basic"></a>
 
 ---
 

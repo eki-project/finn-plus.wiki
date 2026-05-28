@@ -74,7 +74,7 @@ def __getattr__(name)
 
 Get attribute of the given name.
 
-<a id="finn.interface"></a>
+<a id="finn.xsi.setup"></a>
 
 ---
 
@@ -167,7 +167,7 @@ def main() -> int
 
 Main setup function.
 
-<a id="finn.xsi"></a>
+<a id="finn.builder.build_dataflow"></a>
 
 ---
 

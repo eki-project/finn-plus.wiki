@@ -33,7 +33,8 @@ assumes no overlap between executions and simply sums the expected cycles
 for each node along the critical path.
 
 Preconditions:
-- model consists of HLS/RTL nodes
+- model consists of HLS/RTL nodes, exception are Shuffle nodes
+they do not need to be specialized yet
 - model has cycle estimates annotated (see AnnotateCycles transformation)
 - nodes have unique names (see GiveUniqueNodeNames)
 
@@ -43,7 +44,7 @@ Preconditions:
   - max_cycles_node_name : name of slowest node
   - critical_path_cycles : pessimistic expected latency from input to output
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -64,7 +65,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis"></a>
 
 ---
 
@@ -82,7 +83,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -120,7 +121,7 @@ def op_and_param_counts(model)
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -359,7 +360,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -417,7 +418,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -462,7 +463,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
