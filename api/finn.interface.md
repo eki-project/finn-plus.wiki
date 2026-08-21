@@ -134,7 +134,7 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
-<a id="finn.interface.settings"></a>
+<a id="finn.xsi"></a>
 
 ---
 
@@ -204,20 +204,6 @@ Data model for a direct download dependency.
 url: URL to download from.
 do_unzip: Whether to unzip the downloaded data.
 target_directory: Where to place the downloaded (uncompressed) data.
-
-<a id="finn.interface.manage_deps.CustomDependency"></a>
-
-## CustomDependency Objects
-
-```python
-class CustomDependency(BaseModel, Dependency)
-```
-
-Data model for a custom dependency.
-
-installation_function: Name of the function that should be implemented in the DependencyUpdater
-                        to install this dependency.
-outdated_function: Name of function that returns whether this dependency is outdated.
 
 <a id="finn.interface.manage_deps.DependencyData"></a>
 
@@ -436,7 +422,7 @@ def update() -> None
 
 With a live display and multithreading update all dependencies that are outdated.
 
-<a id="finn.interface"></a>
+<a id="finn.interface.run_finn"></a>
 
 ---
 
@@ -1267,7 +1253,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.xsi"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 

@@ -2,6 +2,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 
 ## Table of Contents
 
+- [finn.custom\_op.fpgadataflow](#finncustom_opfpgadataflow)
 - [finn.custom\_op.fpgadataflow.attention\_heads](#finncustom_opfpgadataflowattention_heads)
 - [finn.custom\_op.fpgadataflow.concat](#finncustom_opfpgadataflowconcat)
 - [finn.custom\_op.fpgadataflow.convolutioninputgenerator](#finncustom_opfpgadataflowconvolutioninputgenerator)
@@ -11,11 +12,15 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.fmpadding](#finncustom_opfpgadataflowfmpadding)
 - [finn.custom\_op.fpgadataflow.fmpadding\_pixel](#finncustom_opfpgadataflowfmpadding_pixel)
 - [finn.custom\_op.fpgadataflow.globalaccpool](#finncustom_opfpgadataflowglobalaccpool)
+- [finn.custom\_op.fpgadataflow.hls](#finncustom_opfpgadataflowhls)
+- [finn.custom\_op.fpgadataflow.hls.attention\_heads\_hls](#finncustom_opfpgadataflowhlsattention_heads_hls)
 - [finn.custom\_op.fpgadataflow.hls.attention\_hls](#finncustom_opfpgadataflowhlsattention_hls)
 - [finn.custom\_op.fpgadataflow.hls.checksum\_hls](#finncustom_opfpgadataflowhlschecksum_hls)
 - [finn.custom\_op.fpgadataflow.hls.concat\_hls](#finncustom_opfpgadataflowhlsconcat_hls)
+- [finn.custom\_op.fpgadataflow.hls.crop\_hls](#finncustom_opfpgadataflowhlscrop_hls)
 - [finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls](#finncustom_opfpgadataflowhlsduplicatestreams_hls)
 - [finn.custom\_op.fpgadataflow.hls.elementwise\_binary\_hls](#finncustom_opfpgadataflowhlselementwise_binary_hls)
+- [finn.custom\_op.fpgadataflow.hls.fmpadding\_pixel\_hls](#finncustom_opfpgadataflowhlsfmpadding_pixel_hls)
 - [finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls](#finncustom_opfpgadataflowhlsglobalaccpool_hls)
 - [finn.custom\_op.fpgadataflow.hls.hwsoftmax\_hls](#finncustom_opfpgadataflowhlshwsoftmax_hls)
 - [finn.custom\_op.fpgadataflow.hls.iodma\_hls](#finncustom_opfpgadataflowhlsiodma_hls)
@@ -25,6 +30,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls](#finncustom_opfpgadataflowhlsmatrixvectoractivation_hls)
 - [finn.custom\_op.fpgadataflow.hls.outer\_shuffle\_hls](#finncustom_opfpgadataflowhlsouter_shuffle_hls)
 - [finn.custom\_op.fpgadataflow.hls.pool\_hls](#finncustom_opfpgadataflowhlspool_hls)
+- [finn.custom\_op.fpgadataflow.hls.replicate\_stream\_hls](#finncustom_opfpgadataflowhlsreplicate_stream_hls)
 - [finn.custom\_op.fpgadataflow.hls.requant\_hls](#finncustom_opfpgadataflowhlsrequant_hls)
 - [finn.custom\_op.fpgadataflow.hls.split\_hls](#finncustom_opfpgadataflowhlssplit_hls)
 - [finn.custom\_op.fpgadataflow.hls.squeeze\_hls](#finncustom_opfpgadataflowhlssqueeze_hls)
@@ -45,6 +51,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustom_opfpgadataflowmatrixvectoractivation)
 - [finn.custom\_op.fpgadataflow.outer\_shuffle](#finncustom_opfpgadataflowouter_shuffle)
 - [finn.custom\_op.fpgadataflow.pool](#finncustom_opfpgadataflowpool)
+- [finn.custom\_op.fpgadataflow.replicate\_stream](#finncustom_opfpgadataflowreplicate_stream)
 - [finn.custom\_op.fpgadataflow.requant](#finncustom_opfpgadataflowrequant)
 - [finn.custom\_op.fpgadataflow.reshape](#finncustom_opfpgadataflowreshape)
 - [finn.custom\_op.fpgadataflow.rtl](#finncustom_opfpgadataflowrtl)
@@ -55,6 +62,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.rtl.inner\_shuffle\_rtl](#finncustom_opfpgadataflowrtlinner_shuffle_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.layernorm\_rtl](#finncustom_opfpgadataflowrtllayernorm_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.matrixvectoractivation\_rtl](#finncustom_opfpgadataflowrtlmatrixvectoractivation_rtl)
+- [finn.custom\_op.fpgadataflow.rtl.removedatapath\_rtl](#finncustom_opfpgadataflowrtlremovedatapath_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.requant\_rtl](#finncustom_opfpgadataflowrtlrequant_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.reshape\_rtl](#finncustom_opfpgadataflowrtlreshape_rtl)
 - [finn.custom\_op.fpgadataflow.rtl.streamingdatawidthconverter\_rtl](#finncustom_opfpgadataflowrtlstreamingdatawidthconverter_rtl)
@@ -68,10 +76,29 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.streamingdataflowpartition](#finncustom_opfpgadataflowstreamingdataflowpartition)
 - [finn.custom\_op.fpgadataflow.streamingdatawidthconverter](#finncustom_opfpgadataflowstreamingdatawidthconverter)
 - [finn.custom\_op.fpgadataflow.streamingfifo](#finncustom_opfpgadataflowstreamingfifo)
+- [finn.custom\_op.fpgadataflow.templates](#finncustom_opfpgadataflowtemplates)
 - [finn.custom\_op.fpgadataflow.thresholding](#finncustom_opfpgadataflowthresholding)
 - [finn.custom\_op.fpgadataflow.unsqueeze](#finncustom_opfpgadataflowunsqueeze)
 - [finn.custom\_op.fpgadataflow.upsampler](#finncustom_opfpgadataflowupsampler)
 - [finn.custom\_op.fpgadataflow.vectorvectoractivation](#finncustom_opfpgadataflowvectorvectoractivation)
+
+---
+
+## finn.custom\_op.fpgadataflow
+
+Module for init.
+
+<a id="finn.custom_op.fpgadataflow.register_custom_op"></a>
+
+#### register\_custom\_op
+
+```python
+def register_custom_op(cls) -> type[HWCustomOp]
+```
+
+Register a custom operation.
+
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
 
 ---
 
@@ -558,11 +585,13 @@ def get_exp_cycles()
 
 Derive the expected cycles of the operator given the folding configuration.
 
-<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.concat
+
+Module for concat.
 
 <a id="finn.custom_op.fpgadataflow.concat.StreamingConcat"></a>
 
@@ -575,9 +604,163 @@ class StreamingConcat(HWCustomOp)
 Abstraction layer for HW implementation of Concat.
 Only supports concatenating along the last (channel) axis.
 
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_n_inputs"></a>
+
+#### get\_n\_inputs
+
+```python
+def get_n_inputs()
+```
+
+Return number of inputs.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_total_elems"></a>
+
+#### get\_total\_elems
+
+```python
+def get_total_elems()
+```
+
+Return total elems.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.concat.StreamingConcat.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
+
 ---
 
 ## finn.custom\_op.fpgadataflow.convolutioninputgenerator
+
+Module for convolutioninputgenerator.
 
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator"></a>
 
@@ -588,6 +771,76 @@ class ConvolutionInputGenerator(HWCustomOp)
 ```
 
 Abstraction layer for HW implementation of ConvolutionInputGenerator
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_input_datatype"></a>
 
@@ -620,11 +873,83 @@ def get_instream_width(ind=0)
 Returns stream width, input and output stream width are equal for
 the sliding window function
 
-<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_1d_conv_attrs_normalized"></a>
+
+#### get\_1d\_conv\_attrs\_normalized
+
+```python
+def get_1d_conv_attrs_normalized()
+```
+
+Return 1d conv attrs normalized.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.bram_estimation"></a>
+
+#### bram\_estimation
+
+```python
+def bram_estimation()
+```
+
+Return bram estimation.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.lut_estimation"></a>
+
+#### lut\_estimation
+
+```python
+def lut_estimation()
+```
+
+Return lut estimation.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.uram_estimation"></a>
+
+#### uram\_estimation
+
+```python
+def uram_estimation()
+```
+
+Return uram estimation.
+
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.crop
+
+Module for crop.
 
 <a id="finn.custom_op.fpgadataflow.crop.Crop"></a>
 
@@ -636,11 +961,143 @@ class Crop(HWCustomOp)
 
 Abstraction layer for Crop layers.
 
-<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+<a id="finn.custom_op.fpgadataflow.crop.Crop.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.crop.Crop.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.layernorm"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.duplicatestreams
+
+Module for duplicatestreams.
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams"></a>
 
@@ -650,7 +1107,97 @@ Abstraction layer for Crop layers.
 class DuplicateStreams(HWCustomOp)
 ```
 
-Abstraction layer for HW implementation of DuplicateStreams
+Abstraction layer for HW implementation of DuplicateStreams.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_num_output_streams"></a>
+
+#### get\_num\_output\_streams
+
+```python
+def get_num_output_streams()
+```
+
+Return num output streams.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model)
+```
+
+Create shape compatible op.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_input_datatype"></a>
 
@@ -692,11 +1239,43 @@ def get_outstream_width(ind=0)
 
 Returns output stream width.
 
-<a id="finn.custom_op.fpgadataflow.templates"></a>
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.elementwise\_binary
+
+Elementwise binary HW custom ops for FINN dataflow.
 
 <a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation"></a>
 
@@ -705,6 +1284,261 @@ Returns output stream width.
 ```python
 class ElementwiseBinaryOperation(HWCustomOp)
 ```
+
+Base class for elementwise binary dataflow operators.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.npy_op"></a>
+
+#### npy\_op
+
+```python
+@property
+def npy_op() -> np.ufunc
+```
+
+Return the NumPy ufunc implementing the operation.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.cpp_op"></a>
+
+#### cpp\_op
+
+```python
+@property
+def cpp_op() -> str
+```
+
+Return the C++ operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.rtl_op"></a>
+
+#### rtl\_op
+
+```python
+@property
+def rtl_op() -> str
+```
+
+Return the RTL operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize the custom op wrapper.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the node attribute schema for this operator.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.lhs_dtype"></a>
+
+#### lhs\_dtype
+
+```python
+@property
+def lhs_dtype()
+```
+
+Return the lhs data type as a QONNX ``DataType``.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.rhs_dtype"></a>
+
+#### rhs\_dtype
+
+```python
+@property
+def rhs_dtype()
+```
+
+Return the rhs data type as a QONNX ``DataType``.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.out_dtype"></a>
+
+#### out\_dtype
+
+```python
+@property
+def out_dtype()
+```
+
+Return the output data type as a QONNX ``DataType``.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.lhs_shape"></a>
+
+#### lhs\_shape
+
+```python
+@property
+def lhs_shape() -> np.ndarray
+```
+
+Return the stored lhs shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.rhs_shape"></a>
+
+#### rhs\_shape
+
+```python
+@property
+def rhs_shape() -> np.ndarray
+```
+
+Return the stored rhs shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.out_shape"></a>
+
+#### out\_shape
+
+```python
+@property
+def out_shape() -> np.ndarray
+```
+
+Return the stored output shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.lhs_style"></a>
+
+#### lhs\_style
+
+```python
+@property
+def lhs_style()
+```
+
+Return the lhs input style attribute.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.rhs_style"></a>
+
+#### rhs\_style
+
+```python
+@property
+def rhs_style()
+```
+
+Return the rhs input style attribute.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.pe"></a>
+
+#### pe
+
+```python
+@property
+def pe()
+```
+
+Return the parallelism (PE) setting.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.broadcast_last_axis"></a>
+
+#### broadcast\_last\_axis
+
+```python
+@property
+def broadcast_last_axis()
+```
+
+Return True if only one input broadcasts the last axis.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper) -> NodeProto
+```
+
+Return an ONNX op used for shape inference with validated shapes.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper) -> None
+```
+
+Infer and update output datatype metadata.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph) -> None
+```
+
+Execute the elementwise op in a numpy-based context.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype for the requested index.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype for the requested index.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return the non-folded input shape for the requested index.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return the non-folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return the folded input shape for the requested index.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return the folded output shape.
 
 <a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.calc_wmem"></a>
 
@@ -716,11 +1550,380 @@ def calc_wmem()
 
 Calculates and returns WMEM.
 
-<a id="finn.custom_op.fpgadataflow.thresholding"></a>
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return the input stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return the output stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.minimize_accumulator_width"></a>
+
+#### minimize\_accumulator\_width
+
+```python
+def minimize_accumulator_width(model: ModelWrapper)
+```
+
+Minimize output bit-width when possible.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model: ModelWrapper)
+```
+
+Minimize constant input bit-widths when possible.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return expected cycles based on the folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAdd"></a>
+
+## ElementwiseAdd Objects
+
+```python
+@register_custom_op
+class ElementwiseAdd(ElementwiseBinaryOperation)
+```
+
+Elementwise addition custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseSub"></a>
+
+## ElementwiseSub Objects
+
+```python
+@register_custom_op
+class ElementwiseSub(ElementwiseBinaryOperation)
+```
+
+Elementwise subtraction custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAbsDiff"></a>
+
+## ElementwiseAbsDiff Objects
+
+```python
+@register_custom_op
+class ElementwiseAbsDiff(ElementwiseBinaryOperation)
+```
+
+Elementwise absolute difference custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAbsDiff.npy_op"></a>
+
+#### npy\_op
+
+```python
+@property
+def npy_op()
+```
+
+Return the NumPy abs-diff implementation.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAbsDiff.cpp_op"></a>
+
+#### cpp\_op
+
+```python
+@property
+def cpp_op() -> str
+```
+
+Return the C++ operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAbsDiff.rtl_op"></a>
+
+#### rtl\_op
+
+```python
+@property
+def rtl_op() -> str
+```
+
+Return the RTL operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMul"></a>
+
+## ElementwiseMul Objects
+
+```python
+@register_custom_op
+class ElementwiseMul(ElementwiseBinaryOperation)
+```
+
+Elementwise multiplication custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseDiv"></a>
+
+## ElementwiseDiv Objects
+
+```python
+@register_custom_op
+class ElementwiseDiv(ElementwiseBinaryOperation)
+```
+
+Elementwise division custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseAnd"></a>
+
+## ElementwiseAnd Objects
+
+```python
+@register_custom_op
+class ElementwiseAnd(ElementwiseBinaryOperation)
+```
+
+Elementwise logical and custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseOr"></a>
+
+## ElementwiseOr Objects
+
+```python
+@register_custom_op
+class ElementwiseOr(ElementwiseBinaryOperation)
+```
+
+Elementwise logical or custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseXor"></a>
+
+## ElementwiseXor Objects
+
+```python
+@register_custom_op
+class ElementwiseXor(ElementwiseBinaryOperation)
+```
+
+Elementwise logical xor custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseEqual"></a>
+
+## ElementwiseEqual Objects
+
+```python
+@register_custom_op
+class ElementwiseEqual(ElementwiseBinaryOperation)
+```
+
+Elementwise logical equal custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseLess"></a>
+
+## ElementwiseLess Objects
+
+```python
+@register_custom_op
+class ElementwiseLess(ElementwiseBinaryOperation)
+```
+
+Elementwise logical less custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseLessOrEqual"></a>
+
+## ElementwiseLessOrEqual Objects
+
+```python
+@register_custom_op
+class ElementwiseLessOrEqual(ElementwiseBinaryOperation)
+```
+
+Elementwise logical less-or-equal custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseGreater"></a>
+
+## ElementwiseGreater Objects
+
+```python
+@register_custom_op
+class ElementwiseGreater(ElementwiseBinaryOperation)
+```
+
+Elementwise logical greater custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseGreaterOrEqual"></a>
+
+## ElementwiseGreaterOrEqual Objects
+
+```python
+@register_custom_op
+class ElementwiseGreaterOrEqual(ElementwiseBinaryOperation)
+```
+
+Elementwise logical greater-or-equal custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitwiseAnd"></a>
+
+## ElementwiseBitwiseAnd Objects
+
+```python
+@register_custom_op
+class ElementwiseBitwiseAnd(ElementwiseBinaryOperation)
+```
+
+Elementwise bitwise and custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitwiseOr"></a>
+
+## ElementwiseBitwiseOr Objects
+
+```python
+@register_custom_op
+class ElementwiseBitwiseOr(ElementwiseBinaryOperation)
+```
+
+Elementwise bitwise or custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitwiseXor"></a>
+
+## ElementwiseBitwiseXor Objects
+
+```python
+@register_custom_op
+class ElementwiseBitwiseXor(ElementwiseBinaryOperation)
+```
+
+Elementwise bitwise xor custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitShift"></a>
+
+## ElementwiseBitShift Objects
+
+```python
+@register_custom_op
+class ElementwiseBitShift(ElementwiseBinaryOperation)
+```
+
+Elementwise bit shift custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitShift.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the attribute schema including shift direction.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitShift.npy_op"></a>
+
+#### npy\_op
+
+```python
+@property
+def npy_op()
+```
+
+Return the NumPy shift operation for the configured direction.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitShift.cpp_op"></a>
+
+#### cpp\_op
+
+```python
+@property
+def cpp_op() -> str
+```
+
+Return the C++ operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBitShift.rtl_op"></a>
+
+#### rtl\_op
+
+```python
+@property
+def rtl_op() -> str
+```
+
+Return the RTL operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMax"></a>
+
+## ElementwiseMax Objects
+
+```python
+@register_custom_op
+class ElementwiseMax(ElementwiseBinaryOperation)
+```
+
+Elementwise maximum custom op.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMax.npy_op"></a>
+
+#### npy\_op
+
+```python
+@property
+def npy_op() -> np.ufunc
+```
+
+Return the NumPy maximum implementation.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMax.cpp_op"></a>
+
+#### cpp\_op
+
+```python
+@property
+def cpp_op() -> str
+```
+
+Return the C++ operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMax.rtl_op"></a>
+
+#### rtl\_op
+
+```python
+@property
+def rtl_op() -> str
+```
+
+Return the RTL operator template string.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseMax.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model: ModelWrapper)
+```
+
+Skip minimization when float comparisons would be incompatible.
+
+<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.fmpadding
+
+Module for fmpadding.
 
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding"></a>
 
@@ -733,6 +1936,26 @@ class FMPadding(HWCustomOp)
 Abstraction layer for HW impplementation of FMPadding.
 Pads input image by given amount.
 
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_padded_odim"></a>
 
 #### get\_padded\_odim
@@ -742,6 +1965,66 @@ def get_padded_odim()
 ```
 
 Return the padded spatial size of the output.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_input_datatype"></a>
 
@@ -763,11 +2046,43 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.custom_op.fpgadataflow.lookup"></a>
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.fmpadding\_pixel
+
+Module for fmpadding pixel.
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel"></a>
 
@@ -776,6 +2091,28 @@ Returns FINN DataType of output. (Same as input datatype)
 ```python
 class FMPadding_Pixel(HWCustomOp)
 ```
+
+Class for FM Padding Pixel.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_padded_odim"></a>
 
@@ -786,6 +2123,66 @@ def get_padded_odim()
 ```
 
 Return the padded spatial size of the output.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_input_datatype"></a>
 
@@ -807,11 +2204,43 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel.FMPadding_Pixel.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.globalaccpool
+
+Module for globalaccpool.
 
 <a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool"></a>
 
@@ -822,6 +2251,76 @@ class GlobalAccPool(HWCustomOp)
 ```
 
 Abstraction layer for HW implementation of GlobalAccPool
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_input_datatype"></a>
 
@@ -863,7 +2362,319 @@ def get_outstream_width(ind=0)
 
 Returns output stream width.
 
-<a id="finn.custom_op.fpgadataflow"></a>
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.concat"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls
+
+Module for init.
+
+<a id="finn.custom_op.fpgadataflow.hls.register_custom_op"></a>
+
+#### register\_custom\_op
+
+```python
+def register_custom_op(cls) -> type[HLSBackend]
+```
+
+Register a custom HLS operation.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.attention\_heads\_hls
+
+HLS backend specializations for attention head split/merge ops.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls"></a>
+
+## SplitMultiHeads\_hls Objects
+
+```python
+class SplitMultiHeads_hls(  # noqa: Class name does not follow
+        # CapWords convention
+        SplitMultiHeads,
+        HLSBackend)
+```
+
+HLS backend implementation for splitting attention heads.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return attribute definitions including HLS backend settings.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return the maximum ap_int width used by this operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Populate global C++ includes for code generation.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Emit C++ type aliases and constant definitions.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Emit C++ code to read numpy input data for cppsim.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Emit C++ stream declarations for cppsim.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Emit C++ compute loop for head splitting.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Emit C++ code to write output streams to numpy files.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy()
+```
+
+Emit C++ code for saving outputs as numpy (unused).
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Emit the top-level HLS function signature.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Emit HLS pragmas for interface synthesis.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.SplitMultiHeads_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return interface names grouped by protocol.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls"></a>
+
+## MergeMultiHeads\_hls Objects
+
+```python
+class MergeMultiHeads_hls(  # noqa: Class name does not follow
+        # CapWords convention
+        MergeMultiHeads,
+        HLSBackend)
+```
+
+HLS backend implementation for merging attention heads.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return attribute definitions including HLS backend settings.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return the maximum ap_int width used by this operator.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Populate global C++ includes for code generation.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Emit C++ type aliases and constant definitions.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Emit C++ code to read numpy input data for cppsim.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Emit C++ stream declarations for cppsim.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Emit C++ compute loop for head merging.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Emit C++ code to write output streams to numpy files.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy()
+```
+
+Emit C++ code for saving outputs as numpy (unused).
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Emit the top-level HLS function signature.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Emit HLS pragmas for interface synthesis.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls.MergeMultiHeads_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return interface names grouped by protocol.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls"></a>
 
 ---
 
@@ -1000,21 +2811,53 @@ Return the names of input and output interfaces grouped by protocol.
 Collects interface names in a dictionary organized by protocol type
 (clock, reset, AXI stream, etc.) for Verilog module generation.
 
-<a id="finn.custom_op.fpgadataflow.squeeze"></a>
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.checksum\_hls
+
+Module for checksum hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls"></a>
 
 ## CheckSum\_hls Objects
 
 ```python
-class CheckSum_hls(HWCustomOp, HLSBackend)
+class CheckSum_hls(HLSBackend, HWCustomOp)
 ```
 
 Class that corresponds to custom_hls checksum function.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_input_datatype"></a>
 
@@ -1024,7 +2867,7 @@ Class that corresponds to custom_hls checksum function.
 def get_input_datatype(ind=0)
 ```
 
-Returns FINN DataType of input.
+Return FINN DataType of input.
 
 <a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_output_datatype"></a>
 
@@ -1034,13 +2877,195 @@ Returns FINN DataType of input.
 def get_output_datatype(ind=0)
 ```
 
-Returns FINN DataType of output.
+Return FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return ap int max w.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.npy_to_dynamic_output"></a>
+
+#### npy\_to\_dynamic\_output
+
+```python
+def npy_to_dynamic_output(context)
+```
+
+Return npy to dynamic output.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Return read npy data.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Return dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls.CheckSum_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.concat\_hls
+
+Module for concat hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls"></a>
 
@@ -1053,11 +3078,191 @@ class StreamingConcat_hls(StreamingConcat, HLSBackend)
 Streaming concatenation node with dynamically generated HLS.
 Only supports concatenating along the last axis.
 
-<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls.StreamingConcat_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.crop\_hls
+
+Module for crop hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls"></a>
+
+## Crop\_hls Objects
+
+```python
+class Crop_hls(Crop, HLSBackend)
+```
+
+Class for Crop hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls.Crop_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.duplicatestreams\_hls
+
+Module for duplicatestreams hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls"></a>
 
@@ -1069,7 +3274,117 @@ class DuplicateStreams_hls(DuplicateStreams, HLSBackend)
 
 Class that corresponds to finn-hlslib function of the same name.
 
-<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.timeout_condition"></a>
+
+#### timeout\_condition
+
+```python
+def timeout_condition()
+```
+
+Return timeout condition.
+
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls.DuplicateStreams_hls.timeout_read_stream"></a>
+
+#### timeout\_read\_stream
+
+```python
+def timeout_read_stream()
+```
+
+Return timeout read stream.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls"></a>
 
 ---
 
@@ -1339,6 +3654,18 @@ class ElementwiseSub_hls(  # CapWords convention
 
 HLS implementation of elementwise subtraction operation.
 
+<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls.ElementwiseAbsDiff_hls"></a>
+
+## ElementwiseAbsDiff\_hls Objects
+
+```python
+@register_custom_op
+class ElementwiseAbsDiff_hls(  # CapWords convention
+        ElementwiseBinaryOperation_hls, elementwise_binary.ElementwiseAbsDiff)
+```
+
+HLS implementation of elementwise absolute diff operation.
+
 <a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls.ElementwiseMul_hls"></a>
 
 ## ElementwiseMul\_hls Objects
@@ -1544,11 +3871,101 @@ class ElementwiseMax_hls(  # CapWords convention
 
 HLS Implementation of the elementwise max operation.
 
-<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.fmpadding\_pixel\_hls
+
+Module for fmpadding pixel hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls"></a>
+
+## FMPadding\_Pixel\_hls Objects
+
+```python
+class FMPadding_Pixel_hls(FMPadding_Pixel, HLSBackend)
+```
+
+Class for FM Padding Pixel hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls.FMPadding_Pixel_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.globalaccpool\_hls
+
+Module for globalaccpool hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls"></a>
 
@@ -1560,11 +3977,93 @@ class GlobalAccPool_hls(GlobalAccPool, HLSBackend)
 
 Class that corresponds to finn-hlslib AccPool_Batch function.
 
-<a id="finn.custom_op.fpgadataflow.hls.attention_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls.GlobalAccPool_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.hwsoftmax\_hls
+
+Module for hwsoftmax hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls"></a>
 
@@ -1573,6 +4072,88 @@ Class that corresponds to finn-hlslib AccPool_Batch function.
 ```python
 class HWSoftmax_hls(HWSoftmax, HLSBackend)
 ```
+
+Class for HW Softmax hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls.HWSoftmax_hls.timeout_value"></a>
 
@@ -1584,21 +4165,93 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.iodma\_hls
+
+Module for iodma hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls"></a>
 
 ## IODMA\_hls Objects
 
 ```python
-class IODMA_hls(HWCustomOp, HLSBackend)
+class IODMA_hls(HLSBackend, HWCustomOp)
 ```
 
 Class that corresponds to finn-hlslib DMA function(s).
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_input_datatype"></a>
 
@@ -1620,6 +4273,56 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
 <a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_ap_int_max_w"></a>
 
 #### get\_ap\_int\_max\_w
@@ -1630,11 +4333,63 @@ def get_ap_int_max_w()
 
 Return the maximum width of any ap_int used in this module.
 
-<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls.IODMA_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.labelselect\_hls
+
+Module for labelselect hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls"></a>
 
@@ -1646,11 +4401,103 @@ class LabelSelect_hls(LabelSelect, HLSBackend)
 
 Class that corresponds to finn-hlslib LabelSelect_Batch function.
 
-<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Return read npy data.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls.LabelSelect_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.layernorm\_hls
+
+Module for layernorm hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls"></a>
 
@@ -1659,6 +4506,88 @@ Class that corresponds to finn-hlslib LabelSelect_Batch function.
 ```python
 class LayerNorm_hls(LayerNorm, HLSBackend)
 ```
+
+Class for Layer Norm hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.hls.layernorm_hls.LayerNorm_hls.timeout_value"></a>
 
@@ -1670,11 +4599,13 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.lookup\_hls
+
+Module for lookup hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls"></a>
 
@@ -1686,11 +4617,123 @@ class Lookup_hls(Lookup, HLSBackend)
 
 Streaming elementwise HLS lookup, mapping indices to values.
 
-<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Return dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.generate_params"></a>
+
+#### generate\_params
+
+```python
+def generate_params(model, path)
+```
+
+Generate params.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls.Lookup_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return ap int max w.
+
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.matrixvectoractivation\_hls
+
+Module for matrixvectoractivation hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls"></a>
 
@@ -1702,6 +4745,26 @@ class MVAU_hls(MVAU, HLSBackend)
 
 Corresponds to finn-hlslib MatrixVectorActivation_Batch function.
 
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.lut_estimation"></a>
 
 #### lut\_estimation
@@ -1710,12 +4773,22 @@ Corresponds to finn-hlslib MatrixVectorActivation_Batch function.
 def lut_estimation()
 ```
 
-Calculates resource estimations for LUTs based on:
+Calculate resource estimations for LUTs based on:
 - FINN-R: An End-to-End Deep-Learning Framework for Fast
 Exploration of Quantized Neural Networks
 - M. Blott, T. B. Preusser, N. J. Fraser, G. Gambardella, K. O'Brien,
 Y. Umuroglu, M. Leeser and K. Vissers
-- 12. Sep 2018
+- 12. Sep 2018.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.dsp_estimation"></a>
+
+#### dsp\_estimation
+
+```python
+def dsp_estimation(fpgapart)
+```
+
+Return dsp estimation.
 
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.code_generation_ipgen"></a>
 
@@ -1735,15 +4808,125 @@ Generates c++ code and tcl script for ip generation.
 def get_template_param_values()
 ```
 
-Returns the template parameter values according to input, output and weight
+Return the template parameter values according to input, output and weight
 data types.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Return read npy data.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Return dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy()
+```
+
+Save as npy.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return ap int max w.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.minimize_weight_bit_width"></a>
 
 #### minimize\_weight\_bit\_width
 
 ```python
-def minimize_weight_bit_width(model)
+def minimize_weight_bit_width(model: "ModelWrapper") -> BaseDataType
 ```
 
 Minimize weight and threshold datatypes, with HLS-specific adjustments.
@@ -1754,18 +4937,30 @@ accumulator values get truncated, which can cause incorrect results.
 To prevent this, ensure threshold datatype is at least as wide as
 accumulator datatype.
 
-<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls.MVAU_hls.instantiate_ip"></a>
+
+#### instantiate\_ip
+
+```python
+def instantiate_ip(cmd)
+```
+
+Return instantiate ip.
+
+<a id="finn.custom_op.fpgadataflow.hls.pool_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.outer\_shuffle\_hls
+
+Module for outer shuffle hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.auto_size_simd"></a>
 
 #### auto\_size\_simd
 
 ```python
-def auto_size_simd(I_dim: int, SIMD: int) -> Optional[int]
+def auto_size_simd(I_dim: int, SIMD: int) -> int | None
 ```
 
 Return the smallest divisor d of I_dim such that d > SIMD.
@@ -1779,6 +4974,88 @@ if no such divisor exists, return None.
 class OuterShuffle_hls(OuterShuffle, HLSBackend)
 ```
 
+Class for Outer Shuffle hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
 <a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls.OuterShuffle_hls.timeout_value"></a>
 
 #### timeout\_value
@@ -1789,7 +5066,7 @@ def timeout_value()
 
 Set timeout value for HLS functions defined for one clock cycle
 
-<a id="finn.custom_op.fpgadataflow.hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls"></a>
 
 ---
 
@@ -1814,7 +5091,6 @@ Output shape (BatchSize,OutImgDim,OutImgDim,Channels)
 
 **Notes**:
 
-  
   * The input shape was chosen to be compatible with im2col (only true when there
   is not folding).
   * The actual data layout produced by the hlslib kernels is different
@@ -1894,11 +5170,114 @@ def execute_node(context, graph)
 
 Execute the node in HLS C++ simulation.
 
-<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.hls.replicate\_stream\_hls
+
+Module for replicate stream hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls"></a>
+
+## ReplicateStream\_hls Objects
+
+```python
+class ReplicateStream_hls(  # noqa: Class name does not follow
+        # CapWords convention
+        ReplicateStream,
+        HLSBackend)
+```
+
+Class for Replicate Stream hls.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.get_ap_int_max_w"></a>
+
+#### get\_ap\_int\_max\_w
+
+```python
+def get_ap_int_max_w()
+```
+
+Return ap int max w.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls.ReplicateStream_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.requant\_hls
+
+Module for requant hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls"></a>
 
@@ -1918,6 +5297,26 @@ the generated code skips the unnecessary multiply/add operations.
 
 Note: This backend is primarily for FLOAT32 inputs. For integer inputs,
 prefer Requant_rtl which is more efficient.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.get_exp_cycles"></a>
 
@@ -1940,6 +5339,46 @@ def generate_params(model, path)
 ```
 
 Generate scale and bias parameter arrays as HLS header file.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
 
 <a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.read_npy_data"></a>
 
@@ -1981,6 +5420,16 @@ def save_as_npy()
 
 Empty - output saving is handled in dataoutstrm.
 
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
 <a id="finn.custom_op.fpgadataflow.hls.requant_hls.Requant_hls.execute_node"></a>
 
 #### execute\_node
@@ -1994,11 +5443,13 @@ Execute the node using cppsim or rtlsim.
 Custom implementation that only passes input 0 (data), since scale and
 bias are embedded as parameters in the generated code.
 
-<a id="finn.custom_op.fpgadataflow.hls.fmpadding_pixel_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.split\_hls
+
+Module for split hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls"></a>
 
@@ -2011,7 +5462,97 @@ class StreamingSplit_hls(StreamingSplit, HLSBackend)
 Streaming split node with dynamically generated HLS.
 Only supports splitting along the last axis.
 
-<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.timeout_condition"></a>
+
+#### timeout\_condition
+
+```python
+def timeout_condition()
+```
+
+Return timeout condition.
+
+<a id="finn.custom_op.fpgadataflow.hls.split_hls.StreamingSplit_hls.timeout_read_stream"></a>
+
+#### timeout\_read\_stream
+
+```python
+def timeout_read_stream()
+```
+
+Return timeout read stream.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls"></a>
 
 ---
 
@@ -2098,6 +5639,8 @@ Generate the C++ function signature for the IP block generation.
 
 ## finn.custom\_op.fpgadataflow.hls.streamingdatawidthconverter\_hls
 
+Module for streamingdatawidthconverter hls.
+
 <a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls"></a>
 
 ## StreamingDataWidthConverter\_hls Objects
@@ -2109,11 +5652,93 @@ class StreamingDataWidthConverter_hls(StreamingDataWidthConverter, HLSBackend)
 Class that corresponds to finn-hlslib StreamingDataWidthConverter_Batch
 function.
 
-<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls.StreamingDataWidthConverter_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.streamingfifo\_hls
+
+Module for streamingfifo hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls"></a>
 
@@ -2125,7 +5750,97 @@ class StreamingFIFO_hls(StreamingFIFO, HLSBackend)
 
 HLS-based FIFO implementation. Currently only used as virtual FIFO for live FIFO-sizing.
 
-<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes() -> None
+```
+
+Add global include for virtual FIFO implementation.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var) -> None
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas()
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls.StreamingFIFO_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls"></a>
 
 ---
 
@@ -2447,29 +6162,6 @@ Returns
 list[str]
     List of tcl directives for HLS IP generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.derive_characteristic_fxns"></a>
-
-#### derive\_characteristic\_fxns
-
-```python
-def derive_characteristic_fxns(period: int,
-                               override_rtlsim_dict: dict | None = None
-                               ) -> None
-```
-
-Derive characteristic functions for performance estimation.
-
-Parameters
-----------
-period : int
-    Clock period in nanoseconds
-override_rtlsim_dict : dict | None
-    Optional dictionary to override RTL simulation parameters.
-
-Returns
--------
-None
-
 <a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.minimize_weight_bit_width"></a>
 
 #### minimize\_weight\_bit\_width
@@ -2486,18 +6178,20 @@ input values get truncated, which can cause incorrect results.
 To prevent this, ensure threshold datatype is at least as wide as
 input datatype.
 
-<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.tlastmarker\_hls
+
+Module for tlastmarker hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls"></a>
 
 ## TLastMarker\_hls Objects
 
 ```python
-class TLastMarker_hls(HWCustomOp, HLSBackend)
+class TLastMarker_hls(HLSBackend, HWCustomOp)
 ```
 
 Node that adds/removes AXI stream TLAST signals where needed. Its behavior
@@ -2507,7 +6201,296 @@ This node  may be needed at the end of the network to signal a DMA write
 (needed by the FINN PYNQ shell) or at the beginning to remove the end-of-burst
 from DMA read.
 
-<a id="finn.custom_op.fpgadataflow.hls.requant_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node: "NodeProto", **kwargs: Any) -> None
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
+    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+            | None],
+]
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: "ModelWrapper") -> NodeProto
+```
+
+Create shape compatible op.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: "ModelWrapper") -> None
+```
+
+Not supported for datatype inference.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes() -> None
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var: str) -> None
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data() -> None
+```
+
+Return read npy data.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute() -> None
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm() -> None
+```
+
+Return dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction() -> None
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas() -> None
+```
+
+Return pragmas.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values() -> int
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind: int = 0) -> BaseDataType
+```
+
+Return the input data type.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The QONNX data type for the input.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If dataType attribute is invalid.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind: int = 0) -> BaseDataType
+```
+
+Return the output data type.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The QONNX data type for the output.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If dataType attribute is invalid.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the normal (unfolded) input shape.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The normal input shape dimensions.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If normal_shape attribute is invalid or empty.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the normal (unfolded) output shape.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Tuple containing the normal output shape dimensions.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind: int = 0) -> tuple[Literal[1], int, int]
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind: int = 0) -> tuple[Literal[1], int, int]
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind: int = 0) -> int
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind: int = 0) -> int
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl() -> None
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls.TLastMarker_hls.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names(
+) -> dict[str, list[tuple[str, int]] | list[str]]
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
 
 ---
 
@@ -2588,11 +6571,13 @@ def blackboxfunction() -> None
 
 Generate the C++ function signature for the IP block generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.replicate_stream_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.upsampler\_hls
+
+Module for upsampler hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls"></a>
 
@@ -2606,11 +6591,83 @@ Corresponds to finn-hlslib UpsampleNearestNeighbour function.
 Upsampling is done with the Nearest Neighbour algorithm.
 The layer expects square feature maps for the in and output.
 
-<a id="finn.custom_op.fpgadataflow.hls.pool_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction()
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls.UpsampleNearestNeighbour_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hls.vectorvectoractivation\_hls
+
+Module for vectorvectoractivation hls.
 
 <a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls"></a>
 
@@ -2621,6 +6678,26 @@ class VVAU_hls(VVAU, HLSBackend)
 ```
 
 Corresponds to finn-hlslib Vector_Vector_Activate_Batch function
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.lut_estimation"></a>
 
@@ -2636,6 +6713,26 @@ Exploration of Quantized Neural Networks
 - M. Blott, T. B. Preusser, N. J. Fraser, G. Gambardella, K. O'Brien,
 Y. Umuroglu, M. Leeser and K. Vissers
 - 12. Sep 2018
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.dsp_estimation"></a>
+
+#### dsp\_estimation
+
+```python
+def dsp_estimation(fpgapart)
+```
+
+Return dsp estimation.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.code_generation_ipgen"></a>
 
@@ -2658,12 +6755,102 @@ def get_template_param_values()
 Returns the template parameter values according to input, output and weight
 data types.
 
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.global_includes"></a>
+
+#### global\_includes
+
+```python
+def global_includes()
+```
+
+Return global includes.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.defines"></a>
+
+#### defines
+
+```python
+def defines(var)
+```
+
+Return defines.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.read_npy_data"></a>
+
+#### read\_npy\_data
+
+```python
+def read_npy_data()
+```
+
+Return read npy data.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.strm_decl"></a>
+
+#### strm\_decl
+
+```python
+def strm_decl()
+```
+
+Return strm decl.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.docompute"></a>
+
+#### docompute
+
+```python
+def docompute()
+```
+
+Return docompute.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.dataoutstrm"></a>
+
+#### dataoutstrm
+
+```python
+def dataoutstrm()
+```
+
+Return dataoutstrm.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.save_as_npy"></a>
+
+#### save\_as\_npy
+
+```python
+def save_as_npy() -> None
+```
+
+Save as npy.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.blackboxfunction"></a>
+
+#### blackboxfunction
+
+```python
+def blackboxfunction() -> None
+```
+
+Return blackboxfunction.
+
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.pragmas"></a>
+
+#### pragmas
+
+```python
+def pragmas() -> None
+```
+
+Return pragmas.
+
 <a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.minimize_weight_bit_width"></a>
 
 #### minimize\_weight\_bit\_width
 
 ```python
-def minimize_weight_bit_width(model)
+def minimize_weight_bit_width(model) -> BaseDataType
 ```
 
 Minimize weight and threshold datatypes, with HLS-specific adjustments.
@@ -2674,7 +6861,17 @@ accumulator values get truncated, which can cause incorrect results.
 To prevent this, ensure threshold datatype is at least as wide as
 accumulator datatype.
 
-<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls.VVAU_hls.instantiate_ip"></a>
+
+#### instantiate\_ip
+
+```python
+def instantiate_ip(cmd)
+```
+
+Return instantiate ip.
+
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls"></a>
 
 ---
 
@@ -2687,7 +6884,7 @@ HLS backend implementation for FINN custom operations.
 ## HLSBackend Objects
 
 ```python
-class HLSBackend(ABC)
+class HLSBackend(HWCustomOp, ABC)
 ```
 
 HLSBackend class all custom ops that correspond to a finn-hlslib
@@ -2700,7 +6897,12 @@ when writing a new HLS custom op node.
 #### get\_nodeattr\_types
 
 ```python
-def get_nodeattr_types()
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
+    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+            | None],
+]
 ```
 
 Return dictionary of node attribute types and properties.
@@ -2710,7 +6912,7 @@ Return dictionary of node attribute types and properties.
 #### get\_all\_verilog\_paths
 
 ```python
-def get_all_verilog_paths()
+def get_all_verilog_paths() -> list[str]
 ```
 
 Return list of all folders containing Verilog code for this node.
@@ -2720,7 +6922,7 @@ Return list of all folders containing Verilog code for this node.
 #### get\_all\_verilog\_filenames
 
 ```python
-def get_all_verilog_filenames(abspath=False)
+def get_all_verilog_filenames(abspath: bool = False) -> list[str]
 ```
 
 Return list of all Verilog files used for this node.
@@ -2730,10 +6932,10 @@ Return list of all Verilog files used for this node.
 #### prepare\_rtlsim
 
 ```python
-def prepare_rtlsim(behav=False)
+def prepare_rtlsim(behav: bool = False) -> None
 ```
 
-Creates a xsi emulation library for the RTL code generated
+Create a xsi emulation library for the RTL code generated
 for this node, sets the rtlsim_so attribute to its path.
 
 <a id="finn.custom_op.fpgadataflow.hlsbackend.HLSBackend.code_generation_ipgen"></a>
@@ -2741,7 +6943,8 @@ for this node, sets the rtlsim_so attribute to its path.
 #### code\_generation\_ipgen
 
 ```python
-def code_generation_ipgen(model, fpgapart, clk)
+def code_generation_ipgen(model: "ModelWrapper", fpgapart: str,
+                          clk: float) -> None
 ```
 
 Generate C++ code and TCL script for IP generation.
@@ -2751,7 +6954,7 @@ Generate C++ code and TCL script for IP generation.
 #### ipgen\_default\_directives
 
 ```python
-def ipgen_default_directives()
+def ipgen_default_directives() -> list[str]
 ```
 
 Return list of default HLS synthesis directives.
@@ -2761,7 +6964,7 @@ Return list of default HLS synthesis directives.
 #### ipgen\_extra\_directives
 
 ```python
-def ipgen_extra_directives()
+def ipgen_extra_directives() -> list[str]
 ```
 
 Return a list of extra TCL directives for HLS synthesis.
@@ -2771,7 +6974,7 @@ Return a list of extra TCL directives for HLS synthesis.
 #### ipgen\_singlenode\_code
 
 ```python
-def ipgen_singlenode_code(fpgapart=None)
+def ipgen_singlenode_code(fpgapart: str | None = None) -> None
 ```
 
 Build the bash script for IP generation using the CallHLS utility.
@@ -2781,7 +6984,7 @@ Build the bash script for IP generation using the CallHLS utility.
 #### code\_generation\_cppsim
 
 ```python
-def code_generation_cppsim(model)
+def code_generation_cppsim(model: ModelWrapper) -> None
 ```
 
 Generate C++ code for simulation (cppsim).
@@ -2791,7 +6994,7 @@ Generate C++ code for simulation (cppsim).
 #### code\_generation\_ipi
 
 ```python
-def code_generation_ipi()
+def code_generation_ipi() -> list[str]
 ```
 
 Construct and return the TCL for node instantiation in Vivado IPI.
@@ -2801,7 +7004,7 @@ Construct and return the TCL for node instantiation in Vivado IPI.
 #### compile\_singlenode\_code
 
 ```python
-def compile_singlenode_code()
+def compile_singlenode_code() -> None
 ```
 
 Build bash script for compilation using CppBuilder and execute to produce executable.
@@ -2811,7 +7014,7 @@ Build bash script for compilation using CppBuilder and execute to produce execut
 #### npy\_to\_dynamic\_output
 
 ```python
-def npy_to_dynamic_output(context)
+def npy_to_dynamic_output(context: dict[str, np.ndarray]) -> None
 ```
 
 Read output.npy file generated from cppsim and place into context dictionary.
@@ -2821,7 +7024,7 @@ Read output.npy file generated from cppsim and place into context dictionary.
 #### exec\_precompiled\_singlenode\_model
 
 ```python
-def exec_precompiled_singlenode_model()
+def exec_precompiled_singlenode_model() -> None
 ```
 
 Execute precompiled executable.
@@ -2831,7 +7034,7 @@ Execute precompiled executable.
 #### hls\_sname
 
 ```python
-def hls_sname()
+def hls_sname() -> Literal["V"]
 ```
 
 Get the naming convention used by Vitis HLS for stream signals
@@ -2842,7 +7045,7 @@ Example: the TDATA for a stream called "out" would be out_V_TDATA.
 #### execute\_node
 
 ```python
-def execute_node(context, graph)
+def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 ```
 
 Execute node in specified mode (cppsim or rtlsim).
@@ -2853,10 +7056,10 @@ Execute node in specified mode (cppsim or rtlsim).
 
 ```python
 @abstractmethod
-def global_includes()
+def global_includes() -> None
 ```
 
-Function to set the global includes for c++ code that has to be generated
+Set the global includes for c++ code that has to be generated
 for cppsim or rtlsim, is member function of HLSBackend class but has to
 be filled by every node.
 
@@ -2866,10 +7069,10 @@ be filled by every node.
 
 ```python
 @abstractmethod
-def defines(var)
+def defines(var: str) -> None
 ```
 
-Function to set the define commands for c++ code that has to be generated
+Set the define commands for c++ code that has to be generated
 for cppsim or rtlsim, is member function of HLSBackend class but has to
 be filled by every node.
 
@@ -2882,7 +7085,7 @@ added.
 #### read\_npy\_data
 
 ```python
-def read_npy_data()
+def read_npy_data() -> None
 ```
 
 Generate commands for reading data from .npy file in C++.
@@ -2893,7 +7096,7 @@ Might need to be overwritten depending on CustomOp.
 #### strm\_decl
 
 ```python
-def strm_decl()
+def strm_decl() -> None
 ```
 
 Generate commands for stream declaration in C++.
@@ -2905,10 +7108,10 @@ Might need to be overwritten depending on CustomOp.
 
 ```python
 @abstractmethod
-def docompute()
+def docompute() -> None
 ```
 
-Function to generate the commands for the computational part of the
+Generate the commands for the computational part of the
 c++ code, is member function of HLSBackend class but has to be filled
 by every node.
 
@@ -2917,7 +7120,7 @@ by every node.
 #### dataoutstrm
 
 ```python
-def dataoutstrm()
+def dataoutstrm() -> None
 ```
 
 Generate commands for reading out data from C++ and converting to npy format.
@@ -2928,7 +7131,7 @@ Might need to be overwritten depending on CustomOp.
 #### save\_as\_npy
 
 ```python
-def save_as_npy()
+def save_as_npy() -> None
 ```
 
 Generate commands for saving data in .npy file in C++.
@@ -2939,10 +7142,10 @@ Generate commands for saving data in .npy file in C++.
 
 ```python
 @abstractmethod
-def blackboxfunction()
+def blackboxfunction() -> None
 ```
 
-Function to generate a blackbock function in c++ from which an IP block
+Generate a blackbock function in c++ from which an IP block
 will be generated, is member function of HLSBackend class but has to be filled
 by every node.
 
@@ -2951,7 +7154,7 @@ by every node.
 #### pragmas
 
 ```python
-def pragmas()
+def pragmas() -> None
 ```
 
 Generate pragma commands in C++.
@@ -2962,7 +7165,7 @@ Might need to be overwritten depending on CustomOp.
 #### get\_ap\_int\_max\_w
 
 ```python
-def get_ap_int_max_w()
+def get_ap_int_max_w() -> int
 ```
 
 Return the maximum width of any ap_int used in this module. Used to set the
@@ -2973,7 +7176,7 @@ AP_INT_MAX_W definition for HLS.
 #### timeout\_value
 
 ```python
-def timeout_value()
+def timeout_value() -> None
 ```
 
 Set timeout value for HLS functions defined for one clock cycle.
@@ -2983,7 +7186,7 @@ Set timeout value for HLS functions defined for one clock cycle.
 #### timeout\_condition
 
 ```python
-def timeout_condition()
+def timeout_condition() -> None
 ```
 
 Set timeout condition for HLS functions defined for one clock cycle.
@@ -2993,12 +7196,12 @@ Set timeout condition for HLS functions defined for one clock cycle.
 #### timeout\_read\_stream
 
 ```python
-def timeout_read_stream()
+def timeout_read_stream() -> None
 ```
 
 Set reading output stream procedure for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.pool"></a>
+<a id="finn.custom_op.fpgadataflow.reshape"></a>
 
 ---
 
@@ -3027,7 +7230,7 @@ when writing a new fpgadataflow custom op node.
 #### \_\_init\_\_
 
 ```python
-def __init__(onnx_node: NodeProto, **kwargs: Any) -> None
+def __init__(onnx_node: NodeProto, **kwargs: int) -> None
 ```
 
 Initialize HWCustomOp with an ONNX node.
@@ -3044,8 +7247,8 @@ Initialize HWCustomOp with an ONNX node.
 ```python
 def get_nodeattr_types() -> dict[
     str,
-    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
-    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+    tuple[str, bool, int | float | str | bool | np.ndarray | list]
+    | tuple[str, bool, int | float | str | bool | np.ndarray | list, set
             | None],
 ]
 ```
@@ -3257,7 +7460,7 @@ Set reset input in finnxsi to zero, toggle the clock and set it back to one.
 
 ```python
 def rtlsim_multi_io(sim: SimEngine,
-                    io_dict: dict[str, Any],
+                    io_dict: dict[str, dict[str, list[int]]],
                     sname: str = "_V") -> None
 ```
 
@@ -3268,7 +7471,7 @@ Run rtlsim for this node, supports multiple i/o streams.
 #### verify\_node
 
 ```python
-def verify_node() -> None
+def verify_node() -> Any
 ```
 
 Can be implemented to verify that all attributes the node needs
@@ -3280,7 +7483,7 @@ check if the number of inputs is equal to the expected number.
 #### generate\_params
 
 ```python
-def generate_params(model: "ModelWrapper", path: str) -> None
+def generate_params(model: "ModelWrapper", path: str | Path) -> None
 ```
 
 Generate parameters (i.e. weights and thresholds).
@@ -3454,10 +7657,10 @@ Calculate and returns the WMEM.
 #### generate\_hdl\_memstream
 
 ```python
-def generate_hdl_memstream(fpgapart, pumped_memory=0)
+def generate_hdl_memstream(fpgapart: str, pumped_memory: int = 0) -> None
 ```
 
-Helper function to generate verilog code for memstream component.
+Generate verilog code for memstream component.
 Currently utilized by MVAU, VVAU and HLS Thresholding layer.
 
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_fetch_weights"></a>
@@ -3465,10 +7668,10 @@ Currently utilized by MVAU, VVAU and HLS Thresholding layer.
 #### generate\_hdl\_fetch\_weights
 
 ```python
-def generate_hdl_fetch_weights(fpgapart)
+def generate_hdl_fetch_weights(fpgapart: str) -> None
 ```
 
-Helper function to generate verilog code for fetch_weights component.
+Generate verilog code for fetch_weights component.
 Currently utilized by MVAU.
 
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_dynload"></a>
@@ -3481,34 +7684,12 @@ def generate_hdl_dynload() -> None
 
 Generate HDL for dynamic load wrapper.
 
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.derive_characteristic_fxns"></a>
-
-#### derive\_characteristic\_fxns
-
-```python
-def derive_characteristic_fxns(period: int,
-                               override_rtlsim_dict: dict | None = None,
-                               pre_hook=None) -> None
-```
-
-Return the unconstrained characteristic functions for this node.
-
-**Arguments**:
-
-- `period` - The characterization period.
-- `override_rtlsim_dict` - Optional dictionary to override rtlsim settings.
-  
-
-**Raises**:
-
-- `ValueError` - If period is too short to characterize the node.
-
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.adapt_for_loop_body"></a>
 
 #### adapt\_for\_loop\_body
 
 ```python
-def adapt_for_loop_body(input_types)
+def adapt_for_loop_body(input_types: "list[LoopBodyInputType]") -> None
 ```
 
 Called by LoopRolling transformation to allow operators to adapt their
@@ -3530,11 +7711,13 @@ their behavior when placed in loops should override this method.
   in a loop context (PARAMETER type), it might need to change
   an attribute like `rhs_style` from "const" to "input".
 
-<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
+<a id="finn.custom_op.fpgadataflow.squeeze"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.hwsoftmax
+
+Module for hwsoftmax.
 
 <a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax"></a>
 
@@ -3546,6 +7729,56 @@ class HWSoftmax(HWCustomOp)
 
 Abstraction layer for HW implementation of SoftMax layers.
 
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
 <a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_input_datatype"></a>
 
 #### get\_input\_datatype
@@ -3555,6 +7788,36 @@ def get_input_datatype(ind=0)
 ```
 
 Returns FINN DataType of input.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
 
 <a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_output_datatype"></a>
 
@@ -3566,11 +7829,33 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.rtl.finn_loop"></a>
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.hwsoftmax.HWSoftmax.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.crop"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.inner\_shuffle
+
+Module for inner shuffle.
 
 <a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle"></a>
 
@@ -3581,6 +7866,126 @@ class InnerShuffle(HWCustomOp)
 ```
 
 Abstraction layer for the Parallel 2D transpose.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
 
 <a id="finn.custom_op.fpgadataflow.inner_shuffle.InnerShuffle.get_exp_cycles"></a>
 
@@ -3597,11 +8002,13 @@ must be fully written before reads can begin, adding one extra page of
 latency beyond the streaming throughput. Empirically verified to match
 cycles_rtlsim within atol=10.
 
-<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
+<a id="finn.custom_op.fpgadataflow.hls"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.labelselect
+
+Module for labelselect.
 
 <a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect"></a>
 
@@ -3612,6 +8019,76 @@ class LabelSelect(HWCustomOp)
 ```
 
 Abstraction layer for HW implementation of LabelSelect
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_input_datatype"></a>
 
@@ -3653,11 +8130,43 @@ def get_outstream_width(ind=0)
 
 Returns output stream width.
 
-<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter"></a>
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.layernorm
+
+Module for layernorm.
 
 <a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm"></a>
 
@@ -3668,6 +8177,76 @@ class LayerNorm(HWCustomOp)
 ```
 
 Abstraction layer for HW implementation of the LayerNorm layer.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
 
 <a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_input_datatype"></a>
 
@@ -3689,11 +8268,43 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output.
 
-<a id="finn.custom_op.fpgadataflow.fmpadding_pixel"></a>
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.layernorm.LayerNorm.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.lookup
+
+Module for lookup.
 
 <a id="finn.custom_op.fpgadataflow.lookup.Lookup"></a>
 
@@ -3706,7 +8317,167 @@ class Lookup(HWCustomOp)
 Abstraction layer for HW implementation of streaming elementwise lookup,
 mapping indices to values.
 
-<a id="finn.custom_op.fpgadataflow.split"></a>
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.bram_estimation"></a>
+
+#### bram\_estimation
+
+```python
+def bram_estimation()
+```
+
+Return bram estimation.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.bram_efficiency_estimation"></a>
+
+#### bram\_efficiency\_estimation
+
+```python
+def bram_efficiency_estimation()
+```
+
+Return bram efficiency estimation.
+
+<a id="finn.custom_op.fpgadataflow.lookup.Lookup.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return the names of the interface signals for the verilog top module.
+
+<a id="finn.custom_op.fpgadataflow.shuffle"></a>
 
 ---
 
@@ -3733,7 +8504,7 @@ Abstraction layer for HW implementation of MatrixVectorActivation layers.
 #### \_\_init\_\_
 
 ```python
-def __init__(onnx_node, **kwargs)
+def __init__(onnx_node: "NodeProto", **kwargs: int) -> None
 ```
 
 Initialize the MVAU custom operation.
@@ -3750,7 +8521,12 @@ onnx_node : NodeProto
 #### get\_nodeattr\_types
 
 ```python
-def get_nodeattr_types()
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
+    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+            | None],
+]
 ```
 
 Get dictionary of attribute names and their types for this node.
@@ -3999,15 +8775,15 @@ int
 #### bram\_estimation
 
 ```python
-def bram_estimation()
+def bram_estimation() -> int
 ```
 
-Calculates resource estimation for BRAM based on:
+Calculate resource estimation for BRAM based on:
 - FINN-R: An End-to-End Deep-Learning Framework for Fast
 Exploration of Quantized Neural Networks
 - M. Blott, T. B. Preusser, N. J. Fraser, G. Gambardella, K. O'Brien,
 Y. Umuroglu, M. Leeser and K. Vissers
-- 12. Sep 2018
+- 12. Sep 2018.
 
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.bram_efficiency_estimation"></a>
 
@@ -4115,7 +8891,6 @@ of weights.
 
 **Arguments**:
 
-  
   * weights : numpy array with weights to be put into the file
   * weight_file_mode : one of {hls_header, decoupled_verilog_dat,
   decoupled_runtime}
@@ -4153,21 +8928,6 @@ Returns
 dict
     Dictionary with operation types and counts as key-value pairs
 
-<a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.derive_characteristic_fxns"></a>
-
-#### derive\_characteristic\_fxns
-
-```python
-def derive_characteristic_fxns(period)
-```
-
-Derive characteristic performance functions for this node.
-
-Parameters
-----------
-period : float
-    Clock period in nanoseconds
-
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.get_verilog_top_module_intf_names"></a>
 
 #### get\_verilog\_top\_module\_intf\_names
@@ -4198,11 +8958,46 @@ Returns
 list of str
     List of TCL commands for Vivado IP integrator
 
-<a id="finn.custom_op.fpgadataflow.replicate_stream"></a>
+<a id="finn.custom_op.fpgadataflow.fmpadding_pixel"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.outer\_shuffle
+
+OuterShuffle custom op and simulation helpers.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle._NestSim"></a>
+
+## \_NestSim Objects
+
+```python
+class _NestSim()
+```
+
+Simulate the Nest<R, W, N, C, V...> HLS template from input_gen.hpp.
+
+Models the read-pointer and free-pointer update logic of the HLS reorder
+buffer, including loop termination and counter reset behavior.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle._NestSim.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(R, W, *rest)
+```
+
+Initialize the nested loop simulation state.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle._NestSim.tick"></a>
+
+#### tick
+
+```python
+def tick()
+```
+
+Advance the simulation by one step and return increments.
 
 <a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle"></a>
 
@@ -4214,6 +9009,136 @@ class OuterShuffle(HWCustomOp)
 
 Abstraction layer for HW OuterShuffle (rearrange and transpose) layers.
 Only permutations that do not effect the inner most dimensions are feasible
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize the OuterShuffle custom op wrapper.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return the node attribute schema for OuterShuffle.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return the non-folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return the non-folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute the outer shuffle using numpy reshape/transpose.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return the input datatype.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer and propagate the node datatype.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Validate node attributes and shapes (not implemented).
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return the input stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return the output stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return the output datatype.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return the folded output shape for SIMD streaming.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return the folded input shape for SIMD streaming.
 
 <a id="finn.custom_op.fpgadataflow.outer_shuffle.OuterShuffle.get_exp_cycles"></a>
 
@@ -4237,7 +9162,7 @@ The HLS pipeline has three stall sources:
 
 When buf_size > 262144 (URAM), pipeline II=3 due to read latency.
 
-<a id="finn.custom_op.fpgadataflow.labelselect"></a>
+<a id="finn.custom_op.fpgadataflow.thresholding"></a>
 
 ---
 
@@ -4261,7 +9186,6 @@ Output shape (BatchSize,OutImgDim,OutImgDim,Channels)
 
 **Notes**:
 
-  
   * The input shape was chosen to be compatible with im2col (only true when there
   is not folding).
   * The actual data layout produced by the hlslib kernels is different
@@ -4401,11 +9325,246 @@ def execute_node(context, graph)
 
 Executes the node with inputs from context writing outputs to context.
 
-<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.replicate\_stream
+
+Module for replicate stream.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream"></a>
+
+## ReplicateStream Objects
+
+```python
+class ReplicateStream(HWCustomOp)
+```
+
+Class for Replicate Stream.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.num"></a>
+
+#### num
+
+```python
+@property
+def num()
+```
+
+Return num.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.dtype"></a>
+
+#### dtype
+
+```python
+@property
+def dtype()
+```
+
+Return dtype.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.num_elems"></a>
+
+#### num\_elems
+
+```python
+@property
+def num_elems()
+```
+
+Return num elems.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.pe"></a>
+
+#### pe
+
+```python
+@property
+def pe()
+```
+
+Return pe.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.num_inputs"></a>
+
+#### num\_inputs
+
+```python
+@property
+def num_inputs()
+```
+
+Return num inputs.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model: ModelWrapper)
+```
+
+Create shape compatible op.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: ModelWrapper)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.replicate_stream.ReplicateStream.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.requant
+
+Module for requant.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant"></a>
 
@@ -4427,6 +9586,26 @@ Inputs:
     input[0]: Data tensor to requantize
     input[1]: Scale tensor (per-channel or scalar, stored as initializer)
     input[2]: Bias tensor (per-channel or scalar, stored as initializer)
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_scale"></a>
 
@@ -4458,6 +9637,26 @@ def is_per_channel(model)
 
 Check if scale/bias are per-channel (vs per-tensor).
 
+<a id="finn.custom_op.fpgadataflow.requant.Requant.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.requant.Requant.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_input_datatype"></a>
 
 #### get\_input\_datatype
@@ -4466,7 +9665,7 @@ Check if scale/bias are per-channel (vs per-tensor).
 def get_input_datatype(ind=0)
 ```
 
-Returns FINN DataType of input.
+Return FINN DataType of input.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_output_datatype"></a>
 
@@ -4476,7 +9675,7 @@ Returns FINN DataType of input.
 def get_output_datatype(ind=0)
 ```
 
-Returns FINN DataType of output.
+Return FINN DataType of output.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_normal_input_shape"></a>
 
@@ -4486,7 +9685,7 @@ Returns FINN DataType of output.
 def get_normal_input_shape(ind=0)
 ```
 
-Returns input shape in format [N, H, W, C] or [N, C].
+Return input shape in format [N, H, W, C] or [N, C].
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_normal_output_shape"></a>
 
@@ -4496,7 +9695,7 @@ Returns input shape in format [N, H, W, C] or [N, C].
 def get_normal_output_shape(ind=0)
 ```
 
-Returns output shape.
+Return output shape.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_folded_input_shape"></a>
 
@@ -4506,7 +9705,7 @@ Returns output shape.
 def get_folded_input_shape(ind=0)
 ```
 
-Returns folded input shape.
+Return folded input shape.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_folded_output_shape"></a>
 
@@ -4516,7 +9715,7 @@ Returns folded input shape.
 def get_folded_output_shape(ind=0)
 ```
 
-Returns folded output shape.
+Return folded output shape.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_exp_cycles"></a>
 
@@ -4526,7 +9725,7 @@ Returns folded output shape.
 def get_exp_cycles()
 ```
 
-Returns expected number of cycles for execution.
+Return expected number of cycles for execution.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.execute_node"></a>
 
@@ -4546,7 +9745,7 @@ Execute the requant operation.
 def get_instream_width(ind=0)
 ```
 
-Returns input stream width.
+Return input stream width.
 
 <a id="finn.custom_op.fpgadataflow.requant.Requant.get_outstream_width"></a>
 
@@ -4556,9 +9755,9 @@ Returns input stream width.
 def get_outstream_width(ind=0)
 ```
 
-Returns output stream width.
+Return output stream width.
 
-<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
+<a id="finn.custom_op.fpgadataflow"></a>
 
 ---
 
@@ -4769,7 +9968,7 @@ def register_custom_op(cls)
 
 Registers a class into the custom_op dictionary
 
-<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl"></a>
 
 ---
 
@@ -4969,7 +10168,7 @@ LUTRAM/BRAM/URAM implementation).
 #### select\_impl\_style
 
 ```python
-def select_impl_style()
+def select_impl_style() -> Literal["parallel", "default"]
 ```
 
 Select implementation style based on folding configuration.
@@ -5044,11 +10243,13 @@ Returns a configuration dict to re-configure FM dimension during
 runtime. Stride and dilation can also be changed. Certain restrictions
 apply (e.g. component must be synthesized for largest buffer size).
 
-<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtl.elementwise\_binary\_rtl
+
+Module for elementwise binary rtl.
 
 <a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl"></a>
 
@@ -5059,6 +10260,26 @@ class ElementwiseBinary_rtl(ElementwiseBinaryOperation, RTLBackend)
 ```
 
 Base CustomOp wrapper for the finn-rtllib eltwisef component.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.adapt_for_loop_body"></a>
 
@@ -5074,6 +10295,26 @@ When an elementwise operator is placed inside a loop, parameters that
 are indexed per iteration (PARAMETER type) need to be received as
 streaming inputs rather than embedded constants. This method changes
 the lhs_style/rhs_style attributes from "const" to "input" as needed.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate hdl.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath=False)
+```
+
+Return rtl file list.
 
 <a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.get_verilog_top_module_intf_names"></a>
 
@@ -5097,6 +10338,76 @@ def code_generation_ipi()
 ```
 
 Constructs and returns the TCL for node instantiation in Vivado IPI.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.instantiate_ip"></a>
+
+#### instantiate\_ip
+
+```python
+def instantiate_ip(cmd)
+```
+
+Return instantiate ip.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.generate_params"></a>
+
+#### generate\_params
+
+```python
+def generate_params(model, code_gen_dir)
+```
+
+Generate params.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.make_weight_file"></a>
+
+#### make\_weight\_file
+
+```python
+def make_weight_file(weights, weight_file_mode, weight_file_name)
+```
+
+Create weight file.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.calc_wmem"></a>
+
+#### calc\_wmem
+
+```python
+def calc_wmem()
+```
+
+Compute wmem.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.calc_numInputVectors"></a>
+
+#### calc\_numInputVectors
+
+```python
+def calc_numInputVectors()
+```
+
+Compute numInputVectors.
+
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseBinary_rtl.minimize_weight_bit_width"></a>
+
+#### minimize\_weight\_bit\_width
+
+```python
+def minimize_weight_bit_width(model)
+```
+
+Return minimize weight bit width.
 
 <a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl.ElementwiseAdd_rtl"></a>
 
@@ -5131,30 +10442,55 @@ class ElementwiseMul_rtl(ElementwiseBinary_rtl,
 
 RTL implementation of elementwise multiplication for FLOAT32.
 
-<a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtl.finn\_loop
+
+Module for finn loop.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.collect_ip_dirs"></a>
+
+#### collect\_ip\_dirs
+
+```python
+def collect_ip_dirs(model, ipstitch_path)
+```
+
+Return collect ip dirs.
 
 <a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop"></a>
 
 ## FINNLoop Objects
 
 ```python
-class FINNLoop(HWCustomOp, RTLBackend)
+class FINNLoop(RTLBackend, HWCustomOp)
 ```
 
 Class that corresponds to the meta/container node FINN loop
 which is a placeholder for a group of fpgadataflow nodes that have been separated
 out into a FINN-ONNX model of its own and are meant to be executed in a loop.
 
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
 <a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_nodeattr"></a>
 
 #### get\_nodeattr
 
 ```python
-def get_nodeattr(name)
+def get_nodeattr(
+    name
+) -> ModelWrapper | int | float | str | bool | npt.NDArray | list[str | int
+                                                                  | float]
 ```
 
 Get a node attribute by name. Data is stored inside the ONNX node's
@@ -5166,11 +10502,67 @@ Default value is returned if attribute is not set.
 #### set\_nodeattr
 
 ```python
-def set_nodeattr(name, value)
+def set_nodeattr(name, value: ModelWrapper
+                 | GraphProto
+                 | float
+                 | str
+                 | bool
+                 | npt.NDArray
+                 | list[str | int | float])
 ```
 
 Set a node attribute by name. Data is stored inside the ONNX node's
 AttributeProto container. Attribute must be part of get_nodeattr_types.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_input_datatype"></a>
 
@@ -5181,6 +10573,56 @@ def get_input_datatype(ind=0)
 ```
 
 Returns FINN DataType of input.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
 
 <a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.prepare_rtlsim"></a>
 
@@ -5193,6 +10635,36 @@ def prepare_rtlsim(behav=False)
 Creates a xsi emulation library for the RTL code generated
 for this node, sets the rtlsim_so attribute to its path.
 
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate hdl.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.generate_params"></a>
+
+#### generate\_params
+
+```python
+def generate_params(model: "ModelWrapper", path: str) -> None
+```
+
+Generate .dat files for loop parameters and concatenate them together.
+
 <a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.generate_hdl_stream_tap"></a>
 
 #### generate\_hdl\_stream\_tap
@@ -5203,7 +10675,47 @@ def generate_hdl_stream_tap()
 
 Helper function to generate verilog code for stream tap components.
 
-<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.ipgen_singlenode_code"></a>
+
+#### ipgen\_singlenode\_code
+
+```python
+def ipgen_singlenode_code(fpgapart=None)
+```
+
+Return ipgen singlenode code.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi()
+```
+
+Return code generation ipi.
+
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop.FINNLoop.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath: bool = False)
+```
+
+Return rtl file list.
+
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
 
 ---
 
@@ -5384,18 +10896,20 @@ context : dict
 graph : GraphProto
     ONNX graph containing this node
 
-<a id="finn.custom_op.fpgadataflow.layernorm"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtl.inner\_shuffle\_rtl
+
+Module for inner shuffle rtl.
 
 <a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.auto_size_simd"></a>
 
 #### auto\_size\_simd
 
 ```python
-def auto_size_simd(I_dim: int, SIMD: int) -> Optional[int]
+def auto_size_simd(I_dim: int, SIMD: int) -> int | None
 ```
 
 Return the smallest divisor d of I_dim such that d > SIMD.
@@ -5411,6 +10925,56 @@ class InnerShuffle_rtl(InnerShuffle, RTLBackend)
 
 CustomOp wrapper for the finn-rtllib inner_shuffle component.
 
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.get_template_values"></a>
+
+#### get\_template\_values
+
+```python
+def get_template_values(idims, simd, dt)
+```
+
+Return template values.
+
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate hdl.
+
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath=False)
+```
+
+Return rtl file list.
+
 <a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.code_generation_ipi"></a>
 
 #### code\_generation\_ipi
@@ -5419,13 +10983,25 @@ CustomOp wrapper for the finn-rtllib inner_shuffle component.
 def code_generation_ipi()
 ```
 
-Constructs and returns the TCL for node instantiation in Vivado IPI.
+Construct and returns the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl.InnerShuffle_rtl.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtl.layernorm\_rtl
+
+Module for layernorm rtl.
 
 <a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl"></a>
 
@@ -5438,7 +11014,77 @@ class LayerNorm_rtl(LayerNorm, RTLBackend)
 RTL backend implementation for LayerNorm kernel.
 Generates RTL code for hardware synthesis of LayerNorm operations.
 
-<a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model, fpgapart, clk)
+```
+
+Generate hdl.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath=False)
+```
+
+Return rtl file list.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi()
+```
+
+Return code generation ipi.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl.LayerNorm_rtl.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
 
 ---
 
@@ -5465,7 +11111,7 @@ Class that corresponds to finn-rtl Matrix Vector Unit.
 #### \_\_init\_\_
 
 ```python
-def __init__(onnx_node, **kwargs)
+def __init__(onnx_node: "NodeProto", **kwargs: int) -> None
 ```
 
 Initialize the RTL Matrix Vector Activation Unit.
@@ -5482,7 +11128,12 @@ onnx_node : NodeProto
 #### get\_nodeattr\_types
 
 ```python
-def get_nodeattr_types()
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
+    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+            | None],
+]
 ```
 
 Get dictionary of attribute names and their types for this node.
@@ -5639,11 +11290,309 @@ Returns
 list of str
     List of directory paths containing Verilog source files
 
-<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.rtl.removedatapath\_rtl
+
+RTL implementation for RemoveDataPath custom operation.
+
+This module provides the RTL backend implementation for the RemoveDataPath
+custom operation, which removes data from the datapath while maintaining
+the control flow.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl"></a>
+
+## RemoveDataPath\_rtl Objects
+
+```python
+class RemoveDataPath_rtl(RTLBackend)
+```
+
+RTL implementation for RemoveDataPath custom op.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node: NodeProto, **kwargs: Any) -> None
+```
+
+Initialize RemoveDataPath RTL backend.
+
+**Arguments**:
+
+- `onnx_node` - The ONNX node proto for this operation.
+- `**kwargs` - Additional keyword arguments passed to parent class.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types() -> dict
+```
+
+Return node attribute types for this custom operation.
+
+**Returns**:
+
+  Dictionary mapping attribute names to their type specifications.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: Any) -> None
+```
+
+Infer and set the output datatype based on input datatype.
+
+**Arguments**:
+
+- `model` - The model wrapper containing this node.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_rtl_file_list"></a>
+
+#### get\_rtl\_file\_list
+
+```python
+def get_rtl_file_list(abspath: bool = False) -> list[Path]
+```
+
+Return list of RTL files required for this custom operation.
+
+**Arguments**:
+
+- `abspath` - Whether to return absolute paths (default: False).
+  
+
+**Returns**:
+
+  List of Path objects pointing to required RTL files.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If code_gen_dir_ipgen or gen_top_module attributes are invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl(model: Any, fpgapart: str, clk: float) -> None
+```
+
+Generate the RTL code for this custom op.
+
+**Arguments**:
+
+- `model` - The model wrapper containing this node (unused).
+- `fpgapart` - Target FPGA part string (unused).
+- `clk` - Clock period in nanoseconds (unused).
+  
+
+**Raises**:
+
+- `FINNInternalError` - If code_gen_dir_ipgen attribute is invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi() -> list[str]
+```
+
+Code generation for IP integration.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the normal (unfolded) input shape.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The normal input shape dimensions.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If normal_shape attribute is invalid or empty.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the normal (unfolded) output shape.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Tuple containing the normal output shape dimensions.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the folded input shape.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Tuple containing the folded input shape dimensions.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(
+        ind: int = 0) -> Sequence[int] | npt.NDArray[np.int_]
+```
+
+Return the folded output shape.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Tuple containing the folded output shape dimensions.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind: int = 0) -> int
+```
+
+Return the input stream width in bits.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Input stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind: int = 0) -> int
+```
+
+Return the output stream width in bits.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  Output stream width in bits.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If dataType or folded_shape attributes are invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind: int = 0) -> BaseDataType
+```
+
+Return the input data type.
+
+**Arguments**:
+
+- `ind` - Input index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The QONNX data type for the input.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If dataType attribute is invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl.RemoveDataPath_rtl.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind: int = 0) -> BaseDataType
+```
+
+Return the output data type.
+
+**Arguments**:
+
+- `ind` - Output index (unused, kept for interface compatibility).
+  
+
+**Returns**:
+
+  The QONNX data type for the output.
+  
+
+**Raises**:
+
+- `FINNInternalError` - If dataType attribute is invalid.
+
+<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtl.requant\_rtl
+
+Module for requant rtl.
 
 <a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl"></a>
 
@@ -5654,6 +11603,26 @@ class Requant_rtl(Requant, RTLBackend)
 ```
 
 RTL backend for Requant operation using finn-rtllib/requant.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.generate_hdl"></a>
 
@@ -5675,6 +11644,16 @@ def get_rtl_file_list(abspath=False)
 
 Return list of RTL files needed for this node.
 
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi()
+```
+
+Return code generation ipi.
+
 <a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.execute_node"></a>
 
 #### execute\_node
@@ -5685,7 +11664,7 @@ def execute_node(context, graph)
 
 Execute the node, using RTL simulation if exec_mode is rtlsim.
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
 
 ---
 
@@ -5769,7 +11748,7 @@ def code_generation_ipi()
 
 Code generation for IP integration.
 
-<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl"></a>
 
 ---
 
@@ -5879,7 +11858,7 @@ def code_generation_ipi()
 
 Constructs and returns the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.attention"></a>
 
 ---
 
@@ -6073,7 +12052,7 @@ context : dict
 graph : GraphProto
     ONNX graph containing this node
 
-<a id="finn.custom_op.fpgadataflow.rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl"></a>
 
 ---
 
@@ -6330,7 +12309,7 @@ when the threshold datatype is narrower than the input datatype. To ensure
 correct comparisons at saturation boundaries, the threshold datatype must
 be able to represent [min_threshold - 1 : max_threshold].
 
-<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl"></a>
 
 ---
 
@@ -6412,7 +12391,7 @@ graph : GraphProto
 #### lut\_estimation
 
 ```python
-def lut_estimation()
+def lut_estimation() -> Literal[0]
 ```
 
 Estimate LUT utilization for this VVAU node.
@@ -6427,7 +12406,7 @@ int
 #### dsp\_estimation
 
 ```python
-def dsp_estimation(fpgapart)
+def dsp_estimation(fpgapart: str) -> int
 ```
 
 Estimate DSP utilization for this VVAU node.
@@ -6447,7 +12426,7 @@ int
 #### instantiate\_ip
 
 ```python
-def instantiate_ip(cmd)
+def instantiate_ip(cmd) -> None
 ```
 
 Add RTL IP instantiation commands to Vivado script.
@@ -6529,18 +12508,24 @@ def get_verilog_paths() -> list[str]
 
 Get list of Verilog paths required for this node.
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.rtlbackend
+
+RTL backend support for FINN custom operations.
+
+This module provides the RTLBackend abstract base class that all RTL-based custom
+operations in FINN inherit from. It includes functionality for HDL code generation,
+RTL simulation, and integration with Vivado IP Integrator.
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend"></a>
 
 ## RTLBackend Objects
 
 ```python
-class RTLBackend(ABC)
+class RTLBackend(HWCustomOp, ABC)
 ```
 
 RTLBackend class all custom ops that correspond to a module in finn-rtllib
@@ -6548,27 +12533,79 @@ are using functionality of. Contains different functions every RTL
 custom node should have. Some as abstract methods, these have to be filled
 when writing a new RTL custom op node.
 
+<a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | npt.NDArray | list]
+    | tuple[str, bool, int | float | str | bool | npt.NDArray | list, set
+            | None],
+]
+```
+
+Return 4-tuple (dtype, required, default_val, allowed_values) for attribute
+with name. allowed_values will be None if not specified.
+
+**Returns**:
+
+  dict[ str, tuple[str, bool, int | float | str | bool | npt.NDArray | list] | tuple[
+  str, bool, int | float | str | bool | npt.NDArray | list, set | None]]:
+  Dictionary of node attribute types
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+@abstractmethod
+def generate_hdl(model: "ModelWrapper", fpgapart: str, clk: float) -> None
+```
+
+Generate HDL code for this node.
+
+**Arguments**:
+
+- `model` - The FINN model containing this node
+- `fpgapart` - Target FPGA part string
+- `clk` - Clock period specification
+  
+
+**Returns**:
+
+  None
+
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.prepare_rtlsim"></a>
 
 #### prepare\_rtlsim
 
 ```python
-def prepare_rtlsim(behav=False)
+def prepare_rtlsim(behav: bool) -> None
 ```
 
-Creates a xsi emulation library for the RTL code generated
-for this node, sets the rtlsim_so attribute to its path.
+Create a xsi emulation library for the RTL code generated for this node.
+Sets the rtlsim_so attribute to the path of the generated library.
+
+**Returns**:
+
+  None
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.get_verilog_paths"></a>
 
 #### get\_verilog\_paths
 
 ```python
-def get_verilog_paths()
+def get_verilog_paths() -> list[str]
 ```
 
-Returns path to code gen directory. Can be overwritten to
-return additional paths to relevant verilog files
+Return path to code gen directory.
+Can be overwritten to return additional paths to relevant verilog files.
+
+**Returns**:
+
+- `list[str]` - List of paths to directories containing Verilog files
 
 <a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.get_rtl_file_list"></a>
 
@@ -6576,16 +12613,93 @@ return additional paths to relevant verilog files
 
 ```python
 @abstractmethod
-def get_rtl_file_list(abspath=False)
+def get_rtl_file_list(abspath: bool = False) -> list[str] | list[Path]
 ```
 
-Returns list of rtl files. Needs to be filled by each node.
+Return list of RTL files.
+Must be implemented by each subclass to provide the list of RTL files used by this node.
 
-<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
+**Arguments**:
+
+- `abspath` - If True, return absolute paths; if False, return relative paths
+  
+
+**Returns**:
+
+  list[str] | list[Path]: List of paths to RTL files
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+@abstractmethod
+def code_generation_ipi() -> list[str]
+```
+
+Generate TCL commands for IP Integrator.
+Must be implemented by each subclass to provide the TCL commands needed
+to integrate this node into Vivado IP Integrator.
+
+**Returns**:
+
+- `list[str]` - List of TCL commands for IP Integrator
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.code_generation_ipgen"></a>
+
+#### code\_generation\_ipgen
+
+```python
+def code_generation_ipgen(model: "ModelWrapper", fpgapart: str,
+                          clk: float) -> None
+```
+
+Generate HDL code for IP generation.
+Wrapper method that calls generate_hdl to produce the HDL code for this node.
+
+**Arguments**:
+
+- `model` - The FINN model containing this node
+- `fpgapart` - Target FPGA part string
+- `clk` - Clock period specification
+  
+
+**Returns**:
+
+  None
+
+<a id="finn.custom_op.fpgadataflow.rtlbackend.RTLBackend.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context: dict[str, npt.NDArray], graph: "GraphProto") -> None
+```
+
+Execute this node's RTL simulation.
+
+**Arguments**:
+
+- `context` - Dictionary mapping tensor names to their numpy array values
+- `graph` - The ONNX graph containing this node
+  
+
+**Returns**:
+
+  None
+  
+
+**Raises**:
+
+- `Exception` - If exec_mode is not set to "rtlsim"
+
+<a id="finn.transformation"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.shuffle
+
+Module for shuffle.
 
 <a id="finn.custom_op.fpgadataflow.shuffle.Shuffle"></a>
 
@@ -6597,6 +12711,16 @@ class Shuffle(HWCustomOp)
 
 Abstraction layer for Shuffle (rearrange and transpose) layers.
 This operator is later transformed into InnerShuffle and OuterShuffle operations.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
 
 <a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_nodeattr_types"></a>
 
@@ -6636,6 +12760,116 @@ attribute names are referring to.
       │  out_shape
       ▼
 
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
 <a id="finn.custom_op.fpgadataflow.shuffle.Shuffle.get_exp_cycles"></a>
 
 #### get\_exp\_cycles
@@ -6651,11 +12885,13 @@ operations (inner_shuffle / outer_shuffle), creates temporary nodes
 for each stage, and returns the MAX of their cycle estimates
 (stages are pipelined, so throughput is limited by the slowest).
 
-<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.split
+
+Module for split.
 
 <a id="finn.custom_op.fpgadataflow.split.StreamingSplit"></a>
 
@@ -6668,7 +12904,197 @@ class StreamingSplit(HWCustomOp)
 Abstraction layer for HW implementation of Split.
 Only supports splitting along the last (channel) axis.
 
-<a id="finn.custom_op.fpgadataflow.concat"></a>
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_n_outputs"></a>
+
+#### get\_n\_outputs
+
+```python
+def get_n_outputs()
+```
+
+Return n outputs.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_total_elems"></a>
+
+#### get\_total\_elems
+
+```python
+def get_total_elems()
+```
+
+Return total elems.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model)
+```
+
+Create shape compatible op.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_number_output_values"></a>
+
+#### get\_number\_output\_values
+
+```python
+def get_number_output_values()
+```
+
+Return number output values.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.split.StreamingSplit.get_instream_width_padded"></a>
+
+#### get\_instream\_width\_padded
+
+```python
+def get_instream_width_padded(ind=0)
+```
+
+Return instream width padded.
+
+<a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl"></a>
 
 ---
 
@@ -6910,11 +13336,13 @@ def get_exp_cycles()
 
 Return the expected number of cycles for the squeeze operation.
 
-<a id="finn.custom_op.fpgadataflow.requant"></a>
+<a id="finn.custom_op.fpgadataflow.templates"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.streamingdataflowpartition
+
+Module for streamingdataflowpartition.
 
 <a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition"></a>
 
@@ -6929,11 +13357,63 @@ which is a placeholder for a group of fpgadataflow nodes that have been separate
 out into a FINN-ONNX model of its own. Note that is does not produce any HLS or
 bitfile by itself.
 
-<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition.make_shape_compatible_op"></a>
+
+#### make\_shape\_compatible\_op
+
+```python
+def make_shape_compatible_op(model)
+```
+
+Create shape compatible op.
+
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition.StreamingDataflowPartition.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node()
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.split"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.streamingdatawidthconverter
+
+Module for streamingdatawidthconverter.
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter"></a>
 
@@ -6943,43 +13423,180 @@ bitfile by itself.
 class StreamingDataWidthConverter(HWCustomOp)
 ```
 
-Abstraction layer for HW implementation of StreamingDataWidthConverter
+Abstraction layer for HW implementation of StreamingDataWidthConverter.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | np.ndarray | list]
+    | tuple[str, bool, int | float | str | bool | np.ndarray | list, set
+            | None],
+]
+```
+
+Return nodeattr types.
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_input_datatype"></a>
 
 #### get\_input\_datatype
 
 ```python
-def get_input_datatype(ind=0)
+def get_input_datatype(ind: int = 0) -> BaseDataType
 ```
 
-Returns FINN DataType of input.
+Return FINN DataType of input.
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_output_datatype"></a>
 
 #### get\_output\_datatype
 
 ```python
-def get_output_datatype(ind=0)
+def get_output_datatype(ind: int = 0) -> BaseDataType
 ```
 
-Returns FINN DataType of output.
+Return FINN DataType of output.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind: int = 0) -> list[int]
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind: int = 0) -> list[int]
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_iowidth_lcm"></a>
+
+#### get\_iowidth\_lcm
+
+```python
+def get_iowidth_lcm() -> int
+```
+
+Return iowidth lcm.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.needs_lcm"></a>
+
+#### needs\_lcm
+
+```python
+def needs_lcm() -> bool
+```
+
+Return needs lcm.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.check_divisible_iowidths"></a>
+
+#### check\_divisible\_iowidths
+
+```python
+def check_divisible_iowidths() -> None
+```
+
+Return check divisible iowidths.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind: int = 0) -> _Shape
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind: int = 0) -> _Shape
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind: int = 0) -> int
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind: int = 0) -> int
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model: "ModelWrapper") -> None
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.verify_node"></a>
+
+#### verify\_node
+
+```python
+def verify_node() -> list[str]
+```
+
+Verify node.
+
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter.StreamingDataWidthConverter.lut_estimation"></a>
 
 #### lut\_estimation
 
 ```python
-def lut_estimation()
+def lut_estimation() -> int
 ```
 
-Calculates resource estimations for LUTs
+Calculate resource estimations for LUTs.
 
-<a id="finn.custom_op.fpgadataflow.crop"></a>
+<a id="finn.custom_op.fpgadataflow.pool"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.streamingfifo
+
+Module for streamingfifo.
 
 <a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO"></a>
 
@@ -6988,6 +13605,138 @@ Calculates resource estimations for LUTs
 ```python
 class StreamingFIFO(HWCustomOp)
 ```
+
+Class for Streaming FIFO.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return verilog top module intf names.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_input_datatype"></a>
+
+#### get\_input\_datatype
+
+```python
+def get_input_datatype(ind=0)
+```
+
+Return input datatype.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.get_output_datatype"></a>
+
+#### get\_output\_datatype
+
+```python
+def get_output_datatype(ind=0)
+```
+
+Return output datatype.
+
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
 
 <a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.bram_estimation"></a>
 
@@ -7009,6 +13758,16 @@ def uram_estimation()
 
 Calculates resource estimation for URAM
 
+<a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.bram_efficiency_estimation"></a>
+
+#### bram\_efficiency\_estimation
+
+```python
+def bram_efficiency_estimation()
+```
+
+Return bram efficiency estimation.
+
 <a id="finn.custom_op.fpgadataflow.streamingfifo.StreamingFIFO.lut_estimation"></a>
 
 #### lut\_estimation
@@ -7019,7 +13778,15 @@ def lut_estimation()
 
 Calculates resource estimations for LUTs
 
-<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
+<a id="finn.custom_op.fpgadataflow.replicate_stream"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.templates
+
+Module for templates which will be filled at runtime.
+
+<a id="finn.custom_op.fpgadataflow.labelselect"></a>
 
 ---
 
@@ -7305,7 +14072,17 @@ def calc_tmem()
 
 Calculate and returns TMEM.
 
-<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
+<a id="finn.custom_op.fpgadataflow.thresholding.Thresholding.get_verilog_top_module_intf_names"></a>
+
+#### get\_verilog\_top\_module\_intf\_names
+
+```python
+def get_verilog_top_module_intf_names()
+```
+
+Return the signal names for the Verilog top module.
+
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
 
 ---
 
@@ -7547,11 +14324,13 @@ def get_exp_cycles()
 
 Return the expected number of cycles for the unsqueeze operation.
 
-<a id="finn.custom_op.fpgadataflow.attention"></a>
+<a id="finn.custom_op.fpgadataflow.lookup"></a>
 
 ---
 
 ## finn.custom\_op.fpgadataflow.upsampler
+
+Module for upsampler.
 
 <a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour"></a>
 
@@ -7562,6 +14341,86 @@ class UpsampleNearestNeighbour(HWCustomOp)
 ```
 
 Abstraction layer for HW implementation of UpsampleNearestNeighbour.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(onnx_node, **kwargs)
+```
+
+Initialize instance.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types()
+```
+
+Return nodeattr types.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_exp_cycles"></a>
+
+#### get\_exp\_cycles
+
+```python
+def get_exp_cycles()
+```
+
+Return exp cycles.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_normal_input_shape"></a>
+
+#### get\_normal\_input\_shape
+
+```python
+def get_normal_input_shape(ind=0)
+```
+
+Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_normal_output_shape"></a>
+
+#### get\_normal\_output\_shape
+
+```python
+def get_normal_output_shape(ind=0)
+```
+
+Return normal output shape.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_folded_input_shape"></a>
+
+#### get\_folded\_input\_shape
+
+```python
+def get_folded_input_shape(ind=0)
+```
+
+Return folded input shape.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_folded_output_shape"></a>
+
+#### get\_folded\_output\_shape
+
+```python
+def get_folded_output_shape(ind=0)
+```
+
+Return folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.infer_node_datatype"></a>
+
+#### infer\_node\_datatype
+
+```python
+def infer_node_datatype(model)
+```
+
+Infer node datatype.
 
 <a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_input_datatype"></a>
 
@@ -7583,7 +14442,37 @@ def get_output_datatype(ind=0)
 
 Returns FINN DataType of output. (Same as input datatype)
 
-<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_instream_width"></a>
+
+#### get\_instream\_width
+
+```python
+def get_instream_width(ind=0)
+```
+
+Return instream width.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.get_outstream_width"></a>
+
+#### get\_outstream\_width
+
+```python
+def get_outstream_width(ind=0)
+```
+
+Return outstream width.
+
+<a id="finn.custom_op.fpgadataflow.upsampler.UpsampleNearestNeighbour.execute_node"></a>
+
+#### execute\_node
+
+```python
+def execute_node(context, graph)
+```
+
+Execute node.
+
+<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
 
 ---
 
@@ -7972,7 +14861,6 @@ of weights.
 
 **Arguments**:
 
-  
   * weights : numpy array with weights to be put into the file
   * weight_file_mode : one of {hls_header, decoupled_verilog_dat,
   decoupled_runtime}
@@ -8007,20 +14895,6 @@ Get operation and parameter counts for this layer.
 
 - `dict` - Dictionary containing operation and parameter counts by type
 
-<a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.derive_characteristic_fxns"></a>
-
-#### derive\_characteristic\_fxns
-
-```python
-def derive_characteristic_fxns(period)
-```
-
-Derive characteristic functions for RTL simulation.
-
-**Arguments**:
-
-- `period` - Clock period for simulation
-
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.get_verilog_top_module_intf_names"></a>
 
 #### get\_verilog\_top\_module\_intf\_names
@@ -8054,7 +14928,7 @@ Generate IP integrator (IPI) commands for hardware synthesis.
 
 - `Exception` - If unrecognized mem_mode is specified
 
-<a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
+<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
 
 ---
 

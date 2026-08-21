@@ -50,12 +50,15 @@ they do not need to be specialized yet
 
 ## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
 
+Module which contains an analysis pass that estimates the number of cycles
+per sample for dataflow layers in a given model.
+
 <a id="finn.analysis.fpgadataflow.exp_cycles_per_layer.exp_cycles_per_layer"></a>
 
 #### exp\_cycles\_per\_layer
 
 ```python
-def exp_cycles_per_layer(model)
+def exp_cycles_per_layer(model: "ModelWrapper") -> dict[str, int]
 ```
 
 Estimates the number of cycles per sample for dataflow layers in the given model.
@@ -65,39 +68,47 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
 ## finn.analysis.fpgadataflow.floorplan\_params
+
+Module for gathering floorplanning parameters from nodes in a model.
 
 <a id="finn.analysis.fpgadataflow.floorplan_params.floorplan_params"></a>
 
 #### floorplan\_params
 
 ```python
-def floorplan_params(model)
+def floorplan_params(
+    model: "ModelWrapper"
+) -> dict[str, dict[str, list[int | str | list[str]] | int | str]]
 ```
 
 Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
 ## finn.analysis.fpgadataflow.hls\_synth\_res\_estimation
+
+Module which contains an analysis pass that extracts the resource estimation results from the
+Vitis HLS synthesis reports for nodes with an HLS backend in the given model.
 
 <a id="finn.analysis.fpgadataflow.hls_synth_res_estimation.hls_synth_res_estimation"></a>
 
 #### hls\_synth\_res\_estimation
 
 ```python
-def hls_synth_res_estimation(model)
+def hls_synth_res_estimation(
+        model: "ModelWrapper") -> dict[str, dict[str, int]]
 ```
 
-Extracts the FPGA resource results from the Vitis HLS synthesis estimates.
+Extract the FPGA resource results from the Vitis HLS synthesis estimates.
 Note that this analysis pass only works on nodes that have an HLS backend.
 Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
 transformation) prior to calling this analysis pass to ensure all nodes are
@@ -105,23 +116,35 @@ visible in the results.
 
 Returns {node name : resources_dict}.
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
 ## finn.analysis.fpgadataflow.op\_and\_param\_counts
+
+Module for gathering operator and parameter counts from nodes in a model.
+
+<a id="finn.analysis.fpgadataflow.op_and_param_counts.aggregate_dict_keys"></a>
+
+#### aggregate\_dict\_keys
+
+```python
+def aggregate_dict_keys(res_dict: dict[str, dict[str, T]]) -> dict[str, T]
+```
+
+Aggregate counts across all nodes in the provided dictionary.
 
 <a id="finn.analysis.fpgadataflow.op_and_param_counts.op_and_param_counts"></a>
 
 #### op\_and\_param\_counts
 
 ```python
-def op_and_param_counts(model)
+def op_and_param_counts(model: ModelWrapper) -> dict[str, dict[str, int]]
 ```
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -366,15 +389,20 @@ Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
 ## finn.analysis.fpgadataflow.post\_synth\_res
 
+Module for post-synthesis resource analysis of FPGA dataflow models.
+
 <a id="finn.analysis.fpgadataflow.post_synth_res.post_synth_res"></a>
 
 #### post\_synth\_res
 
 ```python
-def post_synth_res(model, override_synth_report_filename=None)
+def post_synth_res(
+    model: ModelWrapper,
+    override_synth_report_filename: str | None = None
+) -> dict[str, dict[str, int]]
 ```
 
-Extracts the FPGA resource results from the Vivado synthesis.
+Extract the FPGA resource results from the Vivado synthesis.
 Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
 transformation) prior to calling this analysis pass to ensure all nodes are
 visible in the results.
@@ -387,12 +415,15 @@ Returns {node name : resources_dict}.
 
 ## finn.analysis.fpgadataflow.res\_estimation
 
+Resource estimation analysis for dataflow models.
+
 <a id="finn.analysis.fpgadataflow.res_estimation.res_estimation"></a>
 
 #### res\_estimation
 
 ```python
-def res_estimation(model, fpgapart)
+def res_estimation(model: "ModelWrapper",
+                   fpgapart: str) -> dict[str, dict[str, int | float]]
 ```
 
 Estimates the resources needed for the given model.
@@ -407,7 +438,9 @@ Returns {node name : resource estimation}.
 #### res\_estimation\_complete
 
 ```python
-def res_estimation_complete(model, fpgapart)
+def res_estimation_complete(
+        model: "ModelWrapper",
+        fpgapart: str) -> dict[str, list[dict[str, int | float]]]
 ```
 
 Estimates the resources needed for the given model and all values for
@@ -418,7 +451,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 
@@ -435,27 +468,31 @@ section in the dataflow graph.
 #### unsupported\_layers
 
 ```python
-def unsupported_layers(model: ModelWrapper)
+def unsupported_layers(
+    model: ModelWrapper
+) -> tuple[Literal[False], "NodeProto"] | tuple[Literal[True], None]
 ```
 
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
 ## finn.analysis.verify\_custom\_nodes
+
+Runs verify nodes on all custom nodes in the model and checks that they pass.
 
 <a id="finn.analysis.verify_custom_nodes.verify_nodes"></a>
 
 #### verify\_nodes
 
 ```python
-def verify_nodes(model)
+def verify_nodes(model: "ModelWrapper") -> dict[str, list[str]]
 ```
 
-Checks if custom ops in graph are correctly built, with all attributes
+Check if custom ops in graph are correctly built, with all attributes
 and inputs. Please note that many FINN CustomOps don't yet implement the
 verify_node function required for this analysis pass to work correctly.
 
@@ -463,7 +500,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.templates"></a>
 
 ---
 

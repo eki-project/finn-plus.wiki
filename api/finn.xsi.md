@@ -9,7 +9,7 @@ This page contains the complete API reference for all modules in the `finn.xsi` 
 
 ## finn.xsi
 
-FINN XSI (Xilinx Simulation Interface) support module
+FINN XSI (Xilinx Simulation Interface) support module.
 
 This module provides utilities for RTL simulation support via finn_xsi.
 The finn_xsi extension must be built separately using the setup command.
@@ -33,46 +33,6 @@ Check if XSI (RTL simulation) support is available.
 **Returns**:
 
 - `bool` - True if finn_xsi can be imported, False otherwise
-
-<a id="finn.xsi.__getattr__"></a>
-
-#### \_\_getattr\_\_
-
-```python
-def __getattr__(name: str) -> Any
-```
-
-Dynamically wrap finn_xsi.adapter functions.
-
-<a id="finn.xsi.SimEngine"></a>
-
-## SimEngine Objects
-
-```python
-class SimEngine()
-```
-
-Wrapper for finn_xsi.sim_engine.SimEngine.
-
-<a id="finn.xsi.SimEngine.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(*args, **kwargs)
-```
-
-Create a new SimEngine.
-
-<a id="finn.xsi.SimEngine.__getattr__"></a>
-
-#### \_\_getattr\_\_
-
-```python
-def __getattr__(name)
-```
-
-Get attribute of the given name.
 
 <a id="finn.xsi.setup"></a>
 
@@ -167,7 +127,7 @@ def main() -> int
 
 Main setup function.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.analysis"></a>
 
 ---
 

@@ -23,7 +23,7 @@ expansion, job distribution, and result collection.
 ## PrefixPrinter Objects
 
 ```python
-class PrefixPrinter(object)
+class PrefixPrinter()
 ```
 
 Custom stream handler that adds a prefix to console output for run identification.
@@ -81,8 +81,6 @@ distributing work across available tasks.
 
 - `int` - Exit code (0 for success, 1 for failure)
 
-<a id="finn.benchmarking.bench_base"></a>
-
 ---
 
 ## finn.benchmarking.bench\_base
@@ -122,13 +120,13 @@ complex flows can subclass and override specific methods as needed.
 #### \_\_init\_\_
 
 ```python
-def __init__(params,
-             task_id,
-             run_id,
-             work_dir,
-             artifacts_dir,
-             save_dir,
-             debug=True)
+def __init__(params: dict,
+             task_id: int,
+             run_id: int,
+             work_dir: str,
+             artifacts_dir: str,
+             save_dir: str,
+             debug: bool | None = True) -> None
 ```
 
 Initialize a new benchmark instance that manages a single FINN build.
@@ -156,7 +154,7 @@ Initialize a new benchmark instance that manages a single FINN build.
 #### save\_artifacts\_collection
 
 ```python
-def save_artifacts_collection()
+def save_artifacts_collection() -> None
 ```
 
 Save all collected pipeline artifacts.
@@ -174,7 +172,7 @@ Pipeline artifacts typically include:
 #### save\_local\_artifacts\_collection
 
 ```python
-def save_local_artifacts_collection()
+def save_local_artifacts_collection() -> None
 ```
 
 Save all collected local artifacts for debugging.
@@ -192,7 +190,7 @@ Local artifacts typically include:
 #### run
 
 ```python
-def run()
+def run() -> None | Literal["skipped"]
 ```
 
 Execute the benchmark run.
@@ -205,7 +203,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -294,7 +292,7 @@ Model Generation Features:
     - Adjustable spatial dimensions and channel counts
     - Flexible folding parameters (SIMD, PE, parallel_window)
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 
@@ -375,7 +373,7 @@ def merge_logs(log_a, log_b, log_out)
 
 Merge log files.
 
-<a id="finn.templates.validate.radioml.validate"></a>
+<a id="finn.benchmarking.dut.mvau"></a>
 
 ---
 

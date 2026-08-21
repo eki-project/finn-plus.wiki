@@ -11,6 +11,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.exception\_snapshot](#finnutilexception_snapshot)
 - [finn.util.execution](#finnutilexecution)
 - [finn.util.fpgadataflow](#finnutilfpgadataflow)
+- [finn.util.hbm\_mock](#finnutilhbm_mock)
 - [finn.util.hls](#finnutilhls)
 - [finn.util.logging](#finnutillogging)
 - [finn.util.memutil](#finnutilmemutil)
@@ -18,6 +19,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.onnxscript\_helpers](#finnutilonnxscript_helpers)
 - [finn.util.platforms](#finnutilplatforms)
 - [finn.util.settings](#finnutilsettings)
+- [finn.util.slurmutil](#finnutilslurmutil)
 - [finn.util.vivado](#finnutilvivado)
 
 ---
@@ -38,12 +40,52 @@ the FINN framework, including:
 The module serves as a foundation for other FINN components that need
 basic system operations, hardware abstraction, and build tool integration.
 
+<a id="finn.util.basic.wait_for_file"></a>
+
+#### wait\_for\_file
+
+```python
+def wait_for_file(path: Path,
+                  timeout: float = 30.0,
+                  stable_for: float = 0.05,
+                  interval: float = 0.05,
+                  expect_dir: bool | None = False) -> bool
+```
+
+Wait until path exists and is stable in size/mtime for stable_for seconds.
+
+If expect_dir is True, only a directory satisfies the check. If False,
+only a regular file satisfies it. If None, either file or directory is ok.
+
+<a id="finn.util.basic.wait_for_dir"></a>
+
+#### wait\_for\_dir
+
+```python
+def wait_for_dir(path: Path,
+                 timeout: float = 30.0,
+                 stable_for: float = 0.05,
+                 interval: float = 0.05) -> bool
+```
+
+Wait until directory exists and is stable in size/mtime for stable_for seconds.
+
+<a id="finn.util.basic.getHWCustomOp"></a>
+
+#### getHWCustomOp
+
+```python
+def getHWCustomOp(node: "NodeProto") -> "HWCustomOp"
+```
+
+Get the HWCustomOp from a node. Throws an error if the node is not an HWCustomOp.
+
 <a id="finn.util.basic.get_rtlsim_trace_depth"></a>
 
 #### get\_rtlsim\_trace\_depth
 
 ```python
-def get_rtlsim_trace_depth()
+def get_rtlsim_trace_depth() -> int
 ```
 
 Return the trace depth for rtlsim. Controllable
@@ -57,30 +99,12 @@ rtlsim:
 - level 2 shows per-layer input/output streams
 - level 3 shows per full-layer I/O including FIFO count signals
 
-<a id="finn.util.basic.get_finn_root"></a>
-
-#### get\_finn\_root
-
-```python
-def get_finn_root()
-```
-
-Deprecated function that should not be used anymore.
-
-This function was previously used to get the FINN root directory,
-but has been deprecated and should not be called in new code.
-
-**Raises**:
-
-- `Exception` - Always raises an exception indicating the function
-  should not be used.
-
 <a id="finn.util.basic.get_vivado_root"></a>
 
 #### get\_vivado\_root
 
 ```python
-def get_vivado_root()
+def get_vivado_root() -> str
 ```
 
 Return the root directory that Vivado is installed into.
@@ -90,7 +114,7 @@ Return the root directory that Vivado is installed into.
 #### get\_liveness\_threshold\_cycles
 
 ```python
-def get_liveness_threshold_cycles()
+def get_liveness_threshold_cycles() -> int
 ```
 
 Return the number of no-output cycles rtlsim will wait before assuming
@@ -105,7 +129,7 @@ def make_build_dir(prefix: str = "",
                    return_as_path: bool = False) -> str | Path
 ```
 
-Creates a folder with given prefix to be used as a build dir.
+Create a folder with given prefix to be used as a build dir.
 Use this function instead of tempfile.mkdtemp to ensure any generated files
 will survive on the host after the FINN Docker container exits.
 
@@ -119,24 +143,45 @@ class VerboseCalledProcessError(subprocess.CalledProcessError)
 
 CalledProcessError that includes captured stdout/stderr in its string representation.
 
+<a id="finn.util.basic.VerboseCalledProcessError.__str__"></a>
+
+#### \_\_str\_\_
+
+```python
+def __str__() -> str
+```
+
+Return a string representation of the error,
+including captured stdout and stderr if available.
+
 <a id="finn.util.basic.launch_process_helper"></a>
 
 #### launch\_process\_helper
 
 ```python
-def launch_process_helper(args, proc_env=None, cwd=None, print_stdout=True)
+def launch_process_helper(args: list[str | Path] | list[str] | list[Path],
+                          proc_env: dict[str, str] | None = None,
+                          cwd: str | Path | None = None,
+                          print_stdout: bool = True,
+                          print_stderr: bool = True,
+                          timeout: float | None = None,
+                          start_new_session: bool = False,
+                          kill_process_group: bool = False) -> tuple[str, str]
 ```
 
-Helper function to launch a process in a way that facilitates logging
+Launch a helper process in a way that facilitates logging
 stdout/stderr with Python loggers.
 Returns (cmd_out, cmd_err) if successful, raises CalledProcessError otherwise.
+If timeout is set, subprocess.run/communicate may raise TimeoutExpired.
+When kill_process_group is True, the whole process group is
+terminated after completion or timeout cleanup.
 
 <a id="finn.util.basic.which"></a>
 
 #### which
 
 ```python
-def which(program)
+def which(program: str | Path) -> str | Path | None
 ```
 
 Python equivalent of the shell cmd 'which'.
@@ -157,7 +202,7 @@ in code_gen_dir which is passed to the function build() of this class.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize a new CppBuilder instance.
@@ -179,40 +224,40 @@ Instance variables initialized:
 #### append\_includes
 
 ```python
-def append_includes(library_path)
+def append_includes(library_path: str) -> None
 ```
 
-Adds given library path to include_paths list.
+Add given library path to include_paths list.
 
 <a id="finn.util.basic.CppBuilder.append_sources"></a>
 
 #### append\_sources
 
 ```python
-def append_sources(cpp_file)
+def append_sources(cpp_file: str) -> None
 ```
 
-Adds given c++ file to cpp_files list.
+Add given c++ file to cpp_files list.
 
 <a id="finn.util.basic.CppBuilder.set_executable_path"></a>
 
 #### set\_executable\_path
 
 ```python
-def set_executable_path(path)
+def set_executable_path(path: str) -> None
 ```
 
-Sets member variable "executable_path" to given path.
+Set member variable "executable_path" to given path.
 
 <a id="finn.util.basic.CppBuilder.build"></a>
 
 #### build
 
 ```python
-def build(code_gen_dir)
+def build(code_gen_dir: str) -> None
 ```
 
-Builds the g++ compiler command according to entries in include_paths
+Build the g++ compiler command according to entries in include_paths
 and cpp_files lists. Saves it in bash script in given folder and
 executes it.
 
@@ -221,17 +266,17 @@ executes it.
 #### is\_versal
 
 ```python
-def is_versal(fpgapart)
+def is_versal(fpgapart: str) -> bool
 ```
 
-Returns whether board is part of the Versal family
+Return whether board is part of the Versal family.
 
 <a id="finn.util.basic.get_dsp_block"></a>
 
 #### get\_dsp\_block
 
 ```python
-def get_dsp_block(fpgapart)
+def get_dsp_block(fpgapart: str) -> str
 ```
 
 Determine the DSP block type based on the FPGA part name.
@@ -257,7 +302,7 @@ architecture for proper resource utilization and optimization.
 #### get\_driver\_shapes
 
 ```python
-def get_driver_shapes(model: ModelWrapper) -> Dict
+def get_driver_shapes(model: ModelWrapper) -> dict
 ```
 
 Get all the IO shapes for the driver.
@@ -268,12 +313,18 @@ Get all the IO shapes for the driver.
 
 ## finn.util.config
 
+Utility functions for extracting model configuration.
+
 <a id="finn.util.config.extract_model_config"></a>
 
 #### extract\_model\_config
 
 ```python
-def extract_model_config(model, subgraph_hier, attr_names_to_extract)
+def extract_model_config(
+    model: "ModelWrapper", subgraph_hier: str | None,
+    attr_names_to_extract: list[str]
+) -> dict[str, dict[str, int | float | str | bool | npt.NDArray
+                    | list[str | int | float] | None]]
 ```
 
 Create a dictionary with layer name -> attribute mappings extracted from the
@@ -289,7 +340,8 @@ as 'IfNode_0_Conv_0' in the config.
 #### extract\_model\_config\_to\_json
 
 ```python
-def extract_model_config_to_json(model, json_filename, attr_names_to_extract)
+def extract_model_config_to_json(model: "ModelWrapper", json_filename: Path,
+                                 attr_names_to_extract: list[str]) -> None
 ```
 
 Create a json file with layer name -> attribute mappings extracted from the
@@ -301,23 +353,27 @@ finn.transform.general.ApplyConfig.
 #### extract\_model\_config\_consolidate\_shuffles
 
 ```python
-def extract_model_config_consolidate_shuffles(model, output_file, hw_attrs)
+def extract_model_config_consolidate_shuffles(model: "ModelWrapper",
+                                              output_file: Path,
+                                              hw_attrs: list[str]) -> None
 ```
 
-Export flow that takes into consideration how Shuffle operations have been decomposed
+Export flow that takes into consideration how Shuffle operations have been decomposed.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.execution"></a>
 
 ---
 
 ## finn.util.create
+
+Utility functions for creating ONNX models, including random MLPs and adjacency lists.
 
 <a id="finn.util.create.hls_random_mlp_maker"></a>
 
 #### hls\_random\_mlp\_maker
 
 ```python
-def hls_random_mlp_maker(layer_spec)
+def hls_random_mlp_maker(layer_spec: list[dict[str, Any]]) -> ModelWrapper
 ```
 
 Create an MLP of given specification using HLSCustomOp instances.
@@ -328,7 +384,7 @@ Generate random weights/thresholds of appropriate size.
 #### hls\_mlp\_maker
 
 ```python
-def hls_mlp_maker(layer_spec)
+def hls_mlp_maker(layer_spec: list[dict[str, Any]]) -> ModelWrapper
 ```
 
 Create an MLP of given specification using HLSCustomOp instances.
@@ -338,16 +394,20 @@ Create an MLP of given specification using HLSCustomOp instances.
 #### adjacency\_list
 
 ```python
-def adjacency_list(model, filter_function)
+def adjacency_list(
+        model: ModelWrapper,
+        filter_function: Callable[[Any], bool]) -> dict[str, list[str]]
 ```
 
-Returns adjacency list of nodes based on filter function.
+Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
 ## finn.util.data\_packing
+
+Helpers for packing and unpacking FINN tensor data representations.
 
 <a id="finn.util.data_packing.array2hexstring"></a>
 
@@ -368,7 +428,6 @@ packing.
 
 **Examples**:
 
-  
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 4) = "0xe"
   
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 8) = "0x0e"
@@ -389,7 +448,6 @@ Convert a hex string into a NumPy array of dtype uint8.
 
 **Example**:
 
-  
   hexstring2npbytearray("0f01") = array([15,  1], dtype=uint8)
 
 <a id="finn.util.data_packing.npbytearray2hexstring"></a>
@@ -404,7 +462,6 @@ Convert a NumPy array of uint8 dtype into a hex string.
 
 **Example**:
 
-  
   npbytearray2hexstring(array([15,  1], dtype=uint8)) = "0x0f01"
 
 <a id="finn.util.data_packing.pack_innermost_dim_as_hex_string"></a>
@@ -424,7 +481,6 @@ strings using array2hexstring.
 
 **Examples**:
 
-  
   A = [[1, 1, 1, 0], [0, 1, 1, 0]]
   
   eA = ["0e", "06"]
@@ -553,6 +609,90 @@ given DataType.
 output_shape must be specified to remove padding from the
 packed dimension
 
+<a id="finn.util.data_packing.prepare_values"></a>
+
+#### prepare\_values
+
+```python
+def prepare_values(packed_bytearray, dtype, output_shape, reverse_inner,
+                   reverse_endian)
+```
+
+Unpack bytes into an integer array matching dtype bitwidth.
+
+<a id="finn.util.data_packing.unsiged_array_to_signed"></a>
+
+#### unsiged\_array\_to\_signed
+
+```python
+def unsiged_array_to_signed(data_array, bitsize)
+```
+
+Convert an unsigned integer array to signed with sign extension.
+
+<a id="finn.util.data_packing.packed_bytearray_to_finnpy_fast"></a>
+
+#### packed\_bytearray\_to\_finnpy\_fast
+
+```python
+def packed_bytearray_to_finnpy_fast(packed_bytearray, dtype, output_shape)
+```
+
+Fast path for unpacking byte arrays into float32 arrays.
+
+<a id="finn.util.data_packing.data_prepared_to_finnpy_bipolar"></a>
+
+#### data\_prepared\_to\_finnpy\_bipolar
+
+```python
+def data_prepared_to_finnpy_bipolar(data_prepared)
+```
+
+Convert prepared integer data into bipolar float32 values.
+
+<a id="finn.util.data_packing.data_prepared_to_finnpy_ternary"></a>
+
+#### data\_prepared\_to\_finnpy\_ternary
+
+```python
+def data_prepared_to_finnpy_ternary(data_prepared)
+```
+
+Convert prepared integer data into ternary float32 values.
+
+<a id="finn.util.data_packing.data_prepared_to_finnpy_fixed"></a>
+
+#### data\_prepared\_to\_finnpy\_fixed
+
+```python
+def data_prepared_to_finnpy_fixed(data_prepared, dtype)
+```
+
+Convert prepared integer data into fixed-point float32 values.
+
+<a id="finn.util.data_packing.data_prepared_to_finnpy_int"></a>
+
+#### data\_prepared\_to\_finnpy\_int
+
+```python
+def data_prepared_to_finnpy_int(data_prepared, dtype)
+```
+
+Convert prepared integer data into signed or unsigned float32 values.
+
+<a id="finn.util.data_packing.packed_bytearray_to_finnpy_float"></a>
+
+#### packed\_bytearray\_to\_finnpy\_float
+
+```python
+def packed_bytearray_to_finnpy_float(packed_bytearray,
+                                     dtype,
+                                     reverse_inner=False,
+                                     reverse_endian=False)
+```
+
+Unpack packed bytes into float arrays for FLOAT datatypes.
+
 <a id="finn.util.data_packing.to_external_tensor"></a>
 
 #### to\_external\_tensor
@@ -564,7 +704,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.execution"></a>
+<a id="finn.util.slurmutil"></a>
 
 ---
 
@@ -582,7 +722,7 @@ return type  # noqa: N816
 
 #### pT
 
-parameters type # noqa: N816
+parameters type  # noqa: N816
 
 <a id="finn.util.deprecated.deprecated"></a>
 
@@ -596,7 +736,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -765,7 +905,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNDataflowError.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.builder"></a>
 
 ---
 
@@ -825,7 +965,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -841,14 +981,14 @@ StreamingDataflowPartition nodes and other execution-related utilities.
 #### load\_model\_checkpoint
 
 ```python
-def load_model_checkpoint(filename)
+def load_model_checkpoint(filename: str | Path) -> ModelWrapper
 ```
 
 Load given .onnx file and return ModelWrapper.
 
 **Arguments**:
 
-- `filename` _str_ - Path to the ONNX model file
+- `filename` _str|Path_ - Path to the ONNX model file
   
 
 **Returns**:
@@ -865,10 +1005,11 @@ Load given .onnx file and return ModelWrapper.
 #### execute\_parent
 
 ```python
-def execute_parent(parent_path,
-                   child_path,
-                   input_tensor_npy,
-                   return_full_ctx=False)
+def execute_parent(
+        parent_path: str | Path,
+        child_path: str | Path,
+        input_tensor_npy: np.ndarray,
+        return_full_ctx: bool = False) -> np.ndarray | dict[str, np.ndarray]
 ```
 
 Execute parent model containing a single StreamingDataflowPartition by
@@ -876,8 +1017,8 @@ replacing it with the model at child_path and return result.
 
 **Arguments**:
 
-- `parent_path` _str_ - Path to the parent ONNX model file
-- `child_path` _str_ - Path to the child ONNX model file to replace the partition
+- `parent_path` _str|Path_ - Path to the parent ONNX model file
+- `child_path` _str|Path_ - Path to the child ONNX model file to replace the partition
 - `input_tensor_npy` _numpy.ndarray_ - Input tensor data
 - `return_full_ctx` _bool_ - If True, return full execution context,
   otherwise return only output tensor
@@ -887,43 +1028,115 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.memutil"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
 ## finn.util.fpgadataflow
+
+Utility functions for working with fpgadataflow nodes in ONNX graphs.
 
 <a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
 
 #### is\_fpgadataflow\_node
 
 ```python
-def is_fpgadataflow_node(node)
+def is_fpgadataflow_node(node: NodeProto | None) -> bool
 ```
 
-Returns True if given node is fpgadataflow node. Otherwise False.
+Return True if given node is fpgadataflow node. Otherwise False.
 
 <a id="finn.util.fpgadataflow.is_hls_node"></a>
 
 #### is\_hls\_node
 
 ```python
-def is_hls_node(node)
+def is_hls_node(node: NodeProto | None) -> bool
 ```
 
-Returns True if given node is hls node. Otherwise False.
+Return True if given node is hls node. Otherwise False.
 
 <a id="finn.util.fpgadataflow.is_rtl_node"></a>
 
 #### is\_rtl\_node
 
 ```python
-def is_rtl_node(node)
+def is_rtl_node(node: NodeProto | None) -> bool
 ```
 
-Returns True if given node is rtl node. Otherwise False.
+Return True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.logging"></a>
+
+---
+
+## finn.util.hbm\_mock
+
+Dummy class to mock the HBM interface for simulation purposes.
+
+<a id="finn.util.hbm_mock.HBMDummy"></a>
+
+## HBMDummy Objects
+
+```python
+class HBMDummy()
+```
+
+Dummy class to mock the HBM interface for simulation purposes.
+
+<a id="finn.util.hbm_mock.HBMDummy.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(name: str, addr_width: int, data_width: int,
+             codegen_dir: Path) -> None
+```
+
+Initialize the dummy HBM interface.
+
+Parameters
+----------
+name : str
+    Name of the HBM interface
+addr_width : int
+    Width of the address bus in bits
+data_width : int
+    Width of the data bus in bits
+codegen_dir : Path
+    Directory where the generated HDL code should be saved
+
+<a id="finn.util.hbm_mock.HBMDummy.generate_hdl"></a>
+
+#### generate\_hdl
+
+```python
+def generate_hdl() -> None
+```
+
+Render the mock HBM HDL template into the code generation directory.
+
+<a id="finn.util.hbm_mock.HBMDummy.code_generation_ipi"></a>
+
+#### code\_generation\_ipi
+
+```python
+def code_generation_ipi() -> list[str]
+```
+
+Code generation for IP integration.
+
+<a id="finn.util.hbm_mock.HBMDummy.code_clk_rst"></a>
+
+#### code\_clk\_rst
+
+```python
+def code_clk_rst() -> list[str]
+```
+
+Code generation for clock and reset signals.
+
+<a id="finn.util.mlo_sim"></a>
 
 ---
 
@@ -968,16 +1181,13 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.mlo_sim"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
 ## finn.util.logging
 
-Logging utilities for FINN using Rich console.
-
-This module provides logging configuration and utilities for FINN,
-including a Rich console for formatted output.
+Handle logging related functionality.
 
 <a id="finn.util.logging.get_console"></a>
 
@@ -1064,7 +1274,86 @@ vl : BaseException | None
 tb : TracebackType | None
     Exception traceback.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.logging.ThreadsafeProgressDisplay"></a>
+
+## ThreadsafeProgressDisplay Objects
+
+```python
+class ThreadsafeProgressDisplay()
+```
+
+Small helper to display multithreaded display bars.
+Logging has to be disabled before usage.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(tasks: list[str], totals: list[int | float],
+             descriptions: list[str]) -> None
+```
+
+Create a new progress display.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.start"></a>
+
+#### start
+
+```python
+def start() -> None
+```
+
+Start the display.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.update"></a>
+
+#### update
+
+```python
+def update(task: str,
+           value: float | None = None,
+           total: float | None = None) -> None
+```
+
+Update a value and the progress bar. If the task does not exist do nothing.
+This is practical, because it means any method can update the progressbar
+without any danger. Just the initially calling method must create a fitting display object.
+
+If value is None, the value is incremented once.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.stop"></a>
+
+#### stop
+
+```python
+def stop() -> None
+```
+
+Stop the display.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.__enter__"></a>
+
+#### \_\_enter\_\_
+
+```python
+def __enter__() -> None
+```
+
+Enter the context and start the display.
+
+<a id="finn.util.logging.ThreadsafeProgressDisplay.__exit__"></a>
+
+#### \_\_exit\_\_
+
+```python
+def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
+             tb: TracebackType | None) -> None
+```
+
+Exit the context and stop the display.
+
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -1112,11 +1401,14 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util.settings"></a>
+<a id="finn.util"></a>
 
 ---
 
 ## finn.util.mlo\_sim
+
+Module contains helpers for handling the MLO rtlsimulation. It instantiates
+aximm simulation tasks for handling the aximm interfaces.
 
 <a id="finn.util.mlo_sim.is_mlo"></a>
 
@@ -1126,24 +1418,36 @@ utilized, and waste indicates how many bits of storage are wasted.
 def is_mlo(model: ModelWrapper) -> bool
 ```
 
-Returns True if the model is an MLO model, false otherwise
+Return True if the model is an MLO model, false otherwise.
+
+<a id="finn.util.mlo_sim.dat_file_to_numpy_array"></a>
+
+#### dat\_file\_to\_numpy\_array
+
+```python
+def dat_file_to_numpy_array(file_path: Path) -> NDArray[np.uint8]
+```
+
+Load a .dat file of hex strings into a uint8 numpy array.
 
 <a id="finn.util.mlo_sim.mlo_prehook_func_factory"></a>
 
 #### mlo\_prehook\_func\_factory
 
 ```python
-def mlo_prehook_func_factory(node) -> Callable[[SimEngine], None]
+def mlo_prehook_func_factory(node: NodeProto) -> Callable[[SimEngine], None]
 ```
 
-Factory that will construct a prehook function to
-setup the axi memory mapped interfaces for MLO validation.
+Construct a prehook function to
+setup the axi memory mapped interfaces for MLO validation using a function factory.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.create"></a>
 
 ---
 
 ## finn.util.onnxscript\_helpers
+
+Helpers for manipulating ONNX Script IR graphs in FINN.
 
 <a id="finn.util.onnxscript_helpers.SubGraphView"></a>
 
@@ -1163,6 +1467,19 @@ Create a read-only view of a subgraph defined by a set of nodes.
 - `include_initializers` _bool_ - Whether to include initializers connected to the
   subgraph nodes as part of the subgraph.
 
+<a id="finn.util.onnxscript_helpers.SubGraphView.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(graph: ir.Graph,
+             name: str,
+             nodes: list[ir.Node],
+             include_initializers: bool = False) -> None
+```
+
+Initialize a subgraph view over the selected nodes.
+
 <a id="finn.util.onnxscript_helpers.PytorchMetadataNode"></a>
 
 ## PytorchMetadataNode Objects
@@ -1177,6 +1494,56 @@ The Torch ONNX exporter stores per-node metadata describing the originating
 module instance hierarchy and class names. This helper parses the serialized
 metadata strings into Python objects and provides convenience accessors for
 querying instance/class names at different nesting depths.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(node: ir.Node) -> None
+```
+
+Wrap a node and parse exporter metadata when present.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode.check_node_metadata_exists"></a>
+
+#### check\_node\_metadata\_exists
+
+```python
+def check_node_metadata_exists() -> bool
+```
+
+Return True if the required PyTorch metadata keys are present.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode.is_last_level"></a>
+
+#### is\_last\_level
+
+```python
+def is_last_level(level: int) -> bool
+```
+
+Return True if the provided level is the last metadata entry.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode.get_instance_name"></a>
+
+#### get\_instance\_name
+
+```python
+def get_instance_name(depth: int = 0) -> str | None
+```
+
+Return the instance name at the given depth, if available.
+
+<a id="finn.util.onnxscript_helpers.PytorchMetadataNode.get_class_name"></a>
+
+#### get\_class\_name
+
+```python
+def get_class_name(depth: int = 0) -> str | None
+```
+
+Return the class name at the given depth, if available.
 
 <a id="finn.util.onnxscript_helpers.PytorchHierarchyNode"></a>
 
@@ -1210,12 +1577,74 @@ incrementally. ``get_nodes`` performs prefix matching so supplying
 Nodes that are missing exporter metadata are ignored, and the maximum
 depth matches the length of the serialized ``name_scopes`` list.
 
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Initialize an empty hierarchy node.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.print_hierarchy"></a>
+
+#### print\_hierarchy
+
+```python
+def print_hierarchy(instance_hierarchy: list[str] | None = None) -> None
+```
+
+Print the module hierarchy and nodes to stdout.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.get_unwrapped_nodes"></a>
+
+#### get\_unwrapped\_nodes
+
+```python
+def get_unwrapped_nodes() -> list[ir.Node]
+```
+
+Return the underlying IR nodes stored in this hierarchy node.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.hierarchy_matches"></a>
+
+#### hierarchy\_matches
+
+```python
+def hierarchy_matches(search_hierarchy: list[str],
+                      instance_hierarchy: list[str] | None = None) -> bool
+```
+
+Return True if the instance path matches the search prefix.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.get_nodes"></a>
+
+#### get\_nodes
+
+```python
+def get_nodes(search_hierarchy: list[str],
+              instance_hierarchy: list[str] | None = None) -> list[ir.Node]
+```
+
+Return all IR nodes under the matched hierarchy path.
+
+<a id="finn.util.onnxscript_helpers.PytorchHierarchyNode.add_node"></a>
+
+#### add\_node
+
+```python
+def add_node(node: PytorchMetadataNode | ir.Node, level: int = 0) -> bool
+```
+
+Insert a node into the hierarchy, creating children as needed.
+
 <a id="finn.util.onnxscript_helpers.direct_convert_ir_graph_to_pattern"></a>
 
 #### direct\_convert\_ir\_graph\_to\_pattern
 
 ```python
-def direct_convert_ir_graph_to_pattern(graph)
+def direct_convert_ir_graph_to_pattern(graph: ir.Graph) -> GraphPattern
 ```
 
 Convert an IR graph into an ONNX Script ``GraphPattern``.
@@ -1225,15 +1654,45 @@ corresponding ``ValuePattern``/``NodeOutputPattern`` produced by the
 pattern builder. The resulting pattern preserves input/output ordering and
 captures every constructed operator so it can later drive rewrite rules.
 
+<a id="finn.util.onnxscript_helpers.remove_input_from_node"></a>
+
+#### remove\_input\_from\_node
+
+```python
+def remove_input_from_node(node: ir.Node, inp: ir.Value) -> None
+```
+
+Remove a single input value from a node and update usages.
+
+<a id="finn.util.onnxscript_helpers.same"></a>
+
+#### same
+
+```python
+def same(input_list: tuple[ir.Value | None, ...]) -> bool
+```
+
+Return True if all values in the tuple are identical.
+
+<a id="finn.util.onnxscript_helpers.vdisconnect"></a>
+
+#### vdisconnect
+
+```python
+def vdisconnect(value: ir.Value) -> ir.Value
+```
+
+Clear graph connectivity metadata from a value.
+
 <a id="finn.util.onnxscript_helpers.is_fpgadataflow_onnxir_node"></a>
 
 #### is\_fpgadataflow\_onnxir\_node
 
 ```python
-def is_fpgadataflow_onnxir_node(node)
+def is_fpgadataflow_onnxir_node(node: ir.Node) -> bool
 ```
 
-Returns True if given node is fpgadataflow node. Otherwise False.
+Return True if given node is fpgadataflow node. Otherwise False.
 
 <a id="finn.util.onnxscript_helpers.ReplacementPatternGraph"></a>
 
@@ -1250,17 +1709,87 @@ rule: when the pattern matches, ``get_replacement`` materialises the stored
 graph inside the active rewrite context while remapping bound values to the
 match result.
 
-<a id="finn.util"></a>
+<a id="finn.util.onnxscript_helpers.ReplacementPatternGraph.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(ir_graph: ir.Graph) -> None
+```
+
+Store the IR graph to materialize during rewrite.
+
+<a id="finn.util.onnxscript_helpers.ReplacementPatternGraph.get_replacement"></a>
+
+#### get\_replacement
+
+```python
+def get_replacement(match: MatchResult) -> ReplacementSubgraph | None
+```
+
+Build the replacement subgraph for a successful match.
+
+<a id="finn.util.onnxscript_helpers.find_nodes_of_optype"></a>
+
+#### find\_nodes\_of\_optype
+
+```python
+def find_nodes_of_optype(graph: ir.Graph, layername: str) -> list[ir.Node]
+```
+
+Return all nodes matching the requested op type.
+
+<a id="finn.util.onnxscript_helpers.build_constant_from_tensor"></a>
+
+#### build\_constant\_from\_tensor
+
+```python
+def build_constant_from_tensor(name: str, tensor: ir.Tensor) -> ir.Node
+```
+
+Create a Constant node holding the provided tensor.
+
+<a id="finn.util.onnxscript_helpers.build_concat_node_from_inputs"></a>
+
+#### build\_concat\_node\_from\_inputs
+
+```python
+def build_concat_node_from_inputs(
+        inputs: tuple[ir.Value | None, ...]) -> ir.Node
+```
+
+Build a Concat node that joins the provided inputs along axis 0.
+
+<a id="finn.util.onnxscript_helpers.build_reshape_node"></a>
+
+#### build\_reshape\_node
+
+```python
+def build_reshape_node(inp: ir.Value, reshape_shape: ir.Value) -> ir.Node
+```
+
+Build a Reshape node using the provided shape value.
+
+<a id="finn.util.onnxscript_helpers.tensor_type_to_finn_datatype_string"></a>
+
+#### tensor\_type\_to\_finn\_datatype\_string
+
+```python
+def tensor_type_to_finn_datatype_string(
+    tensor_type: ir.TensorType
+) -> Literal["FLOAT32", "INT8", "INT16", "INT32", "INT64", "UINT8", "UINT16",
+             "UINT32", "UINT64", "BOOL"]
+```
+
+Map an ONNX Script tensor type to a FINN datatype string.
+
+<a id="finn.util.platforms"></a>
 
 ---
 
 ## finn.util.platforms
 
-<a id="finn.util.platforms.DEFAULT_AVG_CONSTRAINTS"></a>
-
-#### DEFAULT\_AVG\_CONSTRAINTS
-
-
+FPGA platform resource definitions and floorplanning constraints.
 
 <a id="finn.util.platforms.Platform"></a>
 
@@ -1270,17 +1799,456 @@ match result.
 class Platform()
 ```
 
+Base class for platform resource and interconnect models.
+
+<a id="finn.util.platforms.Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    nslr: int = 1,
+    ndevices: int = 1,
+    sll_count: list[list[int]] | None = None,
+    hbm_slr: int = -1,
+    ddr_slr: list[int] | None = None,
+    eth_slr: int = 0,
+    eth_gbps: int = 0,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize platform parameters and resource constraints.
+
+<a id="finn.util.platforms.Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+@abstractmethod
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources as [LUT, FF, BRAM_18K, URAM, DSP].
+
+<a id="finn.util.platforms.Platform.guide_resources"></a>
+
+#### guide\_resources
+
+```python
+@property
+def guide_resources() -> list[list[int]]
+```
+
+Return per-SLR guide resources after subtracting infra costs.
+
+<a id="finn.util.platforms.Platform.resource_count_dict"></a>
+
+#### resource\_count\_dict
+
+```python
+@property
+def resource_count_dict() -> dict[str, dict[str, int]]
+```
+
+Return per-SLR resource counts keyed by SLR name.
+
+<a id="finn.util.platforms.Platform.compute_connection_cost"></a>
+
+#### compute\_connection\_cost
+
+```python
+@property
+def compute_connection_cost() -> NDArray[np.int_]
+```
+
+Return an SLR-to-SLR connection cost matrix.
+
+<a id="finn.util.platforms.Platform.compute_connection_resource"></a>
+
+#### compute\_connection\_resource
+
+```python
+@property
+def compute_connection_resource() -> list[list[tuple[int, int]]]
+```
+
+Return SLL/ETH constraints for each SLR-to-SLR connection.
+
 <a id="finn.util.platforms.Platform.map_device_to_slr"></a>
 
 #### map\_device\_to\_slr
 
 ```python
-def map_device_to_slr(idx)
+def map_device_to_slr(idx: int) -> tuple[int, int]
 ```
 
-Given a global SLR index, return device id and local slr index
+Map a global SLR index to (local_slr, device_id).
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.platforms.Zynq7020_Platform"></a>
+
+## Zynq7020\_Platform Objects
+
+```python
+class Zynq7020_Platform(Platform)
+```
+
+Platform definition for Zynq-7020 devices.
+
+<a id="finn.util.platforms.Zynq7020_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize a Zynq-7020 platform.
+
+<a id="finn.util.platforms.Zynq7020_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.ZU3EG_Platform"></a>
+
+## ZU3EG\_Platform Objects
+
+```python
+class ZU3EG_Platform(Platform)
+```
+
+Platform definition for ZU3EG devices.
+
+<a id="finn.util.platforms.ZU3EG_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize a ZU3EG platform.
+
+<a id="finn.util.platforms.ZU3EG_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.ZU7EV_Platform"></a>
+
+## ZU7EV\_Platform Objects
+
+```python
+class ZU7EV_Platform(Platform)
+```
+
+Platform definition for ZU7EV devices.
+
+<a id="finn.util.platforms.ZU7EV_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize a ZU7EV platform.
+
+<a id="finn.util.platforms.ZU7EV_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.ZU9EG_Platform"></a>
+
+## ZU9EG\_Platform Objects
+
+```python
+class ZU9EG_Platform(Platform)
+```
+
+Platform definition for ZU9EG devices.
+
+<a id="finn.util.platforms.ZU9EG_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize a ZU9EG platform.
+
+<a id="finn.util.platforms.ZU9EG_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.ZU28DR_Platform"></a>
+
+## ZU28DR\_Platform Objects
+
+```python
+class ZU28DR_Platform(Platform)
+```
+
+Platform definition for ZU28DR devices.
+
+<a id="finn.util.platforms.ZU28DR_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize a ZU28DR platform.
+
+<a id="finn.util.platforms.ZU28DR_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.Alveo_NxU50_Platform"></a>
+
+## Alveo\_NxU50\_Platform Objects
+
+```python
+class Alveo_NxU50_Platform(Platform)
+```
+
+Platform definition for Alveo U50 devices.
+
+<a id="finn.util.platforms.Alveo_NxU50_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize an Alveo U50 platform.
+
+<a id="finn.util.platforms.Alveo_NxU50_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.Alveo_NxU200_Platform"></a>
+
+## Alveo\_NxU200\_Platform Objects
+
+```python
+class Alveo_NxU200_Platform(Platform)
+```
+
+Platform definition for Alveo U200 devices.
+
+<a id="finn.util.platforms.Alveo_NxU200_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize an Alveo U200 platform.
+
+<a id="finn.util.platforms.Alveo_NxU200_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.Alveo_NxU250_Platform"></a>
+
+## Alveo\_NxU250\_Platform Objects
+
+```python
+class Alveo_NxU250_Platform(Platform)
+```
+
+Platform definition for Alveo U250 devices.
+
+<a id="finn.util.platforms.Alveo_NxU250_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize an Alveo U250 platform.
+
+<a id="finn.util.platforms.Alveo_NxU250_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.Alveo_NxU280_Platform"></a>
+
+## Alveo\_NxU280\_Platform Objects
+
+```python
+class Alveo_NxU280_Platform(Platform)
+```
+
+Platform definition for Alveo U280 devices.
+
+<a id="finn.util.platforms.Alveo_NxU280_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize an Alveo U280 platform.
+
+<a id="finn.util.platforms.Alveo_NxU280_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.platforms.Alveo_NxU55C_Platform"></a>
+
+## Alveo\_NxU55C\_Platform Objects
+
+```python
+class Alveo_NxU55C_Platform(Platform)
+```
+
+Platform definition for Alveo U55C devices.
+
+<a id="finn.util.platforms.Alveo_NxU55C_Platform.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    ndevices: int = 1,
+    limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
+    avg_constraints: list[tuple[tuple[int, ...],
+                                float]] = DEFAULT_AVG_CONSTRAINTS
+) -> None
+```
+
+Initialize an Alveo U55C platform.
+
+<a id="finn.util.platforms.Alveo_NxU55C_Platform.compute_resources"></a>
+
+#### compute\_resources
+
+```python
+@property
+def compute_resources() -> list[list[int]]
+```
+
+Return per-SLR compute resources.
+
+<a id="finn.util.settings"></a>
 
 ---
 
@@ -1325,7 +2293,103 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.transformation.general"></a>
+<a id="finn.util.data_packing"></a>
+
+---
+
+## finn.util.slurmutil
+
+Utility functions for SLURM/MPI host discovery and allocation-aware worker
+sizing used by distributed simulation.
+
+<a id="finn.util.slurmutil.detect_slurm_hosts"></a>
+
+#### detect\_slurm\_hosts
+
+```python
+def detect_slurm_hosts() -> str | None
+```
+
+Return a comma-separated hostname list for the current SLURM allocation, or None
+if not running under SLURM (or the node list could not be expanded).
+
+Uses the standard SLURM_JOB_NODELIST/SLURM_NODELIST environment variables (always
+set by SLURM for a job, no FINN-specific configuration needed) and expands SLURM's
+hostlist range syntax (e.g. "cn[0101,0103,0106]") via `scontrol show hostnames`.
+
+<a id="finn.util.slurmutil.get_local_cores"></a>
+
+#### get\_local\_cores
+
+```python
+def get_local_cores() -> int
+```
+
+Return the number of CPU cores available to this process.
+
+<a id="finn.util.slurmutil.parse_hosts"></a>
+
+#### parse\_hosts
+
+```python
+def parse_hosts(raw: str | None) -> list[str]
+```
+
+Parse a "host[:slots],host[:slots],..." string into a plain host list.
+
+<a id="finn.util.slurmutil.parse_hosts_with_slots"></a>
+
+#### parse\_hosts\_with\_slots
+
+```python
+def parse_hosts_with_slots(raw: str | None) -> list[tuple[str, int]]
+```
+
+Parse a "host[:slots],host[:slots],..." string into (host, slots) pairs.
+
+Hosts without an explicit slot count default to the local core count.
+
+<a id="finn.util.slurmutil.try_int"></a>
+
+#### try\_int
+
+```python
+def try_int(value: str | None) -> int | None
+```
+
+Cast value to int, return None if it fails or if value is None.
+
+<a id="finn.util.slurmutil.parse_slurm_job_cpus_per_node"></a>
+
+#### parse\_slurm\_job\_cpus\_per\_node
+
+```python
+def parse_slurm_job_cpus_per_node(value: str | None) -> int | None
+```
+
+Return parse slurm job cpus per node.
+
+<a id="finn.util.slurmutil.get_slurm_cpus"></a>
+
+#### get\_slurm\_cpus
+
+```python
+def get_slurm_cpus() -> int | None
+```
+
+Return slurm workers while considering cpu allocation.
+
+<a id="finn.util.slurmutil.get_slurm_mem_workers"></a>
+
+#### get\_slurm\_mem\_workers
+
+```python
+def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
+```
+
+Return number of slurm workers while considering memory allocation.
+
+<a id="finn.util.hls"></a>
 
 ---
 
@@ -1353,7 +2417,7 @@ def out_of_context_synth(
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.config"></a>
 
 ---
 

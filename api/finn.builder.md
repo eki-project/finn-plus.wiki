@@ -168,7 +168,7 @@ Create metadata_builder.json and time_per_step.json files with build results.
 #### create\_model\_wrapper
 
 ```python
-def create_model_wrapper(model_filename: str,
+def create_model_wrapper(model_filename: str | Path,
                          cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
@@ -180,7 +180,8 @@ is given, the ModelWrapper is constructed from a previous intermediate model.
 #### build\_dataflow\_cfg
 
 ```python
-def build_dataflow_cfg(model_filename: str, cfg: DataflowBuildConfig) -> int
+def build_dataflow_cfg(model_filename: str | Path,
+                       cfg: DataflowBuildConfig) -> int
 ```
 
 Build a dataflow accelerator using the given configuration.
@@ -198,7 +199,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder.build_dataflow_config"></a>
+<a id="finn.benchmarking.util"></a>
 
 ---
 
@@ -218,16 +219,31 @@ This module contains the DataflowBuildConfig class and related functionality for
 Collection of default build steps for building and verifying a dataflow
 accelerator from an ONNX model.
 
+<a id="finn.builder.build_dataflow_steps.register_build_dataflow_step"></a>
+
+#### register\_build\_dataflow\_step
+
+```python
+def register_build_dataflow_step(
+    step_name: str | None = None
+) -> Callable[[BuildDataflowStep], BuildDataflowStep]
+```
+
+Register a dataflow build step.
+
+Uses the function name by default, unless step_name is explicitly provided.
+
 <a id="finn.builder.build_dataflow_steps.verify_step"></a>
 
 #### verify\_step
 
 ```python
-def verify_step(model: ModelWrapper,
-                cfg: DataflowBuildConfig,
-                step_name: str,
-                need_parent: bool,
-                rtlsim_pre_hook=None)
+def verify_step(
+        model: ModelWrapper,
+        cfg: DataflowBuildConfig,
+        step_name: str,
+        need_parent: bool,
+        rtlsim_pre_hook: Callable[[SimEngine], None] | None = None) -> None
 ```
 
 Verify a build step by running simulation and comparing results.
@@ -240,33 +256,78 @@ Verify a build step by running simulation and comparing results.
 - `need_parent` - Whether parent model execution is needed for comparison
 - `rtlsim_pre_hook` - Optional pre-hook function for RTL simulation
 
-<a id="finn.builder.build_dataflow_steps.prepare_for_stitched_ip_rtlsim"></a>
+<a id="finn.builder.build_dataflow_steps.step_hw_codegen"></a>
 
-#### prepare\_for\_stitched\_ip\_rtlsim
+#### step\_hw\_codegen
 
 ```python
-def prepare_for_stitched_ip_rtlsim(verify_model, cfg)
+@register_build_dataflow_step()
+def step_hw_codegen(model: ModelWrapper,
+                    cfg: DataflowBuildConfig,
+                    parent_node: str | None = None) -> ModelWrapper
 ```
 
-Prepare model for stitched IP RTL simulation.
+Generate Vitis HLS code to prepare HLSBackend nodes for IP generation.
+And fills RTL templates for RTLBackend nodes.
 
-Switches implementation styles from Vivado components to RTL where needed
-and ensures proper configuration for RTL simulation.
+<a id="finn.builder.build_dataflow_steps.step_hw_ipgen"></a>
 
-**Arguments**:
+#### step\_hw\_ipgen
 
-- `verify_model` - The model to prepare for RTL simulation
-- `cfg` - Build configuration object
+```python
+@register_build_dataflow_step()
+def step_hw_ipgen(model: ModelWrapper,
+                  cfg: DataflowBuildConfig,
+                  parent_node: str | None = None) -> ModelWrapper
+```
+
+Run Vitis HLS synthesis on generated code for HLSBackend nodes,
+in order to generate IP blocks. For RTL nodes this step does not do anything.
+
+<a id="finn.builder.build_dataflow_steps.step_set_fifo_depths"></a>
+
+#### step\_set\_fifo\_depths
+
+```python
+@register_build_dataflow_step()
+def step_set_fifo_depths(model: ModelWrapper,
+                         cfg: DataflowBuildConfig,
+                         parent_node: str | None = None) -> ModelWrapper
+```
+
+Depending on the auto_fifo_depths setting, do one of the following:
+* if auto_fifo_depths=True:  Run the appropriate auto-sizing transformation
+to attempt to determine the FIFO sizes that provide full throughput.
+May take a long time.
+* if auto_fifo_depths=False:  Load the FIFO sizes from the folding config file and apply them.
+Coherency with config file node naming is ensured by calling
+`GiveUniqueNodeNamesRecursive`.
+
+<a id="finn.builder.build_dataflow_steps.step_generate_hardware"></a>
+
+#### step\_generate\_hardware
+
+```python
+@register_build_dataflow_step()
+def step_generate_hardware(model: ModelWrapper,
+                           cfg: DataflowBuildConfig,
+                           parent_node: str | None = None) -> ModelWrapper
+```
+
+Generate the hardware IP of the model. This includes generating the code, IPs and sizing the
+fifos for the model and all submodels.
 
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>
 
 #### step\_qonnx\_to\_finn
 
 ```python
-def step_qonnx_to_finn(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_qonnx_to_finn(model: ModelWrapper,
+                       cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-This step will only execute if QONNX nodes are found.
+Step will only execute if QONNX nodes are found.
 These include the following op_types: "Quant" , "Trunc" and "BinaryQuant".
 If such nodes are found the step will run the tidy-up step from QONNX
 and then convert the QONNX model to the FINN-ONNX dialect.
@@ -276,7 +337,9 @@ and then convert the QONNX model to the FINN-ONNX dialect.
 #### step\_tidy\_up
 
 ```python
-def step_tidy_up(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_tidy_up(model: ModelWrapper,
+                 cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Run the tidy-up step on given model. This includes shape and datatype
@@ -287,7 +350,9 @@ inference, constant folding, and giving nodes and tensors better names.
 #### step\_streamline
 
 ```python
-def step_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_streamline(model: ModelWrapper,
+                    cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Run streamlining on given model. Streamlining involves moving floating point
@@ -301,7 +366,9 @@ topologies.
 #### step\_convert\_to\_hw
 
 ```python
-def step_convert_to_hw(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_convert_to_hw(model: ModelWrapper,
+                       cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert eligible nodes to `HWCustomOp` subclasses that represent HW
@@ -315,8 +382,9 @@ preferred implementation styles for each node.
 #### step\_create\_dataflow\_partition
 
 ```python
+@register_build_dataflow_step()
 def step_create_dataflow_partition(model: ModelWrapper,
-                                   cfg: DataflowBuildConfig)
+                                   cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Separate consecutive groups of HWCustomOp nodes into StreamingDataflowPartition
@@ -328,7 +396,9 @@ can only be performed on those HWCustomOp sub-graphs.
 #### step\_specialize\_layers
 
 ```python
-def step_specialize_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_specialize_layers(model: ModelWrapper,
+                           cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert HW nodes to either an HLS or RTL variant of the node. HW nodes
@@ -342,8 +412,9 @@ a warning will be printed and the implementation style will be set to a default.
 #### step\_transpose\_decomposition
 
 ```python
+@register_build_dataflow_step()
 def step_transpose_decomposition(model: ModelWrapper,
-                                 cfg: DataflowBuildConfig)
+                                 cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Decomposes a Shuffle into a chain of InnerShuffle and OuterShuffles that
@@ -355,8 +426,9 @@ This should be executed after the folding has been configured.
 #### step\_target\_fps\_parallelization
 
 ```python
+@register_build_dataflow_step()
 def step_target_fps_parallelization(model: ModelWrapper,
-                                    cfg: DataflowBuildConfig)
+                                    cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 If target_fps was specified, use the SetFolding transformation to determine
@@ -369,7 +441,9 @@ customizing the folding factors further.
 #### step\_apply\_folding\_config
 
 ```python
-def step_apply_folding_config(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_apply_folding_config(model: ModelWrapper,
+                              cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Apply the folding configuration file onto the model to set folding (parallelization)
@@ -380,8 +454,9 @@ and other attributes, if config file is specified.
 #### step\_generate\_estimate\_reports
 
 ```python
+@register_build_dataflow_step()
 def step_generate_estimate_reports(model: ModelWrapper,
-                                   cfg: DataflowBuildConfig)
+                                   cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Generate per-layer resource and cycle estimates using analytical models.
@@ -391,67 +466,43 @@ Generate per-layer resource and cycle estimates using analytical models.
 #### step\_minimize\_bit\_width
 
 ```python
-def step_minimize_bit_width(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_minimize_bit_width(model: ModelWrapper,
+                            cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Tighten the weight and accumulator bit widths for each layer.
-
-<a id="finn.builder.build_dataflow_steps.step_hw_codegen"></a>
-
-#### step\_hw\_codegen
-
-```python
-def step_hw_codegen(model: ModelWrapper, cfg: DataflowBuildConfig)
-```
-
-Generate Vitis HLS code to prepare HLSBackend nodes for IP generation.
-And fills RTL templates for RTLBackend nodes.
-
-<a id="finn.builder.build_dataflow_steps.step_hw_ipgen"></a>
-
-#### step\_hw\_ipgen
-
-```python
-def step_hw_ipgen(model: ModelWrapper, cfg: DataflowBuildConfig)
-```
-
-Run Vitis HLS synthesis on generated code for HLSBackend nodes,
-in order to generate IP blocks. For RTL nodes this step does not do anything.
 
 <a id="finn.builder.build_dataflow_steps.step_insert_dwc"></a>
 
 #### step\_insert\_dwc
 
 ```python
-def step_insert_dwc(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_insert_dwc(model: ModelWrapper,
+                    cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Inserts data width converters between layers where necessary.
+Insert data width converters between layers where necessary.
 
-<a id="finn.builder.build_dataflow_steps.step_set_fifo_depths"></a>
+<a id="finn.builder.build_dataflow_steps.verify_mlo"></a>
 
-#### step\_set\_fifo\_depths
+#### verify\_mlo
 
 ```python
-def step_set_fifo_depths(model: ModelWrapper, cfg: DataflowBuildConfig)
+def verify_mlo(model: ModelWrapper, cfg: DataflowBuildConfig,
+               step: str) -> None
 ```
 
-Depending on the auto_fifo_depths setting, do one of the following:
-* if auto_fifo_depths=True:  Run the appropriate auto-sizing transformation
-to attempt to determine the FIFO sizes that provide full throughput.
-May take a long time.
-* if auto_fifo_depths=False:  Assume the folding config file contains FIFO
-sizes as well. Runs the `InsertFIFO` transformation, then
-`ApplyConfig(cfg.folding_config_file)`, and finally `RemoveShallowFIFOs`.
-Coherency with config file node naming is ensured by calling
-`GiveUniqueNodeNames`.
+Verify a multi-layer offload model via RTL simulation.
 
 <a id="finn.builder.build_dataflow_steps.step_create_stitched_ip"></a>
 
 #### step\_create\_stitched\_ip
 
 ```python
-def step_create_stitched_ip(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_create_stitched_ip(model: ModelWrapper,
+                            cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Create stitched IP for a graph after all HLS IP blocks have been generated.
@@ -462,19 +513,21 @@ Depends on the DataflowOutputType.STITCHED_IP output product.
 #### step\_measure\_rtlsim\_performance
 
 ```python
+@register_build_dataflow_step()
 def step_measure_rtlsim_performance(model: ModelWrapper,
-                                    cfg: DataflowBuildConfig)
+                                    cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Measure performance + latency of stitched-IP model in rtlsim (xsi).
-Depends on the DataflowOutputType.STITCHED_IP output product.
 
 <a id="finn.builder.build_dataflow_steps.step_make_driver"></a>
 
 #### step\_make\_driver
 
 ```python
-def step_make_driver(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_make_driver(model: ModelWrapper,
+                     cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Create a driver that can be used to interface the generated accelerator.
@@ -485,8 +538,9 @@ Use DataflowBuildConfig to select PYNQ Python or C++ driver.
 #### step\_out\_of\_context\_synthesis
 
 ```python
+@register_build_dataflow_step()
 def step_out_of_context_synthesis(model: ModelWrapper,
-                                  cfg: DataflowBuildConfig)
+                                  cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Run out-of-context synthesis and generate reports.
@@ -497,8 +551,9 @@ Depends on the DataflowOutputType.STITCHED_IP output product.
 #### step\_vivado\_power\_estimation
 
 ```python
+@register_build_dataflow_step()
 def step_vivado_power_estimation(model: ModelWrapper,
-                                 cfg: DataflowBuildConfig)
+                                 cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Run Vivado power estimation on the stitched IP after OOC synthesis.
@@ -508,7 +563,9 @@ Run Vivado power estimation on the stitched IP after OOC synthesis.
 #### step\_synthesize\_bitfile
 
 ```python
-def step_synthesize_bitfile(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_synthesize_bitfile(model: ModelWrapper,
+                            cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Synthesize a bitfile for the using the specified shell flow, using either
@@ -519,7 +576,9 @@ Vivado or Vitis, to target the specified board.
 #### step\_deployment\_package
 
 ```python
-def step_deployment_package(model: ModelWrapper, cfg: DataflowBuildConfig)
+@register_build_dataflow_step()
+def step_deployment_package(model: ModelWrapper,
+                            cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Create a deployment package including the driver and bitfile.
@@ -529,19 +588,15 @@ Create a deployment package including the driver and bitfile.
 #### step\_loop\_rolling
 
 ```python
-def step_loop_rolling(model, cfg)
+@register_build_dataflow_step()
+def step_loop_rolling(model: ModelWrapper,
+                      cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
 is used to indicate the loop structure.
 
-<a id="finn.builder.build_dataflow_steps.build_dataflow_step_lookup"></a>
-
-#### build\_dataflow\_step\_lookup
-
-map step name strings to step functions
-
-<a id="finn.builder"></a>
+<a id="finn.builder.passes"></a>
 
 ---
 
@@ -656,7 +711,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -735,7 +790,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.core.rtlsim_exec"></a>
+<a id="finn.builder.build_dataflow"></a>
 
 ---
 
@@ -873,7 +928,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
