@@ -8,7 +8,34 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.attention\_heads](#finntransformationfpgadataflowattention_heads)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
-- [finn.transformation.fpgadataflow.convert\_to\_hw\_layers](#finntransformationfpgadataflowconvert_to_hw_layers)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.add\_streams](#finntransformationfpgadataflowconvert_to_hwadd_streams)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwbinary_matrix_vector_activation)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.channelwise\_linear](#finntransformationfpgadataflowconvert_to_hwchannelwise_linear)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.concat](#finntransformationfpgadataflowconvert_to_hwconcat)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.conv\_inp\_gen](#finntransformationfpgadataflowconvert_to_hwconv_inp_gen)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.crop](#finntransformationfpgadataflowconvert_to_hwcrop)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.duplicate\_streams](#finntransformationfpgadataflowconvert_to_hwduplicate_streams)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.elementwise\_binary\_operation](#finntransformationfpgadataflowconvert_to_hwelementwise_binary_operation)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.fm\_padding](#finntransformationfpgadataflowconvert_to_hwfm_padding)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.global\_acc\_pool](#finntransformationfpgadataflowconvert_to_hwglobal_acc_pool)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.hw\_softmax](#finntransformationfpgadataflowconvert_to_hwhw_softmax)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.label\_select](#finntransformationfpgadataflowconvert_to_hwlabel_select)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.layer\_norm](#finntransformationfpgadataflowconvert_to_hwlayer_norm)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.lookup](#finntransformationfpgadataflowconvert_to_hwlookup)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.pool](#finntransformationfpgadataflowconvert_to_hwpool)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.pool\_from\_reduce](#finntransformationfpgadataflowconvert_to_hwpool_from_reduce)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.quantized\_matrix\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwquantized_matrix_vector_activation)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.relu\_as\_elementwise\_max](#finntransformationfpgadataflowconvert_to_hwrelu_as_elementwise_max)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.requant](#finntransformationfpgadataflowconvert_to_hwrequant)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.reshape](#finntransformationfpgadataflowconvert_to_hwreshape)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.shuffle](#finntransformationfpgadataflowconvert_to_hwshuffle)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.split](#finntransformationfpgadataflowconvert_to_hwsplit)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.squeeze](#finntransformationfpgadataflowconvert_to_hwsqueeze)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.streaming\_eltwise](#finntransformationfpgadataflowconvert_to_hwstreaming_eltwise)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.thresholding](#finntransformationfpgadataflowconvert_to_hwthresholding)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.unsqueeze](#finntransformationfpgadataflowconvert_to_hwunsqueeze)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.upsample](#finntransformationfpgadataflowconvert_to_hwupsample)
+- [finn.transformation.fpgadataflow.convert\_to\_hw.vector\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwvector_vector_activation)
 - [finn.transformation.fpgadataflow.create\_dataflow\_partition](#finntransformationfpgadataflowcreate_dataflow_partition)
 - [finn.transformation.fpgadataflow.create\_stitched\_ip](#finntransformationfpgadataflowcreate_stitched_ip)
 - [finn.transformation.fpgadataflow.externalize\_params](#finntransformationfpgadataflowexternalize_params)
@@ -385,11 +412,157 @@ Compile C++ code for a single node.
 
 ---
 
-## finn.transformation.fpgadataflow.convert\_to\_hw\_layers
+## finn.transformation.fpgadataflow.convert\_to\_hw.add\_streams
 
-Transformations to map ONNX operators to FINN hardware layers.
+DEPRECATED: AddStreams HW layer inference, now redirects to InferElementwiseBinaryOperation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams.InferAddStreamsLayer"></a>
+
+## InferAddStreamsLayer Objects
+
+```python
+class InferAddStreamsLayer(Transformation)
+```
+
+DEPRECATED: This transformation is deprecated and now redirects to
+InferElementwiseBinaryOperation.
+
+AddStreams functionality is now covered by ElementwiseAdd operations
+(with both inputs as streaming). This wrapper is kept for backward compatibility.
+
+The ElementwiseBinary operations provide the same functionality with additional
+features like broadcasting support and more operation types.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams.InferAddStreamsLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation.
+
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation
+
+Convert XnorPopcountMatMul layers to MVAU HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation.InferBinaryMatrixVectorActivation"></a>
+
+## InferBinaryMatrixVectorActivation Objects
+
+```python
+class InferBinaryMatrixVectorActivation(Transformation)
+```
+
+Convert XnorPopcountMatMul layers to MatrixVectorActivation layers.
+
+Any immediately following MultiThreshold layers will also be absorbed into the MVAU.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation.InferBinaryMatrixVectorActivation.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Initialize the transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation.InferBinaryMatrixVectorActivation.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert XnorPopcountMatMul to MVAU nodes.
+
+This transformation identifies XnorPopcountMatMul operations and converts them
+to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
+absorbing following MultiThreshold layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.channelwise\_linear
+
+DEPRECATED: ChannelwiseOp HW layer inference, now redirects to
+InferElementwiseBinaryOperation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear.InferChannelwiseLinearLayer"></a>
+
+## InferChannelwiseLinearLayer Objects
+
+```python
+class InferChannelwiseLinearLayer(Transformation)
+```
+
+DEPRECATED: This transformation is deprecated and now redirects to
+InferElementwiseBinaryOperation.
+
+ChannelwiseOp functionality is now covered by ElementwiseBinary operations
+(Add/Mul with const mode). This wrapper is kept for backward compatibility.
+
+The ElementwiseBinary operations provide the same functionality with additional
+features like broadcasting support and more operation types.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear.InferChannelwiseLinearLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.concat
+
+Convert Concat nodes operating on the last axis into StreamingConcat HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat.InferConcatLayer"></a>
+
+## InferConcatLayer Objects
+
+```python
+class InferConcatLayer(Transformation)
+```
+
+Convert suitable Concat nodes (operating on last/-1 axis) into StreamingConcat HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat.InferConcatLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert Concat operations to StreamingConcat hardware layers.
+
+This transformation identifies Concat operations operating on the last axis
+and converts them to FINN's custom StreamingConcat nodes.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.conv\_inp\_gen
+
+Convert Im2Col layers to ConvolutionInputGenerator HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen.InferConvInpGen"></a>
 
 ## InferConvInpGen Objects
 
@@ -399,27 +572,176 @@ class InferConvInpGen(Transformation)
 
 Convert Im2Col layers to ConvolutionInputGenerator layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen.__init__"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen.InferConvInpGen.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConvInpGen.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen.InferConvInpGen.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the transformation to infer ConvolutionInputGenerator layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferFMPadding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.crop
+
+Convert Gather layers describing a crop into Crop HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop.elements_are_consecutive"></a>
+
+#### elements\_are\_consecutive
+
+```python
+def elements_are_consecutive(indices: "np.ndarray") -> bool
+```
+
+Are elements consecutive (max diff. 1 between all adjacent elements)?.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop.InferCrop"></a>
+
+## InferCrop Objects
+
+```python
+class InferCrop(Transformation)
+```
+
+Find gather layers that can be converted into a Crop layer
+and replace them with a Crop layer.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop.InferCrop.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Find gather layers that can be converted into a Crop layer
+and replace them with a Crop layer.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop.InferCrop.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.duplicate\_streams
+
+Insert DuplicateStreams HW layers for tensors with fanout >= 2.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams.InferDuplicateStreamsLayer"></a>
+
+## InferDuplicateStreamsLayer Objects
+
+```python
+class InferDuplicateStreamsLayer(Transformation)
+```
+
+Insert a DuplicateStreams HW layer for any tensor with fanout >= 2.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams.InferDuplicateStreamsLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation to insert DuplicateStreams HW layers where needed.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.elementwise\_binary\_operation
+
+Convert supported elementwise binary operations to FINN custom HW ops.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation.lift_to_rank1"></a>
+
+#### lift\_to\_rank1
+
+```python
+def lift_to_rank1(name: str, model: ModelWrapper) -> None
+```
+
+Lift scalar to rank-1 tensor.
+
+Converts scalar tensors (shape []) to rank-1 tensors with a single element (shape [1]).
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation.InferElementwiseBinaryOperation"></a>
+
+## InferElementwiseBinaryOperation Objects
+
+```python
+class InferElementwiseBinaryOperation(Transformation)
+```
+
+Convert supported elementwise binary operations to their FINN custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation.InferElementwiseBinaryOperation.reject_output_dequant"></a>
+
+#### reject\_output\_dequant
+
+```python
+@staticmethod
+def reject_output_dequant(model: ModelWrapper, node: NodeProto) -> bool
+```
+
+Filter function to filter out the last elementwise Mul operation.
+
+Typically filters output de-quantization operations which should happen off-chip.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation.InferElementwiseBinaryOperation.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(_filter: "Callable[..., bool] | None" = None) -> None
+```
+
+Initialize the transformation method with an optional filter function.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation.InferElementwiseBinaryOperation.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transform to convert elementwise binary operations to FINN custom ops.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.fm\_padding
+
+Convert standalone ONNX Pad layers to FMPadding HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding.InferFMPadding"></a>
 
 ## InferFMPadding Objects
 
@@ -429,47 +751,324 @@ class InferFMPadding(Transformation)
 
 Convert Pad layers to FMPadding layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferFMPadding.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding.InferFMPadding.apply"></a>
 
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the transformation to the entire model graph.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferThresholdingLayer"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
 
-## InferThresholdingLayer Objects
+---
 
-```python
-class InferThresholdingLayer(Transformation)
-```
+## finn.transformation.fpgadataflow.convert\_to\_hw.global\_acc\_pool
 
-Convert any MultiThreshold into a standalone thresholding layer.
+Convert GlobalAveragePool nodes to GlobalAccPool HW layers plus a scalar Mul.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferThresholdingLayer.__init__"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool.InferGlobalAccPoolLayer"></a>
 
-#### \_\_init\_\_
+## InferGlobalAccPoolLayer Objects
 
 ```python
-def __init__()
+class InferGlobalAccPoolLayer(Transformation)
 ```
 
-Initialize the transformation.
+Convert any GlobalAveragePool into a GlobalAccPool HW layer and a scalar Mul.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferThresholdingLayer.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool.InferGlobalAccPoolLayer.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply the transformation to infer standalone thresholding layers.
+Apply transformation to infer GlobalAccPool hardware layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferRequantLayer"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.hw\_softmax
+
+Convert Softmax nodes to HWSoftmax HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax.InferHWSoftmax"></a>
+
+## InferHWSoftmax Objects
+
+```python
+class InferHWSoftmax(Transformation)
+```
+
+Infers a regular softmax node without merging the multithreshold
+and setting the softmax to perform the quantisation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax.InferHWSoftmax.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__() -> None
+```
+
+Infers a regular softmax node without merging the multithreshold
+and setting the softmax to perform the quantisation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax.InferHWSoftmax.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
+```
+
+Apply the transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.label\_select
+
+Convert TopK nodes to LabelSelect HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select.InferLabelSelectLayer"></a>
+
+## InferLabelSelectLayer Objects
+
+```python
+class InferLabelSelectLayer(Transformation)
+```
+
+Convert any TopK into a LabelSelect HW layer.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select.InferLabelSelectLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert TopK nodes to LabelSelect hardware layers.
+
+This transformation identifies TopK operations and converts them to FINN's
+custom LabelSelect nodes for hardware acceleration.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.layer\_norm
+
+Convert LayerNormalization nodes to LayerNorm HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm.InferLayerNorm"></a>
+
+## InferLayerNorm Objects
+
+```python
+class InferLayerNorm(Transformation)
+```
+
+Convert LayerNorm into HW, only norming over channel dim.
+This transform is adapted from Brainsmith InferLayerNorm.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm.InferLayerNorm.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
+```
+
+Apply the transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.lookup
+
+Convert Gather nodes with a constant first operand into Lookup HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup.InferLookupLayer"></a>
+
+## InferLookupLayer Objects
+
+```python
+class InferLookupLayer(Transformation)
+```
+
+Convert Gather nodes with constant op0 into Lookup HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup.InferLookupLayer.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert Gather operations to Lookup hardware layers.
+
+This transformation identifies Gather operations with constant first operand
+and converts them to FINN's custom Lookup nodes for hardware acceleration.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.pool
+
+Replace Pool layers with Im2col + Pool HW layer combinations when kernel_shape > strides.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool.InferPool"></a>
+
+## InferPool Objects
+
+```python
+class InferPool(Transformation)
+```
+
+If kernel_shape > strides, replace Pool layer with Im2col + pool combination.
+
+When kernel_shape > strides, replaces Pool layer with Im2col followed by
+pool (with kernel_shape == strides), plus Transpose layers to keep the
+original data layout.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool.InferPool.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert Pool operations with kernel_shape > strides.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.pool\_from\_reduce
+
+Infer Pool HW layers from lowered pooling, i.e., Im2Col+Reduce.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce.InferPoolFromReduce"></a>
+
+## InferPoolFromReduce Objects
+
+```python
+class InferPoolFromReduce(Transformation)
+```
+
+Infer pooling hardware from lowered pooling, i.e., Im2Col+Reduce.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce.InferPoolFromReduce.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
+```
+
+Apply transformation to convert lowered pooling to hardware.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.quantized\_matrix\_vector\_activation
+
+Convert MatMul layers with quantized inputs and weights to MVAU HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation.InferQuantizedMatrixVectorActivation"></a>
+
+## InferQuantizedMatrixVectorActivation Objects
+
+```python
+class InferQuantizedMatrixVectorActivation(Transformation)
+```
+
+Convert MatMul layers with quantized inputs and weights to
+MatrixVectorActivation layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation.InferQuantizedMatrixVectorActivation.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply transformation to convert MatMul to MVAU nodes.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.relu\_as\_elementwise\_max
+
+Convert ReLU into ElementwiseMaximum(in, 0) HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max.InferReLUAsElementwiseMax"></a>
+
+## InferReLUAsElementwiseMax Objects
+
+```python
+class InferReLUAsElementwiseMax(Transformation)
+```
+
+Converts ReLU into ElementwiseMaximum(in, 0).
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max.InferReLUAsElementwiseMax.reject_unsupported_dtypes"></a>
+
+#### reject\_unsupported\_dtypes
+
+```python
+@staticmethod
+def reject_unsupported_dtypes(model: ModelWrapper, node: NodeProto) -> bool
+```
+
+Filter function to filter out any operation involving any floating-point tensor.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max.InferReLUAsElementwiseMax.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+        _filter: "Callable[..., bool] | None" = reject_unsupported_dtypes
+) -> None
+```
+
+Initialize the transformation method with an optional filter function.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max.InferReLUAsElementwiseMax.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.requant
+
+Convert MultiThreshold or Quant nodes to Requant HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant.InferRequantLayer"></a>
 
 ## InferRequantLayer Objects
 
@@ -500,254 +1099,117 @@ This transformation is optional and provides an alternative implementation
 to InferThresholdingLayer. The Requant node can then be specialized to
 either HLS or RTL backend.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferRequantLayer.__init__"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant.InferRequantLayer.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferRequantLayer.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant.InferRequantLayer.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUpsample"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
 
-## InferUpsample Objects
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.reshape
+
+Convert the ONNX Reshape operator to the corresponding FINN HW custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape.InferReshape"></a>
+
+## InferReshape Objects
 
 ```python
-class InferUpsample(Transformation)
+class InferReshape(Transformation)
 ```
 
-Convert Upsample and Resize nodes to UpsampleNearestNeighbour nodes.
+Converts ONNX Reshape operator to the corresponding HWCustomOp.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUpsample.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape.InferReshape.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply the transformation to infer UpsampleNearestNeighbour nodes.
+Apply the transform to convert Reshape operations hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferAddStreamsLayer"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
 
-## InferAddStreamsLayer Objects
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.shuffle
+
+Convert Transpose (optionally with surrounding Reshape) layers into Shuffle HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle.skip_first_node_transpose"></a>
+
+#### skip\_first\_node\_transpose
 
 ```python
-class InferAddStreamsLayer(Transformation)
+def skip_first_node_transpose(model: ModelWrapper, node: NodeProto) -> bool
 ```
 
-DEPRECATED: This transformation is deprecated and now redirects to
-InferElementwiseBinaryOperation.
+Default filter for InferShuffle: skip Transpose if it's the first node in the graph.
+This is useful for image classification networks where the first transpose converts
+NCHW to NHWC layout for data preprocessing.
 
-AddStreams functionality is now covered by ElementwiseAdd operations
-(with both inputs as streaming). This wrapper is kept for backward compatibility.
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle.InferShuffle"></a>
 
-The ElementwiseBinary operations provide the same functionality with additional
-features like broadcasting support and more operation types.
+## InferShuffle Objects
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferAddStreamsLayer.apply"></a>
+```python
+class InferShuffle(Transformation)
+```
+
+Find transpose layers with (optionally) reshape layers around them
+and convert them into a shuffle operator.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle.InferShuffle.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(
+    _filter:
+    "Callable[[ModelWrapper, NodeProto], bool]" = skip_first_node_transpose
+) -> None
+```
+
+Initialize instance.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle.InferShuffle.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply transformation.
+Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferDuplicateStreamsLayer"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear"></a>
 
-## InferDuplicateStreamsLayer Objects
+---
 
-```python
-class InferDuplicateStreamsLayer(Transformation)
-```
+## finn.transformation.fpgadataflow.convert\_to\_hw.split
 
-Insert a DuplicateStreams HW layer for any tensor with fanout >= 2.
+Convert Split nodes operating on the last axis into StreamingSplit HW layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferDuplicateStreamsLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation to insert DuplicateStreams HW layers where needed.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferChannelwiseLinearLayer"></a>
-
-## InferChannelwiseLinearLayer Objects
-
-```python
-class InferChannelwiseLinearLayer(Transformation)
-```
-
-DEPRECATED: This transformation is deprecated and now redirects to
-InferElementwiseBinaryOperation.
-
-ChannelwiseOp functionality is now covered by ElementwiseBinary operations
-(Add/Mul with const mode). This wrapper is kept for backward compatibility.
-
-The ElementwiseBinary operations provide the same functionality with additional
-features like broadcasting support and more operation types.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferChannelwiseLinearLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLabelSelectLayer"></a>
-
-## InferLabelSelectLayer Objects
-
-```python
-class InferLabelSelectLayer(Transformation)
-```
-
-Convert any TopK into a LabelSelect HW layer.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLabelSelectLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert TopK nodes to LabelSelect hardware layers.
-
-This transformation identifies TopK operations and converts them to FINN's
-custom LabelSelect nodes for hardware acceleration.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferGlobalAccPoolLayer"></a>
-
-## InferGlobalAccPoolLayer Objects
-
-```python
-class InferGlobalAccPoolLayer(Transformation)
-```
-
-Convert any GlobalAveragePool into a GlobalAccPool HW layer and a scalar Mul.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferGlobalAccPoolLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to infer GlobalAccPool hardware layers.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferPool"></a>
-
-## InferPool Objects
-
-```python
-class InferPool(Transformation)
-```
-
-If kernel_shape > strides, replace Pool layer with Im2col + pool combination.
-
-When kernel_shape > strides, replaces Pool layer with Im2col followed by
-pool (with kernel_shape == strides), plus Transpose layers to keep the
-original data layout.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferPool.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert Pool operations with kernel_shape > strides.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferPoolFromReduce"></a>
-
-## InferPoolFromReduce Objects
-
-```python
-class InferPoolFromReduce(Transformation)
-```
-
-Infer pooling hardware from lowered pooling, i.e., Im2Col+Reduce.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferPoolFromReduce.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply transformation to convert lowered pooling to hardware.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLookupLayer"></a>
-
-## InferLookupLayer Objects
-
-```python
-class InferLookupLayer(Transformation)
-```
-
-Convert Gather nodes with constant op0 into Lookup HW layers.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLookupLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert Gather operations to Lookup hardware layers.
-
-This transformation identifies Gather operations with constant first operand
-and converts them to FINN's custom Lookup nodes for hardware acceleration.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConcatLayer"></a>
-
-## InferConcatLayer Objects
-
-```python
-class InferConcatLayer(Transformation)
-```
-
-Convert suitable Concat nodes (operating on last/-1 axis) into StreamingConcat HW layers.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferConcatLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert Concat operations to StreamingConcat hardware layers.
-
-This transformation identifies Concat operations operating on the last axis
-and converts them to FINN's custom StreamingConcat nodes.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSplitLayer"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split.InferSplitLayer"></a>
 
 ## InferSplitLayer Objects
 
@@ -757,12 +1219,12 @@ class InferSplitLayer(Transformation)
 
 Convert suitable Split nodes (operating on last/-1 axis) into StreamingSplit HW layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSplitLayer.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split.InferSplitLayer.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation to convert Split operations to StreamingSplit hardware layers.
@@ -770,7 +1232,44 @@ Apply transformation to convert Split operations to StreamingSplit hardware laye
 This transformation identifies Split operations operating on the last axis
 and converts them to FINN's custom StreamingSplit nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferStreamingEltwise"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.squeeze
+
+Convert the ONNX Squeeze operation to the corresponding FINN HW custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze.InferSqueeze"></a>
+
+## InferSqueeze Objects
+
+```python
+class InferSqueeze(Transformation)
+```
+
+Converts the Squeeze operation to the corresponding FINN custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze.InferSqueeze.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper)
+```
+
+Apply the transform to convert Squeeze operations to FINN custom ops.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.streaming\_eltwise
+
+DEPRECATED: StreamingEltwise HW layer inference, now redirects to
+InferElementwiseBinaryOperation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise.InferStreamingEltwise"></a>
 
 ## InferStreamingEltwise Objects
 
@@ -788,74 +1287,119 @@ This wrapper is kept for backward compatibility.
 The ElementwiseBinary operations provide the same functionality with additional
 features like broadcasting support and more operation types.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferStreamingEltwise.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise.InferStreamingEltwise.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferBinaryMatrixVectorActivation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
-## InferBinaryMatrixVectorActivation Objects
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.thresholding
+
+Convert MultiThreshold layers to standalone Thresholding HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding.InferThresholdingLayer"></a>
+
+## InferThresholdingLayer Objects
 
 ```python
-class InferBinaryMatrixVectorActivation(Transformation)
+class InferThresholdingLayer(Transformation)
 ```
 
-Convert XnorPopcountMatMul layers to MatrixVectorActivation layers.
+Convert any MultiThreshold into a standalone thresholding layer.
 
-Any immediately following MultiThreshold layers will also be absorbed into the MVTU.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferBinaryMatrixVectorActivation.__init__"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding.InferThresholdingLayer.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferBinaryMatrixVectorActivation.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding.InferThresholdingLayer.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply transformation to convert XnorPopcountMatMul to MVAU nodes.
+Apply the transformation to infer standalone thresholding layers.
 
-This transformation identifies XnorPopcountMatMul operations and converts them
-to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
-absorbing following MultiThreshold layers.
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferQuantizedMatrixVectorActivation"></a>
+---
 
-## InferQuantizedMatrixVectorActivation Objects
+## finn.transformation.fpgadataflow.convert\_to\_hw.unsqueeze
+
+Convert the ONNX Unsqueeze operation to the corresponding FINN HW custom operation.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze.InferUnsqueeze"></a>
+
+## InferUnsqueeze Objects
 
 ```python
-class InferQuantizedMatrixVectorActivation(Transformation)
+class InferUnsqueeze(Transformation)
 ```
 
-Convert MatMul layers with quantized inputs and weights to
-MatrixVectorActivation layers.
+Convert the Unsqueeze operation to the corresponding FINN custom operation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferQuantizedMatrixVectorActivation.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze.InferUnsqueeze.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper)
 ```
 
-Apply transformation to convert MatMul to MVAU nodes.
+Apply the transform to convert Unsqueeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferVectorVectorActivation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.upsample
+
+Convert Upsample and Resize nodes to UpsampleNearestNeighbour HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample.InferUpsample"></a>
+
+## InferUpsample Objects
+
+```python
+class InferUpsample(Transformation)
+```
+
+Convert Upsample and Resize nodes to UpsampleNearestNeighbour nodes.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample.InferUpsample.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply the transformation to infer UpsampleNearestNeighbour nodes.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw.vector\_vector\_activation
+
+Convert MatMul layers belonging to depthwise convolutions to VVAU HW layers.
+
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation.InferVectorVectorActivation"></a>
 
 ## InferVectorVectorActivation Objects
 
@@ -870,311 +1414,17 @@ layers, if the sparsity annotation of the weight matrix indicates that the MatMu
 layer belongs to a depthwise convolution. Any immediately following MultiThreshold
 layers will also be absorbed into the VVAU.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferVectorVectorActivation.__init__"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation.InferVectorVectorActivation.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferVectorVectorActivation.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferHWSoftmax"></a>
-
-## InferHWSoftmax Objects
-
-```python
-class InferHWSoftmax(Transformation)
-```
-
-Infers a regular softmax node without merging the multithreshold
-and setting the softmax to perform the quantisation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferHWSoftmax.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__()
-```
-
-Infers a regular softmax node without merging the multithreshold
-and setting the softmax to perform the quantisation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferHWSoftmax.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.skip_first_node_transpose"></a>
-
-#### skip\_first\_node\_transpose
-
-```python
-def skip_first_node_transpose(model, node)
-```
-
-Default filter for InferShuffle: skip Transpose if it's the first node in the graph.
-This is useful for image classification networks where the first transpose converts
-NCHW to NHWC layout for data preprocessing.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle"></a>
-
-## InferShuffle Objects
-
-```python
-class InferShuffle(Transformation)
-```
-
-Find transpose layers with (optionally) reshape layers around them
-and convert them into a shuffle operator
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(_filter=skip_first_node_transpose)
-```
-
-Initialize instance.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferShuffle.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.lift_to_rank1"></a>
-
-#### lift\_to\_rank1
-
-```python
-def lift_to_rank1(name: str, model: ModelWrapper)
-```
-
-Lift scalar to rank-1 tensor.
-
-Converts scalar tensors (shape []) to rank-1 tensors with a single element (shape [1]).
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferElementwiseBinaryOperation"></a>
-
-## InferElementwiseBinaryOperation Objects
-
-```python
-class InferElementwiseBinaryOperation(Transformation)
-```
-
-Convert supported elementwise binary operations to their FINN custom operation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferElementwiseBinaryOperation.reject_output_dequant"></a>
-
-#### reject\_output\_dequant
-
-```python
-@staticmethod
-def reject_output_dequant(model: ModelWrapper, node: NodeProto)
-```
-
-Filter function to filter out the last elementwise Mul operation.
-
-Typically filters output de-quantization operations which should happen off-chip.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferElementwiseBinaryOperation.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(_filter=None)
-```
-
-Initialize the transformation method with an optional filter function.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferElementwiseBinaryOperation.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply the transform to convert elementwise binary operations to FINN custom ops.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReLUAsElementwiseMax"></a>
-
-## InferReLUAsElementwiseMax Objects
-
-```python
-class InferReLUAsElementwiseMax(Transformation)
-```
-
-Converts ReLU into ElementwiseMaximum(in, 0).
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReLUAsElementwiseMax.reject_unsupported_dtypes"></a>
-
-#### reject\_unsupported\_dtypes
-
-```python
-@staticmethod
-def reject_unsupported_dtypes(model: ModelWrapper, node: NodeProto)
-```
-
-Filter function to filter out any operation involving any floating-point tensor.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReLUAsElementwiseMax.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(_filter=reject_unsupported_dtypes)
-```
-
-Initializes the transformation method with an optional filter function.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReLUAsElementwiseMax.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply the transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLayerNorm"></a>
-
-## InferLayerNorm Objects
-
-```python
-class InferLayerNorm(Transformation)
-```
-
-Convert LayerNorm into HW, only norming over channel dim.
-This transform is adapted from Brainsmith InferLayerNorm.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferLayerNorm.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.elements_are_consecutive"></a>
-
-#### elements\_are\_consecutive
-
-```python
-def elements_are_consecutive(indices)
-```
-
-Are elements consecutive (max diff. 1 between all adjacent elements)?
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferCrop"></a>
-
-## InferCrop Objects
-
-```python
-class InferCrop(Transformation)
-```
-
-Find gather layers that can be converted into a Crop layer
-and replace them with a Crop layer
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferCrop.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__()
-```
-
-Find gather layers that can be converted into a Crop layer
-and replace them with a Crop layer
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferCrop.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply the transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSqueeze"></a>
-
-## InferSqueeze Objects
-
-```python
-class InferSqueeze(Transformation)
-```
-
-Converts the Squeeze operation to the corresponding FINN custom operation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferSqueeze.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply the transform to convert Squeeze operations to FINN custom ops.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUnsqueeze"></a>
-
-## InferUnsqueeze Objects
-
-```python
-class InferUnsqueeze(Transformation)
-```
-
-Convert the Unsqueeze operation to the corresponding FINN custom operation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferUnsqueeze.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper)
-```
-
-Apply the transform to convert Unsqueeze operations to FINN custom ops.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReshape"></a>
-
-## InferReshape Objects
-
-```python
-class InferReshape(Transformation)
-```
-
-Converts ONNX Reshape operator to the corresponding HWCustomOp.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers.InferReshape.apply"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation.InferVectorVectorActivation.apply"></a>
 
 #### apply
 
@@ -1182,9 +1432,9 @@ Converts ONNX Reshape operator to the corresponding HWCustomOp.
 def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply the transform to convert Reshape operations hardware.
+Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
 
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
 
 ---
 
@@ -1594,7 +1844,7 @@ def apply(model)
 
 Insert DWC nodes where stream widths do not match.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw_layers"></a>
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
 
 ---
 
@@ -4117,7 +4367,7 @@ Apply out-of-context synthesis transformation to the model.
 
 Template strings for FPGA dataflow build scripts.
 
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
 
 ---
 

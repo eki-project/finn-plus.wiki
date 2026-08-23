@@ -5,6 +5,8 @@ This page contains the complete API reference for all modules in the `finn.build
 - [finn.builder.build\_dataflow](#finnbuilderbuild_dataflow)
 - [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
 - [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
+- [finn.builder.custom\_step\_library.conv1d](#finnbuildercustom_step_libraryconv1d)
+- [finn.builder.custom\_step\_library.mobilenet](#finnbuildercustom_step_librarymobilenet)
 - [finn.builder.custom\_step\_library.resnet](#finnbuildercustom_step_libraryresnet)
 - [finn.builder.custom\_step\_library.transformer\_adhoc](#finnbuildercustom_step_librarytransformer_adhoc)
 - [finn.builder.passes](#finnbuilderpasses)
@@ -597,6 +599,97 @@ Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
 is used to indicate the loop structure.
 
 <a id="finn.builder.passes"></a>
+
+---
+
+## finn.builder.custom\_step\_library.conv1d
+
+Custom build steps for 1D convolutional model processing.
+
+<a id="finn.builder.custom_step_library.conv1d.step_pre_streamline"></a>
+
+#### step\_pre\_streamline
+
+```python
+def step_pre_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Prepare a 1D convolutional model for streamlining.
+
+Converts 3D tensors to 4D and absorbs scalar mul/add operations into TopK.
+
+<a id="finn.builder.custom_step_library.conv1d.step_convert_final_layers"></a>
+
+#### step\_convert\_final\_layers
+
+```python
+def step_convert_final_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Convert the final channelwise-linear and label-select layers to hardware operations.
+
+<a id="finn.builder.custom_step_library.general"></a>
+
+---
+
+## finn.builder.custom\_step\_library.mobilenet
+
+Custom build steps for MobileNet model processing.
+
+<a id="finn.builder.custom_step_library.mobilenet.step_mobilenet_streamline"></a>
+
+#### step\_mobilenet\_streamline
+
+```python
+def step_mobilenet_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Streamline a MobileNet model, optionally verifying the result afterward.
+
+<a id="finn.builder.custom_step_library.mobilenet.step_mobilenet_lower_convs"></a>
+
+#### step\_mobilenet\_lower\_convs
+
+```python
+def step_mobilenet_lower_convs(model: ModelWrapper, cfg: DataflowBuildConfig)
+```
+
+Lower convolutions to matrix multiplications for a MobileNet model.
+
+<a id="finn.builder.custom_step_library.mobilenet.step_mobilenet_convert_to_hw_layers"></a>
+
+#### step\_mobilenet\_convert\_to\_hw\_layers
+
+```python
+def step_mobilenet_convert_to_hw_layers(model: ModelWrapper,
+                                        cfg: DataflowBuildConfig)
+```
+
+Convert MobileNet model layers to hardware-specific operations.
+
+<a id="finn.builder.custom_step_library.mobilenet.step_mobilenet_slr_floorplan"></a>
+
+#### step\_mobilenet\_slr\_floorplan
+
+```python
+def step_mobilenet_slr_floorplan(model: ModelWrapper,
+                                 cfg: DataflowBuildConfig)
+```
+
+Apply SLR floorplanning to a MobileNet model when targeting Vitis Alveo.
+
+<a id="finn.builder.custom_step_library.mobilenet.step_mobilenet_convert_to_hw_layers_separate_th"></a>
+
+#### step\_mobilenet\_convert\_to\_hw\_layers\_separate\_th
+
+```python
+def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
+                                                    cfg: DataflowBuildConfig)
+```
+
+Convert MobileNet model layers to hardware operations, keeping thresholding separate.
+
+<a id="finn.builder.custom_step_library.resnet"></a>
 
 ---
 
