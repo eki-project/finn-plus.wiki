@@ -17,6 +17,6 @@ The FINN+ framework is organized into the following main components:
 - 🔧 **[Xsi](finn.xsi)**
 ---
 
-*Last updated: 2026-08-26 13:10:15 UTC*
+*Last updated: 2026-08-28 12:16:51 UTC*
 *Generated from branch: dev*
-*Commit: [8270b864e3ba8c0a779ab405a73f64bea531d706](https://github.com/eki-project/finn-plus/commit/8270b864e3ba8c0a779ab405a73f64bea531d706)*
+*Commit: [d6dad1de213c0c040de697c6cb9fef71db13b102](https://github.com/eki-project/finn-plus/commit/d6dad1de213c0c040de697c6cb9fef71db13b102)*
