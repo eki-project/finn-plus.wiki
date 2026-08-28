@@ -31,8 +31,8 @@ def execute_onnx(
     return_full_exec_context: bool = False,
     start_node: NodeProto | None = None,
     end_node: NodeProto | None = None,
-    pre_hook: Callable[[SimEngine], None] | None = None,
-    post_hook: Callable[[SimEngine], None] | None = None
+    pre_hook: Callable[["SimEngine"], None] | None = None,
+    post_hook: Callable[["SimEngine"], None] | None = None
 ) -> dict[str, np.ndarray]
 ```
 
@@ -114,8 +114,8 @@ Prepare the input/output dictionary for RTLSim execution.
 def rtlsim_exec_finnxsi(
         model: "ModelWrapper",
         execution_context: dict[str, np.ndarray],
-        pre_hook: Callable[[SimEngine], None] | None = None,
-        post_hook: Callable[[SimEngine], None] | None = None) -> None
+        pre_hook: Callable[["SimEngine"], None] | None = None,
+        post_hook: Callable[["SimEngine"], None] | None = None) -> None
 ```
 
 Use finnxsi to execute given model with stitched IP. The execution
@@ -129,10 +129,11 @@ specified to observe/alter the state of the circuit
 #### rtlsim\_exec
 
 ```python
-def rtlsim_exec(model: "ModelWrapper",
-                execution_context: dict[str, np.ndarray],
-                pre_hook: Callable[[SimEngine], None] | None = None,
-                post_hook: Callable[[SimEngine], None] | None = None) -> None
+def rtlsim_exec(
+        model: "ModelWrapper",
+        execution_context: dict[str, np.ndarray],
+        pre_hook: Callable[["SimEngine"], None] | None = None,
+        post_hook: Callable[["SimEngine"], None] | None = None) -> None
 ```
 
 Use XSI to execute given model with stitched IP. The execution

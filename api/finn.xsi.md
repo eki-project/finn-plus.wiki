@@ -14,11 +14,23 @@ FINN XSI (Xilinx Simulation Interface) support module.
 This module provides utilities for RTL simulation support via finn_xsi.
 The finn_xsi extension must be built separately using the setup command.
 
+Importing this module is always safe: it never touches FINN settings or the
+filesystem, so it can be imported from any process (including
+multiprocessing.Pool workers spawned with the "forkserver"/"spawn" start
+methods) without FINN having been booted there.
+
+The actual availability check (and Vivado-version-triggered rebuild) only
+happens when ensure_available() is called explicitly. FINN's boot sequence
+does this once, early: run_finn.py's prepare_finn() for the CLI, and
+tests/conftest.py's pytest_configure() for pytest runs. Both happen before
+any parallel work (multiprocessing.Pool / pytest-xdist workers) is
+dispatched, so the build is never raced.
+
 Usage:
-    # Check if XSI support is available
     from finn import xsi
+    xsi.ensure_available()
     if xsi.is_available():
-        import finn_xsi.adapter
+        ...
 
 <a id="finn.xsi.is_available"></a>
 
@@ -33,6 +45,46 @@ Check if XSI (RTL simulation) support is available.
 **Returns**:
 
 - `bool` - True if finn_xsi can be imported, False otherwise
+
+<a id="finn.xsi.ensure_available"></a>
+
+#### ensure\_available
+
+```python
+def ensure_available() -> bool
+```
+
+Verify (and if needed, build/rebuild) XSI for the currently loaded Vivado version.
+
+This is the intended entry point for FINN's boot sequence: call this once,
+early, before any parallel work (multiprocessing.Pool / pytest-xdist workers)
+is dispatched. Merely importing this module never triggers this implicitly -
+see the module docstring.
+
+**Returns**:
+
+- `bool` - True if XSI is available.
+  
+
+**Raises**:
+
+- `FINNUserError` - if XSI could not be made available.
+
+<a id="finn.xsi.__getattr__"></a>
+
+#### \_\_getattr\_\_
+
+```python
+def __getattr__(name: str) -> Any
+```
+
+Lazy safety net for the names normally bound by ensure_available()/_load_modules().
+
+Normal FINN flows call ensure_available() once at boot (see run_finn.py's
+prepare_finn() and tests/conftest.py's pytest_configure()), at which point
+these names become plain module attributes and this hook is never consulted
+again. It exists for ad hoc scripts/REPL usage that import finn.xsi without
+going through FINN's usual startup path.
 
 <a id="finn.xsi.setup"></a>
 

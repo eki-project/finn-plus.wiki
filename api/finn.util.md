@@ -16,6 +16,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.logging](#finnutillogging)
 - [finn.util.memutil](#finnutilmemutil)
 - [finn.util.mlo\_sim](#finnutilmlo_sim)
+- [finn.util.multiprocessing](#finnutilmultiprocessing)
 - [finn.util.onnxscript\_helpers](#finnutilonnxscript_helpers)
 - [finn.util.platforms](#finnutilplatforms)
 - [finn.util.settings](#finnutilsettings)
@@ -1136,7 +1137,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.mlo_sim"></a>
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -1435,13 +1436,59 @@ Load a .dat file of hex strings into a uint8 numpy array.
 #### mlo\_prehook\_func\_factory
 
 ```python
-def mlo_prehook_func_factory(node: NodeProto) -> Callable[[SimEngine], None]
+def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
 ```
 
 Construct a prehook function to
 setup the axi memory mapped interfaces for MLO validation using a function factory.
 
 <a id="finn.util.create"></a>
+
+---
+
+## finn.util.multiprocessing
+
+Multiprocessing start method configuration for FINN.
+
+``fork`` is unsafe in a process that has already loaded threaded native libraries
+(PyTorch, ONNX Runtime, Vivado tooling), and Python is moving away from it as the
+default. FINN therefore selects a start method that creates a fresh interpreter,
+which is set once per process before any pool or worker is created.
+
+<a id="finn.util.multiprocessing.get_configured_start_method"></a>
+
+#### get\_configured\_start\_method
+
+```python
+def get_configured_start_method() -> str
+```
+
+Return the configured start method, defaulting to spawn.
+
+<a id="finn.util.multiprocessing.configure_start_method"></a>
+
+#### configure\_start\_method
+
+```python
+def configure_start_method(start_method: str | None = None) -> str
+```
+
+Set the process-wide multiprocessing start method and return it.
+
+This must run before any pool or child process is created, while the process is
+still single-threaded, so that the start method is in effect for every later
+``multiprocessing`` call, including those made by libraries such as ``qonnx``.
+
+**Arguments**:
+
+- `start_method` - Start method to use. If None, resolved from the environment.
+  
+
+**Returns**:
+
+  The start method now in effect.
+
+<a id="finn.util.mlo_sim"></a>
 
 ---
 

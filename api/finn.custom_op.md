@@ -7311,7 +7311,7 @@ Each block must have at most one aximm and one axilite.
 #### get\_rtlsim
 
 ```python
-def get_rtlsim() -> SimEngine
+def get_rtlsim() -> "SimEngine"
 ```
 
 Return a xsi wrapper for the emulation library for this node.
@@ -7321,7 +7321,7 @@ Return a xsi wrapper for the emulation library for this node.
 #### close\_rtlsim
 
 ```python
-def close_rtlsim(sim: SimEngine) -> None
+def close_rtlsim(sim: "SimEngine") -> None
 ```
 
 Close and free up resources for rtlsim.
@@ -7449,7 +7449,7 @@ format: {op_<optype> : <count>, param_<paramtype>: <count>}.
 #### reset\_rtlsim
 
 ```python
-def reset_rtlsim(sim: SimEngine) -> None
+def reset_rtlsim(sim: "SimEngine") -> None
 ```
 
 Set reset input in finnxsi to zero, toggle the clock and set it back to one.
@@ -7459,7 +7459,7 @@ Set reset input in finnxsi to zero, toggle the clock and set it back to one.
 #### rtlsim\_multi\_io
 
 ```python
-def rtlsim_multi_io(sim: SimEngine,
+def rtlsim_multi_io(sim: "SimEngine",
                     io_dict: dict[str, dict[str, list[int]]],
                     sname: str = "_V") -> None
 ```
