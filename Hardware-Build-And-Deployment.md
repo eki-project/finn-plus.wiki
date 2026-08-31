@@ -56,6 +56,13 @@ build that may already have run for hours.
 `bitfile` does **not** require `stitched_ip` — the board flows build from the partitioned model
 directly.
 
+The same check also covers a custom `steps` list (see
+[How a Build Works](End-to-End-Flow#controlling-which-steps-run)): if you trim `steps` down and the
+result no longer includes the step that produces a requested output, that is also a
+`FINNConfigurationError` at load time — not a silently missing report or a confusing failure in a
+later step that assumed the output existed. This only applies when `steps` is set explicitly; the
+default step list always covers every output.
+
 > [!NOTE]
 > `rtlsim_performance` is currently a **no-op**: the value exists and is in the default list, but
 > nothing in the compiler reads it. Whether performance is measured depends only on whether
