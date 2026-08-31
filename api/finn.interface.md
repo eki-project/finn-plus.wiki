@@ -615,6 +615,48 @@ settings file was found. Saves the edited settings.
 IMPORTANT: This method does not check whether the file exists, or if the passed settings
 contain the default values. It simply runs the wizard without questions.
 
+<a id="finn.interface.run_finn.xilinx_ld_library_paths"></a>
+
+#### xilinx\_ld\_library\_paths
+
+```python
+def xilinx_ld_library_paths() -> list[str]
+```
+
+Collect the library directories needed to load the Xilinx simulation libraries.
+
+Returns an empty list if the Xilinx environment has not been sourced.
+
+<a id="finn.interface.run_finn.prepend_ld_library_paths"></a>
+
+#### prepend\_ld\_library\_paths
+
+```python
+def prepend_ld_library_paths(paths: list[str]) -> bool
+```
+
+Prepend the missing entries of paths to LD_LIBRARY_PATH. True if it changed.
+
+<a id="finn.interface.run_finn.ensure_ld_library_path"></a>
+
+#### ensure\_ld\_library\_path
+
+```python
+def ensure_ld_library_path() -> None
+```
+
+Put the Xilinx library paths into LD_LIBRARY_PATH, restarting FINN+ if necessary.
+
+ld.so reads LD_LIBRARY_PATH once, while the process starts, so assigning to
+os.environ only ever affects subprocesses (xelab, xvlog, pytest, ...). The
+finn_xsi pybind11 extension however dlopens the XSI simulator kernel inside
+*this* process, and the kernel's transitive dependencies (libxv_wavedata.so
+and friends) are resolved against the search path the loader captured at
+startup. An RPATH on xsi.so does not fix that: it is consulted for the direct
+dlopen only, not for the dependencies of the library that dlopen brings in.
+So the process image has to be replaced by one that starts out with the
+corrected environment.
+
 <a id="finn.interface.run_finn.prepare_finn"></a>
 
 #### prepare\_finn
