@@ -41,6 +41,18 @@ the FINN framework, including:
 The module serves as a foundation for other FINN components that need
 basic system operations, hardware abstraction, and build tool integration.
 
+<a id="finn.util.basic.MAX_ALLOWED_AP_INT_W"></a>
+
+#### MAX\_ALLOWED\_AP\_INT\_W
+
+Constant which describes the max width of an `ap_int` HLS datatype.
+The max width can be changed by setting the `AP_INT_MAX_W` macro in the HLS source code.
+According to UG1399 (2022.02), the default is 1024 bit, the max value that the
+macro can be set to 4096, however according to Vivado's error reporting, values
+up to 8191 are possible (Vivado 2022.2). This constant should be the one checked
+by all relevant transformations. If the default or max values ever change, this
+should be modified.
+
 <a id="finn.util.basic.wait_for_file"></a>
 
 #### wait\_for\_file
