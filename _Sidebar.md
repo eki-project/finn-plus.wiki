@@ -2,8 +2,6 @@
 
 ## 🏠 [Home](Home)
 
----
-
 ## 📖 User Guide
 
 *Using FINN+ to compile a network.*
