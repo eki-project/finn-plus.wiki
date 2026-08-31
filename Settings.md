@@ -113,3 +113,6 @@ FINN is configured through a number of environment variables. By transitioning t
 | FINN_DOCKER_* | - | |
 | FINN_SINGULARITY | - | |
 | NUM_DEFAULT_WORKERS | NUM_DEFAULT_WORKERS | Variable is the same, but in FINN+, if not given, is automatically calculated to be 75% of the core count returned by Pythons `psutil` package, instead of being hardcoded to 4 |
+| - | FINN_TESTS_ISOLATE_BUILD_DIRS | Isolate tests in their own separate build directory. Default when environment variable is unset: `1` |
+| - | FINN_TESTS_CLEANUP_BUILD_DIRS | Only relevant if `FINN_TESTS_ISOLATE_BUILD_DRIS = 1`. If set to `1`, the isolated build directories are deleted after the test was run. Default when environment variable is unset: `0` |
+| - | FINN_MP_START_METHOD | Default when unset: `spawn`. Sets the multiprocessing starting method, since `fork` is deprecated and can be unsafe. | 
