@@ -81,7 +81,23 @@ This configuration generates an accelerator for the Alveo U55C FPGA with:
 - Various outputs stored in the `build_dir` directory
 
 ### Output Generation Options
-There is a configuration field `generate_outputs` which is a list of strings detailing which output products (that a step can potentially produce) will be generated. As of `FINN+ v0.1.4.0` this defaults to _all steps_ in order to save users from debugging why their design / report / etc. was not generated. If you however on purpose want to disable some of these output products, simply set the `generate_outputs` field in the settings to a list of `DataflowOutputType`s. To find a list of available output products check out the [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation) 
+
+`generate_outputs` is a list of strings naming which **output products** the build should produce —
+estimate reports, a stitched IP block, a bitfile, drivers, and so on.
+
+Since `FINN+ v0.1.4.0` it defaults to **all** output products, so that users are not left debugging
+why a design or report was not generated. The consequence is that a build with `generate_outputs`
+unset goes all the way to a bitfile, taking hours and requiring the full Xilinx toolchain — set the
+field explicitly if you want less.
+
+While tuning, the useful setting is:
+
+```yaml
+generate_outputs: [estimate_reports]
+```
+
+For the full list of values, what each produces, and the dependencies between them, see
+[Deployment](Hardware-Build-And-Deployment#choosing-what-to-generate).
 
 
 ### Advanced Configuration
@@ -90,36 +106,13 @@ For a complete list of configuration options and advanced settings, see the [Dat
 
 ## Build Process
 
-By default, FINN+ executes these steps during compilation:
+A build proceeds through six stages: import, streamlining, conversion to hardware layers,
+optimization, hardware generation and deployment. What each stage does, what you control in it, and
+what typically goes wrong there is covered in **[How a Build Works](End-to-End-Flow)**.
 
-### 1. Initial Processing
-- **step_qonnx_to_finn**: Convert QONNX to FINN
-- **step_tidy_up**: Clean up the model representation
-- **step_streamline**: Streamline the network
-
-### 2. Hardware Preparation
-- **step_convert_to_hw**: Convert to hardware representation
-- **step_create_dataflow_partition**: Create dataflow partition
-- **step_specialize_layers**: Specialize layers for hardware
-
-### 3. Optimization
-- **step_target_fps_parallelization**: Apply parallelization for target throughput
-- **step_apply_folding_config**: Apply folding configuration
-- **step_minimize_bit_width**: Minimize bit widths
-- **step_generate_estimate_reports**: Generate resource estimates
-- **step_set_fifo_depths**: Set FIFO depths
-
-### 4. Hardware Generation
-- **step_hw_codegen**: Generate hardware code
-- **step_hw_ipgen**: Generate IP cores
-- **step_create_stitched_ip**: Create stitched IP design
-- **step_measure_rtlsim_performance**: Measure RTL simulation performance
-- **step_out_of_context_synthesis**: Perform out-of-context synthesis
-- **step_synthesize_bitfile**: Synthesize complete bitfile
-
-### 5. Deployment
-- **step_make_driver**: Generate drivers
-- **step_deployment_package**: Create deployment package
+The stages that need your attention are optimization — [Folding](Folding) and
+[FIFO Sizing](FIFO-Sizing) determine your throughput and whether the design fits — and choosing
+which outputs to generate.
 
 ### Customizing the Build Process
 

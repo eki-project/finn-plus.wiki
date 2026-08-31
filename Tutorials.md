@@ -1,54 +1,70 @@
-# Tutorials
+# Where to Start
 
-Where to start with FINN+, depending on what you want to do.
+This wiki is split by audience. Pick the path that matches what you are doing.
 
-## Building an accelerator
+## I want to compile a network → **User Guide**
 
-If you want to compile a quantized network into an FPGA design:
+You are treating FINN+ as a compiler: you have a quantized model and you want an FPGA accelerator.
+You should not need to know how the compiler works internally.
 
-1. [Quick Start Guide & Installation](Quick-Start) — get FINN+ installed and verify it runs
-2. [Example Models](Example-Models) — ready-to-use quantized networks to build from
-3. [Building an Accelerator](Building-an-Accelerator) — configure and run a build
-4. [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation) — full configuration reference
+1. **[Quick Start & Installation](Quick-Start)** — get FINN+ running
+2. **[How a Build Works](End-to-End-Flow)** — what the compiler does to your model, conceptually
+3. **[Preparing Your Model](Brevitas-Export)** — exporting from Brevitas, and the one gotcha that
+   catches most people
+4. **[Building an Accelerator](Building-an-Accelerator)** — writing a build config and running it
+5. **[Folding](Folding)** — the tuning that determines your throughput and whether the design fits
+6. **[Deployment](Hardware-Build-And-Deployment)** — getting it onto a board
 
-For an overview of what the compiler does between your ONNX file and a bitstream, see
-[End-to-End Flow](End-to-End-Flow) and the per-stage pages linked from it
-([Brevitas Export](Brevitas-Export), [Network Preparation](Network-Preparation),
-[Functional Verification](Functional-Verification),
-[Hardware Build And Deployment](Hardware-Build-And-Deployment)).
+Then, as needed:
 
-Coming from upstream FINN? See the [Migration Guide](Migrating-from-FINN).
-
-## Extending the compiler
-
-If you are developing FINN+ itself, these pages cover the core concepts in the order they are
-usually needed:
-
-| Topic | Page |
+| Task | Page |
 |---|---|
-| What an analysis pass is and how to write one | [Analysis Passes](Analysis-Passes) |
-| How to write a transformation pass, and how to add your own build steps | [Writing Custom Transformations and Steps](Writing-your-own-FINN-transformations-and-steps) |
-| The `CustomOp` system and how FINN+ hardware layers are built on it | [Custom Operations](Custom-Operations) |
-| Parallelization parameters (PE & SIMD) and how to tune them for performance | [Folding](Folding) |
+| Check the compiled model still computes the right thing | [Functional Verification](Functional-Verification) |
+| Find out how fast it actually is | [Performance Measurement](Performance-Measurement) |
+| Size the buffers between layers | [FIFO Sizing](FIFO-Sizing) |
+| Fit a deep network with a repeating block | [Multi-Layer Offload](Multi-Layer-Offload) |
+| Look up a configuration option | [DataflowBuildConfig Options](DataflowBuildConfig-Documentation) |
+| Legal PE/SIMD values for a layer type | [Folding Constraints](Folding-Constraints) |
+| Start from a known-good model | [Example Models](Example-Models) |
+| Coming from upstream FINN | [Migration Guide](Migrating-from-FINN) |
 
-Background reading that complements these:
+## I want to work on FINN+ itself → **Developer Guide**
 
-* [Implementation Details](Internals) — QONNX/FINN-ONNX, `ModelWrapper`, `mem_mode`, folding constraints
-* [Development Guide](Development-Guide) — environment setup, linting, debugging, PR checklist
-* [API Documentation](FINN-API-Documentation) — generated reference for every `finn` module
+You are changing the compiler: adding a layer, writing a transformation, fixing a pass.
 
-## FINN+ Example FPGA Flow Using MNIST Numerals
+1. **[Development Guide](Development-Guide)** — environment, linting, testing, PR conventions
+2. **[Implementation Details](Internals)** — the IR, `ModelWrapper`, and the core concepts
+3. The three extension points, in the order they are usually needed:
+   - **[Analysis Passes](Analysis-Passes)** — inspecting a model
+   - **[Transformations and Steps](Writing-your-own-FINN-transformations-and-steps)** — changing a
+     model, and adding build steps
+   - **[Custom Operations](Custom-Operations)** — adding an operator or a hardware layer
 
-A worked command-line `build_dataflow` example lives in the repository at
-[tutorials/fpga_flow](../blob/main/tutorials/fpga_flow). It shows how to bring a FINN+ compiled
-model into the Vivado FPGA design environment, including a folding configuration and a SystemVerilog
-testbench.
+Then, per subsystem:
+
+| Subsystem | Page |
+|---|---|
+| Streamlining, HW conversion, specialization | [Network Preparation](Network-Preparation) |
+| DMA/DWC insertion, IP generation, synthesis, drivers | [Hardware Build](Hardware-Build-Internals) |
+| Parallelism, estimation passes, `SetFolding` | [Folding Internals](Folding-Internals) |
+| Depth search and distributed simulation | [FIFO Sizing Internals](FIFO-Sizing-Internals) |
+| Loop rolling, `FINNLoop`, subgraph handling | [Multi-Layer Offload Internals](Multi-Layer-Offload-Internals) |
+| Execution modes, XSI, `verify_step` | [Simulation Internals](Simulation-Internals) |
+| Running and extending the test suite | [CI Test Suite](CI-Test-Benchmarking-Suite), [Benchmarking](Benchmarking) |
+| Generated module reference | [API Documentation](FINN-API-Documentation) |
+
+> [!TIP]
+> Even if you never build one, [Multi-Layer Offload Internals](Multi-Layer-Offload-Internals)
+> explains why subgraph handling (`apply_to_subgraphs`, `GiveUniqueNodeNamesRecursive`, recursive
+> build steps) pervades the codebase.
+
+## Command-line example
+
+A worked `build_dataflow` example — including a folding configuration and a SystemVerilog testbench —
+lives in the repository at [tutorials/fpga_flow](../blob/main/tutorials/fpga_flow).
 
 ## External resources
 
-* [finn-examples](https://github.com/Xilinx/finn-examples) — pre-built FINN accelerators for a
-  range of networks and boards
-* [Brevitas](https://github.com/Xilinx/brevitas) — quantization-aware training, the usual starting
-  point for producing a model FINN+ can compile
-* [QONNX](https://github.com/fastmachinelearning/qonnx) — the quantized ONNX representation FINN+
-  consumes
+* [finn-examples](https://github.com/Xilinx/finn-examples) — pre-built FINN accelerators
+* [Brevitas](https://github.com/Xilinx/brevitas) — quantization-aware training
+* [QONNX](https://github.com/fastmachinelearning/qonnx) — the model format FINN+ consumes

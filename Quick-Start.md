@@ -224,4 +224,4 @@ Congratulations! You've built your first FINN+ accelerator. Here's what to explo
 - **Audio Processing**: Keyword spotting accelerator
 - **Time Series**: Predictive maintenance models
 
-Ready to dive deeper? Check out our [complete documentation](Home) or jump to [advanced configuration](Build-Configuration)!
+Ready to dive deeper? Check out our [complete documentation](Home) or jump to [advanced configuration](DataflowBuildConfig-Documentation)!

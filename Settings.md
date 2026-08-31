@@ -107,7 +107,7 @@ FINN is configured through a number of environment variables. By transitioning t
 | - | FINN_RTLLIB, FINN_QNN_DATA, FINN_TESTS, ... | Paths to FINN components |
 | FINN_ROOT | FINN_ROOT (__deprecated__) | Was deprecated and replaced by the custom variables for reasons related to packaging |
 | FINN_SKIP_DEB_REPOS | AUTOMATIC_DEPENDENCY_UPDATES (__Settings only__, __default: True__) | Determines whether dependencies are updated before launching FINN itself |
-| - | FINN_SETTINGS | Where `settings.yaml` is located. If not given, is resolved in the order specified in [Configuration](Configuration-and-Running) |
+| - | FINN_SETTINGS | Where `settings.yaml` is located. If not given, is resolved in the order specified in [Settings](Settings#settings) |
 | FINN_HOST_BUILD_DIR | - | |
 | FINN_XILINX_PATH, FINN_XILINX_VERSION | XILINX_VIVADO, XILINX_VIITS, XILINX_HLS | Paths to the Xilinx tools. XILINX_VIVADO etc. are made available automatically, if the tools are sourced in your environment. | 
 | FINN_DOCKER_* | - | |

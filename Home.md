@@ -29,12 +29,30 @@ For additional information on the original FINN framework, we refer to the proje
 
 ## 📚 Documentation Overview
 
-| Section | Description |
-|---------|-------------|
-| **[Building an Accelerator](Building-an-Accelerator)** | How to configure your accelerator builds |
-| **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete reference for all configuration options |
-| **[Development Guide](Development-Guide)** | Contributing and development IDE setup |
-| **[API Documentation](FINN-API-Documentation)** | The FINN+ API documentation |
+This wiki is split by audience. **[Where to Start](Tutorials)** routes you to the right path.
+
+### 📖 User Guide — compiling a network with FINN+
+
+| Page | Description |
+|---|---|
+| **[Quick Start & Installation](Quick-Start)** | Get FINN+ running |
+| **[How a Build Works](End-to-End-Flow)** | What the compiler does to your model |
+| **[Preparing Your Model](Brevitas-Export)** | Exporting from Brevitas |
+| **[Building an Accelerator](Building-an-Accelerator)** | Configuring and running a build |
+| **[Folding](Folding)** | Trading resources for throughput |
+| **[Deployment](Hardware-Build-And-Deployment)** | Getting the design onto hardware |
+| **[DataflowBuildConfig](DataflowBuildConfig-Documentation)** | Complete configuration reference |
+
+### 🛠️ Developer Guide — working on FINN+ itself
+
+| Page | Description |
+|---|---|
+| **[Development Guide](Development-Guide)** | Environment setup, linting, testing, PR conventions |
+| **[Implementation Details](Internals)** | The IR, `ModelWrapper`, core concepts |
+| **[Analysis Passes](Analysis-Passes)** | Inspecting a model |
+| **[Transformations and Steps](Writing-your-own-FINN-transformations-and-steps)** | Changing a model |
+| **[Custom Operations](Custom-Operations)** | Adding operators and hardware layers |
+| **[API Documentation](FINN-API-Documentation)** | Generated module reference |
 
 ## 🎯 Use Cases
 
@@ -83,4 +101,4 @@ These are FINN+'s top level commands. To learn how they are used, simply run the
 
 ---
 
-**Ready to get started?** 👉 [Begin with Installation](Installation) or jump to [Quick Start Guide](Quick-Start)
+**Ready to get started?** 👉 Begin with the [Quick Start Guide & Installation](Quick-Start), or browse the [Tutorials](Tutorials)

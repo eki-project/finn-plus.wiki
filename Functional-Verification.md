@@ -2,30 +2,134 @@
   <img src="img/verification.svg" alt="FINN Stack" width="650"/>
 </p>
 
+# Functional Verification
 
-When the network is transformed it is important to verify the functionality to make sure the transformation did not change the behaviour of the model. There are multiple ways of verification that can be applied in different stages of the network inside FINN. All can be accessed using the execution function in module [`finn.core.onnx_exec`](finn.core#finncoreonnx_exec). The execution happens in most cases node by node, which supports networks that have a mixture of standard ONNX nodes, custom nodes and HLS/RTL custom nodes. A single node can be executed using one or more of the following methods:
+The FINN+ flow rewrites your network many times on the way to hardware. Each rewrite is supposed to
+preserve behaviour, but an unsupported pattern or an overly aggressive optimization can change
+results. Verification checks that the compiled model still computes what your trained model
+computes.
 
-## Simulation using Python
+This page is about **correctness**. For speed, see [Performance Measurement](Performance-Measurement).
 
-This simulation can be used right after the [Brevitas Export](Brevitas-Export#brevitas-export) or when the network does not contain any HLS/RTL custom nodes yet, so right after the streamlining transformations and before the nodes are specialized into HLS/RTL layers.
+> [!NOTE]
+> For how execution and comparison are implemented, see
+> [Simulation Internals](Simulation-Internals).
 
-## Simulation using C++
+## What you provide
 
-This simulation can be used for a model containing several HLS custom operations. Because they are based on finn-hlslib function, C++ code can be generated from this single nodes and they can be executed by compiling the code and running the resulting executables.
+Two `.npy` files — an input batch and the expected output batch:
 
-## Emulation using XSI
+```yaml
+verify_steps:
+  - streamlined_python
+  - folded_hls_cppsim
+  - stitched_ip_rtlsim
+verify_input_npy: input.npy
+verify_expected_output_npy: expected_output.npy
+```
 
-The emulation using XSI can be used when IP blocks/RTL modules were generated, either node by node or of a whole (IP-stitched) design. For that purpose XSI gets the generated verilog files.
+Both are **batched**: the first axis is the batch dimension and every sample is checked
+individually. The two files must agree on batch size. Generate them by running your trained model on
+a handful of representative inputs.
 
-For debugging purposes, it’s possible to generate .vcd trace files that show the value of external & internal signals as the emuation is running. To enable this:
+## Where you can verify
 
-- for node-by-node rtlsim, set the rtlsim_trace attribute of each node of interest to either a file name for the vcd or default to use the node name as the filename.
-- for IP-stitched rtlsim, set the rtlsim_trace metadata_prop  for the graph as per above.
+Each entry in `verify_steps` inserts a check after a particular stage. Later stages are closer to
+the real hardware, and much slower:
 
-To control the tracing depth in the module hierarchy, use the RTLSIM_TRACE_DEPTH environment variable (default is 1):
+| Value | Checks the model after | Cost |
+|---|---|---|
+| `finn_onnx_python` | Conversion from QONNX | Seconds |
+| `initial_python` | Tidy-up | Seconds |
+| `streamlined_python` | Streamlining | Seconds |
+| `passes_frontend` | The frontend passes (via ONNX Runtime) | Seconds |
+| `folded_hls_cppsim` | Folding, using compiled C++ per layer | Minutes |
+| `node_by_node_rtlsim` | IP generation, simulating each layer's RTL | Slow |
+| `stitched_ip_rtlsim` | Stitching, simulating the whole design | Slowest |
 
-- level 1 shows top-level input/output streams
-- level 2 shows per-layer input/output streams
-- level 3 shows per full-layer I/O including FIFO count signals
+> [!TIP]
+> A good default is **`streamlined_python` plus `stitched_ip_rtlsim`**. The first catches the large
+> majority of problems for almost no cost; the second confirms the real hardware before you commit
+> to synthesis. Add the intermediate stages only when you already know something is wrong and need to
+> narrow down where.
 
-Note that deeper tracing will take longer to execute and may produce very large .vcd files.
+> [!IMPORTANT]
+> `folded_hls_cppsim` does **not** exercise RTL layer variants — those fall back to a
+> Python implementation under C++ simulation. A design that passes cppsim can still fail rtlsim if
+> the problem is in an RTL layer.
+
+## Pass and fail
+
+A step passes only if all three of these hold, for every sample:
+
+1. Every output element is close to expected, within `verification_atol` / `verification_rtol`
+2. The **mean absolute** error is within `verification_mean_atol`
+3. The **mean relative** error is within `verification_mean_rtol`
+
+| Option | Default |
+|---|---|
+| `verification_atol` | `1e-3` |
+| `verification_rtol` | `1e-5` |
+| `verification_mean_atol` | `1e-3` |
+| `verification_mean_rtol` | `1e-1` |
+
+The mean checks exist because element-wise closeness alone is brittle — a single near-zero output
+element can fail it on a model that is otherwise correct. Requiring both catches genuine divergence
+without tripping on numerical noise.
+
+Results are logged as `SUCCESS` or `FAIL` per step and per sample.
+
+## When verification fails
+
+**First, find out where.** Enable full context dumps:
+
+```yaml
+verify_save_full_context: true
+```
+
+Each verified step then writes
+`verification_output/verify_<step>_<sample>_<SUCCESS|FAIL>.npz` containing **every intermediate
+tensor**, together with per-tensor statistics in execution order. Walk the tensors in order and find
+the first one that diverges from your reference — the node producing it is where the problem is.
+
+**Then narrow down the stage.** If `streamlined_python` already fails, the problem is in export or
+streamlining, not in the hardware flow — a much smaller search space. If Python passes but
+`stitched_ip_rtlsim` fails, it is in the hardware path.
+
+**For hardware-only failures**, waveforms show what the design is actually doing:
+
+```yaml
+verify_save_rtlsim_waveforms: true
+```
+
+**For failures that only appear on the board**, FINN+ can insert per-layer checksum nodes to find
+where hardware and reference diverge — see
+[Performance Measurement](Performance-Measurement#checksum-hooks).
+
+### Common causes
+
+| Symptom | Likely cause |
+|---|---|
+| Fails from `finn_onnx_python` onward | Export problem, or a `Quant` node above `max_multithreshold_bit_width` was left unconverted — see [Brevitas Export](Brevitas-Export#the-bit-width-limit) |
+| Passes Python, fails cppsim | A layer's hardware implementation disagrees with its Python model |
+| Passes cppsim, fails rtlsim | Often an RTL layer variant, which cppsim does not exercise |
+| Fails only at `stitched_ip_rtlsim` | Stream widths, FIFO depths or stitching — check [FIFO Sizing](FIFO-Sizing) |
+| Small mismatches everywhere | Tolerances may be genuinely too tight for your model's numerics |
+
+## Note on partitioned steps
+
+Verifying stages after dataflow partitioning requires `save_intermediate_models` to be enabled, since
+the check needs both the parent and child graphs. FINN+ asserts this rather than failing obscurely.
+
+## MLO
+
+Verifying a rolled [MLO](Multi-Layer-Offload) model goes through `stitched_ip_rtlsim`. Full context
+dumps are not available for it; use the per-iteration context dump described in
+[Multi-Layer Offload](Multi-Layer-Offload#debugging) instead.
+
+## See also
+
+* [Brevitas Export](Brevitas-Export) — where a mismatch most often originates
+* [Performance Measurement](Performance-Measurement) — speed rather than correctness
+* [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation) — all `verify_*` options
+* [Simulation Internals](Simulation-Internals) — how execution and comparison work

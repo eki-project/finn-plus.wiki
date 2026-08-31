@@ -1,69 +1,135 @@
-![image](img/finn-hw-build.png)
+# Deployment
 
-A model where all layers have been converted to either HLS or RTL layers can be processed by FINN+ to build a bitfile and driver targeting a Zynq or Alveo system or to generate a Vivado IP Integrator (IPI) design with AXI stream (FIFO) in-out interfaces, which can be integrated onto any Xilinx FPGA as part of a larger system.
+Getting a compiled design onto hardware and running it.
 
-## Hardware Build
+> [!NOTE]
+> For how the bitfile is actually produced — the transformations, partitioning and IP stitching —
+> see [Hardware Build Internals](Hardware-Build-Internals).
 
-Internally, the hardware build consists of the following steps:
+## Choosing a target
 
-1. DMA and DWC node insertion
-2. Partitioning for floorplanning
-3. FIFO insertion and IP generation
-4. Vivado/Vitis project generation and synthesis
-5. Driver generation
+You can generate an IP block for **any** AMD-Xilinx FPGA. Full automatic system integration —
+bitfile, driver and deployment package — is available for a limited set of supported boards.
 
-### DMA and DWC Node Insertion
+```yaml
+board: Pynq-Z1          # supported board: full automatic integration
+# or
+fpga_part: xc7z020clg400-1   # any part: IP block, integrate it yourself
+```
 
-At this step, FINN+ will insert custom hardware-oriented ONNX nodes into the graph.
-These are DMA engines for moving data into and out of the accelerator (from DRAM),
-and data width converters between consecutive nodes where required.
-These steps are accomplished by calling the [`finn.transformation.fpgadataflow.insert_iodma.InsertIODMA`](source_code/finn.transformation.fpgadataflow.md#finn.transformation.fpgadataflow.insert_iodma.InsertIODMA)
-and [`finn.transformation.fpgadataflow.insert_dwc.InsertDWC`](source_code/finn.transformation.fpgadataflow.md#finn.transformation.fpgadataflow.insert_dwc.InsertDWC) transformations,
-respectively.
+If your device is not a supported board, request the stitched IP output and integrate it in Vivado
+as part of your own design. It exposes AXI-Stream input and output interfaces.
 
-### Partitioning for Floorplanning
+## Choosing what to generate
 
-FINN+ will now partition the graph into several StreamingDataflowPartitions.
-This capability is most to facilitate floorplanning for future FINN+ releases
-and does not alter the functioning of the model itself. Each DMA node will be
-placed into its own partition. If no partition number attributes are specified,
-all the regular network nodes will become a single partition.
-This is accomplished by the [`finn.transformation.fpgadataflow.floorplan.Floorplan`](finn.transformation#finntransformationfpgadataflowfloorplan)
-and [`finn.transformation.fpgadataflow.create_dataflow_partition.CreateDataflowPartition`](finn.transformation#finntransformationfpgadataflowcreate_dataflow_partition)
-transformations.
+`generate_outputs` decides which **output products** a build produces. It is a list of strings, and
+each one enables the step that produces it:
+
+| Output | Produces | In `<output_dir>/` | Cost |
+|---|---|---|---|
+| `estimate_reports` | Predicted cycles and resources | `report/estimate_*.json` | Seconds |
+| `stitched_ip` | The assembled IP block | `stitched_ip/` | Minutes–hours |
+| `out_of_context_synth` | Real resource and timing numbers | `report/ooc_synth_and_timing.json` | Hours |
+| `bitfile` | A programmable bitstream | `bitfile/` | Hours |
+| `pynq_driver` | Python driver for the design | `driver/` | Fast |
+| `cpp_driver` | C++/XRT driver | `driver/` | Fast |
+| `deployment_package` | Bitfile and driver bundled for the target | `deploy/` | Fast |
+| `rtlsim_performance` | *(see the note below)* | `report/rtlsim_performance.json` | Hours |
+
+> [!IMPORTANT]
+> **The default is all eight outputs.** This is deliberate — it saves users from wondering why a
+> report was not produced — but it means a build with no `generate_outputs` set runs all the way
+> through synthesis to a bitfile, which takes hours and requires the full Xilinx toolchain. Set the
+> field explicitly whenever you want less than that.
+
+### Dependencies between outputs
+
+Some outputs need others, and this is **not validated when your config is loaded** — a bad
+combination fails part-way through a build that may already have run for hours.
+
+| Output | Requires | If missing |
+|---|---|---|
+| `out_of_context_synth` | `stitched_ip` | `AssertionError: OOC needs stitched IP` |
+| `deployment_package` | `bitfile` **and** a driver | `FileNotFoundError` while copying `bitfile/` or `driver/` |
+
+`bitfile` does **not** require `stitched_ip` — the board flows build from the partitioned model
+directly.
+
+> [!NOTE]
+> `rtlsim_performance` is currently a **no-op**: the value exists and is in the default list, but
+> nothing in the compiler reads it. Whether performance is measured depends only on whether
+> `step_measure_rtlsim_performance` is in your `steps` list — it is in the default step list, so the
+> measurement runs regardless of what `generate_outputs` says. See
+> [Performance Measurement](Performance-Measurement#rtl-simulation).
+
+### Common combinations
+
+```yaml
+# Tuning: fast, no vendor tools
+generate_outputs: [estimate_reports]
+```
+
+```yaml
+# IP block for integration into your own Vivado design
+generate_outputs: [estimate_reports, stitched_ip]
+```
+
+```yaml
+# Full build for a supported board
+generate_outputs:
+  - estimate_reports
+  - bitfile
+  - pynq_driver
+  - deployment_package
+```
+
+Note that limiting `generate_outputs` skips the *work*, but the corresponding steps still appear in
+the log announcing that they are skipped. To shorten the step list itself, use `steps` — see
+[How a Build Works](End-to-End-Flow#controlling-which-steps-run).
+
+## The drivers
+
+**Python (PYNQ)** — the default for Zynq boards and rapid prototyping. It handles the packing and
+layout conversion between ordinary NumPy arrays and the accelerator's internal format, so you work
+with normal tensors:
+
+```python
+from driver import FINNExampleOverlay
+
+accel = FINNExampleOverlay(bitfile_name="resizer.bit", platform="zynq-iodma", io_shape_dict=io_shape_dict)
+output = accel.execute(input_array)
+```
+
+**C++ (XRT)** — for high-performance Alveo deployment, where Python driver overhead would dominate.
+Select it with `cpp_driver` in `generate_outputs`; `cpp_driver_version` pins a specific version if
+you need reproducibility.
 
 > [!TIP]
-> For Vitis, each partition will be compiled as a separate kernel, and linked together afterwards. For Zynq, each partition will become an IP block.
+> The driver does the data layout conversion for you. Doing it by hand is fiddly — the "word size" of
+> a FINN+ accelerator depends on the parallelism of the first and last layers, not on any standard
+> endianness. See the [FAQ](Frequently-Asked-Questions) if you must.
 
-### FIFO Insertion and IP Generation
+## Deploying
 
-FINN+ will descend into each partition and insert FIFO nodes between streaming nodes,
-where FIFO depths dictated by the node attributes, using the [`finn.transformation.fpgadataflow.insert_fifo.InsertFIFO`](finn.transformation#finntransformationfpgadataflowinsert_fifo)
-transformation.
-Afterwards, IP blocks will be created for each partition, which in turn contain the
-IP blocks for HLS layers and RTL modules for RTL layers stitched together. The layer-level IP blocks for HLS layers
-are generated by Vitis HLS, using a sequence of [`finn.transformation.fpgadataflow.prepare_ip.PrepareIP`](finn.transformation#finntransformationfpgadataflowprepare_ip)
-and [`finn.transformation.fpgadataflow.hlssynth_ip.HLSSynthIP`](finn.transformation#finntransformationfpgadataflowhlssynth_ip) transformations.
-For RTL layers calling [`finn.transformation.fpgadataflow.prepare_ip.PrepareIP`](finn.transformation#finntransformationfpgadataflowprepare_ip) will fill out the RTL wrapper files and store all files belonging to the RTL module in a folder.
+The deployment package contains the bitfile and driver files. Copy it to the board and run the driver
+there.
 
-The top-level IP blocks are generated in Vivado IPI, using the [`finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP`](finn.transformation#finntransformationfpgadataflowcreate_stitched_ip) transformation.
+Once running, `run_throughput_test()` measures achieved throughput, latency and DRAM bandwidth — see
+[Performance Measurement](Performance-Measurement#on-hardware).
 
-### Vivado/Vitis Project Generation and Synthesis
+## Runtime-writable weights
 
-The final step in the hardware build flow is to generate a Vivado (for Zynq) or Vitis (for Alveo)
-project, and run synthesis to generate a bitfile. This is done using the MakeZYNQProject
-transformation for Zynq, and the VitisLink transformation for Alveo.
+Layers configured with `runtime_writeable_weights` expose their parameters over AXI-Lite, so weights
+can be reloaded without rebuilding the bitfile. The driver loads them from a weights directory at
+startup. Set it per layer in your [folding config](Folding#folding_config_file--set-it-yourself).
 
-### Driver Generation
+Note that some optimizations are disabled for runtime-writable layers, and live FIFO sizing turns the
+flag off entirely while measuring — see [FIFO Sizing](FIFO-Sizing#reading-the-results).
 
-To rapidly test the generated design on PYNQ platforms, FINN+ is capable of
-generating a Python driver for the given design. This driver packs/unpacks the
-input/output tensors in the expected format, then uses PYNQ APIs to initiate
-data movement and transfer back the results to the host CPU. The generation of
-the driver is done by transformation pass [`finn.transformation.fpgadataflow.make_driver.MakePYNQDriver`](finn.transformation#makepynqdriveriodma-objects).
+## See also
 
-Additionally, a C++ driver can be generated for high-performance applications on Alveo platforms. This driver uses XRT APIs to manage data movement and kernel execution. The generation of the C++ driver is done by transformation pass [`finn.transformation.fpgadataflow.make_driver.MakeCPPDriver`](finn.transformation#makecppdriver-objects).
-
-## Deployment
-
-The bitfile and the driver file(s) can be copied to the PYNQ board and be executed there. For more information see [Building an Accelerator](Building-an-Accelerator).
+* [Building an Accelerator](Building-an-Accelerator) — running the build
+* [Performance Measurement](Performance-Measurement) — measuring on hardware
+* [Example Models](Example-Models) — designs known to build and deploy
+* [DataflowBuildConfig Documentation](DataflowBuildConfig-Documentation) — `board`, `fpga_part`, `generate_outputs`
+* [Hardware Build Internals](Hardware-Build-Internals) — how the bitfile is produced

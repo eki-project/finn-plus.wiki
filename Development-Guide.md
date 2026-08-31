@@ -247,7 +247,7 @@ Tests are vital to keep FINN+ running.  All the FINN+ tests can be found in the 
 These tests can be roughly grouped into three categories:
 
 > * Unit tests: targeting unit functionality, e.g. a single transformation. Example: [tests/transformation/streamline/test_sign_to_thres.py](../blob/main/tests/transformation/streamline/test_sign_to_thres.py) tests the expected behavior of the ConvertSignToThres transformation pass.
-> * Small-scale integration tests: targeting a group of related classes or functions that to test how they behave together. Example: [tests/fpgadataflow/test_convert_to_hls_conv_layer.py](../blob/main/tests/fpgadataflow/test_convert_to_hls_conv_layer.py) sets up variants of ONNX Conv nodes that are first lowered and then converted to FINN HLS layers.
+> * Small-scale integration tests: targeting a group of related classes or functions that to test how they behave together. Example: [tests/fpgadataflow/test_convert_to_hw_conv_layer.py](../blob/main/tests/fpgadataflow/test_convert_to_hw_conv_layer.py) sets up variants of ONNX Conv nodes that are first lowered and then converted to FINN HW layers.
 > * End-to-end tests: testing a typical ‘end-to-end’ compilation flow in FINN, where one end is a trained QNN and the other end is a hardware implementation. These tests can be quite large and are typically broken into several steps that depend on prior ones. Examples: [tests/end2end](../blob/main/tests/end2end)
 
 Additionally, qonnx, brevitas and finn-hlslib also include their own test suites.

@@ -239,7 +239,8 @@ relies on:
   versus `get_folded_input_shape()` / `get_folded_output_shape()` (reshaped according to the
   parallelization parameters).
 * **Streams**: `get_instream_width()` / `get_outstream_width()`, and their `_padded` variants.
-  These determine where [DataWidthConverters](Folding#datawidthconverters) get inserted.
+  These determine where [DataWidthConverters](Folding-Internals#datawidthconverter-insertion) get
+  inserted.
 * **Datatypes**: `get_input_datatype()` / `get_output_datatype()`.
 * **Cost models**: `get_exp_cycles()`, `lut_estimation()`, `bram_estimation()`,
   `uram_estimation()`, `dsp_estimation()`, aggregated by `node_res_estimation(fpgapart)`. These

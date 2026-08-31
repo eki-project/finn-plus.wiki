@@ -179,31 +179,11 @@ Disadvantages:
 
 ### How to set *mem_mode*
 
-When the nodes in the network are specialized to HLS layers, the *mem_mode* can be passed. More detailed information about the transformations that prepare the network and the transformation that performs the specialization to HLS layers can be found in [Network Preparation](Network-Preperation). The *mem_mode* is set in the node attributes of the nodes and can be passed as part of the folding configuration. The default is *internal_decoupled*.
+When the nodes in the network are specialized to HLS layers, the *mem_mode* can be passed. More detailed information about the transformations that prepare the network and the transformation that performs the specialization to HLS layers can be found in [Network Preparation](Network-Preparation). The *mem_mode* is set in the node attributes of the nodes and can be passed as part of the folding configuration. The default is *internal_decoupled*.
 
 ## Constraints to folding factors per layer
 
-For how to choose folding factors, measure their effect and let the compiler set them
-automatically, see [Folding](Folding).
-
-#### Folding factor constraints
-
-| **Layers**                | **Parameters**   | **Constraints**                             |
-|---------------------------|------------------|---------------------------------------------|
-| Addstreams                | PE               | inp_channels % PE == 0                      |
-| ChannelwiseOp             | PE               | channels % PE == 0                          |
-| ConvolutionInputGenerator | SIMD             | inp_channels % SIMD == 0                    |
-| DuplicateStreams          | PE               | channels % PE == 0                          |
-| StreamingEltwise          | PE               | inp_channels % PE == 0                      |
-| FMPadding                 | SIMD             | inp_channels % SIMD == 0                    |
-| FMPadding_Pixel           | SIMD             | inp_channels % SIMD == 0                    |
-| Globalaccpool             | PE               | channels % PE == 0                          |
-| Labelselect               | PE               | num_labels % PE == 0                        |
-| MatrixVectorActivation    | PE & SIMD        | MH % PE == 0 & MW % SIMD == 0               |
-| Pool                      | PE               | inp_channels % PE == 0                      |
-| Thresholding              | PE               | MH % PE == 0                                |
-| Upsampler                 | SIMD             | inp_channels % SIMD == 0                    |
-| VectorVectorActivation    | PE & SIMD        | k_h \* k_w % SIMD == 0 & channels % PE == 0 |
+The per-layer parameter and constraint table has moved to [Folding Constraints](Folding-Constraints). For how folding is implemented in the compiler, see [Folding Internals](Folding-Internals).
 
 ## RTL ConvolutionInputGenerator
 
