@@ -35,8 +35,7 @@ order given by `MinimizationOrder`:
 |---|---|
 | `NODE_ORDER`, `REVERSE_NODE_ORDER` | Topological, forwards or backwards |
 | `LARGEST_BITWIDTH_DIFF_FIRST`, `SMALLEST_BITWIDTH_DIFF_FIRST` | Prioritize by stream-width mismatch |
-| `AFTER_THRESHOLDS_FIRST`, `AFTER_DWC_FIRST` | Model-aware heuristics |
-| `REUSE_PREVIOUS_ORDER` | Reuse a previous run's knowledge; works when the model changed only slightly |
+
 
 ### Communication backends
 
