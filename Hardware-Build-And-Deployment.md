@@ -44,13 +44,14 @@ each one enables the step that produces it:
 
 ### Dependencies between outputs
 
-Some outputs need others, and this is **not validated when your config is loaded** — a bad
-combination fails part-way through a build that may already have run for hours.
+Some outputs need others. FINN+ checks this **when your config is loaded** — before any step runs —
+and raises `FINNConfigurationError` naming the missing output, rather than failing part-way through a
+build that may already have run for hours.
 
-| Output | Requires | If missing |
-|---|---|---|
-| `out_of_context_synth` | `stitched_ip` | `AssertionError: OOC needs stitched IP` |
-| `deployment_package` | `bitfile` **and** a driver | `FileNotFoundError` while copying `bitfile/` or `driver/` |
+| Output | Requires |
+|---|---|
+| `out_of_context_synth` | `stitched_ip` |
+| `deployment_package` | `bitfile` **and** a driver (`pynq_driver` or `cpp_driver`) |
 
 `bitfile` does **not** require `stitched_ip` — the board flows build from the partitioned model
 directly.

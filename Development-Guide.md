@@ -21,7 +21,7 @@ If you need to edit another package as part of your development, change the pack
 Before running FINN+ for the first time, we recommend running:
 
 ```bash
-finn config create .
+finn settings create
 ```
 
 This creates a template config in your cloned FINN+ repository. In this configuration, set:
