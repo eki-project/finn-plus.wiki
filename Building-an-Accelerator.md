@@ -54,7 +54,7 @@ finn build --start <step> --stop <other-step> config.yaml model.onnx
 
 FINN+ requires quantized neural networks created with Brevitas. For detailed instructions on training quantized models:
 - See the [Brevitas documentation](https://github.com/Xilinx/brevitas)
-- Explore example notebooks in the FINN+ repository
+- Start from one of the included [example models](Example-Models)
 
 ## Build Configuration
 

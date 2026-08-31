@@ -27,7 +27,11 @@
 ## 🛠️ Development
 
 - [Development Guide](Development-Guide)
-- [Writing Custom Transformations](Writing-your-own-FINN-transformations-and-steps)
+- Extending FINN+:
+    - [Analysis Passes](Analysis-Passes)
+    - [Writing Custom Transformations](Writing-your-own-FINN-transformations-and-steps)
+    - [Custom Operations](Custom-Operations)
+    - [Folding](Folding)
 - [API Documentation](FINN-API-Documentation)
 - [CI Test/Benchmarking Suite](CI-Test-Benchmarking-Suite)
 ## 📋 Quick Reference

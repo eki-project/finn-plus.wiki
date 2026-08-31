@@ -91,8 +91,8 @@ This will load FINN+'s environment and stop before running any flow. If the comm
 For this tutorial, we'll assume you have a Brevitas-trained model. If you don't have one, you can:
 
 1. **Train with Brevitas**: Follow the [Brevitas documentation](https://github.com/Xilinx/brevitas)
-2. **Example Jupyter Notebooks**: Explore [Jupyter Notebooks](https://github.com/eki-project/finn-plus/tree/main/notebooks)
-3. **Use example models**: Check out the included [example models](Example-Models)
+2. **Use example models**: Check out the included [example models](Example-Models)
+3. **Browse FINN examples**: See [finn-examples](https://github.com/Xilinx/finn-examples) for pre-built networks
 
 <p align="center">
   <img src="img/finn-stack.png" alt="FINN Stack" width="200"/>

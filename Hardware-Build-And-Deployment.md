@@ -66,4 +66,4 @@ Additionally, a C++ driver can be generated for high-performance applications on
 
 ## Deployment
 
-The bitfile and the driver file(s) can be copied to the PYNQ board and be executed there. For more information see the description in the [end2end_example](../blob/main/notebooks/end2end_example) Jupyter notebooks.
+The bitfile and the driver file(s) can be copied to the PYNQ board and be executed there. For more information see [Building an Accelerator](Building-an-Accelerator).

@@ -1,7 +1,7 @@
 
 ![image](img/nw-prep.png)
 
-The main principle of FINN are analysis and transformation passes. If you like to have more information about these please have a look at [Analysis Pass](Internals#analysis-pass) and [Transformation Pass](Internals#transformation-pass) or at [Tutorials](Tutorials) about the provided Jupyter notebooks.
+The main principle of FINN are analysis and transformation passes. If you like to have more information about these please have a look at [Analysis Passes](Analysis-Passes) and [Writing Custom Transformations and Steps](Writing-your-own-FINN-transformations-and-steps), or at the shorter summaries under [Analysis Pass](Internals#analysis-pass) and [Transformation Pass](Internals#transformation-pass).
 
 This page is about the network preparation, the flow step that comes after the [Brevitas Export](Brevitas-Export). Its main idea is to optimize the network and convert the nodes to custom nodes that correspond to [finn-hlslib](https://github.com/Xilinx/finn-hlslib) functions. In this way we get a network that we can bring to hardware with the help of Vitis and Vivado. For that we have to apply several transformations on the ONNX model, which this flow step receives wrapped in the [ModelWrapper](Internals#modelwrapper).
 

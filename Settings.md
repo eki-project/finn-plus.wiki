@@ -104,7 +104,7 @@ FINN is configured through a number of environment variables. By transitioning t
 | FINN_BUILD_DIR  	| FINN_BUILD_DIR    | Path to place generated files during a build |
 | - | FINN_DEPS | Path to place non-Python dependencies | 
 | - | FINN_DEPS_DEFINITIONS | Path to the dependency definition file |
-| - | FINN_RTLLIB, FINN_NOTEBOOKS, FINN_QNN_DATA, FINN_TESTS, ... | Paths to FINN components |
+| - | FINN_RTLLIB, FINN_QNN_DATA, FINN_TESTS, ... | Paths to FINN components |
 | FINN_ROOT | FINN_ROOT (__deprecated__) | Was deprecated and replaced by the custom variables for reasons related to packaging |
 | FINN_SKIP_DEB_REPOS | AUTOMATIC_DEPENDENCY_UPDATES (__Settings only__, __default: True__) | Determines whether dependencies are updated before launching FINN itself |
 | - | FINN_SETTINGS | Where `settings.yaml` is located. If not given, is resolved in the order specified in [Configuration](Configuration-and-Running) |

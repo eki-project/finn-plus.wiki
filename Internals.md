@@ -1,7 +1,7 @@
 
 ## Intermediate Representation: QONNX and FINN-ONNX
 
-FINN+ uses [ONNX](https://github.com/onnx/onnx) as an intermediate representation (IR) for neural networks. As such, almost every component inside FINN+ uses ONNX and its [Python API](https://github.com/onnx/onnx/blob/main/docs/PythonAPIOverview.md), so you may want to familiarize yourself with how ONNX represents DNNs. Specifically, the [ONNX protobuf description](https://github.com/onnx/onnx/blob/main/onnx/onnx.proto) (or its [human-readable documentation](https://github.com/onnx/onnx/blob/main/docs/IR.md)) and the [operator schemas](https://github.com/onnx/onnx/blob/main/docs/Operators.md) are useful as reference documents. We also provide a Jupyter notebook that can help to get familiar with ONNX by showing how to work with a simple ONNX model in FINN, see [Tutorials](Tutorials) for details.
+FINN+ uses [ONNX](https://github.com/onnx/onnx) as an intermediate representation (IR) for neural networks. As such, almost every component inside FINN+ uses ONNX and its [Python API](https://github.com/onnx/onnx/blob/main/docs/PythonAPIOverview.md), so you may want to familiarize yourself with how ONNX represents DNNs. Specifically, the [ONNX protobuf description](https://github.com/onnx/onnx/blob/main/onnx/onnx.proto) (or its [human-readable documentation](https://github.com/onnx/onnx/blob/main/docs/IR.md)) and the [operator schemas](https://github.com/onnx/onnx/blob/main/docs/Operators.md) are useful as reference documents.
 
 > [!TIP]
 >FINN+ supports two specialized variants of ONNX called QONNX and FINN-ONNX, and not all ONNX graphs are supported by FINN+ (and vice versa).
@@ -18,7 +18,7 @@ When using the custom ONNX execution flow, FINN+ will attempt to sanitize any ro
 
 ## Custom Operations/Nodes
 
-FINN+ uses many custom operations (op_type in ONNX NodeProto) that are not defined in the ONNX operator schema. These custom nodes are marked with domain=”finn.\*” or domain=”qonnx.\*” in the protobuf to identify them as such. These nodes can represent specific operations that we need for low-bit networks, or operations that are specific to a particular hardware backend. To get more familiar with custom operations and how they are created, please take a look in the Jupyter notebook about CustomOps (se [Tutorials](Tutorials) for details) or directly in the module [`finn.custom_op`](https://github.com/eki-project/finn-plus/wiki/finn.custom_op).
+FINN+ uses many custom operations (op_type in ONNX NodeProto) that are not defined in the ONNX operator schema. These custom nodes are marked with domain=”finn.\*” or domain=”qonnx.\*” in the protobuf to identify them as such. These nodes can represent specific operations that we need for low-bit networks, or operations that are specific to a particular hardware backend. To get more familiar with custom operations and how they are created, see [Custom Operations](Custom-Operations), or look directly in the module [`finn.custom_op`](https://github.com/eki-project/finn-plus/wiki/finn.custom_op).
 
 ## Custom ONNX Execution Flow
 
@@ -131,11 +131,11 @@ ModelWrapper contains more useful functions, if you are interested please have a
 
 ## Analysis Pass
 
-An analysis pass traverses the graph structure and produces information about certain properties. It gets the model in the ModelWrapper as input and returns a dictionary of the properties the analysis extracts. If you are interested in how to write an analysis pass for FINN, please take a look at the Jupyter notebook about how to write an analysis pass, see chapter [Tutorials](Tutorials) for details. For more information about existing analysis passes in FINN, see module `finn.analysis`.
+An analysis pass traverses the graph structure and produces information about certain properties. It gets the model in the ModelWrapper as input and returns a dictionary of the properties the analysis extracts. If you are interested in how to write an analysis pass for FINN+, see [Analysis Passes](Analysis-Passes), which also catalogues the existing passes in the module `finn.analysis`.
 
 ## Transformation Pass
 
-A transformation passes changes (transforms) the given model, it gets the model in the ModelWrapper as input and returns the changed model (ModelWrapper) to the FINN flow. Additional the flag *model_was_changed* which indicates if a transformation has to be performed more than once, is returned. If you are interested in how to write a transformation pass for FINN, please take a look at the Jupyter notebook about how to write a transformation pass, see chapter [Tutorials](Tutorials) for details. For more information about existing transformation passes in FINN, see module `finn.transformation` .
+A transformation passes changes (transforms) the given model, it gets the model in the ModelWrapper as input and returns the changed model (ModelWrapper) to the FINN flow. Additional the flag *model_was_changed* which indicates if a transformation has to be performed more than once, is returned. If you are interested in how to write a transformation pass for FINN+, see [Writing Custom Transformations and Steps](Writing-your-own-FINN-transformations-and-steps). For more information about existing transformation passes in FINN, see module `finn.transformation` .
 
 ## HLS variant of MatrixVectorActivation: *mem_mode*
 
@@ -182,6 +182,9 @@ Disadvantages:
 When the nodes in the network are specialized to HLS layers, the *mem_mode* can be passed. More detailed information about the transformations that prepare the network and the transformation that performs the specialization to HLS layers can be found in [Network Preparation](Network-Preperation). The *mem_mode* is set in the node attributes of the nodes and can be passed as part of the folding configuration. The default is *internal_decoupled*.
 
 ## Constraints to folding factors per layer
+
+For how to choose folding factors, measure their effect and let the compiler set them
+automatically, see [Folding](Folding).
 
 #### Folding factor constraints
 
