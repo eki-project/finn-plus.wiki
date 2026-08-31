@@ -8,9 +8,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.attention\_heads](#finntransformationfpgadataflowattention_heads)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
-- [finn.transformation.fpgadataflow.convert\_to\_hw.add\_streams](#finntransformationfpgadataflowconvert_to_hwadd_streams)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwbinary_matrix_vector_activation)
-- [finn.transformation.fpgadataflow.convert\_to\_hw.channelwise\_linear](#finntransformationfpgadataflowconvert_to_hwchannelwise_linear)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.concat](#finntransformationfpgadataflowconvert_to_hwconcat)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.conv\_inp\_gen](#finntransformationfpgadataflowconvert_to_hwconv_inp_gen)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.crop](#finntransformationfpgadataflowconvert_to_hwcrop)
@@ -31,7 +29,6 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.convert\_to\_hw.shuffle](#finntransformationfpgadataflowconvert_to_hwshuffle)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.split](#finntransformationfpgadataflowconvert_to_hwsplit)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.squeeze](#finntransformationfpgadataflowconvert_to_hwsqueeze)
-- [finn.transformation.fpgadataflow.convert\_to\_hw.streaming\_eltwise](#finntransformationfpgadataflowconvert_to_hwstreaming_eltwise)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.thresholding](#finntransformationfpgadataflowconvert_to_hwthresholding)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.unsqueeze](#finntransformationfpgadataflowconvert_to_hwunsqueeze)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.upsample](#finntransformationfpgadataflowconvert_to_hwupsample)
@@ -412,41 +409,6 @@ Compile C++ code for a single node.
 
 ---
 
-## finn.transformation.fpgadataflow.convert\_to\_hw.add\_streams
-
-DEPRECATED: AddStreams HW layer inference, now redirects to InferElementwiseBinaryOperation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams.InferAddStreamsLayer"></a>
-
-## InferAddStreamsLayer Objects
-
-```python
-class InferAddStreamsLayer(Transformation)
-```
-
-DEPRECATED: This transformation is deprecated and now redirects to
-InferElementwiseBinaryOperation.
-
-AddStreams functionality is now covered by ElementwiseAdd operations
-(with both inputs as streaming). This wrapper is kept for backward compatibility.
-
-The ElementwiseBinary operations provide the same functionality with additional
-features like broadcasting support and more operation types.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams.InferAddStreamsLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
-```
-
-Apply transformation.
-
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
-
----
-
 ## finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation
 
 Convert XnorPopcountMatMul layers to MVAU HW layers.
@@ -488,42 +450,6 @@ to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
 absorbing following MultiThreshold layers.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
-
----
-
-## finn.transformation.fpgadataflow.convert\_to\_hw.channelwise\_linear
-
-DEPRECATED: ChannelwiseOp HW layer inference, now redirects to
-InferElementwiseBinaryOperation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear.InferChannelwiseLinearLayer"></a>
-
-## InferChannelwiseLinearLayer Objects
-
-```python
-class InferChannelwiseLinearLayer(Transformation)
-```
-
-DEPRECATED: This transformation is deprecated and now redirects to
-InferElementwiseBinaryOperation.
-
-ChannelwiseOp functionality is now covered by ElementwiseBinary operations
-(Add/Mul with const mode). This wrapper is kept for backward compatibility.
-
-The ElementwiseBinary operations provide the same functionality with additional
-features like broadcasting support and more operation types.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear.InferChannelwiseLinearLayer.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
-```
-
-Apply transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
 
 ---
 
@@ -860,7 +786,7 @@ Apply transformation to convert TopK nodes to LabelSelect hardware layers.
 This transformation identifies TopK operations and converts them to FINN's
 custom LabelSelect nodes for hardware acceleration.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
 ---
 
@@ -1201,7 +1127,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.channelwise_linear"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
 
 ---
 
@@ -1261,43 +1187,6 @@ def apply(model: ModelWrapper)
 Apply the transform to convert Squeeze operations to FINN custom ops.
 
 <a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
-
----
-
-## finn.transformation.fpgadataflow.convert\_to\_hw.streaming\_eltwise
-
-DEPRECATED: StreamingEltwise HW layer inference, now redirects to
-InferElementwiseBinaryOperation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise.InferStreamingEltwise"></a>
-
-## InferStreamingEltwise Objects
-
-```python
-class InferStreamingEltwise(Transformation)
-```
-
-DEPRECATED: This transformation is deprecated and now redirects to
-InferElementwiseBinaryOperation.
-
-StreamingEltwise functionality is now covered by ElementwiseSub and
-ElementwiseAbsDiff operations (with both inputs as streaming).
-This wrapper is kept for backward compatibility.
-
-The ElementwiseBinary operations provide the same functionality with additional
-features like broadcasting support and more operation types.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.streaming_eltwise.InferStreamingEltwise.apply"></a>
-
-#### apply
-
-```python
-def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
-```
-
-Apply transformation.
-
-<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
 ---
 
@@ -1391,7 +1280,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer UpsampleNearestNeighbour nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.add_streams"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
 
 ---
 
