@@ -8,6 +8,16 @@ unrolled design might not fit.
 **Multi-Layer Offload** builds *one* hardware instance of the repeating block and runs it `N` times,
 feeding its output back to its input. Roughly `1/N` the resources, roughly `N×` the latency.
 
+![MLO motivation](img/mlo-motivation.svg)
+
+Within that one hardware copy, nodes fall into two categories. **Dynamic nodes** are
+parameter-holding nodes whose parameters differ between iterations — their parameter set is
+switched on every pass, while the hardware stays the same. **Static nodes** stay identical across
+all iterations and simply reuse the same hardware and parameters every time. A shell around the
+body selects the right parameters and feeds intermediate data back in on every iteration; see
+[Multi-Layer Offload Internals](Multi-Layer-Offload-Internals#hardware-architecture) for how that
+shell is built.
+
 > [!NOTE]
 > This page is the user guide: when to use MLO and how to enable it. For the loop-rolling
 > transformations, the `FINNLoop` node and the subgraph machinery, see
@@ -117,8 +127,17 @@ Prefer fixing the export if you can.
   performance can't be estimated for this"* and skips `estimate_network_performance.json`. Per-layer
   cycle and resource estimates still work.
 * **Not every layer type is supported inside a loop body**, and an unsupported layer misbehaves
-  silently rather than erroring. Known-good coverage is `MVAU`, `Thresholding`, `ElementwiseAdd` and
-  `ElementwiseMul`.
+  silently rather than erroring. Coverage is limited to the parameter-holding operators for which
+  hardware knows how to switch parameters on every iteration:
+
+  | Parameter-holding operator | Backend | Parameter streaming | Parameter memory |
+  |---|---|---|---|
+  | `MVAU` | RTL | Fetch Weights | external (DDR/HBM) |
+  | `ElementwiseAdd` / `ElementwiseMul` | RTL and HLS | Memstream | internal |
+  | `Thresholding` | RTL | Native | internal |
+
+  See [Parameter streaming](Multi-Layer-Offload-Internals#parameter-streaming) for what these three
+  streaming approaches mean in hardware.
 * **All repetitions must be structurally identical.** The build fails if loop-body parameters at the
   same position differ in shape between instances. Only the parameter *values* may differ.
 
