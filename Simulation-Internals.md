@@ -27,7 +27,7 @@ A hardware node's `exec_mode` attribute selects its handler, set in bulk by
 | `"rtlsim"` | XSI RTL simulation |
 
 > [!IMPORTANT]
-> **RTL components do not support cppsim.** `SetExecMode`'s docstring states that when cppsim is
+> **RTL components do not support cppsim.** If cppsim is
 > selected for an RTL component, execution falls back to the abstract HW-op parent. A cppsim pass
 > over a design containing RTL variants therefore does not exercise those variants' implementations —
 > worth remembering when a design passes cppsim and fails rtlsim.
