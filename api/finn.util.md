@@ -422,6 +422,10 @@ Return adjacency list of nodes based on filter function.
 
 Helpers for packing and unpacking FINN tensor data representations.
 
+The runtime-relevant subset of this module is mirrored in ``finn_plus_driver.packing`` of
+the separately published ``finn-plus-driver`` package, so that PYNQ boards do not have to
+install the full compiler. Keep both sides in sync when changing either.
+
 <a id="finn.util.data_packing.array2hexstring"></a>
 
 #### array2hexstring
