@@ -77,6 +77,56 @@ and can raise if XSI isn't installed. build_dataflow_config must stay importable
 | `ERROR` | 'ERROR' |
 | `CRITICAL` | 'CRITICAL' |
 
+### 🏷️ MFCommunicationKernel
+
+> Communication kernels for Multi-FPGA usage.
+
+| Option | Value |
+|--------|-------|
+| `AURORA` | 'aurora' |
+
+### 🏷️ MFTopology
+
+> Topology for Multi-FPGA use.
+
+| Option | Value |
+|--------|-------|
+| `CHAIN` | 'chain' |
+| `RETURNCHAIN` | 'returnchain' |
+| `CIRCLE` | 'circle' |
+
+### 🏷️ MFVerbosity
+
+> Verbosity levels for Multi-FPGA.
+
+| Option | Value |
+|--------|-------|
+| `NONE` | 0 |
+| `LOW` | 1 |
+| `MEDIUM` | 2 |
+| `HIGH` | 3 |
+| `EXTRA_HIGH` | 4 |
+
+### 🏷️ MIPSolver
+
+> Solver type enum. Used for type hinting,
+since `Literal[mip.CBC]` is currently not allowed.
+
+| Option | Value |
+|--------|-------|
+| `CBC` |  |
+| `GUROBI` |  |
+| `HIGHS` |  |
+
+### 🏷️ PartitioningStrategy
+
+> Multi-FPGA Partitioning strategy for the solver to use.
+
+| Option | Value |
+|--------|-------|
+| `RESOURCE_UTILIZATION` | 'resource_utilization' |
+| `LAYER_COUNT` | 'layer_count' |
+
 ### 🏷️ ShellFlowType
 
 > For builds that produce a bitfile, select the shell flow that will integrate
@@ -496,6 +546,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `partitioning_configuration`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[PartitioningConfiguration]` |
+| **Default** | `None` |
+| **Description** | Configuration that provides parameters for Multi-FPGA partitioning. If set to something other than None, we assume the Multi-FPGA case |
+
+---
+
 ### 📝 `save_intermediate_models`
 
 | Property | Value |
@@ -736,6 +796,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `vitis_iodma_intf_max_width`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `int` |
+| **Default** | `512` |
+| **Description** | Max interface width of the IODMAs for vitis builds. |
+
+---
+
 ### 📝 `vitis_opt_strategy`
 
 | Property | Value |
@@ -778,5 +848,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-08-21 07:56:21 UTC by GitHub Actions*
-*Generated from commit: 4c7c0eeded301f3828478257e3de298a656f6e4d*
+*Last updated: 2026-09-03 08:00:12 UTC by GitHub Actions*
+*Generated from commit: 994d9858c6ba9c32fa9ef759dcab385f091e0e14*
