@@ -44,7 +44,7 @@ they do not need to be specialized yet
   - max_cycles_node_name : name of slowest node
   - critical_path_cycles : pessimistic expected latency from input to output
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -68,7 +68,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
@@ -90,7 +90,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -119,7 +119,7 @@ Returns
     `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
         Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.interface.manage_tests"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -147,7 +147,7 @@ def op_and_param_counts(model: ModelWrapper) -> dict[str, dict[str, int]]
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -415,7 +415,7 @@ it automatically gets assigned device ID 0.
 
 Returns {device_id: {node name : resources_dict}}.
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
 
 ---
 
@@ -460,7 +460,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 
@@ -485,7 +485,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
@@ -509,7 +509,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.analysis"></a>
+<a id="finn.templates"></a>
 
 ---
 
