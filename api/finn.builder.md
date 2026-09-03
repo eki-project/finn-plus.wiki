@@ -77,8 +77,10 @@ Flush the console stream.
 #### resolve\_build\_steps
 
 ```python
-def resolve_build_steps(cfg: DataflowBuildConfig,
-                        partial: bool = True) -> list[BuildStep]
+def resolve_build_steps(
+        cfg: DataflowBuildConfig,
+        partial: bool = True,
+        list_as_input: list[str] | None = None) -> list[BuildStep]
 ```
 
 Resolve build step names to callable functions.
@@ -91,6 +93,8 @@ between start_step and stop_step if specified in config.
 
 - `cfg` - Build configuration containing step definitions
 - `partial` - If True, respect start_step/stop_step boundaries
+- `list_as_input` - If True, ignore cfg and partial flags and instead use the
+  list to generate the callable build_steps
   
 
 **Returns**:
@@ -201,7 +205,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 
@@ -300,7 +304,8 @@ def step_set_fifo_depths(model: ModelWrapper,
 Depending on the auto_fifo_depths setting, do one of the following:
 * if auto_fifo_depths=True:  Run the appropriate auto-sizing transformation
 to attempt to determine the FIFO sizes that provide full throughput.
-May take a long time.
+May take a long time. The `force_minimal_fifos` strategy is the exception here:
+it inserts all FIFOs at their minimal default depth without running any simulation.
 * if auto_fifo_depths=False:  Load the FIFO sizes from the FIFO config file and apply them.
 Coherency with config file node naming is ensured by calling
 `GiveUniqueNodeNamesRecursive`.
@@ -318,6 +323,18 @@ def step_generate_hardware(model: ModelWrapper,
 
 Generate the hardware IP of the model. This includes generating the code, IPs and sizing the
 fifos for the model and all submodels.
+
+<a id="finn.builder.build_dataflow_steps.step_prepare_nodecontainer"></a>
+
+#### step\_prepare\_nodecontainer
+
+```python
+@register_build_dataflow_step()
+def step_prepare_nodecontainer(model: ModelWrapper,
+                               cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Prepare NodeContainer nodes in the model.
 
 <a id="finn.builder.build_dataflow_steps.step_qonnx_to_finn"></a>
 
@@ -623,6 +640,18 @@ def copy_timing_report(model: ModelWrapper, report_dir: Path) -> None
 
 Copy the timing report from the Pynq project into the report directory.
 
+<a id="finn.builder.build_dataflow_steps.copy_partial_reconfiguration_artifacts"></a>
+
+#### copy\_partial\_reconfiguration\_artifacts
+
+```python
+def copy_partial_reconfiguration_artifacts(model: ModelWrapper,
+                                           bitfile_dir: Path,
+                                           report_dir: Path) -> None
+```
+
+Copy DFX partial bitstreams and PR region resource reports, if the build produced any.
+
 <a id="finn.builder.build_dataflow_steps.step_synthesize_bitfile"></a>
 
 #### step\_synthesize\_bitfile
@@ -675,7 +704,7 @@ def step_loop_rolling(model: ModelWrapper,
 Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
 is used to indicate the loop structure.
 
-<a id="finn.builder.passes"></a>
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 
@@ -703,9 +732,9 @@ Converts 3D tensors to 4D and absorbs scalar mul/add operations into TopK.
 def step_convert_final_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
 ```
 
-Convert the final channelwise-linear and label-select layers to hardware operations.
+Convert the final elementwise-binary and label-select layers to hardware operations.
 
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -766,7 +795,7 @@ def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library.resnet"></a>
+<a id="finn.builder.custom_step_library.conv1d"></a>
 
 ---
 
@@ -881,7 +910,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 
@@ -960,7 +989,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 
@@ -1098,7 +1127,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.build_dataflow_steps"></a>
 
 ---
 

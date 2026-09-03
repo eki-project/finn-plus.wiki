@@ -4,6 +4,7 @@ This page contains the complete API reference for all modules in the `finn.bench
 
 - [finn.benchmarking.bench](#finnbenchmarkingbench)
 - [finn.benchmarking.bench\_base](#finnbenchmarkingbench_base)
+- [finn.benchmarking.dut.bench\_mvau\_multi\_dnn](#finnbenchmarkingdutbench_mvau_multi_dnn)
 - [finn.benchmarking.dut.mvau](#finnbenchmarkingdutmvau)
 - [finn.benchmarking.dut.synthetic\_nonlinear](#finnbenchmarkingdutsynthetic_nonlinear)
 - [finn.benchmarking.util](#finnbenchmarkingutil)
@@ -80,6 +81,8 @@ distributing work across available tasks.
 **Returns**:
 
 - `int` - Exit code (0 for success, 1 for failure)
+
+<a id="finn.benchmarking.util"></a>
 
 ---
 
@@ -203,7 +206,51 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+
+---
+
+## finn.benchmarking.dut.bench\_mvau\_multi\_dnn
+
+Benchmark DUT for multi-DNN MVAU configurations.
+
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn.bench_mvau_multi_dnn"></a>
+
+## bench\_mvau\_multi\_dnn Objects
+
+```python
+class bench_mvau_multi_dnn(bench)
+```
+
+Benchmark class for multi-DNN MVAU hardware configurations.
+
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn.bench_mvau_multi_dnn.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(params,
+             task_id,
+             run_id,
+             work_dir,
+             artifacts_dir,
+             save_dir,
+             debug=False)
+```
+
+Initialize benchmark with parameters and output directories.
+
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn.bench_mvau_multi_dnn.run"></a>
+
+#### run
+
+```python
+def run()
+```
+
+Run the multi-DNN build flow.
+
+<a id="finn.benchmarking.dut.mvau"></a>
 
 ---
 
@@ -253,7 +300,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -292,7 +339,7 @@ Model Generation Features:
     - Adjustable spatial dimensions and channel counts
     - Flexible folding parameters (SIMD, PE, parallel_window)
 
-<a id="finn.benchmarking.bench_base"></a>
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
 
 ---
 
@@ -373,7 +420,7 @@ def merge_logs(log_a, log_b, log_out)
 
 Merge log files.
 
-<a id="finn.benchmarking.dut.mvau"></a>
+<a id="finn.transformation.general"></a>
 
 ---
 

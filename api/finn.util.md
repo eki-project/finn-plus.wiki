@@ -349,7 +349,7 @@ def get_driver_shapes(model: ModelWrapper) -> dict
 
 Get all the IO shapes for the driver.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -403,7 +403,7 @@ def extract_model_config_consolidate_shuffles(model: "ModelWrapper",
 
 Export flow that takes into consideration how Shuffle operations have been decomposed.
 
-<a id="finn.util.execution"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
@@ -444,7 +444,7 @@ def adjacency_list(
 
 Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -751,7 +751,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -783,7 +783,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -1053,7 +1053,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNVitisLinkConfigError.
 
-<a id="finn.builder"></a>
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -1113,7 +1113,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -1176,7 +1176,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -1288,7 +1288,7 @@ Get the path to the XO file of the submodel of the given node. Raises an error i
 path does not point to an existing file or the metadata prop does not exist.
 The path to the xo must not necessarily point to an existing file.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.mlo_sim"></a>
 
 ---
 
@@ -1358,7 +1358,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.multiprocessing"></a>
+<a id="finn.util.hls"></a>
 
 ---
 
@@ -1403,7 +1403,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.resources"></a>
 
 ---
 
@@ -1575,7 +1575,7 @@ def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
 
 Exit the context and stop the display.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -1623,7 +1623,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util"></a>
+<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
 
 ---
 
@@ -1663,7 +1663,7 @@ def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
 Construct a prehook function to
 setup the axi memory mapped interfaces for MLO validation using a function factory.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -1709,7 +1709,7 @@ still single-threaded, so that the start method is in effect for every later
 
   The start method now in effect.
 
-<a id="finn.util.mlo_sim"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -2051,7 +2051,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.hbm_mock"></a>
 
 ---
 
@@ -2517,7 +2517,7 @@ def compute_resources() -> list[list[int]]
 
 Return per-SLR compute resources.
 
-<a id="finn.util.resources"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -2593,7 +2593,7 @@ per resource to fit the model. For example, {"LUT": 2.4} would mean that
 In case that a device or the model estimate does not have the requested
 resource, None is returned.
 
-<a id="finn.util.settings"></a>
+<a id="finn.util.data_packing"></a>
 
 ---
 
@@ -2638,7 +2638,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -2734,7 +2734,7 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 
 Return number of slurm workers while considering memory allocation.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -2772,7 +2772,7 @@ def check_vitis_envvars() -> None
 
 Check environment variables for Vitis installation.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.settings"></a>
 
 ---
 
