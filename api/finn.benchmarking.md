@@ -81,8 +81,6 @@ distributing work across available tasks.
 
 - `int` - Exit code (0 for success, 1 for failure)
 
-<a id="finn.benchmarking.util"></a>
-
 ---
 
 ## finn.benchmarking.bench\_base
@@ -205,7 +203,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -255,7 +253,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
 
 ---
 
@@ -294,7 +292,7 @@ Model Generation Features:
     - Adjustable spatial dimensions and channel counts
     - Flexible folding parameters (SIMD, PE, parallel_window)
 
-<a id="finn.benchmarking.dut.mvau"></a>
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 
@@ -375,7 +373,7 @@ def merge_logs(log_a, log_b, log_out)
 
 Merge log files.
 
-<a id="finn.transformation.general"></a>
+<a id="finn.benchmarking.dut.mvau"></a>
 
 ---
 
