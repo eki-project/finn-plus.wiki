@@ -141,7 +141,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Annotate the estimate of clock cycles per sample taken for each layer.
 
-<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
+<a id="finn.transformation.fpgadataflow.simulation"></a>
 
 ---
 
@@ -188,7 +188,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
+<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
 
 ---
 
@@ -242,7 +242,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to a whole model graph.
 
-<a id="finn.transformation.fpgadataflow.vitis_build"></a>
+<a id="finn.transformation.fpgadataflow.multifpga"></a>
 
 ---
 
@@ -353,7 +353,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to unroll multi-head attention.
 
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
 
 ---
 
@@ -426,7 +426,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build all XOs.
 
-<a id="finn.transformation.fpgadataflow.simulation_build"></a>
+<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
 
 ---
 
@@ -442,7 +442,7 @@ class CleanUp(Transformation)
 
 Remove any generated files for fpgadataflow nodes.
 
-<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
+<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
 
 ---
 
@@ -491,7 +491,7 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, bool]
 
 Compile C++ code for a single node.
 
-<a id="finn.xsi"></a>
+<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
 
 ---
 
@@ -535,7 +535,7 @@ This transformation identifies XnorPopcountMatMul operations and converts them
 to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
 absorbing following MultiThreshold layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
 
 ---
 
@@ -566,7 +566,7 @@ Apply transformation to convert Concat operations to StreamingConcat hardware la
 This transformation identifies Concat operations operating on the last axis
 and converts them to FINN's custom StreamingConcat nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
 
 ---
 
@@ -604,7 +604,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer ConvolutionInputGenerator layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
 
 ---
 
@@ -654,7 +654,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
 
 ---
 
@@ -682,7 +682,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert DuplicateStreams HW layers where needed.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
 
 ---
 
@@ -745,7 +745,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert elementwise binary operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
 
 ---
 
@@ -773,7 +773,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to the entire model graph.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
 
 ---
 
@@ -801,7 +801,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to infer GlobalAccPool hardware layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select"></a>
 
 ---
 
@@ -841,7 +841,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
 
 ---
 
@@ -872,7 +872,7 @@ Apply transformation to convert TopK nodes to LabelSelect hardware layers.
 This transformation identifies TopK operations and converts them to FINN's
 custom LabelSelect nodes for hardware acceleration.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
 ---
 
@@ -901,7 +901,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
 
 ---
 
@@ -964,7 +964,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert Pool operations with kernel_shape > strides.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
 
 ---
 
@@ -992,7 +992,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation to convert lowered pooling to hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
 
 ---
 
@@ -1021,7 +1021,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to MVAU nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
 
 ---
 
@@ -1072,7 +1072,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
 
 ---
 
@@ -1131,7 +1131,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
 
 ---
 
@@ -1159,7 +1159,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert Reshape operations hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
 
 ---
 
@@ -1213,7 +1213,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
 
 ---
 
@@ -1244,7 +1244,7 @@ Apply transformation to convert Split operations to StreamingSplit hardware laye
 This transformation identifies Split operations operating on the last axis
 and converts them to FINN's custom StreamingSplit nodes.
 
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
 
 ---
 
@@ -1272,7 +1272,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Squeeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
 
 ---
 
@@ -1310,7 +1310,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer standalone thresholding layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
 
 ---
 
@@ -1338,7 +1338,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Unsqueeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
 
 ---
 
@@ -1366,7 +1366,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer UpsampleNearestNeighbour nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
 
 ---
 
@@ -1409,7 +1409,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
 
 ---
 
@@ -1451,7 +1451,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
+<a id="finn.transformation.fpgadataflow.templates"></a>
 
 ---
 
@@ -1611,7 +1611,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply the CreateStitchedIP transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
 
 ---
 
@@ -1650,7 +1650,7 @@ def apply(model)
 
 Apply the transformation to externalize DMA-fed weights.
 
-<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
 
 ---
 
@@ -1697,7 +1697,7 @@ def apply(model)
 
 Apply floorplanning and partition assignment to the model.
 
-<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
+<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
 
 ---
 
@@ -1748,7 +1748,7 @@ def applyNodeLocal(node: "NodeProto") -> tuple[NodeProto, Literal[False]]
 Apply the transformation to a single node.
 See documentation in NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.simulation"></a>
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
 
 ---
 
@@ -1781,7 +1781,7 @@ def apply(model)
 
 Apply ConvTranspose lowering into pixel padding and matmul.
 
-<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
+<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
 
 ---
 
@@ -1819,7 +1819,7 @@ def apply(model)
 
 Insert DWC nodes where stream widths do not match.
 
-<a id="finn.transformation.fpgadataflow.make_driver"></a>
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
 
 ---
 
@@ -1885,7 +1885,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert FIFOs in the model.
 
-<a id="finn.transformation.fpgadataflow.cleanup"></a>
+<a id="finn.transformation.fpgadataflow.set_folding"></a>
 
 ---
 
@@ -1924,7 +1924,7 @@ def apply(model)
 
 Insert supported hook nodes after eligible operators.
 
-<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+<a id="finn.transformation.fpgadataflow.make_driver"></a>
 
 ---
 
@@ -1983,7 +1983,7 @@ def apply(model)
 
 Insert IODMA nodes for inputs, outputs, and external weights.
 
-<a id="finn.transformation.fpgadataflow"></a>
+<a id="finn.transformation.fpgadataflow.attention"></a>
 
 ---
 
@@ -2027,7 +2027,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the InsertTLastMarker transformation to the provided model.
 
-<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
+<a id="finn.transformation.fpgadataflow.simulation_build"></a>
 
 ---
 
@@ -2135,7 +2135,7 @@ def apply(model)
 
 Run instrumentation simulation script.
 
-<a id="finn.transformation.fpgadataflow.build_xo"></a>
+<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
 
 ---
 
@@ -2434,7 +2434,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply loop rolling to repeated function calls.
 
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
 
 ---
 
@@ -2717,7 +2717,7 @@ accelerator, including data packing/unpacking and runtime weight handling.
 
   Tuple of (modified model, False) indicating transformation applied.
 
-<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
 
 ---
 
@@ -2817,7 +2817,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
-<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
 
 ---
 
@@ -2857,7 +2857,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.attention_heads"></a>
+<a id="finn.transformation.fpgadataflow.insert_hook"></a>
 
 ---
 
@@ -2897,7 +2897,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.externalize_params"></a>
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
 
 ---
 
@@ -2949,7 +2949,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Modify the link config.
 
-<a id="finn.transformation.fpgadataflow.multifpga.graph"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner"></a>
 
 ---
 
@@ -3125,7 +3125,7 @@ Return a list of all device:kernel_index combinations which do not yet have
 an associated AuroraFlow kernel XO file. This can be used for the packaging transformations.
 This also lists paths pointing to nowhere.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp"></a>
 
 ---
 
@@ -3185,7 +3185,7 @@ def create_result() -> dict[str, int]
 Create a uniform result mapping from the internal model. Refer to baseclass docstring
 for more information.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora"></a>
 
 ---
 
@@ -3275,7 +3275,7 @@ Package all aurora kernels required by the model in parallel.
 Sets the "aurora_storage" metadata prop to the path where the xo files
 are stored.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata"></a>
 
 ---
 
@@ -3316,7 +3316,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Prepare all communication kernels.
 
-<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner"></a>
 
 ---
 
@@ -3496,7 +3496,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Create a MultiFPGA SDP.
 
-<a id="finn.transformation.fpgadataflow.multifpga"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.graph"></a>
 
 ---
 
@@ -3567,7 +3567,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Create and save the metadata from the given modelwrapper.
 
-<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels"></a>
 
 ---
 
@@ -3618,7 +3618,7 @@ IMPORTANT:
     requires then (e.g.) A and B to be on the same device, and B and C, it effectively groups together A,
     B and C.
 
-<a id="finn.transformation.fpgadataflow.multifpga.partitioner"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.metadata"></a>
 
 ---
 
@@ -3755,7 +3755,7 @@ in the given direction. If A <-> B, then get_partner_node(A, TX) returns B and
 get_partner_node(B, RX) returns A. (get_partner_node(A, RX) would return None,
 since A is not a receiving from any node.)
 
-<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model"></a>
 
 ---
 
@@ -3860,7 +3860,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Partition the model.
 
-<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+<a id="finn.transformation.fpgadataflow.attention_heads"></a>
 
 ---
 
@@ -3965,7 +3965,7 @@ Return the resources used by a device. This only works if the optimization goal 
 resource usage. If no optimization was done, the dict will contain None's
 Actual implementation is left to the subclasses.
 
-<a id="finn.transformation.fpgadataflow.multifpga.partition_model"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora"></a>
 
 ---
 
@@ -4019,7 +4019,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.templates"></a>
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
 
 ---
 
@@ -4076,7 +4076,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build"></a>
 
 ---
 
@@ -4137,7 +4137,7 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, Literal[False]]
 
 Apply the transformation to a single node.
 
-<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
+<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
 
 ---
 
@@ -4181,7 +4181,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
+<a id="finn.transformation.fpgadataflow.loop_rolling"></a>
 
 ---
 
@@ -4219,7 +4219,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Replace relative $readmemh paths in Verilog files under IP gen dirs.
 
-<a id="finn.transformation.fpgadataflow.multifpga.metadata"></a>
+<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
 
 ---
 
@@ -4247,7 +4247,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
+<a id="finn.transformation.fpgadataflow.floorplan"></a>
 
 ---
 
@@ -4418,7 +4418,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply FIFO Simulation Depths to the model.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration"></a>
 
 ---
 
@@ -4522,7 +4522,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply SetFolding to all supported nodes in the model.
 
-<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+<a id="finn.transformation.fpgadataflow.externalize_params"></a>
 
 ---
 
@@ -4568,7 +4568,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.attention"></a>
+<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 
 ---
 
@@ -4694,7 +4694,7 @@ Create a new controller, without starting the simulation.
 - `with_progressbar` - Whether or not to display a progressbar for the cycle count.
 - `enable_core_pinning` - Whether to pin each simulation process to a CPU core.
 
-<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
 
 ---
 
@@ -4872,7 +4872,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build / compile the model. Modifies the model.
 
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
 
 ---
 
@@ -5210,7 +5210,7 @@ Calculate the range of FIFO depths that use exactly the given number of SRL16E L
   Tuple of (min_depth, max_depth) that uses exactly 'luts' LUTs.
   Returns (0, 0) if no valid range exists.
 
-<a id="finn.transformation.fpgadataflow.insert_hook"></a>
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
 
 ---
 
@@ -5408,7 +5408,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run isolated layer simulations.
 
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
 
 ---
 
@@ -5457,7 +5457,7 @@ Apply layer specialization transformation to model.
 Converts all dataflow layers to their optimal HLS or RTL implementation
 variants based on target FPGA and layer constraints.
 
-<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+<a id="finn.transformation.move_reshape"></a>
 
 ---
 
@@ -5513,7 +5513,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply out-of-context synthesis transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
+<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
 
 ---
 
@@ -5521,7 +5521,7 @@ Apply out-of-context synthesis transformation to the model.
 
 Template strings for FPGA dataflow build scripts.
 
-<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
 
 ---
 
@@ -5750,7 +5750,7 @@ def apply(model)
 
 Replace Shuffle nodes with InnerShuffle or OuterShuffle nodes.
 
-<a id="finn.transformation.fpgadataflow.floorplan"></a>
+<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
 
 ---
 
@@ -5835,7 +5835,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run the build.
 
-<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+<a id="finn.transformation.fpgadataflow.cleanup"></a>
 
 ---
 
@@ -6150,7 +6150,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build the configuration.
 
-<a id="finn.transformation.fpgadataflow.set_folding"></a>
+<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
 
 ---
 
@@ -6193,7 +6193,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
 
 ---
 
@@ -6255,7 +6255,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the config to the model.
 
-<a id="finn.transformation.move_reshape"></a>
+<a id="finn.transformation.squeeze"></a>
 
 ---
 
@@ -6285,7 +6285,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation"></a>
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -6402,7 +6402,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.qonnx_activation_handlers"></a>
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
 
 ---
 
@@ -6431,7 +6431,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx"></a>
+<a id="finn.transformation.streamline"></a>
 
 ---
 
@@ -6472,7 +6472,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the given model and all of its submodels.
 
-<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
+<a id="finn.transformation.qonnx.qonnx_activation_handlers"></a>
 
 ---
 
@@ -6546,7 +6546,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
+<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
 
 ---
 
@@ -6661,7 +6661,7 @@ def valid_predecessor_op_types()
 
 Return supported predecessor op types for quantized identity.
 
-<a id="finn.transformation.squeeze"></a>
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
 
 ---
 
@@ -6730,7 +6730,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
+<a id="finn.transformation.qonnx.fold_quant_weights"></a>
 
 ---
 
@@ -6764,7 +6764,7 @@ def apply(model: ModelWrapper)
 
 Apply squeeze transformation to remove size-1 dimensions.
 
-<a id="finn.transformation.streamline.remove"></a>
+<a id="finn.transformation.fpgadataflow"></a>
 
 ---
 
@@ -7042,7 +7042,7 @@ def apply(model)
 
 Move Transpose past Resize and adjust scales if needed.
 
-<a id="finn.transformation.streamline.sign_to_thres"></a>
+<a id="finn.transformation.streamline.round_thresholds"></a>
 
 ---
 
@@ -7142,7 +7142,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline"></a>
+<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
 
 ---
 
@@ -7181,7 +7181,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.reorder"></a>
+<a id="finn.transformation.streamline.absorb"></a>
 
 ---
 
@@ -7229,7 +7229,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.collapse_repeated"></a>
+<a id="finn.transformation.general"></a>
 
 ---
 
@@ -8268,7 +8268,7 @@ def apply(model: ModelWrapper)
 
 Apply scalar scale reordering past Im2Col/Col2Im/Pad.
 
-<a id="finn.transformation.util"></a>
+<a id="finn.transformation.streamline.remove"></a>
 
 ---
 
@@ -8300,7 +8300,7 @@ def apply(model: ModelWrapper)
 
 Apply the rounding and clipping to all thresholds in the model.
 
-<a id="finn.transformation.streamline.absorb"></a>
+<a id="finn.transformation.streamline.sign_to_thres"></a>
 
 ---
 
@@ -8328,7 +8328,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
+<a id="finn.transformation.streamline.reorder"></a>
 
 ---
 
@@ -8346,7 +8346,7 @@ def StreamlinePlus()
 
 Return ComposedTransformation.
 
-<a id="finn.transformation.streamline.round_thresholds"></a>
+<a id="finn.transformation.streamline.collapse_repeated"></a>
 
 ---
 
@@ -8515,7 +8515,7 @@ def group_inputs_by_category(node: NodeProto, model: ModelWrapper)
 Group inputs by categories, i.e., groups dynamic inputs first, followed by
 initializers. Keep order of inputs in each category.
 
-<a id="finn.transformation.fpgadataflow.vitis_linking_configuration"></a>
+<a id="finn.transformation.qonnx"></a>
 
 ---
 

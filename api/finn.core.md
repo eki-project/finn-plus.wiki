@@ -143,7 +143,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end.
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.custom_op.fpgadataflow.requant"></a>
 
 ---
 
