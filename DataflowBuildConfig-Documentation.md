@@ -172,7 +172,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | Whether FIFO depths will be set automatically. Involves running stitched rtlsim and can take a long time. If set to False, the folding_config_file can be used to specify sizes for each FIFO. |
+| **Description** | Whether FIFO depths will be set automatically. Involves running stitched rtlsim and can take a long time. If set to False, the fifo_config_file can be used to specify sizes for each FIFO. |
 
 ---
 
@@ -602,7 +602,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `bool` |
 | **Default** | `True` |
-| **Description** | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the folding_config_file. |
+| **Description** | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the fifo_config_file. |
 
 ---
 
@@ -848,5 +848,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-03 08:00:12 UTC by GitHub Actions*
-*Generated from commit: 994d9858c6ba9c32fa9ef759dcab385f091e0e14*
+*Last updated: 2026-09-03 19:01:35 UTC by GitHub Actions*
+*Generated from commit: f0765bfec8501d4c3d934fe6edc2a7ee297956ba*
