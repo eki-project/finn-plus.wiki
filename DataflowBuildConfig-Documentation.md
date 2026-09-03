@@ -12,6 +12,7 @@ See list of attributes below for more information on the build configuration.
 |--------|-------|
 | `LIVE_FIFO` | 'live_fifo' |
 | `DISTRIBUTED_SIMULATION` | 'distributed_sim' |
+| `FORCE_MINIMAL_FIFOS` | 'force_minimal_fifos' |
 
 ### 🏷️ DataflowOutputType
 
@@ -182,7 +183,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | [`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod) |
 | **Default** | [`AutoFIFOSizingMethod`](#%EF%B8%8F-autofifosizingmethod)`.DISTRIBUTED_SIMULATION` |
-| **Description** | (Only relevant when auto_fifo_depths is enabled) Select which method will be used for setting the FIFO sizes. |
+| **Description** | (Only relevant when auto_fifo_depths is enabled) Select which method will be used for setting the FIFO sizes. Note that [`AutoFIFOSizingMethod`](#🏷️-autofifosizingmethod).FORCE_MINIMAL_FIFOS does not size the FIFOs at all, it just inserts them with their minimal (default) depth. |
 
 ---
 
@@ -526,6 +527,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `multi_dnn_config_path`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[str]` |
+| **Default** | `None` |
+| **Description** | If set, enable Multi-DNN build flow |
+
+---
+
 ### 📝 `mvau_wwidth_max`
 
 | Property | Value |
@@ -848,5 +859,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-03 19:01:35 UTC by GitHub Actions*
-*Generated from commit: f0765bfec8501d4c3d934fe6edc2a7ee297956ba*
+*Last updated: 2026-09-03 20:12:07 UTC by GitHub Actions*
+*Generated from commit: 48c01e6b55ebda51c262fb323494e74967ade9c1*
