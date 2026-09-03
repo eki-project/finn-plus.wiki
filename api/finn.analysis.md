@@ -44,7 +44,7 @@ they do not need to be specialized yet
   - max_cycles_node_name : name of slowest node
   - critical_path_cycles : pessimistic expected latency from input to output
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis.fpgadataflow"></a>
 
 ---
 
@@ -68,7 +68,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -90,7 +90,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -105,7 +105,7 @@ Vitis HLS synthesis reports for nodes with an HLS backend in the given model.
 
 ```python
 def hls_synth_res_estimation(
-        model: "ModelWrapper") -> dict[str, dict[str, int]]
+        model: ModelWrapper) -> dict[str, dict[str, int | float]]
 ```
 
 Extract the FPGA resource results from the Vitis HLS synthesis estimates.
@@ -114,9 +114,12 @@ Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
 transformation) prior to calling this analysis pass to ensure all nodes are
 visible in the results.
 
-Returns {node name : resources_dict}.
+Returns
+-------
+    `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
+        Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 
@@ -144,7 +147,7 @@ def op_and_param_counts(model: ModelWrapper) -> dict[str, dict[str, int]]
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
@@ -398,8 +401,8 @@ Module for post-synthesis resource analysis of FPGA dataflow models.
 ```python
 def post_synth_res(
     model: ModelWrapper,
-    override_synth_report_filename: str | None = None
-) -> dict[str, dict[str, int]]
+    override_synth_report_filename: Path | str | None = None
+) -> dict[int, dict]
 ```
 
 Extract the FPGA resource results from the Vivado synthesis.
@@ -407,9 +410,12 @@ Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
 transformation) prior to calling this analysis pass to ensure all nodes are
 visible in the results.
 
-Returns {node name : resources_dict}.
+By default, the dict contains one entry per device. If `override_synth_report_filename` is used,
+it automatically gets assigned device ID 0.
 
-<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+Returns {device_id: {node name : resources_dict}}.
+
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -422,7 +428,7 @@ Resource estimation analysis for dataflow models.
 #### res\_estimation
 
 ```python
-def res_estimation(model: "ModelWrapper",
+def res_estimation(model: ModelWrapper,
                    fpgapart: str) -> dict[str, dict[str, int | float]]
 ```
 
@@ -431,7 +437,10 @@ Ensure that all nodes have unique names (by calling the GiveUniqueNodeNames
 transformation) prior to calling this analysis pass to ensure all nodes are
 visible in the results.
 
-Returns {node name : resource estimation}.
+Returns
+-------
+    `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
+        Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
 <a id="finn.analysis.fpgadataflow.res_estimation.res_estimation_complete"></a>
 
@@ -451,7 +460,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
 
 ---
 
@@ -476,7 +485,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -500,7 +509,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.templates"></a>
+<a id="finn.analysis"></a>
 
 ---
 

@@ -19,6 +19,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.multiprocessing](#finnutilmultiprocessing)
 - [finn.util.onnxscript\_helpers](#finnutilonnxscript_helpers)
 - [finn.util.platforms](#finnutilplatforms)
+- [finn.util.resources](#finnutilresources)
 - [finn.util.settings](#finnutilsettings)
 - [finn.util.slurmutil](#finnutilslurmutil)
 - [finn.util.vivado](#finnutilvivado)
@@ -52,6 +53,34 @@ macro can be set to 4096, however according to Vivado's error reporting, values
 up to 8191 are possible (Vivado 2022.2). This constant should be the one checked
 by all relevant transformations. If the default or max values ever change, this
 should be modified.
+
+<a id="finn.util.basic.get_metadata_prop_safe"></a>
+
+#### get\_metadata\_prop\_safe
+
+```python
+def get_metadata_prop_safe(model: ModelWrapper,
+                           key: str,
+                           custom_error: str | None = None) -> Any
+```
+
+Get a metadata prop from the model. If the key does not exist,
+this raises a FINNInternalError, and thus never returns none.
+
+<a id="finn.util.basic.get_metadata_prop_path"></a>
+
+#### get\_metadata\_prop\_path
+
+```python
+def get_metadata_prop_path(model: ModelWrapper,
+                           key: str,
+                           must_exist: bool,
+                           custom_error: str | None = None) -> Path
+```
+
+Convenience function to load a path from a metadata prop. If the key does not exist,
+a FINNInternalError is raised. If `must_exist` is set to True, the existence of
+the file/directory is checked as well.
 
 <a id="finn.util.basic.wait_for_file"></a>
 
@@ -320,7 +349,7 @@ def get_driver_shapes(model: ModelWrapper) -> dict
 
 Get all the IO shapes for the driver.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -335,7 +364,7 @@ Utility functions for extracting model configuration.
 ```python
 def extract_model_config(
     model: "ModelWrapper", subgraph_hier: str | None,
-    attr_names_to_extract: list[str]
+    attr_names_to_extract: Sequence[str]
 ) -> dict[str, dict[str, int | float | str | bool | npt.NDArray
                     | list[str | int | float] | None]]
 ```
@@ -353,8 +382,9 @@ as 'IfNode_0_Conv_0' in the config.
 #### extract\_model\_config\_to\_json
 
 ```python
-def extract_model_config_to_json(model: "ModelWrapper", json_filename: Path,
-                                 attr_names_to_extract: list[str]) -> None
+def extract_model_config_to_json(model: ModelWrapper,
+                                 json_filename: str | Path,
+                                 attr_names_to_extract: Sequence[str]) -> None
 ```
 
 Create a json file with layer name -> attribute mappings extracted from the
@@ -373,7 +403,7 @@ def extract_model_config_consolidate_shuffles(model: "ModelWrapper",
 
 Export flow that takes into consideration how Shuffle operations have been decomposed.
 
-<a id="finn.util.execution"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
@@ -414,7 +444,7 @@ def adjacency_list(
 
 Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -721,7 +751,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -753,7 +783,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -910,7 +940,7 @@ Create a new FINNConfigurationError.
 class FINNDataflowError(FINNInternalError)
 ```
 
-Errors regarding the dataflow, dataflow config, step resolution, etc.
+(Internal) Errors regarding the dataflow, dataflow config, step resolution, etc.
 
 <a id="finn.util.exception.FINNDataflowError.__init__"></a>
 
@@ -922,7 +952,108 @@ def __init__(*args: object) -> None
 
 Create a new FINNDataflowError.
 
-<a id="finn.builder"></a>
+<a id="finn.util.exception.FINNMultiFPGAError"></a>
+
+## FINNMultiFPGAError Objects
+
+```python
+class FINNMultiFPGAError(FINNInternalError)
+```
+
+(Internal) Multi-FPGA error during one of the transformations.
+
+<a id="finn.util.exception.FINNMultiFPGAError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNMultiFPGAError.
+
+<a id="finn.util.exception.FINNMultiFPGAUserError"></a>
+
+## FINNMultiFPGAUserError Objects
+
+```python
+class FINNMultiFPGAUserError(FINNUserError)
+```
+
+(User) Multi-FPGA error during one of the transformations.
+
+<a id="finn.util.exception.FINNMultiFPGAUserError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNMultiFPGAUserError.
+
+<a id="finn.util.exception.FINNMultiFPGAConfigError"></a>
+
+## FINNMultiFPGAConfigError Objects
+
+```python
+class FINNMultiFPGAConfigError(FINNUserError)
+```
+
+(User) Multi-FPGA Error in the configuration or the model.
+
+<a id="finn.util.exception.FINNMultiFPGAConfigError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNMultiFPGAConfigError.
+
+<a id="finn.util.exception.FINNMultiFPGAPartitionerError"></a>
+
+## FINNMultiFPGAPartitionerError Objects
+
+```python
+class FINNMultiFPGAPartitionerError(FINNUserError)
+```
+
+(User) Multi-FPGA Error in the partitioning of the model.
+
+<a id="finn.util.exception.FINNMultiFPGAPartitionerError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNMultiFPGAPartitionerError.
+
+<a id="finn.util.exception.FINNVitisLinkConfigError"></a>
+
+## FINNVitisLinkConfigError Objects
+
+```python
+class FINNVitisLinkConfigError(FINNInternalError)
+```
+
+(Internal) An error appearing in a vitis link configuration when trying to
+generate a script or config. May happen in both single- and multifpga cases.
+
+<a id="finn.util.exception.FINNVitisLinkConfigError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*args: object) -> None
+```
+
+Create a new FINNVitisLinkConfigError.
+
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -982,7 +1113,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -1045,7 +1176,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -1083,7 +1214,81 @@ def is_rtl_node(node: NodeProto | None) -> bool
 
 Return True if given node is rtl node. Otherwise False.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.fpgadataflow.get_submodel"></a>
+
+#### get\_submodel
+
+```python
+def get_submodel(node: NodeProto) -> tuple[ModelWrapper, Path]
+```
+
+Try to retrieve the submodel (and its path) of a StreamingDataflowPartition
+node. If the node is not an SDP or the `model` metadata prop does not exist,
+or the path does not point to a file, an error is raised.
+
+<a id="finn.util.fpgadataflow.get_device_id"></a>
+
+#### get\_device\_id
+
+```python
+def get_device_id(node: NodeProto) -> int | None
+```
+
+Return the node's device ID. If no nodeattribute exists returns None.
+
+<a id="finn.util.fpgadataflow.set_device_id"></a>
+
+#### set\_device\_id
+
+```python
+def set_device_id(node: NodeProto, value: int) -> None
+```
+
+Set the device_id nodeattribute of the given node.
+
+<a id="finn.util.fpgadataflow.get_input_nodes"></a>
+
+#### get\_input\_nodes
+
+```python
+def get_input_nodes(model: ModelWrapper) -> list[tuple[NodeProto, int]]
+```
+
+Return a list of all input nodes (no predecessors) and their indices in the graph.
+
+<a id="finn.util.fpgadataflow.get_output_nodes"></a>
+
+#### get\_output\_nodes
+
+```python
+def get_output_nodes(model: ModelWrapper) -> list[tuple[NodeProto, int]]
+```
+
+Return a list of all input nodes (no successors) and their indices in the graph.
+
+<a id="finn.util.fpgadataflow.check_all_sdp_nodes"></a>
+
+#### check\_all\_sdp\_nodes
+
+```python
+def check_all_sdp_nodes(model: ModelWrapper) -> None
+```
+
+Verify that all nodes are SDP nodes.
+
+<a id="finn.util.fpgadataflow.get_vitis_xo"></a>
+
+#### get\_vitis\_xo
+
+```python
+def get_vitis_xo(node: NodeProto) -> Path
+```
+
+Get the path to the XO file of the submodel of the given node. Raises an error if the
+path does not point to an existing file or the metadata prop does not exist.
+The path to the xo must not necessarily point to an existing file.
+
+<a id="finn.util.mlo_sim"></a>
 
 ---
 
@@ -1153,7 +1358,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.multiprocessing"></a>
+<a id="finn.util.hls"></a>
 
 ---
 
@@ -1198,7 +1403,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.resources"></a>
 
 ---
 
@@ -1370,7 +1575,7 @@ def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
 
 Exit the context and stop the display.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -1418,7 +1623,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util"></a>
+<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
 
 ---
 
@@ -1458,7 +1663,7 @@ def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
 Construct a prehook function to
 setup the axi memory mapped interfaces for MLO validation using a function factory.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -1504,7 +1709,7 @@ still single-threaded, so that the start method is in effect for every later
 
   The start method now in effect.
 
-<a id="finn.util.mlo_sim"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -1846,7 +2051,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.hbm_mock"></a>
 
 ---
 
@@ -1877,6 +2082,7 @@ def __init__(
     ddr_slr: list[int] | None = None,
     eth_slr: int = 0,
     eth_gbps: int = 0,
+    qsfp_slr: str | None = None,
     limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
     avg_constraints: list[tuple[tuple[int, ...],
                                 float]] = DEFAULT_AVG_CONSTRAINTS
@@ -2311,7 +2517,83 @@ def compute_resources() -> list[list[int]]
 
 Return per-SLR compute resources.
 
-<a id="finn.util.settings"></a>
+<a id="finn.util.exception_snapshot"></a>
+
+---
+
+## finn.util.resources
+
+Resource utility functions.
+
+<a id="finn.util.resources.ResourceEstimates"></a>
+
+#### ResourceEstimates
+
+Short alias for a resource dict.
+
+<a id="finn.util.resources.ResourceEstimatesByIndex"></a>
+
+#### ResourceEstimatesByIndex
+
+Short alias for a resource dict.
+
+<a id="finn.util.resources.get_estimated_model_resources"></a>
+
+#### get\_estimated\_model\_resources
+
+```python
+def get_estimated_model_resources(
+        model: ModelWrapper, fpga_part: str, considered_resources: list[str],
+        add_missing_resources: bool) -> ResourceEstimates
+```
+
+Gather resources of all layers based on estimates both from FINNs HWCustomOp implementation,
+as well as the HLS reports. These are then merged to produce
+the worst case resource estimates and returned.
+
+**Arguments**:
+
+  ---------
+- ``model`` - The model to estimate.
+- ``fpga_part`` - FPGA Part identifier.
+- ``considered_resources`` - A list of resource types to consider.
+- ``add_missing_resources`` - Determines behaviour in case a resource type
+  from `considered_resources` is not found: If `True`, then missing
+  resource types are set to 0. If, for example, a layer has no `FF` estimate
+  in either FINN or HLS estimation, FF: 0 is entered for these layers. If set
+  to `False`, an error is raised instead.
+
+<a id="finn.util.resources.available_resources_on_platform"></a>
+
+#### available\_resources\_on\_platform
+
+```python
+def available_resources_on_platform(
+        p: Platform, considered_resources: list[str]) -> dict[str, int]
+```
+
+Return the total resources per device. Normally,
+these values are split by SLR.
+
+<a id="finn.util.resources.get_model_device_resource_factors"></a>
+
+#### get\_model\_device\_resource\_factors
+
+```python
+def get_model_device_resource_factors(
+        model: ModelWrapper, platform: Platform, fpga_part: str,
+        considered_resources: list[str],
+        max_utilization: float) -> dict[str, float] | None
+```
+
+For the given model and resources, return how many devices are required
+per resource to fit the model. For example, {"LUT": 2.4} would mean that
+2.4 of the given devices are required to fit the model (lower bound).
+
+In case that a device or the model estimate does not have the requested
+resource, None is returned.
+
+<a id="finn.util.data_packing"></a>
 
 ---
 
@@ -2356,7 +2638,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -2452,7 +2734,7 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 
 Return number of slurm workers while considering memory allocation.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -2480,7 +2762,17 @@ def out_of_context_synth(
 
 Run out-of-context Vivado synthesis, return resources and slack.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.vivado.check_vitis_envvars"></a>
+
+#### check\_vitis\_envvars
+
+```python
+def check_vitis_envvars() -> None
+```
+
+Check environment variables for Vitis installation.
+
+<a id="finn.util.settings"></a>
 
 ---
 

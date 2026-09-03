@@ -201,7 +201,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 
@@ -475,17 +475,6 @@ def step_minimize_bit_width(model: ModelWrapper,
 
 Tighten the weight and accumulator bit widths for each layer.
 
-<a id="finn.builder.build_dataflow_steps.step_insert_dwc"></a>
-
-#### step\_insert\_dwc
-
-```python
-def step_insert_dwc(model: ModelWrapper,
-                    cfg: DataflowBuildConfig) -> ModelWrapper
-```
-
-Insert data width converters between layers where necessary.
-
 <a id="finn.builder.build_dataflow_steps.verify_mlo"></a>
 
 #### verify\_mlo
@@ -548,6 +537,29 @@ def step_out_of_context_synthesis(model: ModelWrapper,
 Run out-of-context synthesis and generate reports.
 Depends on the DataflowOutputType.STITCHED_IP output product.
 
+<a id="finn.builder.build_dataflow_steps.step_prepare_synthesis"></a>
+
+#### step\_prepare\_synthesis
+
+```python
+@register_build_dataflow_step()
+def step_prepare_synthesis(model: ModelWrapper,
+                           cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Prepare synthesis. For Zynq this currently does nothing.
+This does everything required for Multi-FPGA.
+
+For Alveo:
+    - Insert IODMAs
+    - Partition / Floorplan
+    - Create SDPs (IODMAs separate or not)
+    - Metadata creation (Only Multi-FPGA)
+    - Communication kernel preparation (Only Multi-FPGA)
+    - BuildAllXOs
+
+Afterwards, only writing the linking configuration and running synthesis is left.
+
 <a id="finn.builder.build_dataflow_steps.step_vivado_power_estimation"></a>
 
 #### step\_vivado\_power\_estimation
@@ -559,6 +571,56 @@ def step_vivado_power_estimation(model: ModelWrapper,
 ```
 
 Run Vivado power estimation on the stitched IP after OOC synthesis.
+
+<a id="finn.builder.build_dataflow_steps.copy_synthesis_reports"></a>
+
+#### copy\_synthesis\_reports
+
+```python
+def copy_synthesis_reports(model: ModelWrapper,
+                           report_dir: Path,
+                           name_prefix: str = "post_synth_report") -> None
+```
+
+Look up all Vivado synth reports from the 'vivado_synth_rpt' metadata prop and copy them
+into the specified report directory.
+
+<a id="finn.builder.build_dataflow_steps.copy_and_rename_bitfiles"></a>
+
+#### copy\_and\_rename\_bitfiles
+
+```python
+def copy_and_rename_bitfiles(model: ModelWrapper, cfg: DataflowBuildConfig,
+                             bitfile_dir: Path) -> None
+```
+
+Copy and rename all bitstreams. Tries to read them from the 'bitfile' metadata property.
+Target directory is the output directory, "bitfile".
+
+The paths to the devices are placed in the metadata prop
+"bitfile_output". For Vitis, this is a dict with device indices as keys;
+for Zynq, it is the path of the bitfile.
+
+<a id="finn.builder.build_dataflow_steps.generate_resource_report"></a>
+
+#### generate\_resource\_report
+
+```python
+def generate_resource_report(model: ModelWrapper, cfg: DataflowBuildConfig,
+                             report_dir: Path) -> None
+```
+
+Generate the resource report JSON in the specified directory.
+
+<a id="finn.builder.build_dataflow_steps.copy_timing_report"></a>
+
+#### copy\_timing\_report
+
+```python
+def copy_timing_report(model: ModelWrapper, report_dir: Path) -> None
+```
+
+Copy the timing report from the Pynq project into the report directory.
 
 <a id="finn.builder.build_dataflow_steps.step_synthesize_bitfile"></a>
 
@@ -572,6 +634,20 @@ def step_synthesize_bitfile(model: ModelWrapper,
 
 Synthesize a bitfile for the using the specified shell flow, using either
 Vivado or Vitis, to target the specified board.
+
+The results currently differ depending on the build flow used. The files generated are:
+
+VITIS:
+- <output_dir>/bitfile/finn-accel-<device>.xclbin
+- <output_dir>/report/post_synth_report_<device>.rpt
+- <output_dir>/report/post_synth_resources_<device>.json
+
+PYNQ:
+- <output_dir>/bitfile/finn-accel.bit
+- <output_dir>/bitfile/finn-accel.hwh
+- <output_dir>/report/post_synth_report.rpt
+- <output_dir>/report/post_synth_resources.json
+- <output_dir>/report/post_route_timing.rpt
 
 <a id="finn.builder.build_dataflow_steps.step_deployment_package"></a>
 
@@ -598,7 +674,7 @@ def step_loop_rolling(model: ModelWrapper,
 Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
 is used to indicate the loop structure.
 
-<a id="finn.builder.passes"></a>
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 
@@ -628,7 +704,7 @@ def step_convert_final_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Convert the final channelwise-linear and label-select layers to hardware operations.
 
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -689,7 +765,7 @@ def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library.resnet"></a>
+<a id="finn.builder.custom_step_library.conv1d"></a>
 
 ---
 
@@ -804,7 +880,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 
@@ -883,7 +959,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 
@@ -1021,7 +1097,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.build_dataflow_steps"></a>
 
 ---
 

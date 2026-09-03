@@ -134,8 +134,6 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
-<a id="finn.xsi"></a>
-
 ---
 
 ## finn.interface.manage\_deps
@@ -445,12 +443,12 @@ Run all doctests in FINN and report if any failed.
 #### run\_test
 
 ```python
-def run_test(variant: str, num_workers: str, name: str = "") -> None
+def run_test(variant: str, num_workers: str, args: str = "") -> None
 ```
 
 Run a given test variant with the given number of workers.
 
-<a id="finn.interface.manage_deps"></a>
+<a id="finn.interface.settings"></a>
 
 ---
 
@@ -864,24 +862,23 @@ Run a benchmark.
 @click.option(
     "--variant",
     "-v",
-    help="Which test to execute (quick, quicktest_ci, full_ci, doctest)",
+    help=(
+        "Which test to execute (quick, quicktest_ci, full_ci, doctest, custom)."
+        "'custom' ignores all parameters expect for --args ..."),
     default="quick",
     show_default=True,
     type=click.Choice(
         ["quick", "quicktest_ci", "full_ci", "custom", "doctest", "doctest"]),
 )
 @click.option(
-    "--name",
+    "--args",
     default="",
     required=False,
-    help=
-    "Define the test to run. Only usable in combination with --variant custom. "
-    "Can be passed the same syntax as pytest directly (my_test_module.py "
-    "| my_tests.py::TestClass::myTest | etc.)",
+    help="Arguments to pass to pytest. Only usable with '--variant custom'. ",
 )
 @click.option("--num-test-workers", "-t", default="auto", show_default=True)
 @batch
-def test(variant: str, name: str, finn_deps: Path | None,
+def test(variant: str, args: str, finn_deps: Path | None,
          finn_deps_definitions: Path | None, num_default_workers: int,
          skip_dep_update: bool, num_test_workers: str,
          finn_build_dir: Path | None, batch: bool) -> None
@@ -1295,7 +1292,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.interface.manage_tests"></a>
+<a id="finn.interface"></a>
 
 ---
 

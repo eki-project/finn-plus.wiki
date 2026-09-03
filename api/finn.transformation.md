@@ -6,6 +6,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotate_resources)
 - [finn.transformation.fpgadataflow.attention](#finntransformationfpgadataflowattention)
 - [finn.transformation.fpgadataflow.attention\_heads](#finntransformationfpgadataflowattention_heads)
+- [finn.transformation.fpgadataflow.build\_xo](#finntransformationfpgadataflowbuild_xo)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwbinary_matrix_vector_activation)
@@ -50,6 +51,17 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.make\_zynq\_proj](#finntransformationfpgadataflowmake_zynq_proj)
 - [finn.transformation.fpgadataflow.minimize\_accumulator\_width](#finntransformationfpgadataflowminimize_accumulator_width)
 - [finn.transformation.fpgadataflow.minimize\_weight\_bit\_width](#finntransformationfpgadataflowminimize_weight_bit_width)
+- [finn.transformation.fpgadataflow.multifpga.aurora.link\_config\_transform](#finntransformationfpgadataflowmultifpgaauroralink_config_transform)
+- [finn.transformation.fpgadataflow.multifpga.aurora.metadata](#finntransformationfpgadataflowmultifpgaaurorametadata)
+- [finn.transformation.fpgadataflow.multifpga.aurora.partitioner](#finntransformationfpgadataflowmultifpgaaurorapartitioner)
+- [finn.transformation.fpgadataflow.multifpga.aurora.prepare\_aurora](#finntransformationfpgadataflowmultifpgaauroraprepare_aurora)
+- [finn.transformation.fpgadataflow.multifpga.communication\_kernels](#finntransformationfpgadataflowmultifpgacommunication_kernels)
+- [finn.transformation.fpgadataflow.multifpga.create\_multi\_sdp](#finntransformationfpgadataflowmultifpgacreate_multi_sdp)
+- [finn.transformation.fpgadataflow.multifpga.create\_network\_metadata](#finntransformationfpgadataflowmultifpgacreate_network_metadata)
+- [finn.transformation.fpgadataflow.multifpga.graph](#finntransformationfpgadataflowmultifpgagraph)
+- [finn.transformation.fpgadataflow.multifpga.metadata](#finntransformationfpgadataflowmultifpgametadata)
+- [finn.transformation.fpgadataflow.multifpga.partition\_model](#finntransformationfpgadataflowmultifpgapartition_model)
+- [finn.transformation.fpgadataflow.multifpga.partitioner](#finntransformationfpgadataflowmultifpgapartitioner)
 - [finn.transformation.fpgadataflow.prepare\_cppsim](#finntransformationfpgadataflowprepare_cppsim)
 - [finn.transformation.fpgadataflow.prepare\_ip](#finntransformationfpgadataflowprepare_ip)
 - [finn.transformation.fpgadataflow.prepare\_rtlsim](#finntransformationfpgadataflowprepare_rtlsim)
@@ -69,6 +81,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.templates](#finntransformationfpgadataflowtemplates)
 - [finn.transformation.fpgadataflow.transpose\_decomposition](#finntransformationfpgadataflowtranspose_decomposition)
 - [finn.transformation.fpgadataflow.vitis\_build](#finntransformationfpgadataflowvitis_build)
+- [finn.transformation.fpgadataflow.vitis\_linking\_configuration](#finntransformationfpgadataflowvitis_linking_configuration)
 - [finn.transformation.fpgadataflow.vivado\_power\_estimation](#finntransformationfpgadataflowvivado_power_estimation)
 - [finn.transformation.general](#finntransformationgeneral)
 - [finn.transformation.move\_reshape](#finntransformationmove_reshape)
@@ -128,7 +141,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Annotate the estimate of clock cycles per sample taken for each layer.
 
-<a id="finn.transformation.fpgadataflow.simulation"></a>
+<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 
 ---
 
@@ -175,7 +188,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
+<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
 
 ---
 
@@ -229,7 +242,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to a whole model graph.
 
-<a id="finn.transformation.fpgadataflow.attention_heads"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build"></a>
 
 ---
 
@@ -340,7 +353,80 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to unroll multi-head attention.
 
-<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+
+---
+
+## finn.transformation.fpgadataflow.build\_xo
+
+Build XO files for FINN IP core(s).
+
+<a id="finn.transformation.fpgadataflow.build_xo.CreateVitisXO"></a>
+
+## CreateVitisXO Objects
+
+```python
+class CreateVitisXO(Transformation)
+```
+
+Create a Vitis object file from a stitched FINN IP.
+
+Outcome if successful: sets the vitis_xo attribute in the ONNX
+ModelProto's metadata_props field with the name of the object file as value.
+The object file can be found under the ip subdirectory.
+
+<a id="finn.transformation.fpgadataflow.build_xo.CreateVitisXO.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(ip_name: str = "finn_design") -> None
+```
+
+Initialize CreateVitisXO transformation.
+
+<a id="finn.transformation.fpgadataflow.build_xo.CreateVitisXO.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply CreateVitisXO transformation to create Vitis object file.
+
+<a id="finn.transformation.fpgadataflow.build_xo.BuildAllXOs"></a>
+
+## BuildAllXOs Objects
+
+```python
+class BuildAllXOs(Transformation)
+```
+
+Build all XOs from SDPs in the graph using `CreateVitisXO`. Assigns IODMAs to nodes without
+successors or predecessors.
+
+<a id="finn.transformation.fpgadataflow.build_xo.BuildAllXOs.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(fpga_part: str, synth_clk_period_ns: float) -> None
+```
+
+Build all XOs.
+
+<a id="finn.transformation.fpgadataflow.build_xo.BuildAllXOs.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Build all XOs.
+
+<a id="finn.transformation.fpgadataflow.simulation_build"></a>
 
 ---
 
@@ -356,7 +442,7 @@ class CleanUp(Transformation)
 
 Remove any generated files for fpgadataflow nodes.
 
-<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
 
 ---
 
@@ -405,7 +491,7 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, bool]
 
 Compile C++ code for a single node.
 
-<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
+<a id="finn.xsi"></a>
 
 ---
 
@@ -449,7 +535,7 @@ This transformation identifies XnorPopcountMatMul operations and converts them
 to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
 absorbing following MultiThreshold layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
 
 ---
 
@@ -480,7 +566,7 @@ Apply transformation to convert Concat operations to StreamingConcat hardware la
 This transformation identifies Concat operations operating on the last axis
 and converts them to FINN's custom StreamingConcat nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
 
 ---
 
@@ -518,7 +604,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer ConvolutionInputGenerator layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
 
 ---
 
@@ -568,7 +654,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
 ---
 
@@ -596,7 +682,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert DuplicateStreams HW layers where needed.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
 
 ---
 
@@ -659,7 +745,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert elementwise binary operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
 
 ---
 
@@ -687,7 +773,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to the entire model graph.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
 
 ---
 
@@ -715,7 +801,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to infer GlobalAccPool hardware layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
 
 ---
 
@@ -755,7 +841,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
 
 ---
 
@@ -786,7 +872,7 @@ Apply transformation to convert TopK nodes to LabelSelect hardware layers.
 This transformation identifies TopK operations and converts them to FINN's
 custom LabelSelect nodes for hardware acceleration.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
 
 ---
 
@@ -815,7 +901,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
 
 ---
 
@@ -878,7 +964,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert Pool operations with kernel_shape > strides.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
 
 ---
 
@@ -906,7 +992,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation to convert lowered pooling to hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation"></a>
 
 ---
 
@@ -935,7 +1021,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to MVAU nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
 
 ---
 
@@ -986,7 +1072,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
 
 ---
 
@@ -1045,7 +1131,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
 
 ---
 
@@ -1073,7 +1159,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert Reshape operations hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
 
 ---
 
@@ -1127,7 +1213,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
 
 ---
 
@@ -1158,7 +1244,7 @@ Apply transformation to convert Split operations to StreamingSplit hardware laye
 This transformation identifies Split operations operating on the last axis
 and converts them to FINN's custom StreamingSplit nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
 
 ---
 
@@ -1186,7 +1272,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Squeeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
 
 ---
 
@@ -1224,7 +1310,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer standalone thresholding layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.label_select"></a>
 
 ---
 
@@ -1252,7 +1338,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Unsqueeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
 
 ---
 
@@ -1280,7 +1366,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer UpsampleNearestNeighbour nodes.
 
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
 
 ---
 
@@ -1323,7 +1409,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
 
 ---
 
@@ -1365,7 +1451,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.templates"></a>
+<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
 
 ---
 
@@ -1525,7 +1611,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply the CreateStitchedIP transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
+<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
 
 ---
 
@@ -1564,7 +1650,7 @@ def apply(model)
 
 Apply the transformation to externalize DMA-fed weights.
 
-<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
 
 ---
 
@@ -1611,7 +1697,7 @@ def apply(model)
 
 Apply floorplanning and partition assignment to the model.
 
-<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
 
 ---
 
@@ -1662,7 +1748,7 @@ def applyNodeLocal(node: "NodeProto") -> tuple[NodeProto, Literal[False]]
 Apply the transformation to a single node.
 See documentation in NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.vivado_power_estimation"></a>
+<a id="finn.transformation.fpgadataflow.simulation"></a>
 
 ---
 
@@ -1695,7 +1781,7 @@ def apply(model)
 
 Apply ConvTranspose lowering into pixel padding and matmul.
 
-<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
 
 ---
 
@@ -1733,7 +1819,7 @@ def apply(model)
 
 Insert DWC nodes where stream widths do not match.
 
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+<a id="finn.transformation.fpgadataflow.make_driver"></a>
 
 ---
 
@@ -1799,7 +1885,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert FIFOs in the model.
 
-<a id="finn.transformation.fpgadataflow.set_folding"></a>
+<a id="finn.transformation.fpgadataflow.cleanup"></a>
 
 ---
 
@@ -1838,7 +1924,7 @@ def apply(model)
 
 Insert supported hook nodes after eligible operators.
 
-<a id="finn.transformation.fpgadataflow.make_driver"></a>
+<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
 
 ---
 
@@ -1897,7 +1983,7 @@ def apply(model)
 
 Insert IODMA nodes for inputs, outputs, and external weights.
 
-<a id="finn.transformation.fpgadataflow.attention"></a>
+<a id="finn.transformation.fpgadataflow"></a>
 
 ---
 
@@ -1941,7 +2027,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the InsertTLastMarker transformation to the provided model.
 
-<a id="finn.transformation.fpgadataflow.simulation_build"></a>
+<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
 
 ---
 
@@ -2049,7 +2135,7 @@ def apply(model)
 
 Run instrumentation simulation script.
 
-<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+<a id="finn.transformation.fpgadataflow.build_xo"></a>
 
 ---
 
@@ -2348,7 +2434,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply loop rolling to repeated function calls.
 
-<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
 
 ---
 
@@ -2435,6 +2521,117 @@ Initialize MakeCPPDriver transformation.
 
 - `FINNUserError` - If platform is not "alveo"
 
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.format_kernel_name"></a>
+
+#### format\_kernel\_name
+
+```python
+def format_kernel_name(kname: str) -> str
+```
+
+Format kernel name into Vitis-compatible format.
+
+**Arguments**:
+
+- `kname` - Kernel name string in "name:instance" format.
+  
+
+**Returns**:
+
+  Formatted kernel name as "name:{instance}".
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.run_command"></a>
+
+#### run\_command
+
+```python
+def run_command(command: str,
+                cwd: str | Path | None = None,
+                debug: bool = False) -> None
+```
+
+Execute a shell command with error handling.
+
+**Arguments**:
+
+- `command` - Shell command string to execute.
+- `cwd` - Working directory for command execution. Defaults to None (current directory).
+- `debug` - If True, print command output for debugging. Defaults to False.
+  
+
+**Raises**:
+
+- `subprocess.CalledProcessError` - If the command returns a non-zero exit code.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.configure_cmake"></a>
+
+#### configure\_cmake
+
+```python
+def configure_cmake(
+        source_dir: Path,
+        build_dir: Path,
+        cmake_args: str | None = None,
+        cmake_executable: str = f"{sys.executable} -m cmake") -> None
+```
+
+Configure CMake build system for the C++ driver.
+
+**Arguments**:
+
+- `source_dir` - Directory containing the CMakeLists.txt file.
+- `build_dir` - Directory where CMake build files will be generated.
+- `cmake_args` - Additional CMake configuration arguments. Defaults to None.
+- `cmake_executable` - Command to invoke CMake. Defaults to Python's cmake module.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.build_cmake"></a>
+
+#### build\_cmake
+
+```python
+def build_cmake(build_dir: Path,
+                cmake_executable: str = "make",
+                build_target: str | None = None,
+                build_args: list[str] | None = None) -> None
+```
+
+Build the configured CMake project.
+
+**Arguments**:
+
+- `build_dir` - Directory containing the configured build files.
+- `cmake_executable` - Build tool to use. Defaults to "make".
+- `build_target` - Specific target to build. Defaults to None (builds all).
+- `build_args` - Additional build arguments. Defaults to None.
+  
+
+**Raises**:
+
+- `subprocess.CalledProcessError` - If the build fails.
+
+<a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.check_finn_types"></a>
+
+#### check\_finn\_types
+
+```python
+def check_finn_types(bin_dir: Path, expectedInputType: str,
+                     expectedOutputType: str) -> None
+```
+
+Verify that compiled driver's datatypes match expected types.
+
+**Arguments**:
+
+- `bin_dir` - Directory containing the finnhpc executable.
+- `expectedInputType` - Expected input datatype string.
+- `expectedOutputType` - Expected output datatype string.
+  
+
+**Raises**:
+
+- `subprocess.CalledProcessError` - If the datatype check command fails.
+- `RuntimeError` - If the actual datatypes don't match expected types.
+
 <a id="finn.transformation.fpgadataflow.make_driver.MakeCPPDriver.apply"></a>
 
 #### apply
@@ -2520,7 +2717,7 @@ accelerator, including data packing/unpacking and runtime weight handling.
 
   Tuple of (modified model, False) indicating transformation applied.
 
-<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
 
 ---
 
@@ -2605,7 +2802,7 @@ def __init__(platform: str,
              instrumentation_no_dma: bool = False,
              instrumentation_avg_n: int = 64,
              live_fifo_sizing: bool = False,
-             partition_model_dir: str | None = None) -> None
+             partition_model_dir: Path | str | None = None) -> None
 ```
 
 Initialize ZynqBuild with platform and build settings.
@@ -2620,7 +2817,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
-<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
+<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
 
 ---
 
@@ -2660,7 +2857,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.insert_hook"></a>
+<a id="finn.transformation.fpgadataflow.attention_heads"></a>
 
 ---
 
@@ -2700,7 +2897,1075 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+<a id="finn.transformation.fpgadataflow.externalize_params"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.aurora.link\_config\_transform
+
+Transformation to modify an existing link config to use AuroraFlow cores.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform.AddAuroraToLinkConfig"></a>
+
+## AddAuroraToLinkConfig Objects
+
+```python
+class AddAuroraToLinkConfig(Transformation)
+```
+
+Iterate over an existing prepared linking configuration, adding AuroraFlow kernels and
+connecting them to the existing SDP kernels.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform.AddAuroraToLinkConfig.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform_name: str, fpga_part: str) -> None
+```
+
+Iterate over an existing prepared linking configuration, adding AuroraFlow kernels and
+connecting them to the existing SDP kernels.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform.AddAuroraToLinkConfig.package_dummy_kernels"></a>
+
+#### package\_dummy\_kernels
+
+```python
+def package_dummy_kernels() -> tuple[Path, Path]
+```
+
+Prepare dummy kernels that might be needed when a kernel is in duplex mode
+but only needs one connected port. Returns a tuple containing the path to
+the RX kernel .xo and the TX kernel .xo.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform.AddAuroraToLinkConfig.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Modify the link config.
+
+<a id="finn.transformation.fpgadataflow.multifpga.graph"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.aurora.metadata
+
+Manage metadata for connecting multiple FPGAs using different technologies and topologies.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkKernelMetadata"></a>
+
+## AuroraNetworkKernelMetadata Objects
+
+```python
+@dataclass
+class AuroraNetworkKernelMetadata()
+```
+
+Keeps track of a single kernel on a device. It stores the path to
+the packaged kernel, with which device this kernel communicates, and which kernels on both
+devices are responsible for communication in both directions.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkKernelMetadata.aurora_xo"></a>
+
+#### aurora\_xo
+
+Path to the kernel XO file. If it has not been set yet, this is left as None.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkKernelMetadata.partner_device"></a>
+
+#### partner\_device
+
+ID of the partner device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkKernelMetadata.connecting_kernels"></a>
+
+#### connecting\_kernels
+
+Connections with other devices. One entry for RX, one for TX.
+The value can be None, in which case no connection for this direction
+was established yet, or it can contain a tuple of the names of the kernels
+to which the Aurora kernels are connected.
+
+TX: (SDP0, SDP1) would mean that SDP0 (this device) sends to SDP1 (other device)
+RX: (SDP1, SDP0) would mean that SDP0 (other device) sends to SDP1 (this device)
+
+The first element is always the kernel matching the communication direction: For TX it's
+the sender, for RX it's the receiver.
+
+A complete connection requires matching pairs of TX and RX data on the two devices.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata"></a>
+
+## AuroraNetworkMetadata Objects
+
+```python
+@dataclass
+class AuroraNetworkMetadata(NetworkMetadata, DataClassYAMLMixin)
+```
+
+Defines an AuroraFlow based network. On each device is a list of
+AuroraNetworkKernelMetadata objects which describe the configuration of
+a single AuroraFlow kernel.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.from_model"></a>
+
+#### from\_model
+
+```python
+@staticmethod
+def from_model(model: ModelWrapper) -> AuroraNetworkMetadata
+```
+
+Load metadata from the model.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.load"></a>
+
+#### load
+
+```python
+@staticmethod
+def load(p: Path) -> AuroraNetworkMetadata
+```
+
+Load from a YAML file.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.save"></a>
+
+#### save
+
+```python
+def save(p: Path | None = None) -> None
+```
+
+Store data at the given path. If none is given, store to the location
+where the data was loaded from.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.__getitem__"></a>
+
+#### \_\_getitem\_\_
+
+```python
+def __getitem__(key: int) -> list[AuroraNetworkKernelMetadata]
+```
+
+Get kernels on the given device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.__setitem__"></a>
+
+#### \_\_setitem\_\_
+
+```python
+def __setitem__(key: int, value: list[AuroraNetworkKernelMetadata]) -> None
+```
+
+Set the specified kernel data.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.add_connection"></a>
+
+#### add\_connection
+
+```python
+def add_connection(sender_device: int, sender_node: str, receiver_device: int,
+                   receiver_node: str) -> None
+```
+
+Add a connection to the metadata. This modifies the internal
+representation to add kernels on both devices
+and store which nodes connect to which other nodes on which devices.
+If a kernel has an unused channel, it is
+utilized before creating a new kernel.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.node_is_sender"></a>
+
+#### node\_is\_sender
+
+```python
+def node_is_sender(node: str) -> bool
+```
+
+Return whether the given node acts as a sender (TX) on its device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.node_is_receiver"></a>
+
+#### node\_is\_receiver
+
+```python
+def node_is_receiver(node: str) -> bool
+```
+
+Return whether the given node acts as a receiver (RX) on its device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.get_partner_node"></a>
+
+#### get\_partner\_node
+
+```python
+def get_partner_node(node: str, direction: DataDirection) -> str | None
+```
+
+Search through all nodes and return the one that acts as a communication partner
+in the given direction. If A <-> B, then get_partner_node(A, TX) returns B and
+get_partner_node(B, RX) returns A. (get_partner_node(A, RX) would return None,
+since A is not a receiving from any node.)
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata.AuroraNetworkMetadata.get_unprepared_aurora_kernels"></a>
+
+#### get\_unprepared\_aurora\_kernels
+
+```python
+def get_unprepared_aurora_kernels() -> list[tuple[int, int]]
+```
+
+Return a list of all device:kernel_index combinations which do not yet have
+an associated AuroraFlow kernel XO file. This can be used for the packaging transformations.
+This also lists paths pointing to nowhere.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.aurora.partitioner
+
+AuroraFlow partitioner for MultiFPGA.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner.AuroraPartitioner"></a>
+
+## AuroraPartitioner Objects
+
+```python
+class AuroraPartitioner(Partitioner)
+```
+
+Concrete partitioner implementation for usage with AuroraFlow cores.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner.AuroraPartitioner.get_successors"></a>
+
+#### get\_successors
+
+```python
+def get_successors(node: NodeProto) -> list[NodeProto]
+```
+
+Return the list of direct successors.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner.AuroraPartitioner.run_checks"></a>
+
+#### run\_checks
+
+```python
+def run_checks() -> None
+```
+
+Run some checks on the model and configuration. This will warn or error,
+in case issues are detected.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner.AuroraPartitioner.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(cfg: DataflowBuildConfig, modelwrapper: ModelWrapper) -> None
+```
+
+Create the solver model and run some checks to ensure partitioning is possible.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner.AuroraPartitioner.create_result"></a>
+
+#### create\_result
+
+```python
+def create_result() -> dict[str, int]
+```
+
+Create a uniform result mapping from the internal model. Refer to baseclass docstring
+for more information.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.aurora.prepare\_aurora
+
+Prepare and package AuroraFlow kernels.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora.PrepareAuroraFlow"></a>
+
+## PrepareAuroraFlow Objects
+
+```python
+class PrepareAuroraFlow(Transformation)
+```
+
+Prepares all AuroraFlow kernel XO files and stores them in the network
+metadata of the ModelWrapper.
+
+If the Aurora Version is passed, the given one is used, otherwise we try to figure out
+the version that best matches the used Vivado version automatically.
+
+Requires: A metadata creation transformation needs to be run beforehand, so that this transform
+knows, which kernels it needs to package.
+
+Afterwards: The models metadata contains only valid paths to AuroraFlow kernel XOs.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora.PrepareAuroraFlow.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform: str,
+             part: str,
+             partitioning_configuration: PartitioningConfiguration,
+             aurora_version: str | None = None) -> None
+```
+
+Prepare AuroraFlow.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora.PrepareAuroraFlow.package_single"></a>
+
+#### package\_single
+
+```python
+def package_single(args: str, device: int, index: int) -> Path
+```
+
+Package a single AuroraFlow kernel. Stored in a subdirectory of the
+aurora_storage directory,
+which is saved in the metadata prop of the model.
+The directory is named 'aurora_device_<device>_index_<index>'.
+Inside are the packaged xo files.
+
+>>> from finn.builder.build_dataflow_config import MFCommunicationKernel
+>>> p = PartitioningConfiguration(
+...     num_fpgas=2, ports_per_device=2, communication_kernel=MFCommunicationKernel.AURORA
+... )
+>>> t = PrepareAuroraFlow("xilinx_u55c_gen3x16_xdma_3_202210_1", "xcu55c-fsvh2892-2L-e", p)
+>>> xo = t.package_single("", device=0, index=0)
+>>> xo.exists()
+True
+>>> xo.name
+'aurora_flow_hw_0.xo'
+>>> xo.parent.parent.name
+'auroraflow_build_dev0_ind0'
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora.PrepareAuroraFlow.package_all_from_metadata"></a>
+
+#### package\_all\_from\_metadata
+
+```python
+def package_all_from_metadata(metadata: AuroraNetworkMetadata) -> None
+```
+
+Package all AuroraFlow kernels required by the metadata. If a path is missing or
+doesn't point to a valid object, it is generated and filled out.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora.PrepareAuroraFlow.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Package all aurora kernels required by the model in parallel.
+Sets the "aurora_storage" metadata prop to the path where the xo files
+are stored.
+
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.communication\_kernels
+
+Prepare communication kernels for usage (e.g. packaging IP cores).
+
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels.PrepareCommunicationKernels"></a>
+
+## PrepareCommunicationKernels Objects
+
+```python
+class PrepareCommunicationKernels(Transformation)
+```
+
+Prepare the communication kernels for the given type. Raises an error if the communication
+kernel is unknown or not implemented. This functions as a router to the correct transform and
+prevents the user from having to differentiate it by themselves.
+
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels.PrepareCommunicationKernels.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform: str, fpga_part: str,
+             pcfg: PartitioningConfiguration) -> None
+```
+
+Prepare all communication kernels.
+
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels.PrepareCommunicationKernels.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Prepare all communication kernels.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.create\_multi\_sdp
+
+Create SDPs for Multi-FPGA usage.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ClusterByNodeattribute"></a>
+
+## ClusterByNodeattribute Objects
+
+```python
+class ClusterByNodeattribute(Transformation)
+```
+
+Cluster nodes by a "comparing attribute". If two nodes are clustered together, they
+have their "partition attribute" set to the same value. Can be run by `transform` until no more
+merges happen, then the graph is fully partitioned by the given attribute.
+
+Requirements:
+    - An attribute that can be compared on equality (==)
+    - A partition attribute of type `int`. Every node will receive a unique partition ID
+        upon first call.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ClusterByNodeattribute.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(resolve_circular_dependencies: bool,
+             compare_attribute: str,
+             partition_attribute: str = "partition_id") -> None
+```
+
+Cluster by comparison attribute, by setting partition_attribute.
+If "`resolve_circular_dependencies` is given, this calls
+`ResolveCircularPartitionIDs` implicitly. If you explicitly only want
+clustered nodes, set this to False.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ClusterByNodeattribute.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Merge nodes with their neighbors. If atleast one merge happens, return modified=True.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs"></a>
+
+## ResolveCircularPartitionIDs Objects
+
+```python
+class ResolveCircularPartitionIDs(Transformation)
+```
+
+Traverse the graph. As soon as a node is seen twice, its partition_id is changed,
+and all directly connected successor nodes with the same ID have theirs changed as well.
+This might be necessary after ClusterByNodeattribute, since this might create a circular
+dependency. For example when given this graph with partition IDs A and B:
+-> A - B - A ->
+   | --- /
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(partition_attribute: str = "partition_id") -> None
+```
+
+Resolve circular partition IDs (or another attribute with the given name).
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.get_id"></a>
+
+#### get\_id
+
+```python
+def get_id(node: NodeProto) -> int
+```
+
+Utility.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.get_successors_with_id"></a>
+
+#### get\_successors\_with\_id
+
+```python
+def get_successors_with_id(node: NodeProto, this_id: int,
+                           model: ModelWrapper) -> list[NodeProto]
+```
+
+Get all direct successors of `node` which share the same partition ID.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.traverse_downstream"></a>
+
+#### traverse\_downstream
+
+```python
+def traverse_downstream(node: NodeProto,
+                        model: ModelWrapper) -> list[NodeProto]
+```
+
+Traverse downstream and list all nodes.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.get_circular_partition_from_node"></a>
+
+#### get\_circular\_partition\_from\_node
+
+```python
+def get_circular_partition_from_node(node: NodeProto,
+                                     model: ModelWrapper) -> NodeProto | None
+```
+
+From the given node traverse the graph until a node has the same partition ID
+as the origin one (unconnected). We do so by iterating all downstream nodes. If:
+    - a downstream node has the same ID as the origin node
+    - this downstream node has any predecessor that has a different ID but is still
+        part of the downstream nodes
+then we have detected a loop.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.ResolveCircularPartitionIDs.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Remove a circular dependency.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.CreateMultiFPGAStreamingDataflowPartition"></a>
+
+## CreateMultiFPGAStreamingDataflowPartition Objects
+
+```python
+class CreateMultiFPGAStreamingDataflowPartition(Transformation)
+```
+
+Create SDPs for Multi-FPGA models. This is done by clustering all nodes according to their
+device ID. The nodes are then packed into SDPs which have the
+same device ID as their submodel nodes.
+
+For different, separated sections of the model with the same device ID,
+the transformation creates separate partitions. Thus a model with
+devices A -> A -> B -> A will have 3 SDPs: 0 (A) -> 1 (B) -> 2 (A).
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.CreateMultiFPGAStreamingDataflowPartition.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(separate_iodmas: bool, dataflow_partition_directory: Path,
+             verbosity: MFVerbosity) -> None
+```
+
+Create one SDP per all consecutive layers.
+
+**Arguments**:
+
+  ---------
+- ``separate_iodmas`` - If true, IODMA nodes (if detected) receive their own partition
+  ID / SDP. Their device ID stays unchanged.
+  
+- ``dataflow_partition_directory`` - Directory in which to store logs and kernel partitions.
+  
+- ``verbosity`` - How verbose the transform should be.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp.CreateMultiFPGAStreamingDataflowPartition.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Create a MultiFPGA SDP.
+
+<a id="finn.transformation.fpgadataflow.multifpga"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.create\_network\_metadata
+
+Creation of network metadata from the model. Implementation details are
+managed by the NetworkMetadata objects.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata.CreateNetworkMetadata"></a>
+
+## CreateNetworkMetadata Objects
+
+```python
+class CreateNetworkMetadata(Transformation)
+```
+
+Create the necessary Multi-FPGA metadata from the given graph.
+
+Requirements: All nodes must be StreamingDataflowPartitions with the node attribute `device_id`
+    already set.
+
+Result: The metadata property `network_metadata` points to a file containing information
+    needed by the communication kernel (which nodes are connected, on which devices, where the
+    necessary IP cores per device lie, etc. The exact details differ by the type of
+    communication kernel used. The metadata can be loaded automatically and inspected by
+    using `NetworkMetadata.from_model(...)`.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata.CreateNetworkMetadata.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(communication_kernel: MFCommunicationKernel,
+             verbosity: MFVerbosity) -> None
+```
+
+Create a metadata object for the given communication kernel.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata.CreateNetworkMetadata.save_metadata"></a>
+
+#### save\_metadata
+
+```python
+def save_metadata(model: ModelWrapper, suffix: str = "yaml") -> Path
+```
+
+Save the metadata and store the path as a metadata prop (`network_metadata`)
+in the modelwrapper instance.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata.CreateNetworkMetadata.create_metadata"></a>
+
+#### create\_metadata
+
+```python
+def create_metadata(model: ModelWrapper) -> None
+```
+
+Walk the graph. Any time a change in devices between SDP nodes is recognized,
+this connection is added to the metadata object.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata.CreateNetworkMetadata.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Create and save the metadata from the given modelwrapper.
+
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.graph
+
+Graoh utils (mostly networkx based) for Multi-FPGA purposes.
+
+<a id="finn.transformation.fpgadataflow.multifpga.graph.onnx_to_networkx"></a>
+
+#### onnx\_to\_networkx
+
+```python
+def onnx_to_networkx(model: ModelWrapper) -> nx.DiGraph
+```
+
+Naively build a directed networkx graph from an ONNX graph.
+
+This differs from onnx-passes.utils.networkx.onnx_to_nx in that this function does _not_
+consider graph inputs and outputs as nodes, since in this context we only care about
+HW-synthesizable nodes which can have a designated device ID.
+
+<a id="finn.transformation.fpgadataflow.multifpga.graph.is_single_in_out_model"></a>
+
+#### is\_single\_in\_out\_model
+
+```python
+def is_single_in_out_model(model: ModelWrapper) -> bool
+```
+
+Return whether the given model has only one input and one output.
+
+<a id="finn.transformation.fpgadataflow.multifpga.graph.get_inseparable_nodes"></a>
+
+#### get\_inseparable\_nodes
+
+```python
+def get_inseparable_nodes(model: ModelWrapper) -> list[list[int]]
+```
+
+Return a list of all nodes (indices) that need to stay together during
+partitioning.
+
+IMPORTANT:
+---------
+    This function will currently, when getting nested branches, use the smallest branches possible
+    as groups, as can be seen in the doctest (_get_inseparable_nodes_nx). Since however, one side of the nested branch _must_
+    belong to the other side of the main branch, both groups share nodes. Because the partitioner ILP
+    requires then (e.g.) A and B to be on the same device, and B and C, it effectively groups together A,
+    B and C.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.metadata
+
+Contains the base NetworkMetadata class, as well as creators
+for metadatas for various kinds of topologies.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.DataDirection"></a>
+
+## DataDirection Objects
+
+```python
+class DataDirection(str, Enum)
+```
+
+Data movement direction.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata"></a>
+
+## NetworkMetadata Objects
+
+```python
+@dataclass
+class NetworkMetadata(ABC)
+```
+
+Metadata baseclass for storage of Multi-FPGA connections. Defines connections between
+devices, as well as which nodes on the devices are responsible for communication.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.from_model"></a>
+
+#### from\_model
+
+```python
+@staticmethod
+@abstractmethod
+def from_model(model: ModelWrapper) -> NetworkMetadata
+```
+
+Load the metadata from a modelwrapper.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.__getitem__"></a>
+
+#### \_\_getitem\_\_
+
+```python
+@abstractmethod
+def __getitem__(key: Any) -> Any
+```
+
+Getter base method for internal data.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.__setitem__"></a>
+
+#### \_\_setitem\_\_
+
+```python
+@abstractmethod
+def __setitem__(key: Any, value: Any) -> Any
+```
+
+Setter base method for internal data.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.add_connection"></a>
+
+#### add\_connection
+
+```python
+@abstractmethod
+def add_connection(sender_device: int, sender_node: str, receiver_device: int,
+                   receiver_node: str) -> None
+```
+
+Add a connection to the metadata.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.save"></a>
+
+#### save
+
+```python
+@abstractmethod
+def save(p: Path | None) -> None
+```
+
+Save the internal data to the given path. If no path is given,
+the metadata is stored at the location it was loaded from before.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.load"></a>
+
+#### load
+
+```python
+@staticmethod
+@abstractmethod
+def load(p: Path) -> NetworkMetadata
+```
+
+Load the metadata from the given path.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.node_is_sender"></a>
+
+#### node\_is\_sender
+
+```python
+@abstractmethod
+def node_is_sender(node: str) -> bool
+```
+
+Return whether the given node acts as a sender (TX) on its device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.node_is_receiver"></a>
+
+#### node\_is\_receiver
+
+```python
+@abstractmethod
+def node_is_receiver(node: str) -> bool
+```
+
+Return whether the given node acts as a receiver (RX) on its device.
+
+<a id="finn.transformation.fpgadataflow.multifpga.metadata.NetworkMetadata.get_partner_node"></a>
+
+#### get\_partner\_node
+
+```python
+@abstractmethod
+def get_partner_node(node: str, direction: DataDirection) -> str | None
+```
+
+Search through all nodes and return the one that acts as a communication partner
+in the given direction. If A <-> B, then get_partner_node(A, TX) returns B and
+get_partner_node(B, RX) returns A. (get_partner_node(A, RX) would return None,
+since A is not a receiving from any node.)
+
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.partition\_model
+
+MultiFPGA partitioning related functionality.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.ApplyPartitioning"></a>
+
+## ApplyPartitioning Objects
+
+```python
+class ApplyPartitioning(Transformation)
+```
+
+Apply partitioning from a YAML file to the graph. Can be used to load an existing
+configuration. Afterwards every node has their device_id node attribute set.
+
+This expects a YAML file:
+```
+MVAU_hls_0: 1
+FMPadding_rtl_2: 19
+...
+```
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.ApplyPartitioning.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(mapping: dict[str, int] | Path) -> None
+```
+
+Load the mapping either directly or from the specified path.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.ApplyPartitioning.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Assign the device ids to the nodes.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.PartitionForMultiFPGA"></a>
+
+## PartitionForMultiFPGA Objects
+
+```python
+class PartitionForMultiFPGA(Transformation)
+```
+
+Receive a model with only FPGADataflow nodes and partition it by assigning it's
+device node attribute. Partitioning is done with respect to the chosen strategy.
+
+The resulting IDs are assigned to the nodes
+and additionally stored in .../output_dir/partitioning.yaml.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.PartitionForMultiFPGA.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(cfg: DataflowBuildConfig,
+             automatic_solution_attempts: int = 3) -> None
+```
+
+Partition the model. `automatic_solution_attempts` is ignored,
+unless automatic partitioning is enabled.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.PartitionForMultiFPGA.show_mapping"></a>
+
+#### show\_mapping
+
+```python
+def show_mapping(mapping: dict[str, int]) -> None
+```
+
+Display mapping either as table or prints, depending on console size.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.PartitionForMultiFPGA.generate_partitioning_report"></a>
+
+#### generate\_partitioning\_report
+
+```python
+def generate_partitioning_report(model: ModelWrapper,
+                                 mapping: dict[str, int] | None,
+                                 elapsed_seconds: int) -> str
+```
+
+Generate a report in which the required resources, the resources available per device,
+and much more are listed. Works even if no solution was found.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model.PartitionForMultiFPGA.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Partition the model.
+
+<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+
+---
+
+## finn.transformation.fpgadataflow.multifpga.partitioner
+
+Partitioners for Multi-FPGA usage.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner"></a>
+
+## Partitioner Objects
+
+```python
+class Partitioner(ABC)
+```
+
+Models a linear problem that can be used to solve Multi-FPGA partitioning. The idea to solve
+this in general using an LP was first devised by the AMD team for Elastic-DF and implemented as
+a prototype in finn-experimental.
+(https://github.com/Xilinx/finn-experimental/blob/main/src/finnexperimental/analysis/partitioning.py)
+
+We use a slightly different approach to modelling the problem and the objective function,
+however the partitioner from finn-experimental should be relativly easy to swap in
+if needed.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.init_model"></a>
+
+#### init\_model
+
+```python
+def init_model(solver: MIPSolver | None) -> mip.Model
+```
+
+Initialize the LP model, considering the partitioning configuration.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(cfg: DataflowBuildConfig) -> None
+```
+
+Initialize a new partitioner. This involves creating the mip model.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.create_result"></a>
+
+#### create\_result
+
+```python
+@abstractmethod
+def create_result() -> dict[str, int]
+```
+
+Method that is used to generate a uniform solution type from the internal model.
+Any model / solver can implement its constraints and variables differently and overwrite
+this method, so that any class inheriting from the base can have a uniform result type.
+This type should map node-names to devices.
+The method should also error, if it is called before a solution was found.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.dump_model_definition"></a>
+
+#### dump\_model\_definition
+
+```python
+def dump_model_definition(dir_prefix: str = "model_definition") -> Path
+```
+
+Write the model definition to a new temporary directory for debugging.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.solve"></a>
+
+#### solve
+
+```python
+def solve(solver_timeout: int) -> dict[str, int] | None
+```
+
+Try to optimize the objective function. If no feasible solution is found
+return None, otherwise return a mapping of nodes to their device. After trying
+to solve, creates a snapshot description of the model in a temp build dir, as well
+as a solution in the same dir, if one was found.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.write_results"></a>
+
+#### write\_results
+
+```python
+def write_results(p: Path) -> None
+```
+
+Write the partition results as a YAML to the given directory.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner.Partitioner.get_resource_use_relative"></a>
+
+#### get\_resource\_use\_relative
+
+```python
+def get_resource_use_relative() -> dict[int, dict[str, Any]] | None
+```
+
+Return the resources used by a device. This only works if the optimization goal was
+resource usage. If no optimization was done, the dict will contain None's
+Actual implementation is left to the subclasses.
+
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model"></a>
 
 ---
 
@@ -2754,7 +4019,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
+<a id="finn.transformation.fpgadataflow.templates"></a>
 
 ---
 
@@ -2811,7 +4076,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.vitis_build"></a>
+<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
 
 ---
 
@@ -2872,7 +4137,7 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, Literal[False]]
 
 Apply the transformation to a single node.
 
-<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
 
 ---
 
@@ -2916,7 +4181,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.loop_rolling"></a>
+<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
 
 ---
 
@@ -2954,7 +4219,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Replace relative $readmemh paths in Verilog files under IP gen dirs.
 
-<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.metadata"></a>
 
 ---
 
@@ -2982,7 +4247,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.floorplan"></a>
+<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
 
 ---
 
@@ -3153,7 +4418,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply FIFO Simulation Depths to the model.
 
-<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
 
 ---
 
@@ -3257,7 +4522,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply SetFolding to all supported nodes in the model.
 
-<a id="finn.transformation.fpgadataflow.externalize_params"></a>
+<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
 
 ---
 
@@ -3303,7 +4568,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
+<a id="finn.transformation.fpgadataflow.attention"></a>
 
 ---
 
@@ -3429,7 +4694,7 @@ Create a new controller, without starting the simulation.
 - `with_progressbar` - Whether or not to display a progressbar for the cycle count.
 - `enable_core_pinning` - Whether to pin each simulation process to a CPU core.
 
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
 
 ---
 
@@ -3607,7 +4872,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build / compile the model. Modifies the model.
 
-<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
 
 ---
 
@@ -3945,7 +5210,7 @@ Calculate the range of FIFO depths that use exactly the given number of SRL16E L
   Tuple of (min_depth, max_depth) that uses exactly 'luts' LUTs.
   Returns (0, 0) if no valid range exists.
 
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+<a id="finn.transformation.fpgadataflow.insert_hook"></a>
 
 ---
 
@@ -4143,7 +5408,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run isolated layer simulations.
 
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
 
 ---
 
@@ -4192,7 +5457,7 @@ Apply layer specialization transformation to model.
 Converts all dataflow layers to their optimal HLS or RTL implementation
 variants based on target FPGA and layer constraints.
 
-<a id="finn.transformation.move_reshape"></a>
+<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
 
 ---
 
@@ -4248,7 +5513,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply out-of-context synthesis transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
 
 ---
 
@@ -4256,7 +5521,7 @@ Apply out-of-context synthesis transformation to the model.
 
 Template strings for FPGA dataflow build scripts.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
+<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
 
 ---
 
@@ -4485,84 +5750,58 @@ def apply(model)
 
 Replace Shuffle nodes with InnerShuffle or OuterShuffle nodes.
 
-<a id="finn.transformation.fpgadataflow.replicate_stream"></a>
+<a id="finn.transformation.fpgadataflow.floorplan"></a>
 
 ---
 
 ## finn.transformation.fpgadataflow.vitis\_build
 
-Transformation to build FINN dataflow designs for Alveo using Vitis.
+Build a Vitis accelerator from a completed FINN design.
 
-<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build.ParallelVitisSynthesis"></a>
 
-## CreateVitisXO Objects
+## ParallelVitisSynthesis Objects
 
 ```python
-class CreateVitisXO(Transformation)
+class ParallelVitisSynthesis(Transformation)
 ```
 
-Create a Vitis object file from a stitched FINN ip.
+Execute a (parallel) synthesis on the model. Requires that the model has
+a link config. Afterwards the bitstreams are available.
+Stores the paths of all XCLBINs in as JSON, indexed by device
+id in the metadata prop "bitfile". Also stores the paths to the synthesis reports
+in vivado_synth_rpt, also as a JSON.
 
-Outcome if successful: sets the vitis_xo attribute in the ONNX
-ModelProto's metadata_props field with the name of the object file as value.
-The object file can be found under the ip subdirectory.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO.__init__"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build.ParallelVitisSynthesis.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(ip_name="finn_design")
+def __init__(cfg: DataflowBuildConfig) -> None
 ```
 
-Initialize CreateVitisXO transformation.
+Execute multiple Vitis link/synthesis runs in parallel.
 
-<a id="finn.transformation.fpgadataflow.vitis_build.CreateVitisXO.apply"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build.ParallelVitisSynthesis.link"></a>
+
+#### link
+
+```python
+def link(config: VitisLinkConfiguration) -> Path
+```
+
+Link a single config. Returns the path where the XCLBIN is
+expected to be produced.
+
+<a id="finn.transformation.fpgadataflow.vitis_build.ParallelVitisSynthesis.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply CreateVitisXO transformation to create Vitis object file.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink"></a>
-
-## VitisLink Objects
-
-```python
-class VitisLink(Transformation)
-```
-
-Create an XCLBIN with Vitis.
-
-Outcome if successful: sets the bitfile attribute in the ONNX
-ModelProto's metadata_props field with the XCLBIN full path as value.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(platform,
-             f_mhz=200,
-             strategy=VitisOptStrategy.PERFORMANCE,
-             enable_debug=False,
-             fpga_memory_type="default")
-```
-
-Initialize VitisLink transformation with platform and build settings.
-
-<a id="finn.transformation.fpgadataflow.vitis_build.VitisLink.apply"></a>
-
-#### apply
-
-```python
-def apply(model)
-```
-
-Apply VitisLink transformation to create XCLBIN.
+Run synthesis.
 
 <a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild"></a>
 
@@ -4572,53 +5811,346 @@ Apply VitisLink transformation to create XCLBIN.
 class VitisBuild(Transformation)
 ```
 
-Best-effort attempt at building the accelerator with Vitis.
-
-It assumes the model has only fpgadataflow nodes
-
-**Arguments**:
-
-- `fpga_part`: string identifying the target FPGA
-- `period_ns`: target clock period
-- `platform`: target Alveo platform, one of ["U50", "U200", "U250", "U280"]
-- `strategy`: Vitis optimization strategy
-- `enable_debug`: add Chipscope to all AXI interfaces
-- `floorplan_file`: path to a JSON containing a dictionary with
-SLR assignments for each node in the ONNX graph.
-Must be parse-able by the ApplyConfig transform.
-- `enable_link`: enable linking kernels (.xo files),
-otherwise just synthesize them independently.
-- `fpga_memory_type`: Specify whether Host or FPGA memory such as DDR/HBM should be used
+Build an accelerator for the Vitis platform. Receives an SDP graph with all
+XO files packaged. This transform builds the configuration and starts a (parallel)
+synthesis.
 
 <a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(fpga_part,
-             period_ns,
-             platform,
-             strategy=VitisOptStrategy.PERFORMANCE,
-             enable_debug=False,
-             floorplan_file=None,
-             enable_link=True,
-             partition_model_dir=None,
-             fpga_memory_type=FpgaMemoryType.DEFAULT)
+def __init__(cfg: DataflowBuildConfig) -> None
 ```
 
-Initialize VitisBuild transformation with FPGA and build settings.
+Run a Vitis build on the entire graph by creating a linking config and executing it.
 
 <a id="finn.transformation.fpgadataflow.vitis_build.VitisBuild.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply VitisBuild transformation to create complete Vitis accelerator.
+Run the build.
 
-<a id="finn.transformation.fpgadataflow.cleanup"></a>
+<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+
+---
+
+## finn.transformation.fpgadataflow.vitis\_linking\_configuration
+
+Dataclass to store a linking configuration for vitis builds. This is essential to enable multiple
+transformations / steps to edit the same configuration.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.CU_PORT_REGEX"></a>
+
+#### CU\_PORT\_REGEX
+
+Regex object to test whether the given CU includes a port.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.SYSTEM_PORT_REGEX"></a>
+
+#### SYSTEM\_PORT\_REGEX
+
+Regex object to test whether a system port tag (sp) looks correct.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration"></a>
+
+## VitisLinkConfiguration Objects
+
+```python
+@dataclass
+class VitisLinkConfiguration(DataClassYAMLMixin)
+```
+
+Manages XO files, CU instantiations, stream connections,
+port connections, Vivado props, etc.
+It can output a linking configuration to pass to v++ and
+create a shell script to run it. Tries to be as strict and careful as possible,
+and depending on the issue raises an Exception, logs an error or warning
+or continues silently.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.__post_init__"></a>
+
+#### \_\_post\_init\_\_
+
+```python
+def __post_init__() -> None
+```
+
+Make sure all paths exist after initializing the config object.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.store"></a>
+
+#### store
+
+```python
+def store(p: Path) -> None
+```
+
+Store the config as a YAML file, so that it can be loaded
+by other transformations again.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.load"></a>
+
+#### load
+
+```python
+@staticmethod
+def load(p: Path) -> VitisLinkConfiguration
+```
+
+Load a VitisLinkConfiguration from the given YAML file.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.load_from_model"></a>
+
+#### load\_from\_model
+
+```python
+@staticmethod
+def load_from_model(model: ModelWrapper) -> dict[int, VitisLinkConfiguration]
+```
+
+Load all VitisLinkConfigurations from a modelwrapper. The path to this
+directory should be stored in the "vitis_link_configs" metadata prop.
+The function expects the configs to be stored in directories
+    `link_configs/0/config.yaml`
+where 0 is the device ID and link_configs the stored path.
+
+Returns
+-------
+    dict[int, VitisLinkConfiguration]: Maps device-IDs to their respective
+        linking configurations.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.store_to_model"></a>
+
+#### store\_to\_model
+
+```python
+@staticmethod
+def store_to_model(configs: dict[int, VitisLinkConfiguration],
+                   model: ModelWrapper) -> ModelWrapper
+```
+
+Store all VitisLinkConfigurations into a modelwrapper. The path to this
+directory will be stored in the "vitis_link_configs" metadata prop.
+The function stores the configs in directories
+`link_configs/0/config.yaml`
+where 0 is the device ID and link_configs the stored path.
+
+>>> from tests.fpgadataflow.vitisbuild.test_vitis_build import get_empty_modelwrapper
+>>> config = VitisLinkConfiguration(Path("conf.txt"), 100, "", "platform")
+>>> model = VitisLinkConfiguration.store_to_model({0: config}, get_empty_modelwrapper())
+>>> path = Path(model.get_metadata_prop("vitis_link_configs"))
+>>> path.exists()
+True
+>>> (path / "0" / "config.yaml").exists()
+True
+
+**Arguments**:
+
+  ---------
+- ``configs`` - The configuration objects to store.
+- ``model`` - The model to update when the configs are stored.
+  
+
+**Returns**:
+
+  -------
+- `ModelWrapper` - The modified modelwrapper with the updated metadata prop.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_cu"></a>
+
+#### add\_cu
+
+```python
+def add_cu(kernel_name: str, cu_name: str) -> None
+```
+
+Add a compute unit (instance of a kernel).
+
+>>> lc = VitisLinkConfiguration(Path("conf.txt"), 100, "", "platform")
+>>> lc.add_cu("Kernel", "cu")
+>>> lc.cu
+['cu']
+>>> lc.nk
+[('Kernel', 'cu')]
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_sc"></a>
+
+#### add\_sc
+
+```python
+def add_sc(cu_sender: str, cu_receiver: str) -> None
+```
+
+Add a Streaming Connection between two CUs:
+
+>>> lc = VitisLinkConfiguration(Path("conf.txt"), 100, "", "platform")
+>>> lc.add_cu("A", "a")
+>>> lc.add_cu("B", "b")
+>>> lc.add_sc("a.out", "b.in")
+>>> lc.sc["a.out"]
+['b.in']
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_slr"></a>
+
+#### add\_slr
+
+```python
+def add_slr(cu: str, slr: str) -> None
+```
+
+Place the given CU on the given SLR.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_sp"></a>
+
+#### add\_sp
+
+```python
+def add_sp(cu_port_name: str, mem_type: str) -> None
+```
+
+Add an SP assignment.
+
+>>> lc = VitisLinkConfiguration(Path("conf.txt"), 100, "", "platform")
+>>> lc.add_sp("cu.arg", "HBM[0]")
+>>> lc.sp["cu.arg"]
+'HBM[0]'
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_connect"></a>
+
+#### add\_connect
+
+```python
+def add_connect(a: str, b: str) -> None
+```
+
+Add a connect assignment. Not to be confused with stream_connect (sc).
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_vivado_line"></a>
+
+#### add\_vivado\_line
+
+```python
+def add_vivado_line(line: str) -> None
+```
+
+Add a custom line to the vivado section.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_xo"></a>
+
+#### add\_xo
+
+```python
+def add_xo(xo_files: Path | list[Path] | str) -> None
+```
+
+Add an XO file to the list of XO files that will be passed upon linking.
+Ignores duplicate calls. The files must exist when the method is called.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_connectivity"></a>
+
+#### add\_connectivity
+
+```python
+def add_connectivity(txt: str) -> None
+```
+
+Add further lines to the connectivity section. For example to assign clocks or ports.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.get_config_validation_errors"></a>
+
+#### get\_config\_validation\_errors
+
+```python
+def get_config_validation_errors(
+        silent_warnings: bool = False
+) -> None | list[FINNVitisLinkConfigError]
+```
+
+Check the configuration and if errors are found, return them. Also prints warnings.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.generate_config"></a>
+
+#### generate\_config
+
+```python
+def generate_config() -> None
+```
+
+Write the complete config. Raises an error if the
+config is invalid.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.generate_report_tcl_script"></a>
+
+#### generate\_report\_tcl\_script
+
+```python
+def generate_report_tcl_script() -> None
+```
+
+Generate a tcl script to output a resource report as an XML. Stored
+in the link directory as "vitis_gen_report_xml.tcl".
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.generate_run_script"></a>
+
+#### generate\_run\_script
+
+```python
+def generate_run_script() -> None
+```
+
+Generate a shell script to start v++ with the correct parameters.
+Produces the shell script next to the path of the config file
+unless a path is specified.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.BuildBasicVitisLinkConfig"></a>
+
+## BuildBasicVitisLinkConfig Objects
+
+```python
+class BuildBasicVitisLinkConfig(Transformation)
+```
+
+Build basic configs for an SDP-only graph. If multiple devices are used, generate a config
+per device. The directory with all configurations is stored in the metadata
+prop `vitis_link_configs`. If a config already exists, emits an error and does nothing.
+
+Refer to `VitisLinkConfiguration.load_from_model` and
+`VitsLinkConfiguration.store_to_model` for more information.
+
+When done, the config is ready to link (for Single-FPGA).
+
+To find the path of the final config, one can load the config from the model,
+then check the `config_path` and `run_script_path` fields of the `VitisLinkConfiguration`.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.BuildBasicVitisLinkConfig.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(platform: str, board: str, mem_type: FpgaMemoryType,
+             vitis_opt_strategy: VitisOptStrategy, optimization_level: str,
+             f_mhz: int) -> None
+```
+
+Build a basic linking configuration and store it. Afterwards, the
+model can be linked, or the config can be modified further.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.BuildBasicVitisLinkConfig.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Build the configuration.
+
+<a id="finn.transformation.fpgadataflow.set_folding"></a>
 
 ---
 
@@ -4661,7 +6193,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
 
 ---
 
@@ -4723,7 +6255,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the config to the model.
 
-<a id="finn.transformation.squeeze"></a>
+<a id="finn.transformation.move_reshape"></a>
 
 ---
 
@@ -4753,7 +6285,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.util.memutil"></a>
+<a id="finn.transformation"></a>
 
 ---
 
@@ -4812,7 +6344,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
+<a id="finn.transformation.qonnx.qonnx_activation_handlers"></a>
 
 ---
 
@@ -4841,7 +6373,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline"></a>
+<a id="finn.transformation.qonnx"></a>
 
 ---
 
@@ -4882,7 +6414,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the given model and all of its submodels.
 
-<a id="finn.transformation.qonnx.qonnx_activation_handlers"></a>
+<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
 
 ---
 
@@ -4956,7 +6488,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
 
 ---
 
@@ -5071,7 +6603,7 @@ def valid_predecessor_op_types()
 
 Return supported predecessor op types for quantized identity.
 
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
+<a id="finn.transformation.squeeze"></a>
 
 ---
 
@@ -5140,7 +6672,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.fold_quant_weights"></a>
+<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
 
 ---
 
@@ -5174,7 +6706,7 @@ def apply(model: ModelWrapper)
 
 Apply squeeze transformation to remove size-1 dimensions.
 
-<a id="finn.transformation.fpgadataflow"></a>
+<a id="finn.transformation.streamline.remove"></a>
 
 ---
 
@@ -5452,7 +6984,7 @@ def apply(model)
 
 Move Transpose past Resize and adjust scales if needed.
 
-<a id="finn.transformation.streamline.round_thresholds"></a>
+<a id="finn.transformation.streamline.sign_to_thres"></a>
 
 ---
 
@@ -5552,7 +7084,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
+<a id="finn.transformation.streamline"></a>
 
 ---
 
@@ -5591,7 +7123,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.absorb"></a>
+<a id="finn.transformation.streamline.reorder"></a>
 
 ---
 
@@ -5639,7 +7171,7 @@ def apply(model: ModelWrapper)
 
 Apply transformation.
 
-<a id="finn.transformation.general"></a>
+<a id="finn.transformation.streamline.collapse_repeated"></a>
 
 ---
 
@@ -6678,7 +8210,7 @@ def apply(model: ModelWrapper)
 
 Apply scalar scale reordering past Im2Col/Col2Im/Pad.
 
-<a id="finn.transformation.streamline.remove"></a>
+<a id="finn.transformation.util"></a>
 
 ---
 
@@ -6710,7 +8242,7 @@ def apply(model: ModelWrapper)
 
 Apply the rounding and clipping to all thresholds in the model.
 
-<a id="finn.transformation.streamline.sign_to_thres"></a>
+<a id="finn.transformation.streamline.absorb"></a>
 
 ---
 
@@ -6738,7 +8270,7 @@ def apply(model)
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.reorder"></a>
+<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
 
 ---
 
@@ -6756,7 +8288,7 @@ def StreamlinePlus()
 
 Return ComposedTransformation.
 
-<a id="finn.transformation.streamline.collapse_repeated"></a>
+<a id="finn.transformation.streamline.round_thresholds"></a>
 
 ---
 
@@ -6925,7 +8457,7 @@ def group_inputs_by_category(node: NodeProto, model: ModelWrapper)
 Group inputs by categories, i.e., groups dynamic inputs first, followed by
 initializers. Keep order of inputs in each category.
 
-<a id="finn.transformation.qonnx"></a>
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration"></a>
 
 ---
 
