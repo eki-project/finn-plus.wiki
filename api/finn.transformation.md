@@ -2478,7 +2478,7 @@ Create C++ and PYNQ drivers for FINN-generated accelerators.
 #### update\_bitfile\_path\_after\_copy
 
 ```python
-def update_bitfile_path_after_copy(bitfile_path: Path,
+def update_bitfile_path_after_copy(device: int, bitfile_path: Path,
                                    json_path: Path) -> None
 ```
 
@@ -2486,6 +2486,7 @@ Update the xclbinPath in the JSON configuration to point to the new bitfile loca
 
 **Arguments**:
 
+- `device` _int_ - Device for which to update the path.
 - `json_path` _Path_ - Path to the JSON configuration file
 - `bitfile_path` _Path_ - New path to the bitfile (.xclbin)
 
@@ -2953,7 +2954,7 @@ connecting them to the existing SDP kernels.
 #### \_\_init\_\_
 
 ```python
-def __init__(platform_name: str, fpga_part: str) -> None
+def __init__(board: str, fpga_part: str) -> None
 ```
 
 Iterate over an existing prepared linking configuration, adding AuroraFlow kernels and
