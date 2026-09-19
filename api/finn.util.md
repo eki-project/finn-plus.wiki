@@ -22,6 +22,7 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.resources](#finnutilresources)
 - [finn.util.settings](#finnutilsettings)
 - [finn.util.slurmutil](#finnutilslurmutil)
+- [finn.util.verification](#finnutilverification)
 - [finn.util.vivado](#finnutilvivado)
 
 ---
@@ -2051,7 +2052,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.hbm_mock"></a>
+<a id="finn.util.verification"></a>
 
 ---
 
@@ -2735,6 +2736,132 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 Return number of slurm workers while considering memory allocation.
 
 <a id="finn.util.create"></a>
+
+---
+
+## finn.util.verification
+
+Utilities for the simulation-based verification steps of the dataflow builder.
+
+The verification steps compare the top-level output of a cppsim/rtlsim execution against the
+expected output. When that comparison fails (or deviates), it does not tell *which* node
+introduced the deviation. The helpers in this module execute the same folded graph with the
+Python reference implementation of every layer and compare the two executions node by node.
+
+<a id="finn.util.verification.SPECIALIZED_DOMAINS"></a>
+
+#### SPECIALIZED\_DOMAINS
+
+Domains of the specialized (backend-specific) custom op variants
+
+<a id="finn.util.verification.HW_DOMAIN"></a>
+
+#### HW\_DOMAIN
+
+Domain of the hardware abstraction layer custom ops, which execute in Python
+
+<a id="finn.util.verification.despecialize_model"></a>
+
+#### despecialize\_model
+
+```python
+def despecialize_model(model: ModelWrapper) -> ModelWrapper
+```
+
+Return a copy of the model in which every HLS/RTL-specialized node is replaced by its
+hardware abstraction layer counterpart (e.g. ``MVAU_hls`` -> ``MVAU``).
+
+The abstraction layer ops implement ``execute_node`` in Python, so the returned model can
+be executed with :func:`execute_onnx` to obtain a golden reference for every tensor of the
+folded graph. Node and tensor names are left untouched, which allows a direct, name-based
+comparison with a cppsim/rtlsim execution of the original model.
+
+**Raises**:
+
+- `FINNUserError` - if a specialized node has no abstraction layer counterpart.
+
+<a id="finn.util.verification.compare_execution_contexts"></a>
+
+#### compare\_execution\_contexts
+
+```python
+def compare_execution_contexts(
+        model: ModelWrapper,
+        sim_ctx: dict[str, np.ndarray],
+        ref_ctx: dict[str, np.ndarray],
+        sim_prefix: str = "",
+        atol: float = 1e-3,
+        rtol: float = 1e-5,
+        sim_name_map: dict[str, str] | None = None) -> list[dict]
+```
+
+Compare the output tensors of every node of ``model`` between two execution contexts.
+
+**Arguments**:
+
+- `model` - The executed model, its node order defines the order of the result.
+- `sim_ctx` - Execution context of the simulated (cppsim/rtlsim) execution.
+- `ref_ctx` - Execution context of the reference (Python) execution.
+- `sim_prefix` - Prefix of the tensor names in ``sim_ctx`` (the parent model's
+  StreamingDataflowPartition node prefixes the tensors of its child model).
+- `atol` - Absolute tolerance per element (as in ``np.isclose``).
+- `rtol` - Relative tolerance per element (as in ``np.isclose``).
+- `sim_name_map` - Explicit tensor name -> ``sim_ctx`` key mapping that takes precedence
+  over ``sim_prefix`` (the child model's outputs appear under the parent's names).
+  
+
+**Returns**:
+
+  One dict per node output tensor, in graph order, with the keys ``node``, ``op_type``,
+  ``tensor``, ``shape``, ``num_elements``, ``num_mismatch``, ``max_abs_err``,
+  ``mean_abs_err`` and ``status`` (``ok``, ``deviates``, ``missing`` or ``shape``).
+
+<a id="finn.util.verification.first_deviation"></a>
+
+#### first\_deviation
+
+```python
+def first_deviation(rows: list[dict]) -> dict | None
+```
+
+Return the first row (in graph order) whose tensor deviates, or None.
+
+<a id="finn.util.verification.write_nodewise_report"></a>
+
+#### write\_nodewise\_report
+
+```python
+def write_nodewise_report(path: "str | Path",
+                          rows: list[dict],
+                          header: str = "") -> None
+```
+
+Write the result of :func:`compare_execution_contexts` as a human-readable table.
+
+<a id="finn.util.verification.nodewise_verification"></a>
+
+#### nodewise\_verification
+
+```python
+def nodewise_verification(
+        child_model: ModelWrapper,
+        child_inputs: dict[str, np.ndarray],
+        sim_ctx: dict[str, np.ndarray],
+        sim_prefix: str,
+        report_path: "str | Path",
+        atol: float,
+        rtol: float,
+        header: str = "",
+        sim_name_map: dict[str, str] | None = None) -> list[dict] | None
+```
+
+Execute the Python reference of ``child_model`` and compare it node by node against the
+simulated execution context, writing the table to ``report_path``.
+
+Returns the comparison rows, or None if no Python reference could be obtained (a warning is
+logged in that case, the verification step itself is unaffected).
+
+<a id="finn.util.hbm_mock"></a>
 
 ---
 
