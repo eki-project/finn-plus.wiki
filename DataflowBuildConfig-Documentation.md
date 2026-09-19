@@ -767,6 +767,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `verify_nodewise_report`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | (Only relevant if verify_steps is set) For the simulation-based verification steps (folded_hls_cppsim, node_by_node_rtlsim), additionally execute the same folded graph with the Python reference implementation of every layer and write a per-node deviation table (verification_output/verify_<step>_<input>_nodewise.txt) that pinpoints the first node whose simulated output deviates from the reference. Uses verification_atol/rtol. |
+
+---
+
 ### 📝 `verify_save_full_context`
 
 | Property | Value |
@@ -859,5 +869,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-03 20:12:07 UTC by GitHub Actions*
-*Generated from commit: 48c01e6b55ebda51c262fb323494e74967ade9c1*
+*Last updated: 2026-09-19 19:38:34 UTC by GitHub Actions*
+*Generated from commit: 46dfa71ef370b96f3cf066bb8038b946e4e521fa*
