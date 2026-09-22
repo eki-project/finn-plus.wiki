@@ -134,6 +134,8 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
+<a id="finn.interface"></a>
+
 ---
 
 ## finn.interface.manage\_deps
@@ -420,7 +422,7 @@ def update() -> None
 
 With a live display and multithreading update all dependencies that are outdated.
 
-<a id="finn.interface.run_finn"></a>
+<a id="finn.interface.interface_utils"></a>
 
 ---
 
@@ -448,7 +450,7 @@ def run_test(variant: str, num_workers: str, args: str = "") -> None
 
 Run a given test variant with the given number of workers.
 
-<a id="finn.interface.settings"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -1014,7 +1016,7 @@ def main() -> None
 
 Clicks entrypoint function.
 
-<a id="finn.interface.interface_utils"></a>
+<a id="finn.interface.manage_deps"></a>
 
 ---
 
@@ -1292,7 +1294,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.interface"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 

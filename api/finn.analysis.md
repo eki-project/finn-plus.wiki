@@ -2,7 +2,9 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ## Table of Contents
 
+- [finn.analysis.fpgadataflow](#finnanalysisfpgadataflow)
 - [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflow_performance)
+- [finn.analysis.fpgadataflow.empirical\_qor\_estimation](#finnanalysisfpgadataflowempirical_qor_estimation)
 - [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexp_cycles_per_layer)
 - [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplan_params)
 - [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhls_synth_res_estimation)
@@ -12,6 +14,14 @@ This page contains the complete API reference for all modules in the `finn.analy
 - [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowres_estimation)
 - [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupported_layers)
 - [finn.analysis.verify\_custom\_nodes](#finnanalysisverify_custom_nodes)
+
+---
+
+## finn.analysis.fpgadataflow
+
+Dataflow analysis utilities for FINN+.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -48,6 +58,134 @@ they do not need to be specialized yet
 
 ---
 
+## finn.analysis.fpgadataflow.empirical\_qor\_estimation
+
+Empirical (learned) resource and power estimation for dataflow models.
+
+The estimators are regression models fitted on the CI microbenchmark database (see
+:mod:`finn.qor`). They are loaded from the directory given by the ``FINN_QOR_MODEL_DIR``
+environment variable and applied per node; nodes or resource types without a fitted model
+fall back to the analytical FINN estimate (resources) or are reported as 0 (power).
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.RESOURCE_TYPES"></a>
+
+#### RESOURCE\_TYPES
+
+Resource types reported by the analytical estimate, in the order used in the reports.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.node_features"></a>
+
+#### node\_features
+
+```python
+def node_features(model: ModelWrapper, node: NodeProto,
+                  inst: HWCustomOp) -> pd.DataFrame
+```
+
+Map a hardware node to the feature row expected by the QoR estimators of its operator.
+
+The columns must match ``OperatorFeatureSpec.feature_cols`` of the operator exactly, which
+is asserted, so that a model fitted on the microbenchmark database applies to the node.
+Raises ValueError for unsupported node types.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet"></a>
+
+## QoRModelSet Objects
+
+```python
+class QoRModelSet()
+```
+
+All fitted QoR estimators found in a model directory, addressable by node op_type.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(estimators: Optional[list[QoREstimator]] = None,
+             model_dir: str = "")
+```
+
+Index the given estimators by operator name and target column.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.load"></a>
+
+#### load
+
+```python
+@classmethod
+def load(cls, model_dir: str) -> "QoRModelSet"
+```
+
+Load every model with a JSON sidecar in ``model_dir``.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.load_from_env"></a>
+
+#### load\_from\_env
+
+```python
+@classmethod
+def load_from_env(cls) -> Optional["QoRModelSet"]
+```
+
+Load models from ``$FINN_QOR_MODEL_DIR``; None if unset, missing or empty.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.__len__"></a>
+
+#### \_\_len\_\_
+
+```python
+def __len__() -> int
+```
+
+Number of loaded estimators (over all operators and targets).
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.get"></a>
+
+#### get
+
+```python
+def get(op_type: str, target: str) -> Optional[QoREstimator]
+```
+
+Estimator for a node op_type and target column, or None if not available.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.empirical_res_estimation"></a>
+
+#### empirical\_res\_estimation
+
+```python
+def empirical_res_estimation(
+        model: ModelWrapper, fpgapart: str,
+        models: QoRModelSet) -> dict[str, dict[str, int | float]]
+```
+
+Estimate the resources of every hardware node using the fitted QoR models.
+
+Resource types without a model for the node's operator (and nodes of unsupported
+operators) use the analytical ``node_res_estimation`` instead, so the result has the
+same shape as ``finn.analysis.fpgadataflow.res_estimation.res_estimation``. Ensure that
+all nodes have unique names (GiveUniqueNodeNames) prior to calling this analysis pass.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.empirical_power_estimation"></a>
+
+#### empirical\_power\_estimation
+
+```python
+def empirical_power_estimation(
+        model: ModelWrapper,
+        models: QoRModelSet) -> dict[str, dict[str, float]]
+```
+
+Estimate the (dynamic) power of every hardware node using the fitted QoR models.
+
+The unit is that of the measurements in the microbenchmark database (mW for the CI boards).
+Nodes without a power model are reported as 0.0 (there is no analytical fallback); the
+number of such nodes is logged so that the coverage of the total is visible.
+
+---
+
 ## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
 
 Module which contains an analysis pass that estimates the number of cycles
@@ -68,7 +206,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -90,7 +228,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
 
 ---
 
@@ -119,7 +257,7 @@ Returns
     `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
         Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.interface.manage_tests"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -386,7 +524,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -415,7 +553,7 @@ it automatically gets assigned device ID 0.
 
 Returns {device_id: {node name : resources_dict}}.
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
@@ -460,7 +598,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -485,7 +623,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
