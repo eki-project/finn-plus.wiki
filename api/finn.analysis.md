@@ -2,7 +2,6 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ## Table of Contents
 
-- [finn.analysis.fpgadataflow](#finnanalysisfpgadataflow)
 - [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflow_performance)
 - [finn.analysis.fpgadataflow.empirical\_qor\_estimation](#finnanalysisfpgadataflowempirical_qor_estimation)
 - [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexp_cycles_per_layer)
@@ -14,14 +13,6 @@ This page contains the complete API reference for all modules in the `finn.analy
 - [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowres_estimation)
 - [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupported_layers)
 - [finn.analysis.verify\_custom\_nodes](#finnanalysisverify_custom_nodes)
-
----
-
-## finn.analysis.fpgadataflow
-
-Dataflow analysis utilities for FINN+.
-
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -184,6 +175,8 @@ The unit is that of the measurements in the microbenchmark database (mW for the 
 Nodes without a power model are reported as 0.0 (there is no analytical fallback); the
 number of such nodes is logged so that the coverage of the total is visible.
 
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
+
 ---
 
 ## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
@@ -206,7 +199,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -228,7 +221,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -257,7 +250,7 @@ Returns
     `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
         Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 
@@ -524,7 +517,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -553,7 +546,7 @@ it automatically gets assigned device ID 0.
 
 Returns {device_id: {node name : resources_dict}}.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -598,7 +591,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
 
 ---
 
@@ -623,7 +616,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
