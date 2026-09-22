@@ -693,7 +693,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
-| **Description** | (Optional) Specify validation dataset to be used for deployment of the PYNQ driver. |
+| **Description** | (Optional) Specify validation dataset to be used for deployment of the PYNQ driver. Supported: "mnist", "cifar" (CIFAR-10), "cifar100", "imagenet", "radioml", "unswnb15". Any other value makes the driver skip validation with a warning at runtime. |
 
 ---
 
@@ -869,5 +869,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-19 19:38:34 UTC by GitHub Actions*
-*Generated from commit: 46dfa71ef370b96f3cf066bb8038b946e4e521fa*
+*Last updated: 2026-09-22 19:19:57 UTC by GitHub Actions*
+*Generated from commit: 6a088975045df83970f832d4f33a8e8addf4f289*
