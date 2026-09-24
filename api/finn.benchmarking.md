@@ -82,7 +82,7 @@ distributing work across available tasks.
 
 - `int` - Exit code (0 for success, 1 for failure)
 
-<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
+<a id="finn.benchmarking.util"></a>
 
 ---
 
@@ -206,7 +206,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
 
 ---
 
@@ -250,7 +250,7 @@ def run()
 
 Run the multi-DNN build flow.
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.benchmarking.dut.mvau"></a>
 
 ---
 
@@ -300,7 +300,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.benchmarking.bench_base"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -339,7 +339,7 @@ Model Generation Features:
     - Adjustable spatial dimensions and channel counts
     - Flexible folding parameters (SIMD, PE, parallel_window)
 
-<a id="finn.benchmarking.dut.mvau"></a>
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
 
 ---
 
@@ -420,7 +420,7 @@ def merge_logs(log_a, log_b, log_out)
 
 Merge log files.
 
-<a id="finn.xsi.setup"></a>
+<a id="finn.transformation.general"></a>
 
 ---
 

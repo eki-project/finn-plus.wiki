@@ -33,7 +33,7 @@ def get_jinja_environment(*args, **kwargs) -> jinja2.Environment
 Return a jinja2 templating environment with a loader prepared for this template
 directory.
 
-<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 
@@ -89,7 +89,7 @@ def main() -> None
 
 Main entry point for the script.
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.templates"></a>
 
 ---
 
