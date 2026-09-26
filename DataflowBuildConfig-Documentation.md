@@ -56,7 +56,7 @@ and can raise if XSI isn't installed. build_dataflow_config must stay importable
 
 ### 🏷️ LargeFIFOMemStyle
 
-> Type of memory resource to use for large FIFOs.
+> Memory resource for the large (memory-backed) FIFOs of a build.
 
 | Option | Value |
 |--------|-------|
@@ -224,6 +224,16 @@ the FINN-generated accelerator.
 | **Type** | `str` |
 | **Default** | `'latest'` |
 | **Description** | (Only relevant if CPP_DRIVER output product is enabled) Selects C++ driver version. If set to "latest", newest version will be used. If set to commit hash, specified version will be used. |
+
+---
+
+### 📝 `debug_fifo`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | Enable FIFO debugging: the rtlsim verification steps use the fifo_gauge (behavioral FIFO model, implies verify_rtlsim_behavioral=True) which then writes per-FIFO transaction logs into <output_dir>/debug/fifo_logs. |
 
 ---
 
@@ -427,6 +437,26 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `inject_steps_after`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `dict[str, list[Any]]` |
+| **Default** | `field(default_factory=dict)` |
+| **Description** | Inject custom steps after named steps. Dict mapping step names to a list of steps (callables or importable step names, see `steps`) to run after that step. Example: inject_steps_after={"step_tidy_up": [my_custom_verification]} |
+
+---
+
+### 📝 `inject_steps_before`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `dict[str, list[Any]]` |
+| **Default** | `field(default_factory=dict)` |
+| **Description** | Inject custom steps before named steps. Dict mapping step names to a list of steps (callables or importable step names, see `steps`) to run before that step. Example: inject_steps_before={"step_convert_to_hw": [my_custom_analysis]} |
+
+---
+
 ### 📝 `instrumentation_avg_n`
 
 | Property | Value |
@@ -453,7 +483,7 @@ the FINN-generated accelerator.
 |----------|-------|
 | **Type** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle) |
 | **Default** | [`LargeFIFOMemStyle`](#%EF%B8%8F-largefifomemstyle)`.AUTO` |
-| **Description** | (Only relevant when auto_fifo_depths is enabled) Memory resource type for large FIFOs. |
+| **Description** | Memory resource for the large FIFOs, i.e. those that fifo.sv would back with block RAM or URAM (deeper than 257 entries at 5 bit or more). Shallower FIFOs keep the shift register / LUTRAM the RTL selects for them. AUTO leaves the choice to the RTL, which takes URAM for every FIFO deeper than 2028 entries; set BRAM on devices whose URAM is needed for weight memories. Applied to all FIFO sizing strategies, and recorded in the fifo_sizing.json report / fifo_config_file per FIFO. |
 
 ---
 
@@ -567,6 +597,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `requant_bitwidth_threshold`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `Optional[int]` |
+| **Default** | `9` |
+| **Description** | (Optional) Bitwidth threshold for choosing between Requant and Thresholding for MultiThreshold nodes. When output bitwidth >= this threshold, Requant is preferred (if thresholds are uniform). When output bitwidth < threshold, Thresholding is used. Requant is more efficient for high bitwidths. Default is 9 (use Requant for 9+ bit outputs, Thresholding for 8-bit and below). |
+
+---
+
 ### 📝 `save_intermediate_models`
 
 | Property | Value |
@@ -604,16 +644,6 @@ the FINN-generated accelerator.
 | **Type** | `Path \| None` |
 | **Default** | `None` |
 | **Description** | (Optional) Path to configuration JSON file in which user can specify a preferred implementation style (HLS or RTL) for each node. The SpecializeLayers transformation picks up these settings and if possible fulfills the desired implementation style for each layer by converting the node into its HLS or RTL variant. Will be applied with :py:mod:`finn.transformation.general.ApplyConfig` |
-
----
-
-### 📝 `split_large_fifos`
-
-| Property | Value |
-|----------|-------|
-| **Type** | `bool` |
-| **Default** | `True` |
-| **Description** | Whether FIFO nodes with depth larger than 32768 will be split. Allow to configure very large FIFOs in the fifo_config_file. |
 
 ---
 
@@ -777,6 +807,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `verify_rtlsim_behavioral`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | Use behavioral simulation for rtlsim verification steps. When True, passes -define FINN_SIMULATION to xelab, enabling faster behavioral models for DSP-heavy modules (MVU, LayerNorm, Elementwise) and fifo_gauge (with debug capabilities) instead of the synthesizable fifo.sv. Does not affect FIFO sizing which always uses behavioral simulation. |
+
+---
+
 ### 📝 `verify_save_full_context`
 
 | Property | Value |
@@ -869,5 +909,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-22 19:19:57 UTC by GitHub Actions*
-*Generated from commit: 6a088975045df83970f832d4f33a8e8addf4f289*
+*Last updated: 2026-09-26 11:08:47 UTC by GitHub Actions*
+*Generated from commit: 2d848c94842a9936942a0675a1ee30d6f72e7895*
