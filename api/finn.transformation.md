@@ -6535,6 +6535,26 @@ def __init__(report_dir,
 
 Initialize instance.
 
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation.run_vivado_tcl"></a>
+
+#### run\_vivado\_tcl
+
+```python
+def run_vivado_tcl(script, tmp_dir, name)
+```
+
+Write the given Tcl script into tmp_dir and run it through Vivado in batch mode.
+
+<a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation.run_bash_script"></a>
+
+#### run\_bash\_script
+
+```python
+def run_bash_script(script, tmp_dir, name)
+```
+
+Write the given shell script into tmp_dir and run it.
+
 <a id="finn.transformation.fpgadataflow.vivado_power_estimation.VivadoPowerEstimation.apply"></a>
 
 #### apply
