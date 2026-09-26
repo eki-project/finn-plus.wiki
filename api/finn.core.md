@@ -80,13 +80,28 @@ Execute two ONNX models and compare their outputs using given function.
 
 compare_fxn should take in two tensors and return a Boolean
 
-<a id="finn.core.rtlsim_exec"></a>
+<a id="finn.core"></a>
 
 ---
 
 ## finn.core.rtlsim\_exec
 
 Manage execution of RTL based simulation.
+
+<a id="finn.core.rtlsim_exec.has_s_axis_port"></a>
+
+#### has\_s\_axis\_port
+
+```python
+def has_s_axis_port(node_onnx: NodeProto, node_inp_ind: int) -> bool
+```
+
+Whether input ``node_inp_ind`` of ``node_onnx`` is backed by an s_axis port.
+
+Mirrors the skip rule in CreateStitchedIP.connect_s_axis_external: an input
+beyond the node's declared s_axis interfaces gets no external port and does
+not consume an s_axis_<n> index. Requant_rtl in MLO mode is such a case, as
+it packs its bias (input[2]) into the input[1] parameter memstream.
 
 <a id="finn.core.rtlsim_exec.prep_rtlsim_io_dict"></a>
 
@@ -143,7 +158,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end.
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.core.onnx_exec"></a>
 
 ---
 

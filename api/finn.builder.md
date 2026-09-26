@@ -205,7 +205,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder.build_dataflow_config"></a>
+<a id="finn.builder"></a>
 
 ---
 
@@ -494,6 +494,43 @@ def step_generate_estimate_reports(model: ModelWrapper,
 
 Generate per-layer resource and cycle estimates using analytical models.
 
+<a id="finn.builder.build_dataflow_steps.step_minimize_bit_width_datatype_only"></a>
+
+#### step\_minimize\_bit\_width\_datatype\_only
+
+```python
+@register_build_dataflow_step()
+def step_minimize_bit_width_datatype_only(
+        model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Datatype-based bit width minimization, upstream's first pass (Xilinx#1700): uses
+the worst-case bounds of the annotated datatypes instead of the actual values.
+
+The FINN+ default step sequence runs step_minimize_bit_width_initial (value-based)
+at this point instead: the onnx-passes frontend annotates integer initializers with
+an INT64 placeholder that a datatype-only pass leaves in place, so specialization
+would still see the inflated widths. This step is kept for configurations ported
+from upstream.
+
+<a id="finn.builder.build_dataflow_steps.step_minimize_bit_width_initial"></a>
+
+#### step\_minimize\_bit\_width\_initial
+
+```python
+@register_build_dataflow_step()
+def step_minimize_bit_width_initial(model: ModelWrapper,
+                                    cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+First pass of weight and accumulator bit width minimization, run right after the
+conversion to HW layers. Datatype inference alone leaves placeholder widths behind
+(e.g. 32 bit results of integer MatMul/Add or the 64 bit annotations of integer
+initializers from the ONNX passes frontend), which would otherwise be what layer
+specialization and folding base their decisions on, such as whether a layer fits
+the DSP datapaths of an RTL implementation. step_minimize_bit_width repeats the
+minimization after specialization for the implementation specific adjustments.
+
 <a id="finn.builder.build_dataflow_steps.step_minimize_bit_width"></a>
 
 #### step\_minimize\_bit\_width
@@ -505,17 +542,6 @@ def step_minimize_bit_width(model: ModelWrapper,
 ```
 
 Tighten the weight and accumulator bit widths for each layer.
-
-<a id="finn.builder.build_dataflow_steps.verify_mlo"></a>
-
-#### verify\_mlo
-
-```python
-def verify_mlo(model: ModelWrapper, cfg: DataflowBuildConfig,
-               step: str) -> None
-```
-
-Verify a multi-layer offload model via RTL simulation.
 
 <a id="finn.builder.build_dataflow_steps.step_create_stitched_ip"></a>
 
@@ -718,7 +744,27 @@ def step_loop_rolling(model: ModelWrapper,
 Roll a repeating sequence of layers into a loop. PyTorch metadata node hierarchy
 is used to indicate the loop structure.
 
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.builder.build_dataflow_steps.step_assign_ddr_weight_offsets"></a>
+
+#### step\_assign\_ddr\_weight\_offsets
+
+```python
+@register_build_dataflow_step()
+def step_assign_ddr_weight_offsets(model: ModelWrapper,
+                                   cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+MLO only: assign DDR address offsets for streamed weights.
+
+Must run before step_hw_codegen, because PrepareIP bakes the assigned
+address_offset into the generated RTL, and after folding/bit-width
+minimization, because the offsets depend on the final weight layout.
+No-op unless MLO is enabled. AssignMemoryOffset itself skips any FINNLoop
+node whose mem_type attribute is not "DDR".
+
+Any FINNLoop whose mem_type is still unset is resolved here.
+
+<a id="finn.builder.build_dataflow"></a>
 
 ---
 
@@ -748,7 +794,7 @@ def step_convert_final_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Convert the final elementwise-binary and label-select layers to hardware operations.
 
-<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
+<a id="finn.builder.custom_step_library.resnet"></a>
 
 ---
 
@@ -809,7 +855,7 @@ def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library.conv1d"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -924,7 +970,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
@@ -1003,7 +1049,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.builder.custom_step_library.general"></a>
 
 ---
 
@@ -1141,7 +1187,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.builder.build_dataflow_steps"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 

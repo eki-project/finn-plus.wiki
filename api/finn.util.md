@@ -15,13 +15,15 @@ This page contains the complete API reference for all modules in the `finn.util`
 - [finn.util.hls](#finnutilhls)
 - [finn.util.logging](#finnutillogging)
 - [finn.util.memutil](#finnutilmemutil)
-- [finn.util.mlo\_sim](#finnutilmlo_sim)
 - [finn.util.multiprocessing](#finnutilmultiprocessing)
 - [finn.util.onnxscript\_helpers](#finnutilonnxscript_helpers)
 - [finn.util.platforms](#finnutilplatforms)
+- [finn.util.resource\_models](#finnutilresource_models)
 - [finn.util.resources](#finnutilresources)
+- [finn.util.rtlsim](#finnutilrtlsim)
 - [finn.util.settings](#finnutilsettings)
 - [finn.util.slurmutil](#finnutilslurmutil)
+- [finn.util.torch\_hw\_modules](#finnutiltorch_hw_modules)
 - [finn.util.verification](#finnutilverification)
 - [finn.util.vivado](#finnutilvivado)
 
@@ -152,6 +154,16 @@ def get_vivado_root() -> str
 
 Return the root directory that Vivado is installed into.
 
+<a id="finn.util.basic.get_vivado_version"></a>
+
+#### get\_vivado\_version
+
+```python
+def get_vivado_version() -> tuple[int, int] | None
+```
+
+Extract Vivado version as (year, minor) tuple from XILINX_VIVADO.
+
 <a id="finn.util.basic.get_liveness_threshold_cycles"></a>
 
 #### get\_liveness\_threshold\_cycles
@@ -160,8 +172,45 @@ Return the root directory that Vivado is installed into.
 def get_liveness_threshold_cycles() -> int
 ```
 
-Return the number of no-output cycles rtlsim will wait before assuming
-the simulation is not finishing and throwing an exception.
+Return the ``LIVENESS_THRESHOLD`` environment override (in cycles) for the
+rtlsim watchdog. Defaults to 1000000 if unset.
+
+<a id="finn.util.basic.get_watchdog_timeout_cycles"></a>
+
+#### get\_watchdog\_timeout\_cycles
+
+```python
+def get_watchdog_timeout_cycles(
+        cycles_estimate: int | float | None = None) -> int
+```
+
+Return the effective number of no-output cycles rtlsim will wait before
+assuming the simulation is not finishing and throwing an exception. This is
+the derived cycle estimate raised to at least the ``LIVENESS_THRESHOLD``
+override; with no estimate, the override alone is used.
+
+<a id="finn.util.basic.get_rtlsim_timeout_error_message"></a>
+
+#### get\_rtlsim\_timeout\_error\_message
+
+```python
+def get_rtlsim_timeout_error_message(
+        threshold: int | float,
+        cycles_estimate: int | float | None = None) -> str
+```
+
+Return an actionable RTL simulation timeout error message.
+
+<a id="finn.util.basic.fifo_rtl_files"></a>
+
+#### fifo\_rtl\_files
+
+```python
+def fifo_rtl_files(abspath: bool = True, gauge: bool = False) -> list[str]
+```
+
+Return the shared FIFO RTL sources, referenced in place so that the flat
+elaboration namespace only ever sees one declaration of module fifo.
 
 <a id="finn.util.basic.make_build_dir"></a>
 
@@ -175,6 +224,20 @@ def make_build_dir(prefix: str = "",
 Create a folder with given prefix to be used as a build dir.
 Use this function instead of tempfile.mkdtemp to ensure any generated files
 will survive on the host after the FINN Docker container exits.
+
+<a id="finn.util.basic.robust_rmtree"></a>
+
+#### robust\_rmtree
+
+```python
+def robust_rmtree(path: str | Path | None,
+                  retries: int = 6,
+                  initial_delay: float = 0.1,
+                  backoff: float = 2.0) -> None
+```
+
+Remove a directory tree with retries for transient NFS cleanup races.
+Retries ``ENOTEMPTY``/``EBUSY``. Other errors propagate immediately.
 
 <a id="finn.util.basic.VerboseCalledProcessError"></a>
 
@@ -228,6 +291,31 @@ def which(program: str | Path) -> str | Path | None
 ```
 
 Python equivalent of the shell cmd 'which'.
+
+<a id="finn.util.basic.resolve_xilinx_tool"></a>
+
+#### resolve\_xilinx\_tool
+
+```python
+def resolve_xilinx_tool(tool_name: str) -> str
+```
+
+Resolve the command used to invoke a Xilinx tool. Update the following
+list if new tools use this resolver.
+
+Default names:
+- vivado
+- vitis_hls
+- vitis-run
+- v++
+- xelab
+
+With FINN_TOOL_DIR_OVERRIDE set, the command resolves to
+<override>/<tool_name>, otherwise the bare tool_name is used.
+The single directory override is all a tool-wrapping site (e.g. an LSF
+bsub dispatcher) needs: point it at a shim dir whose filenames match the
+bare tool names. Raises FileNotFoundError when the resolved command is
+not found, so all the default names must have a corresponding shim filename.
 
 <a id="finn.util.basic.CppBuilder"></a>
 
@@ -340,6 +428,19 @@ architecture for proper resource utilization and optimization.
   - "DSP48E1" for 7-series FPGAs
   - "DSP48E2" for UltraScale/UltraScale+ FPGAs
 
+<a id="finn.util.basic.get_dsp_datapath_limits"></a>
+
+#### get\_dsp\_datapath\_limits
+
+```python
+def get_dsp_datapath_limits(dsp_block)
+```
+
+Return the maximum (activation, weight, accumulator) operand widths in bits
+that fit the datapath of the given DSP block. These correspond to the DSP B, A
+and P ports respectively. Widths exceeding these limits would be silently
+truncated (or fail synthesis) if mapped onto the DSP-based RTL MVU.
+
 <a id="finn.util.basic.get_driver_shapes"></a>
 
 #### get\_driver\_shapes
@@ -348,9 +449,46 @@ architecture for proper resource utilization and optimization.
 def get_driver_shapes(model: ModelWrapper) -> dict
 ```
 
-Get all the IO shapes for the driver.
+Collect the I/O tensor information the generated driver needs from a
 
-<a id="finn.util.multiprocessing"></a>
+partitioned model: datatypes, normal/folded/packed shapes and the IODMA
+instance names of all graph inputs and outputs.
+
+Follows each graph input/output into its StreamingDataflowPartition and the
+neighbouring partition to derive the folded shape from the first/last
+dataflow node, and packs a dummy tensor to obtain the packed byte shape.
+
+**Arguments**:
+
+- `model`: Parent model after CreateDataflowPartition (and IODMA insertion)
+
+**Returns**:
+
+Dictionary with keys ``idt``, ``idma_names``, ``ishape_normal``,
+``ishape_folded``, ``ishape_packed`` and their ``o*`` counterparts
+
+<a id="finn.util.basic.resolve_resize_param_input"></a>
+
+#### resolve\_resize\_param\_input
+
+```python
+def resolve_resize_param_input(model: ModelWrapper,
+                               node: "NodeProto") -> tuple[int, bool]
+```
+
+Identify which input of an ONNX Resize node carries the resampling
+parameter, across the different opset input signatures, and whether that
+parameter is a target output size (``sizes``) rather than ``scales``.
+
+Returns a ``(param_index, is_sizes)`` tuple where ``param_index`` is the
+index into ``node.input`` and ``is_sizes`` is True if the parameter is a
+``sizes`` input. Handles:
+
+* ``(X, scales)`` (Resize-10)                  -> ``(1, False)``
+* ``(X, roi, scales)`` (Resize-11+, no sizes)  -> ``(2, False)``
+* ``(X, roi, scales, sizes)`` (Resize-11+)     -> ``(2, False)`` or ``(3, True)``
+
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -404,7 +542,7 @@ def extract_model_config_consolidate_shuffles(model: "ModelWrapper",
 
 Export flow that takes into consideration how Shuffle operations have been decomposed.
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.hbm_mock"></a>
 
 ---
 
@@ -445,7 +583,7 @@ def adjacency_list(
 
 Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.torch_hw_modules"></a>
 
 ---
 
@@ -476,6 +614,7 @@ packing.
 
 **Examples**:
 
+  
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 4) = "0xe"
   
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 8) = "0x0e"
@@ -496,6 +635,7 @@ Convert a hex string into a NumPy array of dtype uint8.
 
 **Example**:
 
+  
   hexstring2npbytearray("0f01") = array([15,  1], dtype=uint8)
 
 <a id="finn.util.data_packing.npbytearray2hexstring"></a>
@@ -510,6 +650,7 @@ Convert a NumPy array of uint8 dtype into a hex string.
 
 **Example**:
 
+  
   npbytearray2hexstring(array([15,  1], dtype=uint8)) = "0x0f01"
 
 <a id="finn.util.data_packing.pack_innermost_dim_as_hex_string"></a>
@@ -529,6 +670,7 @@ strings using array2hexstring.
 
 **Examples**:
 
+  
   A = [[1, 1, 1, 0], [0, 1, 1, 0]]
   
   eA = ["0e", "06"]
@@ -623,8 +765,7 @@ not None it will also be saved as a npy file.
 def finnpy_to_packed_bytearray(ndarray,
                                dtype,
                                reverse_inner=False,
-                               reverse_endian=False,
-                               fast_mode=False)
+                               reverse_endian=False)
 ```
 
 Given a numpy ndarray with FINN DataType dtype, pack the innermost
@@ -633,11 +774,37 @@ The packed innermost dimension will be padded to the nearest multiple
 of 8 bits. The returned ndarray has the same number of dimensions as the
 input.
 
-If fast_mode is enabled, will attempt to use shortcuts  to save
-on runtime for certain cases:
-* 8-bit ndarray -> 8-bit
-* ndarray -> 1-bit and total bits % 8 == 0
-This mode is currently not well-tested, use at your own risk!
+Three packing paths are tried in order:
+* whole-byte dtypes in a matching native container -> byte views/flips only
+* 1-bit dtypes with no padding and both reverses -> direct np.packbits
+* everything else -> general bit-level packing
+
+Can return a non-contiguous ndarray. Use np.ascontiguousarray or np.copy to
+make it contiguous.
+
+<a id="finn.util.data_packing.finnpy_to_int_array"></a>
+
+#### finnpy\_to\_int\_array
+
+```python
+def finnpy_to_int_array(ndarray, dtype)
+```
+
+Encode a float32 container ndarray into an unsigned-integer ndarray whose
+values are the target_bits-wide bit pattern of each element. Container is the
+smallest uint that fits target_bits.
+
+<a id="finn.util.data_packing.int_array_to_packed_bytearray"></a>
+
+#### int\_array\_to\_packed\_bytearray
+
+```python
+def int_array_to_packed_bytearray(int_array, target_bits)
+```
+
+Pack the innermost dimension of an unsigned-integer ndarray into uint8
+bytes, MSB-first with value 0 occupying the most significant bits and the
+word left-padded to the nearest multiple of 8 bits.
 
 <a id="finn.util.data_packing.packed_bytearray_to_finnpy"></a>
 
@@ -666,7 +833,7 @@ def prepare_values(packed_bytearray, dtype, output_shape, reverse_inner,
                    reverse_endian)
 ```
 
-Unpack bytes into an integer array matching dtype bitwidth.
+Unpack a byte array into an unsigned integer array with one element per value of `dtype`.
 
 <a id="finn.util.data_packing.unsiged_array_to_signed"></a>
 
@@ -676,7 +843,7 @@ Unpack bytes into an integer array matching dtype bitwidth.
 def unsiged_array_to_signed(data_array, bitsize)
 ```
 
-Convert an unsigned integer array to signed with sign extension.
+Sign-extend `bitsize`-bit unsigned values into a signed numpy integer array.
 
 <a id="finn.util.data_packing.packed_bytearray_to_finnpy_fast"></a>
 
@@ -686,7 +853,7 @@ Convert an unsigned integer array to signed with sign extension.
 def packed_bytearray_to_finnpy_fast(packed_bytearray, dtype, output_shape)
 ```
 
-Fast path for unpacking byte arrays into float32 arrays.
+Reinterpret the byte array with the datatype's native numpy type and cast to float32.
 
 <a id="finn.util.data_packing.data_prepared_to_finnpy_bipolar"></a>
 
@@ -696,7 +863,7 @@ Fast path for unpacking byte arrays into float32 arrays.
 def data_prepared_to_finnpy_bipolar(data_prepared)
 ```
 
-Convert prepared integer data into bipolar float32 values.
+Convert unpacked {0, 1} values into bipolar {-1, +1} float32 values.
 
 <a id="finn.util.data_packing.data_prepared_to_finnpy_ternary"></a>
 
@@ -706,7 +873,7 @@ Convert prepared integer data into bipolar float32 values.
 def data_prepared_to_finnpy_ternary(data_prepared)
 ```
 
-Convert prepared integer data into ternary float32 values.
+Convert unpacked 2-bit ternary values into {-1, 0, +1} float32 values.
 
 <a id="finn.util.data_packing.data_prepared_to_finnpy_fixed"></a>
 
@@ -716,7 +883,7 @@ Convert prepared integer data into ternary float32 values.
 def data_prepared_to_finnpy_fixed(data_prepared, dtype)
 ```
 
-Convert prepared integer data into fixed-point float32 values.
+Convert unpacked fixed-point bit patterns into float32 values.
 
 <a id="finn.util.data_packing.data_prepared_to_finnpy_int"></a>
 
@@ -726,7 +893,7 @@ Convert prepared integer data into fixed-point float32 values.
 def data_prepared_to_finnpy_int(data_prepared, dtype)
 ```
 
-Convert prepared integer data into signed or unsigned float32 values.
+Convert unpacked integer bit patterns into float32 values, sign-extending if signed.
 
 <a id="finn.util.data_packing.packed_bytearray_to_finnpy_float"></a>
 
@@ -739,7 +906,7 @@ def packed_bytearray_to_finnpy_float(packed_bytearray,
                                      reverse_endian=False)
 ```
 
-Unpack packed bytes into float arrays for FLOAT datatypes.
+Reinterpret the byte array as big-endian floats and return them as float32.
 
 <a id="finn.util.data_packing.to_external_tensor"></a>
 
@@ -752,7 +919,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -784,7 +951,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -1054,7 +1221,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNVitisLinkConfigError.
 
-<a id="finn.util.memutil"></a>
+<a id="finn.util.resource_models"></a>
 
 ---
 
@@ -1114,7 +1281,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -1177,13 +1344,23 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.config"></a>
+<a id="finn.util.slurmutil"></a>
 
 ---
 
 ## finn.util.fpgadataflow
 
 Utility functions for working with fpgadataflow nodes in ONNX graphs.
+
+<a id="finn.util.fpgadataflow.is_mlo"></a>
+
+#### is\_mlo
+
+```python
+def is_mlo(model: ModelWrapper) -> bool
+```
+
+Return True if the model is an MLO model (contains FINNLoop), False otherwise.
 
 <a id="finn.util.fpgadataflow.is_fpgadataflow_node"></a>
 
@@ -1289,7 +1466,56 @@ Get the path to the XO file of the submodel of the given node. Raises an error i
 path does not point to an existing file or the metadata prop does not exist.
 The path to the xo must not necessarily point to an existing file.
 
-<a id="finn.util.mlo_sim"></a>
+<a id="finn.util.fpgadataflow.detect_hls_rtl_dsp_conflict"></a>
+
+#### detect\_hls\_rtl\_dsp\_conflict
+
+```python
+def detect_hls_rtl_dsp_conflict(
+        model: ModelWrapper,
+        check_subgraphs: bool = True) -> tuple[bool, list[str], list[str]]
+```
+
+Detect if model contains both floating-point HLS ops and RTL LayerNorm.
+
+This combination causes incorrect simulation results in xsim due to DSP
+primitive initialization conflicts. The hardware is correct - only
+simulation is affected.
+
+HLS ops that use floating-point and trigger the conflict:
+- HLS Elementwise ops with FLOAT32 datatypes
+- LayerNorm_hls (uses hls::rsqrt)
+- Requant_hls with FLOAT32 input
+
+**Arguments**:
+
+- `model` - ModelWrapper to check
+- `check_subgraphs` - If True, also check inside FINNLoop bodies
+  
+
+**Returns**:
+
+  Tuple of (has_conflict, hls_fp_ops, rtl_dsp_ops)
+
+<a id="finn.util.fpgadataflow.warn_hls_rtl_dsp_conflict"></a>
+
+#### warn\_hls\_rtl\_dsp\_conflict
+
+```python
+def warn_hls_rtl_dsp_conflict(model: ModelWrapper,
+                              verification_type: str,
+                              output_dir: str | Path | None = None) -> bool
+```
+
+Check for HLS+RTL DSP conflict and issue a warning if detected.
+
+Used before running rtlsim verification: when the model contains both HLS
+floating-point ops and RTL LayerNorm, xsim produces incorrect results due
+to conflicting DSP primitive initializations.
+
+Returns True if a conflict was detected (and verification should be skipped).
+
+<a id="finn.util.execution"></a>
 
 ---
 
@@ -1359,7 +1585,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.hls"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -1404,7 +1630,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.resources"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -1576,7 +1802,7 @@ def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
 
 Exit the context and stop the display.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.rtlsim"></a>
 
 ---
 
@@ -1624,47 +1850,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
-
----
-
-## finn.util.mlo\_sim
-
-Module contains helpers for handling the MLO rtlsimulation. It instantiates
-aximm simulation tasks for handling the aximm interfaces.
-
-<a id="finn.util.mlo_sim.is_mlo"></a>
-
-#### is\_mlo
-
-```python
-def is_mlo(model: ModelWrapper) -> bool
-```
-
-Return True if the model is an MLO model, false otherwise.
-
-<a id="finn.util.mlo_sim.dat_file_to_numpy_array"></a>
-
-#### dat\_file\_to\_numpy\_array
-
-```python
-def dat_file_to_numpy_array(file_path: Path) -> NDArray[np.uint8]
-```
-
-Load a .dat file of hex strings into a uint8 numpy array.
-
-<a id="finn.util.mlo_sim.mlo_prehook_func_factory"></a>
-
-#### mlo\_prehook\_func\_factory
-
-```python
-def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
-```
-
-Construct a prehook function to
-setup the axi memory mapped interfaces for MLO validation using a function factory.
-
-<a id="finn.util.logging"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -1710,7 +1896,7 @@ still single-threaded, so that the start method is in effect for every later
 
   The start method now in effect.
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -2052,7 +2238,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.verification"></a>
+<a id="finn.util.data_packing"></a>
 
 ---
 
@@ -2518,7 +2704,39 @@ def compute_resources() -> list[list[int]]
 
 Return per-SLR compute resources.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
+
+---
+
+## finn.util.resource\_models
+
+Resource models for hardware custom ops.
+
+So far this holds the cost/style model for finn-rtllib/fifo/hdl/fifo.sv, mirrored in
+Python so the style decision and the estimators share one description of it; further
+op resource models can be added here. W is the padded stream width.
+
+Coefficients marked "fitted" come from out-of-context Vivado runs (2026.1, xczu7ev and
+xcvc1902) over every style, both memory geometries, widths 1..256 and depths 2..262145;
+everything else is exact, read off the RTL or a datasheet. Tile counts are exact, LUTs
+land within a few percent.
+
+Keep _resolve() in sync with fifo.sv:84-90;
+tests/fpgadataflow/test_fifo_ram_style_mirror.py fails if it drifts from the RTL.
+
+<a id="finn.util.resource_models.BRAM_MIN_ABITS"></a>
+
+#### BRAM\_MIN\_ABITS
+
+RAMB18 at its deepest aspect, 512 x 36
+
+<a id="finn.util.resource_models.URAM_MIN_ABITS"></a>
+
+#### URAM\_MIN\_ABITS
+
+URAM288 is a fixed 4096 x 72
+
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -2594,7 +2812,62 @@ per resource to fit the model. For example, {"LUT": 2.4} would mean that
 In case that a device or the model estimate does not have the requested
 resource, None is returned.
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util.hls"></a>
+
+---
+
+## finn.util.rtlsim
+
+Helpers for RTL simulation: MLO pre-hook setup and performance metrics annotation.
+
+<a id="finn.util.rtlsim.annotate_rtlsim_performance"></a>
+
+#### annotate\_rtlsim\_performance
+
+```python
+def annotate_rtlsim_performance(rtlsim_stats: dict[str, Any], batch_size: int,
+                                clock_period_ns: float) -> dict[str, Any]
+```
+
+Add latency and throughput metrics to raw XSI simulation statistics.
+
+Overall throughput includes pipeline fill and is available for any completed
+run. Steady-state throughput requires at least two completed output frames;
+one frame provides latency only and cannot define an output-to-output rate.
+
+**Arguments**:
+
+- `rtlsim_stats` - Dictionary of raw statistics from XSI simulation
+- `batch_size` - Number of frames simulated
+- `clock_period_ns` - Clock period in nanoseconds
+  
+
+**Returns**:
+
+  Updated rtlsim_stats dictionary with computed metrics
+
+<a id="finn.util.rtlsim.dat_file_to_numpy_array"></a>
+
+#### dat\_file\_to\_numpy\_array
+
+```python
+def dat_file_to_numpy_array(file_path: Path | str) -> NDArray[np.uint8]
+```
+
+Load a .dat file of hex strings into a uint8 numpy array.
+
+<a id="finn.util.rtlsim.mlo_prehook_func_factory"></a>
+
+#### mlo\_prehook\_func\_factory
+
+```python
+def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
+```
+
+Construct a prehook function to
+setup the axi memory mapped interfaces for MLO validation using a function factory.
+
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -2639,7 +2912,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -2735,7 +3008,88 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 
 Return number of slurm workers while considering memory allocation.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.verification"></a>
+
+---
+
+## finn.util.torch\_hw\_modules
+
+PyTorch modules that match FINN hardware-layer behavior.
+
+These modules are intended as drop-in PyTorch layers for modelling the
+functional behavior of FINN hardware layers before conversion to HWCustomOps.
+
+<a id="finn.util.torch_hw_modules.PWPolyFFunction"></a>
+
+## PWPolyFFunction Objects
+
+```python
+class PWPolyFFunction(torch.autograd.Function)
+```
+
+Emit a single PWPolyFunction ONNX node during torch.onnx export.
+
+The ``symbolic`` hook is only honored by the TorchScript-based exporter, so
+export with ``dynamo=False`` (the dynamo exporter traces through ``forward``
+and emits the decomposed polynomial evaluation instead).
+
+<a id="finn.util.torch_hw_modules.PWPolyFFunction.forward"></a>
+
+#### forward
+
+```python
+@staticmethod
+def forward(ctx, x, coeffs, neg_clamp_val, pos_clamp_val, func, K, degree)
+```
+
+Evaluate the piecewise polynomial activation on `x`.
+
+<a id="finn.util.torch_hw_modules.PWPolyFFunction.symbolic"></a>
+
+#### symbolic
+
+```python
+@staticmethod
+def symbolic(g, x, coeffs, neg_clamp_val, pos_clamp_val, func, K, degree)
+```
+
+Emit a qonnx PWPolyFunction node carrying func, K and degree during ONNX export.
+
+<a id="finn.util.torch_hw_modules.PWPolyFActivation"></a>
+
+## PWPolyFActivation Objects
+
+```python
+class PWPolyFActivation(nn.Module)
+```
+
+Drop-in activation matching FINN's PWPolyF RTL behavior.
+
+Approximates nonlinear activations using piecewise polynomials over
+segments defined by FP32 bit extraction. The polynomial is evaluated via
+Horner's method to match the DSPFP32 FMA chain used by the RTL.
+
+<a id="finn.util.torch_hw_modules.PWPolyFActivation.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(func="gelu", K=3, degree=2, fit_samples=1000)
+```
+
+Initialize the activation and fit the polynomial coefficients for `func`.
+
+<a id="finn.util.torch_hw_modules.PWPolyFActivation.forward"></a>
+
+#### forward
+
+```python
+def forward(x)
+```
+
+Apply the piecewise polynomial activation to `x`.
+
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -2861,7 +3215,7 @@ simulated execution context, writing the table to ``report_path``.
 Returns the comparison rows, or None if no Python reference could be obtained (a warning is
 logged in that case, the verification step itself is unaffected).
 
-<a id="finn.util.hbm_mock"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
@@ -2870,24 +3224,54 @@ logged in that case, the verification step itself is unaffected).
 Vivado-related utility functions for FINN.
 
 This module provides utilities for working with Xilinx Vivado, including
-out-of-context synthesis, project creation, and other Vivado-related operations.
+out-of-context place & route of the stitched IP design and report parsing.
 
-<a id="finn.util.vivado.out_of_context_synth"></a>
+<a id="finn.util.vivado.parse_ooc_synth_results"></a>
 
-#### out\_of\_context\_synth
+#### parse\_ooc\_synth\_results
 
 ```python
-def out_of_context_synth(
-        verilog_dir: str | Path,
-        top_name: str,
-        float_ip_tcl: list[str],
-        fpga_part: str = "xczu3eg-sbva484-1-e",
-        clk_name: str = "ap_clk_0",
-        clk_period_ns: float = 5.0,
-        post_synth_verilog: bool = False) -> dict[str, str | float]
+def parse_ooc_synth_results(report_dir: str | Path) -> dict[str, Any] | None
 ```
 
-Run out-of-context Vivado synthesis, return resources and slack.
+Parse OOC synthesis results from Vivado report files.
+
+This function parses the utilization, timing, and power reports generated
+by CreateStitchedIP with run_pnr=True. The reports are in Vivado's native
+text format, which is parsed on the Python side for better maintainability.
+
+**Arguments**:
+
+- `report_dir` - Path to the directory containing the OOC report files
+  (ooc_utilization.rpt, ooc_timing.rpt, ooc_power.rpt, ooc_metadata.txt)
+  
+
+**Returns**:
+
+  Dictionary with resource utilization, timing, and power metrics
+  including calculated fmax_mhz, or None if the report files don't exist.
+
+<a id="finn.util.vivado.run_ooc_pnr"></a>
+
+#### run\_ooc\_pnr
+
+```python
+def run_ooc_pnr(vivado_stitch_proj_dir: str | Path,
+                prjname: str,
+                block_name: str,
+                clk_period_ns: float,
+                clk_name: str = "ap_clk") -> Path
+```
+
+Open an existing stitched-IP Vivado project, make sure it is synthesized
+out-of-context, then run opt/place/route and write the OOC report files
+(ooc_utilization.rpt, ooc_timing.rpt, ooc_power.rpt, ooc_metadata.txt) into
+the project directory. Returns the project directory; use
+:func:`parse_ooc_synth_results` to read the reports.
+
+This mirrors the ``run_pnr`` path of ``CreateStitchedIP`` but can be invoked
+as a separate build step on a project that was already created and
+(optionally) synthesized.
 
 <a id="finn.util.vivado.check_vitis_envvars"></a>
 
@@ -2899,7 +3283,7 @@ def check_vitis_envvars() -> None
 
 Check environment variables for Vitis installation.
 
-<a id="finn.util.settings"></a>
+<a id="finn.util.resources"></a>
 
 ---
 
