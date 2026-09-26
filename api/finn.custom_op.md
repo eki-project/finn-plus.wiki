@@ -3269,8 +3269,9 @@ def pragmas()
 
 Generate C++ pragmas to be inserted into the main function.
 
-Creates HLS interface directives specifying how to create RTL ports for
-the top-level function arguments in both C++ simulation and ipgen-blackboxfunction.
+Makes the top-level function a dataflow region and creates HLS interface
+directives specifying how to create RTL ports for the top-level function
+arguments in both C++ simulation and ipgen-blackboxfunction.
 
 <a id="finn.custom_op.fpgadataflow.hls.attention_hls.ScaledDotProductAttention_hls.get_verilog_top_module_intf_names"></a>
 
