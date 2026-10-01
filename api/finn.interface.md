@@ -430,6 +430,22 @@ With a live display and multithreading update all dependencies that are outdated
 
 Manage FINNs testsuite.
 
+<a id="finn.interface.manage_tests.resolve_tests_dir"></a>
+
+#### resolve\_tests\_dir
+
+```python
+def resolve_tests_dir(tests_dir: Path | None) -> Path
+```
+
+Locate the test suite and check that its tooling is installed.
+
+The suite is the tests/ directory of a repository checkout and is not part of the pip
+package. It is taken from the argument, or else from ./tests of the current directory.
+The environment is deliberately not consulted: a FINN_TESTS variable exported by a shell
+profile would silently point every other checkout or worktree at the wrong suite.
+Raises a FINNUserError explaining what is missing otherwise.
+
 <a id="finn.interface.manage_tests.run_doctests"></a>
 
 #### run\_doctests
@@ -445,10 +461,18 @@ Run all doctests in FINN and report if any failed.
 #### run\_test
 
 ```python
-def run_test(variant: str, num_workers: str, args: str = "") -> None
+def run_test(variant: str,
+             num_workers: str,
+             tests_dir: Path,
+             args: str = "") -> None
 ```
 
 Run a given test variant with the given number of workers.
+
+The test suite at tests_dir (see resolve_tests_dir) is run against the installed finn
+package: pytest picks up the pyproject.toml of the checkout as its configuration and
+puts the checkout root on sys.path for the tests package, while "import finn" resolves
+like in any other process of this interpreter.
 
 <a id="finn.util.exception_snapshot"></a>
 
@@ -581,6 +605,17 @@ def accept_defaults(f: Callable) -> Callable[..., Any]
 ```
 
 Add a click parameter called --accept-defaults. Defaults to False.
+
+<a id="finn.interface.run_finn.tests_path"></a>
+
+#### tests\_path
+
+```python
+def tests_path(f: Callable) -> Callable[..., Any]
+```
+
+Add a click parameter called --tests-path (tests_path) that defaults to None if the
+param is empty, and a path otherwise.
 
 <a id="finn.interface.run_finn.batch"></a>
 
@@ -852,15 +887,16 @@ Run a benchmark.
 #### test
 
 ```python
-@click.command(
-    help=
-    "Run a given test. Uses /tmp/FINN_TEST_BUILD_DIR as the temporary file location"
-)
+@click.command(help=(
+    "Run the FINN+ test suite from a repository checkout (see --tests-path). Uses "
+    "/tmp/FINN_TEST_BUILD_DIR as the temporary file location. Requires the test tooling: "
+    "part of 'poetry install' in a checkout, or pip install finn-plus[test]."))
 @finn_deps
 @finn_deps_definitions
 @finn_build_dir
 @num_default_workers
 @skip_dep_update
+@tests_path
 @click.option(
     "--variant",
     "-v",
@@ -882,7 +918,7 @@ Run a benchmark.
 @batch
 def test(variant: str, args: str, finn_deps: Path | None,
          finn_deps_definitions: Path | None, num_default_workers: int,
-         skip_dep_update: bool, num_test_workers: str,
+         skip_dep_update: bool, tests_path: Path | None, num_test_workers: str,
          finn_build_dir: Path | None, batch: bool) -> None
 ```
 
