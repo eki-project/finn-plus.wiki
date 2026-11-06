@@ -1021,7 +1021,7 @@ Edit the settings in an editor.
 
 ```python
 @click.command("create",
-               help="Create a configuration. Same as 'finn wizard config'.")
+               help="Create a settings file. Same as 'finn wizard settings'.")
 def config_create() -> None
 ```
 
