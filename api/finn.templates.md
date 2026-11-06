@@ -22,6 +22,31 @@ def get_templates_folder() -> Path
 
 Return the Path to the finn/templates/ folder.
 
+<a id="finn.templates.load_codegen_template"></a>
+
+#### load\_codegen\_template
+
+```python
+@cache
+def load_codegen_template(name: str) -> str
+```
+
+Return the contents of a code-generation template from ``templates/codegen/``.
+
+These files hold the HLS/RTL scaffolding that the fpgadataflow backends fill
+in by substituting ``$PLACEHOLDER$`` markers, so they are returned verbatim.
+Each file is read once per process; the templates ship with the package and
+do not change at runtime.
+
+**Arguments**:
+
+- `name` - File name inside ``templates/codegen/`` (e.g. ``hls_ipgen.tcl``).
+  
+
+**Returns**:
+
+  The template text, unmodified.
+
 <a id="finn.templates.get_jinja_environment"></a>
 
 #### get\_jinja\_environment
@@ -33,7 +58,7 @@ def get_jinja_environment(*args, **kwargs) -> jinja2.Environment
 Return a jinja2 templating environment with a loader prepared for this template
 directory.
 
-<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
@@ -89,7 +114,7 @@ def main() -> None
 
 Main entry point for the script.
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
 
 ---
 
@@ -233,7 +258,7 @@ Program entrypoint.
   Process exit code (only returned on argument/validation failure paths).
   On success, this function does not return because os.execv replaces process.
 
-<a id="finn.templates.mpi_scripts.get_free_ports"></a>
+<a id="finn.templates"></a>
 
 ---
 

@@ -149,7 +149,7 @@ Processing order:
 
 Returns the DataFrame (index reset) and the :class:`LoadStats` of the run.
 
-<a id="finn.qor.features"></a>
+<a id="finn.qor.estimator"></a>
 
 ---
 
@@ -454,7 +454,7 @@ complete dataset (``evaluation="full_dataset"``, optimistic, but uses all data).
 Returns a DataFrame indexed by fraction with one column per regressor (NaN where a
 fraction had too few samples for the CV or the regressor failed).
 
-<a id="finn.qor.evaluation"></a>
+<a id="finn.qor"></a>
 
 ---
 
@@ -653,7 +653,7 @@ Per-model summary: measured resource and relative error of each estimator for th
 categories, plus measured and estimated power (in the unit of the measurement reports).
 Two-level columns ``(group, quantity)``.
 
-<a id="finn.qor"></a>
+<a id="finn.qor.database"></a>
 
 ---
 
@@ -719,7 +719,7 @@ def spec_for_op_type(op_type: str) -> Optional[OperatorFeatureSpec]
 
 Return the spec covering a FINN node op_type, or None if the operator is unsupported.
 
-<a id="finn.qor.estimator"></a>
+<a id="finn.interface.manage_deps"></a>
 
 ---
 

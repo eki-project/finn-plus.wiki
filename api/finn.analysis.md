@@ -22,7 +22,7 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 Dataflow analysis utilities for FINN+.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -185,6 +185,8 @@ The unit is that of the measurements in the microbenchmark database (mW for the 
 Nodes without a power model are reported as 0.0 (there is no analytical fallback); the
 number of such nodes is logged so that the coverage of the total is visible.
 
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+
 ---
 
 ## finn.analysis.fpgadataflow.exp\_cycles\_per\_layer
@@ -207,7 +209,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.verify_custom_nodes"></a>
 
 ---
 
@@ -624,7 +626,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -649,7 +651,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 

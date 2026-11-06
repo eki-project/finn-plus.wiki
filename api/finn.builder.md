@@ -205,7 +205,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder"></a>
+<a id="finn.builder.build_dataflow_steps"></a>
 
 ---
 
@@ -764,7 +764,7 @@ node whose mem_type attribute is not "DDR".
 
 Any FINNLoop whose mem_type is still unset is resolved here.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.builder.custom_step_library.resnet"></a>
 
 ---
 
@@ -777,7 +777,8 @@ Custom build steps for 1D convolutional model processing.
 #### step\_pre\_streamline
 
 ```python
-def step_pre_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_pre_streamline(model: ModelWrapper,
+                        cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Prepare a 1D convolutional model for streamlining.
@@ -789,12 +790,13 @@ Converts 3D tensors to 4D and absorbs scalar mul/add operations into TopK.
 #### step\_convert\_final\_layers
 
 ```python
-def step_convert_final_layers(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_convert_final_layers(model: ModelWrapper,
+                              cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert the final elementwise-binary and label-select layers to hardware operations.
 
-<a id="finn.builder.custom_step_library.resnet"></a>
+<a id="finn.builder"></a>
 
 ---
 
@@ -855,7 +857,7 @@ def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
@@ -970,7 +972,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 
@@ -1049,7 +1051,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.builder.custom_step_library.general"></a>
+<a id="finn.builder.custom_step_library.conv1d"></a>
 
 ---
 
@@ -1187,7 +1189,7 @@ def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
 
 Meta build step calling the ONNX Passes steps in the expected order.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 

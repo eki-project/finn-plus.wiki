@@ -488,7 +488,7 @@ index into ``node.input`` and ``is_sizes`` is True if the parameter is a
 * ``(X, roi, scales)`` (Resize-11+, no sizes)  -> ``(2, False)``
 * ``(X, roi, scales, sizes)`` (Resize-11+)     -> ``(2, False)`` or ``(3, True)``
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 
@@ -583,7 +583,7 @@ def adjacency_list(
 
 Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.torch_hw_modules"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -919,7 +919,7 @@ def to_external_tensor(init, w_dtype)
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.resources"></a>
 
 ---
 
@@ -951,7 +951,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
@@ -1221,7 +1221,7 @@ def __init__(*args: object) -> None
 
 Create a new FINNVitisLinkConfigError.
 
-<a id="finn.util.resource_models"></a>
+<a id="finn.util.rtlsim"></a>
 
 ---
 
@@ -1281,7 +1281,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -1344,7 +1344,7 @@ replacing it with the model at child_path and return result.
 
   numpy.ndarray or dict: Output tensor or full execution context
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.util.settings"></a>
 
 ---
 
@@ -1515,7 +1515,7 @@ to conflicting DSP primitive initializations.
 
 Returns True if a conflict was detected (and verification should be skipped).
 
-<a id="finn.util.execution"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -1585,7 +1585,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.slurmutil"></a>
 
 ---
 
@@ -1630,7 +1630,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.resource_models"></a>
 
 ---
 
@@ -1802,7 +1802,7 @@ def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
 
 Exit the context and stop the display.
 
-<a id="finn.util.rtlsim"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -1850,7 +1850,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util.verification"></a>
 
 ---
 
@@ -1896,7 +1896,7 @@ still single-threaded, so that the start method is in effect for every later
 
   The start method now in effect.
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -2238,7 +2238,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -2704,7 +2704,7 @@ def compute_resources() -> list[list[int]]
 
 Return per-SLR compute resources.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -2736,7 +2736,7 @@ RAMB18 at its deepest aspect, 512 x 36
 
 URAM288 is a fixed 4096 x 72
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -2812,7 +2812,7 @@ per resource to fit the model. For example, {"LUT": 2.4} would mean that
 In case that a device or the model estimate does not have the requested
 resource, None is returned.
 
-<a id="finn.util.hls"></a>
+<a id="finn.core.onnx_exec"></a>
 
 ---
 
@@ -2867,7 +2867,7 @@ def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
 Construct a prehook function to
 setup the axi memory mapped interfaces for MLO validation using a function factory.
 
-<a id="finn.util.memutil"></a>
+<a id="finn.util.torch_hw_modules"></a>
 
 ---
 
@@ -2912,7 +2912,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -3008,7 +3008,7 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 
 Return number of slurm workers while considering memory allocation.
 
-<a id="finn.util.verification"></a>
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -3089,7 +3089,7 @@ def forward(x)
 
 Apply the piecewise polynomial activation to `x`.
 
-<a id="finn.util.multiprocessing"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -3215,7 +3215,7 @@ simulated execution context, writing the table to ``report_path``.
 Returns the comparison rows, or None if no Python reference could be obtained (a warning is
 logged in that case, the verification step itself is unaffected).
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.execution"></a>
 
 ---
 
@@ -3283,7 +3283,7 @@ def check_vitis_envvars() -> None
 
 Check environment variables for Vitis installation.
 
-<a id="finn.util.resources"></a>
+<a id="finn.util.data_packing"></a>
 
 ---
 

@@ -34,7 +34,7 @@ Custom stream handler that adds a prefix to console output for run identificatio
 #### \_\_init\_\_
 
 ```python
-def __init__(prefix, originalstream)
+def __init__(prefix: str, originalstream: TextIO) -> None
 ```
 
 Initialize the prefix printer with a prefix string and target stream.
@@ -44,7 +44,7 @@ Initialize the prefix printer with a prefix string and target stream.
 #### write
 
 ```python
-def write(buf)
+def write(buf: str) -> None
 ```
 
 Write buffer content with prefix to the target stream.
@@ -54,7 +54,7 @@ Write buffer content with prefix to the target stream.
 #### flush
 
 ```python
-def flush()
+def flush() -> None
 ```
 
 Flush the target stream.
@@ -64,7 +64,7 @@ Flush the target stream.
 #### start\_bench\_run
 
 ```python
-def start_bench_run(config_name)
+def start_bench_run(config_name: str) -> int | None
 ```
 
 Start a benchmarking run with the specified configuration.
@@ -82,7 +82,7 @@ distributing work across available tasks.
 
 - `int` - Exit code (0 for success, 1 for failure)
 
-<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 
@@ -206,7 +206,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
 
 ---
 
@@ -229,13 +229,13 @@ Benchmark class for multi-DNN MVAU hardware configurations.
 #### \_\_init\_\_
 
 ```python
-def __init__(params,
-             task_id,
-             run_id,
-             work_dir,
-             artifacts_dir,
-             save_dir,
-             debug=False)
+def __init__(params: dict,
+             task_id: int,
+             run_id: int,
+             work_dir: str,
+             artifacts_dir: str,
+             save_dir: str,
+             debug: bool = False) -> None
 ```
 
 Initialize benchmark with parameters and output directories.
@@ -245,12 +245,12 @@ Initialize benchmark with parameters and output directories.
 #### run
 
 ```python
-def run()
+def run() -> None
 ```
 
 Run the multi-DNN build flow.
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.builder.passes"></a>
 
 ---
 
@@ -300,7 +300,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.benchmarking.bench_base"></a>
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
 
 ---
 
@@ -420,7 +420,7 @@ def merge_logs(log_a, log_b, log_out)
 
 Merge log files.
 
-<a id="finn.xsi.setup"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 

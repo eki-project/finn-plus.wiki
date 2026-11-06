@@ -134,7 +134,7 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
-<a id="finn.interface"></a>
+<a id="finn.interface.settings"></a>
 
 ---
 
@@ -422,7 +422,7 @@ def update() -> None
 
 With a live display and multithreading update all dependencies that are outdated.
 
-<a id="finn.interface.interface_utils"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 
@@ -474,7 +474,7 @@ package: pytest picks up the pyproject.toml of the checkout as its configuration
 puts the checkout root on sys.path for the tests package, while "import finn" resolves
 like in any other process of this interpreter.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.interface.run_finn"></a>
 
 ---
 
@@ -1052,7 +1052,7 @@ def main() -> None
 
 Clicks entrypoint function.
 
-<a id="finn.interface.manage_deps"></a>
+<a id="finn.interface"></a>
 
 ---
 
@@ -1330,7 +1330,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.interface.manage_tests"></a>
+<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
 
 ---
 
