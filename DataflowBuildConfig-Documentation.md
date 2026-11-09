@@ -156,6 +156,14 @@ the FINN-generated accelerator.
 
 > Values applicable to VitisBuild optimization strategy.
 
+The value is the ``v++ -O`` level. The two performance strategies also set the
+Vivado implementation directives of the link and the kernels' synthesis options
+(`vitis_linking_configuration.implementation_directives` and
+`kernel_synth_options`): PERFORMANCE runs the ``Explore`` directives with
+physical optimisation on and synthesises the kernels with retiming;
+PERFORMANCE_BEST runs ``ExtraTimingOpt`` placement, ``AggressiveExplore``
+physical optimisation and routing, and post-route physical optimisation.
+
 | Option | Value |
 |--------|-------|
 | `DEFAULT` | '0' |
@@ -607,6 +615,16 @@ the FINN-generated accelerator.
 
 ---
 
+### 📝 `reset_pipeline_stages`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `int` |
+| **Default** | `2` |
+| **Description** | Register the kernel reset this many times in front of every dataflow node (a `reset_pipe` cell per node in the stitched design, replicated at synthesis), behind one kernel-level stage that synthesis replicates per 16 loads. Without it a single register drives every node's synchronous reset across the device; on mobilenetv1 (U55C, 100 MHz) that net was the worst path of the design (2.6 ns of slack, against 3.7 ns and more for everything else), and a single hop to a node 400 tiles away routed in 9 ns. The per-node registers are free to sit anywhere between the tree and the node, so the placer strings them out along the way. Applies to the Vitis and Zynq hardware kernels; the stitched IP used for rtlsim keeps the direct reset so a delayed release cannot drop the first samples a testbench drives. 0 disables it; the kernel otherwise leaves reset this many plus one cycles after its port. |
+
+---
+
 ### 📝 `save_intermediate_models`
 
 | Property | Value |
@@ -694,6 +712,16 @@ the FINN-generated accelerator.
 | **Type** | `Optional[str]` |
 | **Default** | `None` |
 | **Description** | (Optional) Stop build at this step. |
+
+---
+
+### 📝 `stream_register_slices`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | Put Vivado's auto-pipelined AXI-stream register slice in front of every dataflow node input another node drives (FIFOs excepted: their input ready is a register already). A node's ready is usually combinational in its valid, so each stream carries a round trip producer -> consumer logic -> producer that crosses the distance between the two twice. The slice registers the ready, and the placer inserts as many stages as a stream's length needs (up to 24). Throughput is unchanged; latency grows by the stages inserted. On mobilenetv1 (U55C, kernel cores generated for each target) kernel LUTs and registers grew by 8 % and the link by about 40 minutes, for 3-8 % more clock frequency than a fully registered slice (see `stream_slices`). Hardware kernels only, like `reset_pipeline_stages`. |
 
 ---
 
@@ -909,5 +937,5 @@ the FINN-generated accelerator.
 
 
 
-*Last updated: 2026-09-26 11:08:47 UTC by GitHub Actions*
-*Generated from commit: 2d848c94842a9936942a0675a1ee30d6f72e7895*
+*Last updated: 2026-11-09 14:33:21 UTC by GitHub Actions*
+*Generated from commit: 0d31f68761659400aed9c10e3f68ed3b10623fa4*
