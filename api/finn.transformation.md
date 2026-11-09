@@ -84,6 +84,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.simulation\_connected](#finntransformationfpgadataflowsimulation_connected)
 - [finn.transformation.fpgadataflow.simulation\_isolated](#finntransformationfpgadataflowsimulation_isolated)
 - [finn.transformation.fpgadataflow.specialize\_layers](#finntransformationfpgadataflowspecialize_layers)
+- [finn.transformation.fpgadataflow.stream\_slices](#finntransformationfpgadataflowstream_slices)
 - [finn.transformation.fpgadataflow.synth\_ooc](#finntransformationfpgadataflowsynth_ooc)
 - [finn.transformation.fpgadataflow.templates](#finntransformationfpgadataflowtemplates)
 - [finn.transformation.fpgadataflow.transpose\_decomposition](#finntransformationfpgadataflowtranspose_decomposition)
@@ -519,10 +520,14 @@ successors or predecessors.
 #### \_\_init\_\_
 
 ```python
-def __init__(fpga_part: str, synth_clk_period_ns: float) -> None
+def __init__(fpga_part: str,
+             synth_clk_period_ns: float,
+             reset_pipeline_stages: int = 0,
+             stream_register_slices: bool = False,
+             synth_options: str = "") -> None
 ```
 
-Build all XOs.
+Build all XOs; see `CreateStitchedIP` for the three kernel options.
 
 <a id="finn.transformation.fpgadataflow.build_xo.BuildAllXOs.apply"></a>
 
@@ -1750,6 +1755,95 @@ Check if output i of node should be made external.
 
 Returns True only if output is unconnected.
 
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.RESET_PIPE_VLNV"></a>
+
+#### RESET\_PIPE\_VLNV
+
+The packaged finn-rtllib reset stage (`finn-rtllib/reset_pipe`).
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.RESET_TREE_CELL"></a>
+
+#### RESET\_TREE\_CELL
+
+The kernel-level reset stage every node's own stage is fed from.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.RESET_TREE_FANOUT"></a>
+
+#### RESET\_TREE\_FANOUT
+
+Loads per replica of the kernel-level stage. Fed straight from the platform's
+reset register, the 118 per-node stages of one SLR made a single net that
+spread over the whole SLR and routed in 9.8 ns (0.25 ns of slack at 100 MHz);
+below the opt_design replication threshold, it was never split.
+Synthesis replicates the tree stage per this many loads. Fan-out alone is not
+enough, though: a replica's 16 loads lie anywhere in the SLR, it settles at
+their centroid, and its farthest net still routed in 9.3 ns (0.42 ns of slack,
+same day). Distance is bounded by the per-node stages instead: the placer
+spreads a node's two registers along the way from the replica to the node
+(`DataflowBuildConfig.reset_pipeline_stages`).
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.STITCH_LIBRARY_REPOS_PROP"></a>
+
+#### STITCH\_LIBRARY\_REPOS\_PROP
+
+Metadata property listing the finn-rtllib IP repositories the stitched block
+design takes cores from besides the nodes' own (memstream, reset_pipe,
+axi_info). The packaged stitched IP regenerates these cores as its children,
+so every project that instantiates it needs the same repositories; without
+reset_pipe, every Zynq link failed with "Cannot upgrade to invalid target ''"
+on the partitions' ap_rst_n_tree.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.reset_cell_name"></a>
+
+#### reset\_cell\_name
+
+```python
+def reset_cell_name(node_name: str) -> str
+```
+
+Name of the reset_pipe cell that feeds a node's reset in the stitched design.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.stitched_ip_library_repos"></a>
+
+#### stitched\_ip\_library\_repos
+
+```python
+def stitched_ip_library_repos(model: ModelWrapper) -> list[str]
+```
+
+finn-rtllib IP repositories a project needs to instantiate the model's stitched IP.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.kernel_xdc_export_tcl"></a>
+
+#### kernel\_xdc\_export\_tcl
+
+```python
+def kernel_xdc_export_tcl(block_name: str) -> list[str]
+```
+
+Tcl that writes the synthesized kernel's constraints relative to its block design.
+
+The packaged kernel is a DCP-based IP: at link time Vivado replaces the kernel
+cell's contents with the checkpoint, whose top holds the block design as
+``<block>_i``. The IP integrator scopes an IP's constraint file to a cell
+``inst`` below the IP cell by default, which such a kernel does not have, so
+every FINN kernel XDC was dropped with ``Designutils 20-1275`` (on every Alveo
+link). The file is therefore written
+relative to ``<block>_i`` and packaged scoped to that cell
+(:func:`kernel_xdc_package_tcl`), the combination that applied in the link.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.kernel_xdc_package_tcl"></a>
+
+#### kernel\_xdc\_package\_tcl
+
+```python
+def kernel_xdc_package_tcl(block_name: str) -> list[str]
+```
+
+Tcl that adds the kernel's XDC to the packaged IP, scoped to its block design cell.
+
+See :func:`kernel_xdc_export_tcl` for why the file is scoped to ``<block>_i``.
+
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP"></a>
 
 ## CreateStitchedIP Objects
@@ -1783,7 +1877,10 @@ def __init__(fpgapart: str,
              signature: list | None = None,
              nodecontainer: bool = False,
              functional_simulation: bool = False,
-             synth_jobs: int | None = None) -> None
+             synth_jobs: int | None = None,
+             reset_pipeline_stages: int = 0,
+             stream_register_slices: bool = False,
+             synth_options: str = "") -> None
 ```
 
 Initialize CreateStitchedIP transformation.
@@ -1807,6 +1904,33 @@ Initialize CreateStitchedIP transformation.
   count. The per-node projects of the FIFO-sizing simulation pass a small value,
   since their handful of runs would otherwise all synthesize at once and multiply
   the memory footprint of every parallel node build.
+- `reset_pipeline_stages` - Register ``ap_rst_n`` this many times in front of
+  every node (a `reset_pipe` cell named ``<node>_rst`` per node, from
+  finn-rtllib, left unconstrained so the placer strings its registers
+  out between the tree stage and the node), behind one kernel-level
+  stage (`RESET_TREE_CELL`) that synthesis replicates per
+  `RESET_TREE_FANOUT` loads; 0 keeps the direct connection. See
+  `DataflowBuildConfig.reset_pipeline_stages`.
+- `stream_register_slices` - Put an auto-pipelined AXI-stream register slice
+  (``<node>_in<i>_slice``) in front of every node input another node
+  drives, FIFOs excepted; see `finn.transformation.fpgadataflow.stream_slices`
+  and `DataflowBuildConfig.stream_register_slices`.
+- `synth_options` - Extra ``synth_design`` options for the kernel's out-of-context
+  synthesis (Vitis only), e.g. ``-retiming``; see
+  `vitis_linking_configuration.kernel_synth_options`.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.library_repos"></a>
+
+#### library\_repos
+
+```python
+def library_repos() -> list[str]
+```
+
+finn-rtllib IP repositories the block design takes cores from.
+
+Recorded on the model as `STITCH_LIBRARY_REPOS_PROP` for the projects that
+instantiate the packaged stitched IP (see `stitched_ip_library_repos`).
 
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.is_double_pumped"></a>
 
@@ -1827,6 +1951,22 @@ def connect_clk_rst(node: "NodeProto") -> None
 ```
 
 Connect clock and reset signals for a node.
+
+<a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.insert_register_slice"></a>
+
+#### insert\_register\_slice
+
+```python
+def insert_register_slice(node: "NodeProto", i: int, src: str,
+                          dst: str) -> None
+```
+
+Put an auto-pipelined AXI-stream register slice between two stream pins.
+
+The slice is clocked with the kernel clock and reset like the node it feeds
+(from the node's reset_pipe cell when there is a reset pipeline, so the two
+leave reset together), and takes its data width from the stream it is
+connected to.
 
 <a id="finn.transformation.fpgadataflow.create_stitched_ip.CreateStitchedIP.connect_axi"></a>
 
@@ -3116,10 +3256,27 @@ def __init__(platform: str,
              instrumentation_no_dma: bool = False,
              instrumentation_avg_n: int = 64,
              live_fifo_sizing: bool = False,
-             partition_model_dir: Path | str | None = None) -> None
+             partition_model_dir: Path | str | None = None,
+             reset_pipeline_stages: int = 0,
+             stream_register_slices: bool = False) -> None
 ```
 
 Initialize ZynqBuild with platform and build settings.
+
+**Arguments**:
+
+- `platform` - Target board name.
+- `period_ns` - Target clock period.
+- `enable_debug` - Whether to insert debug cores.
+- `enable_instrumentation` - Whether to add the instrumentation wrapper.
+- `instrumentation_no_dma` - Whether instrumentation runs without DMA.
+- `instrumentation_avg_n` - Instrumentation averaging window.
+- `live_fifo_sizing` - Whether this is a live FIFO-sizing build.
+- `partition_model_dir` - Where to write SDP child models.
+- `reset_pipeline_stages` - Reset stages in front of every node, passed on to the
+  kernels (see `CreateStitchedIP`).
+- `stream_register_slices` - Register slice in front of every node input another
+  node drives (`DataflowBuildConfig.stream_register_slices`).
 
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.ZynqBuild.apply"></a>
 
@@ -5569,7 +5726,7 @@ Calculate the range of FIFO depths that use exactly the given number of SRL16E L
   Tuple of (min_depth, max_depth) that uses exactly 'luts' LUTs.
   Returns (0, 0) if no valid range exists.
 
-<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
+<a id="finn.transformation.fpgadataflow.stream_slices"></a>
 
 ---
 
@@ -5817,6 +5974,106 @@ Converts all dataflow layers to their optimal HLS or RTL implementation
 variants based on target FPGA and layer constraints.
 
 <a id="finn.transformation.fpgadataflow.simulation_build"></a>
+
+---
+
+## finn.transformation.fpgadataflow.stream\_slices
+
+AXI-stream register slices at the inputs of dataflow nodes.
+
+A FINN dataflow node answers the valid of the stream it receives with a ready
+that is, for most node types, a combinational function of that valid and of the
+node's state. The producer's next state depends on that ready, so every such
+stream carries a combinational round trip: producer register -> consumer logic
+-> producer register. That round trip crosses the distance between the two nodes
+twice, so it is the stream path class distance breaks: on mobilenetv1 (U55C) a
+FIFO 300 tiles from the window buffer it fed was 0.52 ns short at 200 MHz.
+
+An AXI-stream register slice at the consumer's input breaks the round trip: the
+producer sees a registered ready, and the consumer's combinational ready reaches
+only the slice. The slice is Vivado's auto-pipelined one: the placer inserts as
+many register stages between producer and consumer as their distance needs (up to
+24), with a credit buffer at the consumer, so throughput is unchanged and latency
+grows by the stages inserted. Measured against a fully registered slice on
+mobilenetv1, free placement, cores at the target clock: 280.8 /
+269.9 / 278.2 MHz against 259.9 / 260.5 / 270.9 at 300 / 350 / 400 MHz requested,
+for 8 % more kernel LUTs and registers (the credit buffers are LUT RAM) and about 40
+minutes more link time. The fully registered mode was removed on that measurement.
+
+This module holds the rule of where a slice goes, used by `CreateStitchedIP`.
+
+<a id="finn.transformation.fpgadataflow.stream_slices.SLICE_VLNV"></a>
+
+#### SLICE\_VLNV
+
+Vivado's AXI4-Stream register slice.
+
+<a id="finn.transformation.fpgadataflow.stream_slices.SLICE_REG_CONFIG"></a>
+
+#### SLICE\_REG\_CONFIG
+
+``REG_CONFIG`` 16 is "Auto-pipelined" (choices of the IP in Vivado 2024.2): its
+registers carry ``autopipeline_*`` attributes, limit 24 stages, and the placer
+decides how many a stream gets.
+
+<a id="finn.transformation.fpgadataflow.stream_slices.slice_cell_name"></a>
+
+#### slice\_cell\_name
+
+```python
+def slice_cell_name(node_name: str, input_index: int) -> str
+```
+
+Name of the register slice in front of input ``input_index`` of a node.
+
+<a id="finn.transformation.fpgadataflow.stream_slices.slice_reset_dont_touch_tcl"></a>
+
+#### slice\_reset\_dont\_touch\_tcl
+
+```python
+def slice_reset_dont_touch_tcl() -> list[str]
+```
+
+Tcl, for the synthesized kernel, that keeps the slices' own reset pipeline registers.
+
+The slice pipelines its reset in the auto-pipelined part: ``s_/m_areset_fwd_reg``
+in the ``fwd`` group, next to the payload, and ``s_/m_areset_resp_reg`` in the
+``resp`` group. The placer inserts the same number of taps into every net of a
+group, and ``write_bitstream`` checks that (DRC NTCN-15). All slices share one
+reset, so all their reset registers at equal delay are equivalent, and the
+placer's equivalent driver rewiring (Physical Synthesis In Placer, after the taps
+go in) merges them across slices. On the vision transformer at 300 MHz it
+grafted 49 tap chains onto another slice's ``resp`` register, so their
+groups counted a tap short: NTCN-15 on two slices, no bitstream.
+
+``DONT_TOUCH`` on these four registers per slice takes them out of the rewiring.
+Replayed from that link's post-``opt_design`` netlist: no chain
+ends on a foreign register any more (49 -> 0), NTCN-15 282 -> 0, the same 111
+groups get taps, routed WNS +0.007 against +0.016 ns. Taps of equal stage are
+still shared across slices, which the DRC accepts. ``DONT_TOUCH`` on the root
+``areset_r_reg`` did not help (the rewiring follows the logic through it), nor
+did ``EQUIVALENT_DRIVER_OPT``; ``place_design -no_psip`` drops the taps
+altogether. The nets stay free: the taps are inserted into them. Kernels
+without slices (the IODMA partitions) match no cell: ``set_property`` on an
+empty list is an error.
+
+<a id="finn.transformation.fpgadataflow.stream_slices.register_slice_inputs"></a>
+
+#### register\_slice\_inputs
+
+```python
+def register_slice_inputs(node: NodeProto, model: ModelWrapper) -> list[int]
+```
+
+Return the input indices of ``node`` that get a register slice.
+
+Every input another dataflow node drives, unless the node is a FIFO: a FIFO's
+input ready is a registered "not full" flag already (`finn-rtllib/fifo/hdl/Q_srl.v`
+drives it from a register; the XPM-based variant likewise), so a slice in front of
+it would only add latency. Inputs with an initializer or from outside the
+partition have no producer here and get none.
+
+<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
 
 ---
 
@@ -6211,6 +6468,107 @@ Regex object to test whether the given CU includes a port.
 
 Regex object to test whether a system port tag (sp) looks correct.
 
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.OPT_HIER_FANOUT_LIMIT"></a>
+
+#### OPT\_HIER\_FANOUT\_LIMIT
+
+opt_design replicates the driver of any net with more loads than this inside
+one hierarchy (``-hier_fanout_limit``). Resets and other wide control nets then
+reach their loads from registers placed next to them.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.IMPLEMENTATION_DIRECTIVES"></a>
+
+#### IMPLEMENTATION\_DIRECTIVES
+
+Vivado implementation run directives per `VitisOptStrategy`, as ``[vivado]`` lines of
+the link config. DEFAULT, POWER, SIZE and BUILD_SPEED leave Vivado's defaults.
+PERFORMANCE is the ``Explore`` set with physical optimisation switched on (what
+PERFORMANCE_BEST used to be); PERFORMANCE_BEST is the strongest timing-driven set Vivado
+offers: ``ExtraTimingOpt`` placement, ``AggressiveExplore`` physical optimisation and
+routing, and post-route physical optimisation. No opt_design
+directive: Vivado rejects ``opt_design -directive`` together with any other option
+("Cannot specify additional options with '-directive'"), and the per-SLR
+reset handling gives opt_design ``-hier_fanout_limit`` (`OPT_HIER_FANOUT_LIMIT`), which
+stays. (v++ ``-O3`` itself adds ``-retiming`` to place_design; that one Vivado accepts
+next to a directive.)
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.KERNEL_SYNTH_OPTIONS"></a>
+
+#### KERNEL\_SYNTH\_OPTIONS
+
+``synth_design`` options for the kernels' out-of-context synthesis per strategy. Both
+performance strategies retime: the worst paths of mobilenetv1 at 200 MHz that no
+placement could shorten were 5-9 LUT levels of window-buffer and MVAU control logic,
+and moving registers across that logic is the synthesiser's job.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.implementation_directives"></a>
+
+#### implementation\_directives
+
+```python
+def implementation_directives(strategy: VitisOptStrategy) -> tuple[str, ...]
+```
+
+Vivado run property lines the link config gets for ``strategy`` (see the table).
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.kernel_synth_options"></a>
+
+#### kernel\_synth\_options
+
+```python
+def kernel_synth_options(strategy: VitisOptStrategy) -> str
+```
+
+Extra ``synth_design`` options for the kernels under ``strategy`` ("" for none).
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.KERNEL_CLOCK_PIN"></a>
+
+#### KERNEL\_CLOCK\_PIN
+
+The kernel clock pin of the Alveo dynamic platforms' clocking subsystem
+(``<ulp>/ulp_ucs/aclk_kernel_00``); FINN's kernels run on clock 0.
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.render_kernel_clock_tcl"></a>
+
+#### render\_kernel\_clock\_tcl
+
+```python
+def render_kernel_clock_tcl(f_mhz: int) -> str
+```
+
+Tcl for the opt_design pre-hook: time the kernel clock at ``f_mhz`` in implementation.
+
+v++ turns ``--kernel_frequency`` into a generated clock on the kernel MMCM's
+output whose multiply/divide come from Vivado's clock-wizard solver
+(``ocl_util.tcl``, ``GetClosestSolution``). In Vivado 2023.1, 2023.2 and 2024.2
+that solver returns no solution -- 2024.2 says ``[Ip 78-110] Invalid part string
+<project>``, 2023.x fails silently -- and both values stay 1, so placement and
+routing are timed at the MMCM's input frequency (100 MHz on the U55C) whatever
+frequency was requested. 2022.2 and 2024.1 solve it (x12 / 6 for 200 MHz from 100
+MHz). Measured with Vitis' exact call in bare Vivado sessions; on
+2024.2 the real links show it too (every 5 ns build reported the same placer and
+router WNS as the 10 ns builds). This script re-creates the clock with the ratio
+of the requested to the input frequency, and leaves it alone when the two
+already agree (a 100 MHz build, or a Vivado whose solver works).
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.render_slr_reset_tcl"></a>
+
+#### render\_slr\_reset\_tcl
+
+```python
+def render_slr_reset_tcl(pinned: dict[str, str]) -> str
+```
+
+Tcl for the post-system-link hook: move each pinned kernel's reset to its SLR.
+
+**Arguments**:
+
+- `pinned` - Compute-unit instance name -> ``"SLR<n>"``.
+  
+  The script leaves a kernel alone, and says so, when the platform has no
+  ``proc_sys_reset_kernel_slr<n>`` (single-SLR platforms) or the kernel is
+  already on it.
+
 <a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration"></a>
 
 ## VitisLinkConfiguration Objects
@@ -6393,7 +6751,17 @@ Add a connect assignment. Not to be confused with stream_connect (sc).
 def add_vivado_line(line: str) -> None
 ```
 
-Add a custom line to the vivado section.
+Add a custom line to the vivado section (one entry per line).
+
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_advanced_line"></a>
+
+#### add\_advanced\_line
+
+```python
+def add_advanced_line(line: str) -> None
+```
+
+Add a custom line to the [advanced] section (``param=...`` entries).
 
 <a id="finn.transformation.fpgadataflow.vitis_linking_configuration.VitisLinkConfiguration.add_xo"></a>
 
@@ -6494,6 +6862,15 @@ def __init__(platform: str, board: str, mem_type: FpgaMemoryType,
 
 Build a basic linking configuration and store it. Afterwards, the
 model can be linked, or the config can be modified further.
+
+**Arguments**:
+
+- `platform` - Vitis platform name.
+- `board` - Target board name.
+- `mem_type` - Build-wide external memory choice.
+- `vitis_opt_strategy` - Vitis optimization strategy.
+- `optimization_level` - v++ optimization level.
+- `f_mhz` - Target kernel clock in MHz.
 
 <a id="finn.transformation.fpgadataflow.vitis_linking_configuration.BuildBasicVitisLinkConfig.apply"></a>
 

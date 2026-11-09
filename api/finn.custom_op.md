@@ -52,6 +52,7 @@ This page contains the complete API reference for all modules in the `finn.custo
 - [finn.custom\_op.fpgadataflow.layernorm](#finncustom_opfpgadataflowlayernorm)
 - [finn.custom\_op.fpgadataflow.lookup](#finncustom_opfpgadataflowlookup)
 - [finn.custom\_op.fpgadataflow.matrixvectoractivation](#finncustom_opfpgadataflowmatrixvectoractivation)
+- [finn.custom\_op.fpgadataflow.memstream](#finncustom_opfpgadataflowmemstream)
 - [finn.custom\_op.fpgadataflow.outer\_shuffle](#finncustom_opfpgadataflowouter_shuffle)
 - [finn.custom\_op.fpgadataflow.pad1d](#finncustom_opfpgadataflowpad1d)
 - [finn.custom\_op.fpgadataflow.pool](#finncustom_opfpgadataflowpool)
@@ -2116,7 +2117,7 @@ Elementwise binary HW custom ops for FINN dataflow.
 ## ElementwiseBinaryOperation Objects
 
 ```python
-class ElementwiseBinaryOperation(HWCustomOp)
+class ElementwiseBinaryOperation(MemStreamOp)
 ```
 
 Base class for elementwise binary dataflow operators.
@@ -2373,6 +2374,16 @@ def get_folded_output_shape(ind: int = 0) -> tuple[int, ...]
 ```
 
 Return the folded output shape.
+
+<a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the words of the constant right-hand side (WMEM).
 
 <a id="finn.custom_op.fpgadataflow.elementwise_binary.ElementwiseBinaryOperation.calc_wmem"></a>
 
@@ -2804,7 +2815,7 @@ def minimize_weight_bit_width(model: ModelWrapper,
 
 Skip minimization when float comparisons would be incompatible.
 
-<a id="finn.custom_op.fpgadataflow.requant"></a>
+<a id="finn.custom_op.fpgadataflow.memstream"></a>
 
 ---
 
@@ -6905,7 +6916,7 @@ thresholds.
 
 ```python
 @register_custom_op
-class Thresholding_hls(Thresholding, HLSBackend)
+class Thresholding_hls(Thresholding, HLSBackend, MemStreamOp)
 ```
 
 Class that corresponds to finn-hls Thresholding_Batch function.
@@ -6938,6 +6949,16 @@ Return node attribute types, adding mem_mode, ram_style and runtime_writeable_we
 **Returns**:
 
   Dictionary mapping attribute names to their type specifications.
+
+<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the threshold words of one set (TMEM).
 
 <a id="finn.custom_op.fpgadataflow.hls.thresholding_hls.Thresholding_hls.bram_estimation"></a>
 
@@ -8804,26 +8825,6 @@ This is required by the AXI Stream spec.
 
 - `ind` - Output index (default: 0).
 
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.calc_tmem"></a>
-
-#### calc\_tmem
-
-```python
-def calc_tmem() -> int
-```
-
-Calculate and returns the TMEM.
-
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.calc_wmem"></a>
-
-#### calc\_wmem
-
-```python
-def calc_wmem() -> int
-```
-
-Calculate and returns the WMEM.
-
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.find_ipgen_file"></a>
 
 #### find\_ipgen\_file
@@ -8854,51 +8855,6 @@ any other ambiguity is an error instead of a filesystem-order pick.
 
 - `FINNInternalError` - If no file matches, or several match and none of them
   is named after the node.
-
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_memstream"></a>
-
-#### generate\_hdl\_memstream
-
-```python
-def generate_hdl_memstream(fpgapart: str,
-                           pumped_memory: int = 0,
-                           name: str | None = None,
-                           depth: int | None = None,
-                           width: int | None = None,
-                           init_file: str | None = None,
-                           ram_style: str | None = None) -> None
-```
-
-Generate verilog code for the memstream component.
-Currently utilized by MVAU, VVAU, HLS Thresholding and RTL Requant layer.
-
-By default a single memstream wrapper named after the node is emitted,
-with depth/width/init_file/ram_style derived from the node. Callers that
-need more than one memstreamer (e.g. RTL Requant streams scale and bias
-separately) can pass explicit ``name``, ``depth``, ``width``,
-``init_file`` and ``ram_style`` to emit a named streamer without relying
-on the op-specific defaults.
-
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_fetch_weights"></a>
-
-#### generate\_hdl\_fetch\_weights
-
-```python
-def generate_hdl_fetch_weights() -> None
-```
-
-Generate verilog code for fetch_weights component.
-Currently utilized by MVAU and Elementwise layers.
-
-<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_hdl_dynload"></a>
-
-#### generate\_hdl\_dynload
-
-```python
-def generate_hdl_dynload() -> None
-```
-
-Generate HDL for dynamic load wrapper.
 
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.adapt_for_loop_body"></a>
 
@@ -10551,7 +10507,7 @@ quantized datatypes.
 
 ```python
 @register_custom_op
-class MVAU(HWCustomOp)
+class MVAU(MemStreamOp)
 ```
 
 Abstraction layer for HW implementation of MatrixVectorActivation layers.
@@ -10938,6 +10894,16 @@ def calc_wmem() -> int
 
 Calculate and return WMEM.
 
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the weight words of one set: WMEM per tile, times the tiles TH.
+
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.calc_tmem"></a>
 
 #### calc\_tmem
@@ -11187,6 +11153,28 @@ Return the top-level interface names grouped by protocol for the selected mem_mo
 
   Dictionary mapping interface types to port names.
 
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.generate_hdl_fetch_weights"></a>
+
+#### generate\_hdl\_fetch\_weights
+
+```python
+def generate_hdl_fetch_weights() -> None
+```
+
+Generate the Verilog wrapper of the unit that fetches the weights from external
+memory (``mem_mode = "external_mem"``).
+
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.generate_hdl_dynload"></a>
+
+#### generate\_hdl\_dynload
+
+```python
+def generate_hdl_dynload() -> None
+```
+
+Generate the Verilog wrapper of the dynamic weight loader
+(``mem_mode = "dynamic"``).
+
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.generate_infra_hdl"></a>
 
 #### generate\_infra\_hdl
@@ -11240,6 +11228,134 @@ bus-aligned, so offs == size == LAYER_OFFS in fetch_weights.sv.
   Tuple of the weight matrix size and the offset to the next layer in bytes.
 
 <a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
+
+---
+
+## finn.custom\_op.fpgadataflow.memstream
+
+Ops that stream their weights or parameters from an on-chip memstream.
+
+A memstream (``finn-rtllib/memstream``) holds a node's weights, thresholds or
+parameters in block, ultra or distributed RAM and streams them into the node's
+compute core. :class:`MemStreamOp` gives the ops that have one the code generation
+for its Verilog wrapper and the node attributes that configure it; the other
+fpgadataflow ops carry neither.
+
+<a id="finn.custom_op.fpgadataflow.memstream.memstream_cascade_height"></a>
+
+#### memstream\_cascade\_height
+
+```python
+def memstream_cascade_height(fpgapart: str, ram_style: str, depth: int) -> int
+```
+
+Return the CASCADE_HEIGHT for a memstream of ``depth`` words, 0 leaving it to synthesis.
+
+Fitted to out-of-context runs of memstream (U55C at 2.5, 3.3 and 5 ns, ZU28DR and
+V80 at 5 ns; block and ultra RAM, 8 to 512 bits wide, 2K to 128K words). On
+UltraScale+ the synthesis default chains up to eight RAMs and leaves the read register
+in the fabric, losing up to 1.9 ns to the best height. The heights below were best or
+within 0.1 ns of best in 54 of 60 cases:
+
+- Block RAM holds 32K words per RAMB36 without cascading, so height 1. Between 32K and
+  64K words each bit takes exactly a RAMB36 pair, whose built-in cascade replaces a 2:1
+  read mux in the fabric: height 2 saved 75 LUTs and 0.2 ns on 64000 x 64 words at
+  3.3 ns. At 128K words heights 1 and 2 were even. "auto" mapped deep memories to block
+  RAM with the same results.
+- URAM holds 4K words; cascading only what an 8:1 read mux in the fabric cannot take
+  gives height 1 up to 32K words and 4 at 128K words.
+
+On Versal the default was as good as any fixed height; 7-series ignores the attribute.
+Unlike the default, bounded block RAM heights cannot pack 64- or 512-bit words into
+RAMB36 parity bits and take up to 12% more RAMB36; ``ram_cascade_height`` = 0 on a
+node trades that back for timing.
+
+<a id="finn.custom_op.fpgadataflow.memstream.MemStreamOp"></a>
+
+## MemStreamOp Objects
+
+```python
+class MemStreamOp(HWCustomOp, ABC)
+```
+
+Base of the ops whose weights or parameters stream from a memstream.
+
+An op takes it next to its other bases and implements :meth:`memstream_depth`; the
+width defaults to the op's second input. Ops whose memstream holds something else
+(RTL Requant streams scale, shift and bias together) pass the width explicitly to
+:meth:`generate_hdl_memstream`.
+
+<a id="finn.custom_op.fpgadataflow.memstream.MemStreamOp.get_nodeattr_types"></a>
+
+#### get\_nodeattr\_types
+
+```python
+def get_nodeattr_types() -> dict[
+    str,
+    tuple[str, bool, int | float | str | bool | np.ndarray | list]
+    | tuple[str, bool, int | float | str | bool | np.ndarray | list, set
+            | None],
+]
+```
+
+Return the memstream's node attributes on top of the next base's.
+
+``ram_cascade_height`` is the longest chain of block or ultra RAMs the memstream
+may join through their cascade pins: -1 picks it from the part and memory shape
+(:func:`memstream_cascade_height`), 0 leaves it to synthesis, n > 0 forces n. Like
+``ram_style`` it can be set per node in the folding config.
+
+<a id="finn.custom_op.fpgadataflow.memstream.MemStreamOp.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+@abstractmethod
+def memstream_depth() -> int
+```
+
+Return the number of words in one set of the memstream.
+
+<a id="finn.custom_op.fpgadataflow.memstream.MemStreamOp.memstream_width"></a>
+
+#### memstream\_width
+
+```python
+def memstream_width() -> int
+```
+
+Return the bit width of a memstream word, by default that of the second input.
+
+<a id="finn.custom_op.fpgadataflow.memstream.MemStreamOp.generate_hdl_memstream"></a>
+
+#### generate\_hdl\_memstream
+
+```python
+def generate_hdl_memstream(fpgapart: str,
+                           pumped_memory: int = 0,
+                           name: str | None = None,
+                           width: int | None = None,
+                           init_file: str | None = None,
+                           ram_style: str | None = None) -> None
+```
+
+Generate the Verilog wrapper of the node's memstream.
+
+By default the wrapper is named after the node, with width, init file and RAM
+style taken from the node. A caller whose memstream differs (RTL Requant) passes
+``name``, ``width``, ``init_file`` and ``ram_style``.
+
+**Arguments**:
+
+- `fpgapart` - Target FPGA part.
+- `pumped_memory` - 1 to run the memory at twice the clock with half the width.
+- `name` - Module name prefix of the wrapper, the node name if None.
+- `width` - Word width in bits, :meth:`memstream_width` if None.
+- `init_file` - Memory initialisation file, ``memblock.dat`` in the node's code
+  generation directory if None.
+- `ram_style` - RAM style, the node's ``ram_style`` if None.
+
+<a id="finn.custom_op.fpgadataflow.requant"></a>
 
 ---
 
@@ -13507,7 +13623,8 @@ RTL backend for the FINN loop meta-operator (MLO).
 def collect_ip_dirs(model: ModelWrapper, ipstitch_path: str) -> list[str]
 ```
 
-Return the IP directories of all nodes in the model plus the stitched IP and memstream dirs.
+Return the IP directories of all nodes in the model plus the stitched IP and the
+finn-rtllib repos its block design took cores from.
 
 **Arguments**:
 
@@ -14478,7 +14595,34 @@ Execute the node via Python (cppsim) or rtlsim, packing inputs and weights per m
 def lut_estimation(fpgapart: str) -> int
 ```
 
-Return the LUT estimate (0, RTL MVU is DSP-based).
+Estimate LUT resource usage.
+
+Follows the same decomposition as the HLS MVAU's model, from FINN-R
+(Blott et al., 2018), restricted to the parts an RTL MVU actually builds
+out of LUTs:
+
+* **weight memory** -- with `internal_decoupled` + `distributed`, or a
+  small `internal_embedded` array, the weights live in LUTRAM. This term
+  dominates everything else and is the reason returning 0 here was so
+  costly: a layer holding a 4608x512 weight matrix in distributed RAM
+  measures over 100k LUTs, and anything sized from the estimates (SLR
+  assignment, resource checks) was told it was free.
+* **adder tree and accumulator** -- scale with SIMD and the accumulator
+  width.
+
+There is no multiplier term: `get_dsp_version` rejects `res_type == "lut"`,
+so an RTL MVU always multiplies in DSPs. There is no threshold term
+either, for the same reason the HLS one is conditional -- an RTL MVU has
+no integrated activation, so thresholds are separate Thresholding nodes.
+
+Validated against post-synthesis measurements of resnet18-w3a3 on U55C,
+where this returns 0.85-0.9 of the measured size for the three largest
+MVAUs.
+
+Returns
+-------
+int
+    Estimated number of LUTs needed
 
 <a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl.MVAU_rtl.dsp_estimation"></a>
 
@@ -14594,7 +14738,7 @@ Custom RTL op for wrapping multiple DNN bodies in a single NodeContainer.
 
 ```python
 @register_custom_op
-class NodeContainer(RTLBackend, HWCustomOp)
+class NodeContainer(RTLBackend, MemStreamOp)
 ```
 
 Container node holding several DNN bodies that share one hardware instance.
@@ -14792,6 +14936,16 @@ def get_outstream_width(ind: int = 0) -> int
 
 Return the output stream width.
 
+<a id="finn.custom_op.fpgadataflow.rtl.nodecontainer.NodeContainer.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the reference body's memstream depth; all bodies share its shape.
+
 <a id="finn.custom_op.fpgadataflow.rtl.nodecontainer.NodeContainer.generate_hdl_memstream"></a>
 
 #### generate\_hdl\_memstream
@@ -14800,7 +14954,6 @@ Return the output stream width.
 def generate_hdl_memstream(fpgapart: str,
                            pumped_memory: int = 0,
                            name: str | None = None,
-                           depth: int | None = None,
                            width: int | None = None,
                            init_file: str | None = None,
                            ram_style: str | None = None) -> None
@@ -15360,7 +15513,7 @@ RTL backend implementation of the uniform-affine requantization operator.
 
 ```python
 @register_custom_op
-class Requant_rtl(Requant, RTLBackend)
+class Requant_rtl(Requant, RTLBackend, MemStreamOp)
 ```
 
 RTL backend for Requant operation using finn-rtllib/requant.
@@ -15491,6 +15644,16 @@ def generate_hdl(model: "ModelWrapper", fpgapart: str, clk: float) -> None
 ```
 
 Generate RTL code for the requant operation.
+
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the parameter words of the memstream: one per channel fold.
 
 <a id="finn.custom_op.fpgadataflow.rtl.requant_rtl.Requant_rtl.get_rtl_file_list"></a>
 
@@ -18718,7 +18881,7 @@ convolutional operations with thresholding activation functions.
 
 ```python
 @register_custom_op
-class VVAU(HWCustomOp)
+class VVAU(MemStreamOp)
 ```
 
 Abstraction layer for HW implementation of VectorVectorActivation layers.
@@ -19007,6 +19170,16 @@ def calc_wmem() -> int
 ```
 
 Calculate and return WMEM.
+
+<a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.memstream_depth"></a>
+
+#### memstream\_depth
+
+```python
+def memstream_depth() -> int
+```
+
+Return the weight words of one set (WMEM).
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.calc_tmem"></a>
 

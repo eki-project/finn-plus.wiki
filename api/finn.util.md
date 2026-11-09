@@ -2270,6 +2270,7 @@ def __init__(
     eth_slr: int = 0,
     eth_gbps: int = 0,
     qsfp_slr: str | None = None,
+    pcie_slr: int | None = None,
     limits: NDArray[np.float64] = DEFAULT_RES_LIMITS,
     avg_constraints: list[tuple[tuple[int, ...],
                                 float]] = DEFAULT_AVG_CONSTRAINTS
@@ -2333,6 +2334,23 @@ def compute_connection_resource() -> list[list[tuple[int, int]]]
 ```
 
 Return SLL/ETH constraints for each SLR-to-SLR connection.
+
+<a id="finn.util.platforms.Platform.get_pcie_slr"></a>
+
+#### get\_pcie\_slr
+
+```python
+def get_pcie_slr() -> int
+```
+
+Return the SLR that hosts the PCIe/XDMA shell interface.
+
+This is the anchor target for nodes whose external memory is host memory
+(`FpgaMemoryType.HOST_MEM`) rather than on-card HBM/DDR.
+
+Boards whose shell layout has not been confirmed leave `pcie_slr` unset; for
+those, SLR 0 is returned as a documented fallback, with a warning on multi-SLR
+parts (on a single-SLR part there is nothing to choose, so no warning).
 
 <a id="finn.util.platforms.Platform.map_device_to_slr"></a>
 
