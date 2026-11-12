@@ -2,6 +2,8 @@ This page contains the complete API reference for all modules in the `finn.trans
 
 ## Table of Contents
 
+- [finn.transformation](#finntransformation)
+- [finn.transformation.fpgadataflow](#finntransformationfpgadataflow)
 - [finn.transformation.fpgadataflow.absorb\_into\_requant](#finntransformationfpgadataflowabsorb_into_requant)
 - [finn.transformation.fpgadataflow.annotate\_cycles](#finntransformationfpgadataflowannotate_cycles)
 - [finn.transformation.fpgadataflow.annotate\_resources](#finntransformationfpgadataflowannotate_resources)
@@ -11,6 +13,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.fpgadataflow.build\_xo](#finntransformationfpgadataflowbuild_xo)
 - [finn.transformation.fpgadataflow.cleanup](#finntransformationfpgadataflowcleanup)
 - [finn.transformation.fpgadataflow.compile\_cppsim](#finntransformationfpgadataflowcompile_cppsim)
+- [finn.transformation.fpgadataflow.convert\_to\_hw](#finntransformationfpgadataflowconvert_to_hw)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.binary\_matrix\_vector\_activation](#finntransformationfpgadataflowconvert_to_hwbinary_matrix_vector_activation)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.concat](#finntransformationfpgadataflowconvert_to_hwconcat)
 - [finn.transformation.fpgadataflow.convert\_to\_hw.conv\_inp\_gen](#finntransformationfpgadataflowconvert_to_hwconv_inp_gen)
@@ -100,6 +103,7 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.multi\_dnn.multi\_dnn\_wrapper](#finntransformationmulti_dnnmulti_dnn_wrapper)
 - [finn.transformation.multi\_dnn.multi\_dnn\_wrapper\_transformations](#finntransformationmulti_dnnmulti_dnn_wrapper_transformations)
 - [finn.transformation.multi\_dnn.nodecontainer\_transformations](#finntransformationmulti_dnnnodecontainer_transformations)
+- [finn.transformation.qonnx](#finntransformationqonnx)
 - [finn.transformation.qonnx.convert\_qonnx\_to\_finn](#finntransformationqonnxconvert_qonnx_to_finn)
 - [finn.transformation.qonnx.fold\_quant\_weights](#finntransformationqonnxfold_quant_weights)
 - [finn.transformation.qonnx.give\_unique\_node\_names\_recursive](#finntransformationqonnxgive_unique_node_names_recursive)
@@ -118,6 +122,22 @@ This page contains the complete API reference for all modules in the `finn.trans
 - [finn.transformation.streamline.sign\_to\_thres](#finntransformationstreamlinesign_to_thres)
 - [finn.transformation.streamline.streamline\_plus](#finntransformationstreamlinestreamline_plus)
 - [finn.transformation.util](#finntransformationutil)
+
+---
+
+## finn.transformation
+
+FINN transformations that operate on ModelWrapper instances.
+
+<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
+
+---
+
+## finn.transformation.fpgadataflow
+
+Transformations lowering, specializing, and preparing dataflow graphs for FPGA build.
+
+<a id="finn.transformation.util"></a>
 
 ---
 
@@ -157,12 +177,12 @@ parameters are folded into the Requant's scale/bias initializers.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Fold preceding constant ElementwiseMul/Add nodes into each Requant's scale and bias.
 
-<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
+<a id="finn.transformation.fpgadataflow.stream_slices"></a>
 
 ---
 
@@ -249,7 +269,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.attention"></a>
+<a id="finn.transformation.fpgadataflow.make_driver"></a>
 
 ---
 
@@ -272,12 +292,12 @@ Assign non-overlapping DDR address offsets to FINNLoop frames and MVAU_rtl weigh
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Walk the model and assign address offsets; the graph is never marked as modified.
 
-<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
+<a id="finn.transformation.fpgadataflow.instrumentation"></a>
 
 ---
 
@@ -305,7 +325,7 @@ the hardware custom operator node.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the transform to a whole model graph.
@@ -326,12 +346,12 @@ already an activation included.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the transform to a whole model graph.
 
-<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
+<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
 
 ---
 
@@ -462,7 +482,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Replace eligible Split nodes with SplitMultiHeads HW nodes.
 
-<a id="finn.transformation.fpgadataflow.vitis_linking_configuration"></a>
+<a id="finn.transformation.fpgadataflow.attention"></a>
 
 ---
 
@@ -539,7 +559,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build all XOs.
 
-<a id="finn.transformation.fpgadataflow.templates"></a>
+<a id="finn.transformation.fpgadataflow.simulation_build"></a>
 
 ---
 
@@ -562,7 +582,7 @@ Remove any generated files for fpgadataflow nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -572,12 +592,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Delete the PYNQ and IP stitching projects and each node's generated code directories.
 
-<a id="finn.transformation.fpgadataflow.make_driver"></a>
+<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
 
 ---
 
@@ -626,7 +646,15 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, bool]
 
 Compile C++ code for a single node.
 
-<a id="finn.transformation.fpgadataflow.annotate_cycles"></a>
+<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+
+---
+
+## finn.transformation.fpgadataflow.convert\_to\_hw
+
+Transformations converting abstract FINN-ONNX nodes into HWCustomOp layers.
+
+<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
 
 ---
 
@@ -670,7 +698,7 @@ This transformation identifies XnorPopcountMatMul operations and converts them
 to FINN's custom MVAU (Matrix Vector Activation Unit) nodes, potentially
 absorbing following MultiThreshold layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
 
 ---
 
@@ -701,7 +729,7 @@ Apply transformation to convert Concat operations to StreamingConcat hardware la
 This transformation identifies Concat operations operating on the last axis
 and converts them to FINN's custom StreamingConcat nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
 
 ---
 
@@ -739,7 +767,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer ConvolutionInputGenerator layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
 
 ---
 
@@ -789,7 +817,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
 
 ---
 
@@ -817,7 +845,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert DuplicateStreams HW layers where needed.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
 
 ---
 
@@ -880,7 +908,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert elementwise binary operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.duplicate_streams"></a>
 
 ---
 
@@ -908,7 +936,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to the entire model graph.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.layer_norm"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pwpolyf"></a>
 
 ---
 
@@ -936,7 +964,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to infer GlobalAccPool hardware layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation"></a>
 
 ---
 
@@ -976,7 +1004,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw"></a>
 
 ---
 
@@ -1007,7 +1035,7 @@ Apply transformation to convert TopK nodes to LabelSelect hardware layers.
 This transformation identifies TopK operations and converts them to FINN's
 custom LabelSelect nodes for hardware acceleration.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pad1d"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
 
 ---
 
@@ -1036,7 +1064,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
 
 ---
 
@@ -1067,7 +1095,7 @@ Apply transformation to convert Gather operations to Lookup hardware layers.
 This transformation identifies Gather operations with constant first operand
 and converts them to FINN's custom Lookup nodes for hardware acceleration.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.where"></a>
 
 ---
 
@@ -1093,12 +1121,12 @@ as well as constant left/right 1D padding around one streamed tensor.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Replace Concat nodes that pad one streamed tensor with constants by Pad1D nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pwpolyf"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
 
 ---
 
@@ -1130,7 +1158,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert Pool operations with kernel_shape > strides.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
 
 ---
 
@@ -1158,7 +1186,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation to convert lowered pooling to hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.fm_padding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation"></a>
 
 ---
 
@@ -1181,7 +1209,7 @@ Convert activations to piecewise polynomial HW layers.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -1191,12 +1219,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Replace PWPolyFunction ops and matched activation patterns by PWPolyF nodes.
 
-<a id="finn.transformation.fpgadataflow.instrumentation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.global_acc_pool"></a>
 
 ---
 
@@ -1225,7 +1253,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to MVAU nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
 
 ---
 
@@ -1276,7 +1304,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.requant"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pad1d"></a>
 
 ---
 
@@ -1343,7 +1371,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.select_token"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.conv_inp_gen"></a>
 
 ---
 
@@ -1371,7 +1399,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transform to convert Reshape operations hardware.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.thresholding"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.upsample"></a>
 
 ---
 
@@ -1394,12 +1422,12 @@ Convert a scalar Gather on the token axis into SelectToken.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Replace scalar Gather nodes on the token axis by SelectToken nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.pool"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.crop"></a>
 
 ---
 
@@ -1453,7 +1481,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.vector_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.select_token"></a>
 
 ---
 
@@ -1512,7 +1540,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Squeeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.quantized_matrix_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.lookup"></a>
 
 ---
 
@@ -1550,7 +1578,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer standalone thresholding layers.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.shuffle"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.split"></a>
 
 ---
 
@@ -1578,7 +1606,7 @@ def apply(model: ModelWrapper)
 
 Apply the transform to convert Unsqueeze operations to FINN custom ops.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.reshape"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.concat"></a>
 
 ---
 
@@ -1606,7 +1634,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to infer UpsampleNearestNeighbour nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.where"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.unsqueeze"></a>
 
 ---
 
@@ -1649,7 +1677,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation to convert MatMul to VVAU nodes for depthwise convolutions.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.elementwise_binary_operation"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.squeeze"></a>
 
 ---
 
@@ -1672,12 +1700,12 @@ Convert ONNX Where(condition, X, Y) into a streaming HWWhere layer.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Replace supported Where nodes by HWWhere nodes.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.relu_as_elementwise_max"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.hw_softmax"></a>
 
 ---
 
@@ -1719,7 +1747,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.convert_to_hw.binary_matrix_vector_activation"></a>
+<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
 
 ---
 
@@ -2049,7 +2077,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply the CreateStitchedIP transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
+<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
 
 ---
 
@@ -2073,7 +2101,7 @@ marked as external using mem_mode="external".
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
@@ -2083,12 +2111,12 @@ Initialize the transformation.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the transformation to externalize DMA-fed weights.
 
-<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
+<a id="finn.transformation.fpgadataflow.floorplan"></a>
 
 ---
 
@@ -2136,7 +2164,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply floorplanning and partition assignment to the model.
 
-<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
+<a id="finn.transformation.fpgadataflow.assign_ddr_weight_offsets"></a>
 
 ---
 
@@ -2187,7 +2215,7 @@ def applyNodeLocal(node: "NodeProto") -> tuple[NodeProto, Literal[False]]
 Apply the transformation to a single node.
 See documentation in NodeLocalTransformation for more details.
 
-<a id="finn.transformation.fpgadataflow.insert_iodma"></a>
+<a id="finn.transformation.fpgadataflow.externalize_params"></a>
 
 ---
 
@@ -2215,12 +2243,12 @@ See deconv test case under tests/fpgadataflow for an example.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply ConvTranspose lowering into pixel padding and matmul.
 
-<a id="finn.transformation.fpgadataflow.assign_ddr_weight_offsets"></a>
+<a id="finn.transformation.fpgadataflow.vitis_build"></a>
 
 ---
 
@@ -2243,7 +2271,7 @@ Add data width converters between layers where necessary.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
@@ -2253,12 +2281,12 @@ Initialize the transformation.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Insert DWC nodes where stream widths do not match.
 
-<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
+<a id="finn.transformation.fpgadataflow.convert_to_hw.pool_from_reduce"></a>
 
 ---
 
@@ -2322,7 +2350,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the transformation to insert FIFOs in the model.
 
-<a id="finn.transformation.fpgadataflow.externalize_params"></a>
+<a id="finn.transformation.fpgadataflow.cleanup"></a>
 
 ---
 
@@ -2339,14 +2367,14 @@ class InsertHook(Transformation)
 ```
 
 Inserting hook layer after each layer that has the node attribute
-'output_hook' specified
+'output_hook' specified.
 
 <a id="finn.transformation.fpgadataflow.insert_hook.InsertHook.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
@@ -2356,12 +2384,12 @@ Initialize the transformation.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Insert supported hook nodes after eligible operators.
 
-<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
+<a id="finn.transformation.fpgadataflow.hlssynth_ip"></a>
 
 ---
 
@@ -2420,7 +2448,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Insert IODMA nodes for inputs, outputs, and external weights.
 
-<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
+<a id="finn.transformation.fpgadataflow.set_folding"></a>
 
 ---
 
@@ -2464,7 +2492,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the InsertTLastMarker transformation to the provided model.
 
-<a id="finn.transformation.fpgadataflow"></a>
+<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
 
 ---
 
@@ -2575,7 +2603,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run instrumentation simulation script.
 
-<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.synth_ooc"></a>
 
 ---
 
@@ -2882,7 +2910,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply loop rolling to repeated function calls.
 
-<a id="finn.transformation.fpgadataflow.minimize_weight_bit_width"></a>
+<a id="finn.transformation.fpgadataflow.vitis_linking_configuration"></a>
 
 ---
 
@@ -3170,7 +3198,7 @@ accelerator, including data packing/unpacking and runtime weight handling.
 
   Tuple of (modified model, False) indicating transformation applied.
 
-<a id="finn.transformation.fpgadataflow.vitis_build"></a>
+<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
 
 ---
 
@@ -3288,7 +3316,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the ZynqBuild transformation to create a complete Zynq accelerator.
 
-<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
+<a id="finn.transformation.fpgadataflow.insert_dwc"></a>
 
 ---
 
@@ -3334,7 +3362,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.set_folding"></a>
+<a id="finn.transformation.fpgadataflow.specialize_layers"></a>
 
 ---
 
@@ -3379,7 +3407,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
+<a id="finn.transformation.fpgadataflow.raise_scalar_to_rank1"></a>
 
 ---
 
@@ -3387,7 +3415,7 @@ Apply transformation.
 
 Transformations for partitioning and connecting a model across multiple FPGAs.
 
-<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp"></a>
+<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
 
 ---
 
@@ -3395,7 +3423,7 @@ Transformations for partitioning and connecting a model across multiple FPGAs.
 
 Aurora-based multi-FPGA link configuration, partitioning and metadata.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata"></a>
 
 ---
 
@@ -3447,7 +3475,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Modify the link config.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner"></a>
 
 ---
 
@@ -3683,7 +3711,7 @@ def create_result() -> dict[str, int]
 Create a uniform result mapping from the internal model. Refer to baseclass docstring
 for more information.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.prepare_aurora"></a>
 
 ---
 
@@ -3773,7 +3801,7 @@ Package all aurora kernels required by the model in parallel.
 Sets the "aurora_storage" metadata prop to the path where the xo files
 are stored.
 
-<a id="finn.transformation.fpgadataflow.multifpga.partitioner"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.metadata"></a>
 
 ---
 
@@ -3814,7 +3842,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Prepare all communication kernels.
 
-<a id="finn.transformation.fpgadataflow.multifpga.partition_model"></a>
+<a id="finn.transformation.fpgadataflow.multifpga"></a>
 
 ---
 
@@ -3994,7 +4022,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Create a MultiFPGA SDP.
 
-<a id="finn.transformation.fpgadataflow.multifpga.create_network_metadata"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.metadata"></a>
 
 ---
 
@@ -4116,7 +4144,7 @@ IMPORTANT:
     requires then (e.g.) A and B to be on the same device, and B and C, it effectively groups together A,
     B and C.
 
-<a id="finn.transformation.fpgadataflow.insert_hook"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.partitioner"></a>
 
 ---
 
@@ -4253,7 +4281,7 @@ in the given direction. If A <-> B, then get_partner_node(A, TX) returns B and
 get_partner_node(B, RX) returns A. (get_partner_node(A, RX) would return None,
 since A is not a receiving from any node.)
 
-<a id="finn.transformation.fpgadataflow.multifpga"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels"></a>
 
 ---
 
@@ -4358,7 +4386,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Partition the model.
 
-<a id="finn.transformation.fpgadataflow.multifpga.aurora.partitioner"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.aurora.link_config_transform"></a>
 
 ---
 
@@ -4463,7 +4491,7 @@ only the values cached by ``solve()`` (status, objective value, resource use) re
 #### \_\_enter\_\_
 
 ```python
-def __enter__() -> Partitioner
+def __enter__() -> Self
 ```
 
 Enter a ``with`` block that releases the solver at its end.
@@ -4551,7 +4579,7 @@ Return the resources used by a device. This only works if the optimization goal 
 resource usage. If no optimization was done, the dict will contain None's
 Actual implementation is left to the subclasses.
 
-<a id="finn.transformation.fpgadataflow.multifpga.metadata"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.create_multi_sdp"></a>
 
 ---
 
@@ -4605,7 +4633,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.build_xo"></a>
+<a id="finn.transformation.fpgadataflow"></a>
 
 ---
 
@@ -4662,7 +4690,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.floorplan"></a>
+<a id="finn.transformation.fpgadataflow.annotate_resources"></a>
 
 ---
 
@@ -4723,7 +4751,7 @@ def applyNodeLocal(node: NodeProto) -> tuple[NodeProto, Literal[False]]
 
 Apply the transformation to a single node.
 
-<a id="finn.transformation.fpgadataflow.insert_tlastmarker"></a>
+<a id="finn.transformation.fpgadataflow.transpose_decomposition"></a>
 
 ---
 
@@ -4752,7 +4780,7 @@ initializer data consistent.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -4762,12 +4790,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.simulation"></a>
+<a id="finn.transformation.fpgadataflow.absorb_into_requant"></a>
 
 ---
 
@@ -4805,7 +4833,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Replace relative $readmemh paths in Verilog files under IP gen dirs.
 
-<a id="finn.transformation.fpgadataflow.compile_cppsim"></a>
+<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
 
 ---
 
@@ -4851,7 +4879,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the model.
 
-<a id="finn.transformation.fpgadataflow.absorb_into_requant"></a>
+<a id="finn.transformation.fpgadataflow.loop_rolling"></a>
 
 ---
 
@@ -4923,7 +4951,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply FIFO Simulation Depths to the model.
 
-<a id="finn.transformation.fpgadataflow.cleanup"></a>
+<a id="finn.transformation.fpgadataflow.prepare_cppsim"></a>
 
 ---
 
@@ -5027,7 +5055,7 @@ def apply(model: "ModelWrapper") -> tuple[ModelWrapper, Literal[False]]
 
 Apply SetFolding to all supported nodes in the model.
 
-<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
+<a id="finn.transformation.fpgadataflow.replace_verilog_relpaths"></a>
 
 ---
 
@@ -5073,7 +5101,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
+<a id="finn.transformation.fpgadataflow.attention_heads"></a>
 
 ---
 
@@ -5199,7 +5227,7 @@ Create a new controller, without starting the simulation.
 - `with_progressbar` - Whether or not to display a progressbar for the cycle count.
 - `enable_core_pinning` - Whether to pin each simulation process to a CPU core.
 
-<a id="finn.transformation.fpgadataflow.minimize_accumulator_width"></a>
+<a id="finn.transformation.fpgadataflow.make_zynq_proj"></a>
 
 ---
 
@@ -5388,7 +5416,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build / compile the model. Modifies the model.
 
-<a id="finn.transformation.fpgadataflow.prepare_rtlsim"></a>
+<a id="finn.transformation.fpgadataflow.multifpga.partition_model"></a>
 
 ---
 
@@ -5726,7 +5754,7 @@ Calculate the range of FIFO depths that use exactly the given number of SRL16E L
   Tuple of (min_depth, max_depth) that uses exactly 'luts' LUTs.
   Returns (0, 0) if no valid range exists.
 
-<a id="finn.transformation.fpgadataflow.stream_slices"></a>
+<a id="finn.transformation.fpgadataflow.infer_pixel_padding_deconv"></a>
 
 ---
 
@@ -5924,7 +5952,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run isolated layer simulations.
 
-<a id="finn.transformation.fpgadataflow.create_stitched_ip"></a>
+<a id="finn.transformation.fpgadataflow.create_dataflow_partition"></a>
 
 ---
 
@@ -5951,7 +5979,7 @@ Specialize all layers to either HLS or RTL variants.
 #### \_\_init\_\_
 
 ```python
-def __init__(fpgapart)
+def __init__(fpgapart: str) -> None
 ```
 
 Initialize the SpecializeLayers transformation.
@@ -5965,7 +5993,7 @@ Initialize the SpecializeLayers transformation.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply layer specialization transformation to model.
@@ -5973,7 +6001,7 @@ Apply layer specialization transformation to model.
 Converts all dataflow layers to their optimal HLS or RTL implementation
 variants based on target FPGA and layer constraints.
 
-<a id="finn.transformation.fpgadataflow.simulation_build"></a>
+<a id="finn.transformation.fpgadataflow.simulation"></a>
 
 ---
 
@@ -6073,7 +6101,7 @@ drives it from a register; the XPM-based variant likewise), so a slice in front 
 it would only add latency. Inputs with an initializer or from outside the
 partition have no producer here and get none.
 
-<a id="finn.transformation.fpgadataflow.prepare_ip"></a>
+<a id="finn.transformation.fpgadataflow.set_exec_mode"></a>
 
 ---
 
@@ -6125,7 +6153,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply out-of-context synthesis and P&R to the stitched IP project.
 
-<a id="finn.transformation.fpgadataflow.insert_fifo"></a>
+<a id="finn.transformation.fpgadataflow.simulation_isolated"></a>
 
 ---
 
@@ -6133,7 +6161,7 @@ Apply out-of-context synthesis and P&R to the stitched IP project.
 
 Template strings for FPGA dataflow build scripts.
 
-<a id="finn.transformation.fpgadataflow.loop_rolling"></a>
+<a id="finn.transformation.fpgadataflow.simulation_connected"></a>
 
 ---
 
@@ -6146,8 +6174,8 @@ Decompose Shuffle nodes into inner/outer shuffle operations.
 #### shuffle\_perfect\_loopnest\_coeffs
 
 ```python
-def shuffle_perfect_loopnest_coeffs(shape: tuple[int],
-                                    perm: tuple[int]) -> tuple[int]
+def shuffle_perfect_loopnest_coeffs(shape: Sequence[int],
+                                    perm: Sequence[int]) -> tuple[int, ...]
 ```
 
 Given an input shape and permutation matrix calculate the
@@ -6159,11 +6187,12 @@ coefficients for the perfect loop nest for HLS generation.
 
 ```python
 def apply_inner_shuffle_operation(perm: list[int],
-                                  shape: list[int] = None,
+                                  shape: list[int] | None = None,
                                   simd: int = 1) -> list[int]
 ```
 
-Apply inner_shuffle operation: swap the last two positions
+Apply inner_shuffle operation: swap the last two positions.
+
 (..., a, b) -> (..., b, a)
 
 <a id="finn.transformation.fpgadataflow.transpose_decomposition.apply_outer_shuffle_operation"></a>
@@ -6174,11 +6203,12 @@ Apply inner_shuffle operation: swap the last two positions
 def apply_outer_shuffle_operation(perm: list[int],
                                   i: int,
                                   j: int,
-                                  shape: list[int] = None,
+                                  shape: list[int] | None = None,
                                   simd: int = 1) -> list[int] | None
 ```
 
-Apply outer_shuffle operation: swap positions i and j
+Apply outer_shuffle operation: swap positions i and j.
+
 Constraint: cannot move the very last dimension
 
 <a id="finn.transformation.fpgadataflow.transpose_decomposition.get_all_possible_moves"></a>
@@ -6188,7 +6218,7 @@ Constraint: cannot move the very last dimension
 ```python
 def get_all_possible_moves(
         perm: list[int],
-        shape: list[int] = None,
+        shape: list[int] | None = None,
         simd: int = 1) -> list[tuple[list[int], str, tuple[int, int] | None]]
 ```
 
@@ -6211,6 +6241,7 @@ def is_valid_hardware_permutation(perm_array: list[int]) -> bool
 ```
 
 Check if a permutation array represents a valid hardware operation.
+
 Valid operations are:
 - inner_shuffle: swap last two elements
 - outer_shuffle: any permutation that doesn't move the last element
@@ -6223,7 +6254,7 @@ Valid operations are:
 def find_minimal_operation_sequence(
         start_perm: list[int],
         target_perm: list[int],
-        shape: list[int] = None,
+        shape: list[int] | None = None,
         simd: int = 1) -> list[tuple[str, tuple[int, int] | None]] | None
 ```
 
@@ -6244,7 +6275,7 @@ def convert_operations_to_permutations(start_perm: list[int],
                                        operations: list[tuple[str,
                                                               tuple[int, int]
                                                               | None]],
-                                       shape: list[int] = None,
+                                       shape: list[int] | None = None,
                                        simd: int = 1) -> list[list[int]]
 ```
 
@@ -6258,7 +6289,7 @@ Each permutation represents the transformation for that step.
 ```python
 def can_be_single_operation(
         target_perm: list[int],
-        shape: list[int] = None,
+        shape: list[int] | None = None,
         simd: int = 1) -> tuple[str, tuple[int, int] | None] | None
 ```
 
@@ -6273,7 +6304,7 @@ Returns (operation_type, operation_params) or None if not possible.
 ```python
 def decompose_transpose_with_constraints(
         target_perm: list[int],
-        shape: list[int] = None,
+        shape: list[int] | None = None,
         simd: int = 1) -> tuple[list[list[int]], list[str]]
 ```
 
@@ -6306,7 +6337,7 @@ and OuterShuffle nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__(debug=False)
+def __init__(debug: bool = False) -> None
 ```
 
 Initialize the transformation with optional debug logging.
@@ -6316,7 +6347,7 @@ Initialize the transformation with optional debug logging.
 #### get\_perm
 
 ```python
-def get_perm(node) -> list[int]
+def get_perm(node: NodeProto) -> list[int]
 ```
 
 Extract the permutation list from a Shuffle node.
@@ -6326,7 +6357,7 @@ Extract the permutation list from a Shuffle node.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply shuffle decomposition to eligible Shuffle nodes.
@@ -6347,7 +6378,7 @@ This should run after the ShuffleDecomposition transformation.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize the transformation.
@@ -6357,12 +6388,12 @@ Initialize the transformation.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Replace Shuffle nodes with InnerShuffle or OuterShuffle nodes.
 
-<a id="finn.transformation.fpgadataflow.multifpga.communication_kernels"></a>
+<a id="finn.transformation.fpgadataflow.templates"></a>
 
 ---
 
@@ -6447,7 +6478,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Run the build.
 
-<a id="finn.transformation.move_reshape"></a>
+<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
 
 ---
 
@@ -6791,7 +6822,7 @@ Add further lines to the connectivity section. For example to assign clocks or p
 ```python
 def get_config_validation_errors(
         silent_warnings: bool = False
-) -> None | list[FINNVitisLinkConfigError]
+) -> list[FINNVitisLinkConfigError] | None
 ```
 
 Check the configuration and if errors are found, return them. Also prints warnings.
@@ -6882,7 +6913,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Build the configuration.
 
-<a id="finn.transformation.fpgadataflow.simulation_connected"></a>
+<a id="finn.transformation.fpgadataflow.insert_hook"></a>
 
 ---
 
@@ -6907,10 +6938,10 @@ True = additionally simulate the switching activity of the design for power esti
 #### \_\_init\_\_
 
 ```python
-def __init__(report_dir,
-             clk_period_ns=10.0,
-             simulate_switching_activity=True,
-             vivado_power_simulation_type="functional")
+def __init__(report_dir: str,
+             clk_period_ns: float = 10.0,
+             simulate_switching_activity: bool = True,
+             vivado_power_simulation_type: str = "functional") -> None
 ```
 
 Initialize instance.
@@ -6920,7 +6951,7 @@ Initialize instance.
 #### run\_vivado\_tcl
 
 ```python
-def run_vivado_tcl(script, tmp_dir, name)
+def run_vivado_tcl(script: str, tmp_dir: str, name: str) -> None
 ```
 
 Write the given Tcl script into tmp_dir and run it through Vivado in batch mode.
@@ -6930,7 +6961,7 @@ Write the given Tcl script into tmp_dir and run it through Vivado in batch mode.
 #### run\_bash\_script
 
 ```python
-def run_bash_script(script, tmp_dir, name)
+def run_bash_script(script: str, tmp_dir: str, name: str) -> None
 ```
 
 Write the given shell script into tmp_dir and run it.
@@ -6940,12 +6971,12 @@ Write the given shell script into tmp_dir and run it.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.fpgadataflow.set_fifo_depths"></a>
+<a id="finn.transformation.fpgadataflow.build_xo"></a>
 
 ---
 
@@ -7007,7 +7038,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply the config to the model.
 
-<a id="finn.transformation.squeeze"></a>
+<a id="finn.transformation"></a>
 
 ---
 
@@ -7037,7 +7068,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
+<a id="finn.transformation.qonnx.qonnx_activation_handlers"></a>
 
 ---
 
@@ -7097,7 +7128,7 @@ def generate_virtual_configs(
 
 Create per-submodel DataflowBuildConfig copies with adjusted output paths.
 
-<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_pr"></a>
 
 ---
 
@@ -7120,7 +7151,7 @@ Restructure DNNContainer nodes into a partial reconfiguration NodeContainer.
 #### \_\_init\_\_
 
 ```python
-def __init__(**kwargs: str | int | list) -> None
+def __init__(**kwargs: Any) -> None
 ```
 
 Initialize with reference_model_name and pr_regions keyword arguments.
@@ -7135,7 +7166,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply partial reconfiguration restructuring to the model.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_config"></a>
+<a id="finn.transformation.general"></a>
 
 ---
 
@@ -7173,7 +7204,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Extract selectable weights and restructure model into a NodeContainer.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_pr"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_wrapper_transformations"></a>
 
 ---
 
@@ -7221,7 +7252,7 @@ upstream MVAU (x2 because the concat handles two input streams), using the
 largest valid common divisor of ChannelsPerStream that does not exceed that
 target. Falls back to the maximum common divisor if no upstream MVAU is found.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_selectable"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_wrapper"></a>
 
 ---
 
@@ -7301,7 +7332,7 @@ def __len__() -> int
 
 Return the number of submodels in the wrapper.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_wrapper_transformations"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_selectable"></a>
 
 ---
 
@@ -7447,7 +7478,15 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Rename all nodes inside PR NodeContainer bodies with unique prefixed names.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_steps"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_config"></a>
+
+---
+
+## finn.transformation.qonnx
+
+Transformations converting QONNX-dialect graphs into the FINN-ONNX dialect.
+
+<a id="finn.transformation.streamline.sign_to_thres"></a>
 
 ---
 
@@ -7563,7 +7602,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 
 Apply transformation.
 
-<a id="finn.transformation.util"></a>
+<a id="finn.transformation.qonnx"></a>
 
 ---
 
@@ -7587,12 +7626,12 @@ of the weight tensor.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
+<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
 
 ---
 
@@ -7633,7 +7672,7 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 
 Apply the transformation to the given model and all of its submodels.
 
-<a id="finn.transformation.qonnx.fold_quant_weights"></a>
+<a id="finn.transformation.qonnx.infer_quant_avg_pool_2d"></a>
 
 ---
 
@@ -7658,7 +7697,7 @@ To the FINN op: QuantAvgPool2d.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, Literal[False]]
 ```
 
 Apply transformation.
@@ -7673,14 +7712,14 @@ class AvgPoolAndTruncv1ToQuantAvgPool(Transformation)
 
 Convert a section of nodes of the pattern:
 AveragePool -> Mul (scalar) -> Trunc (v1)
-To the FINN op: Div -> QuantAvgPool2d -> Mul
+To the FINN op: Div -> QuantAvgPool2d -> Mul.
 
 <a id="finn.transformation.qonnx.infer_quant_avg_pool_2d.AvgPoolAndTruncv1ToQuantAvgPool.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
@@ -7702,12 +7741,12 @@ To the FINN op: Div -> QuantAvgPool2d -> Mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
+<a id="finn.transformation.qonnx.quant_act_to_multithreshold"></a>
 
 ---
 
@@ -7753,7 +7792,8 @@ def valid_predecessor_op_types(cls) -> list[str | None]
 
 Return the op types the preceding node is allowed to have.
 
-Specific to this type of activation.
+Specific to this type of activation. ``None`` means the Quant node may
+also be the first node in the graph, i.e. have no predecessor at all.
 
 <a id="finn.transformation.qonnx.qonnx_activation_handlers.QuantActBaseHandler.calculate_node_parameters"></a>
 
@@ -7822,7 +7862,7 @@ def valid_predecessor_op_types(cls) -> list[str | None]
 
 Return the op types allowed before the Quant node (affine ops, DebugMarker or none).
 
-<a id="finn.transformation.qonnx.convert_qonnx_to_finn"></a>
+<a id="finn.transformation.qonnx.give_unique_node_names_recursive"></a>
 
 ---
 
@@ -7835,7 +7875,9 @@ Module for quant act to multithreshold.
 #### default\_filter\_function\_generator
 
 ```python
-def default_filter_function_generator(max_multithreshold_bit_width=8)
+def default_filter_function_generator(
+    max_multithreshold_bit_width: int = 8
+) -> Callable[[ModelWrapper, NodeProto], bool]
 ```
 
 Generate the default filter function for the
@@ -7875,8 +7917,9 @@ Defaults to: default_filter_function_generator(max_multithreshold_bit_width=8)
 #### \_\_init\_\_
 
 ```python
-def __init__(filter_function=default_filter_function_generator(
-    max_multithreshold_bit_width=8))
+def __init__(
+    filter_function: Callable[[ModelWrapper, NodeProto], bool] | None = None
+) -> None
 ```
 
 Initialize instance.
@@ -7886,12 +7929,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.qonnx"></a>
+<a id="finn.transformation.qonnx.fold_quant_weights"></a>
 
 ---
 
@@ -7920,12 +7963,12 @@ op-types.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply squeeze transformation to remove size-1 dimensions.
 
-<a id="finn.util.hls"></a>
+<a id="finn.transformation.multi_dnn.multi_dnn_steps"></a>
 
 ---
 
@@ -7948,12 +7991,12 @@ Apply the streamlining transform, see arXiv:1709.04060.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Collects and applies the default list of streamlining transformations.
+Collect and apply the default list of streamlining transformations.
 
-<a id="finn.transformation.streamline.streamline_plus"></a>
+<a id="finn.transformation.streamline.extract_multithreshold_scale_bias"></a>
 
 ---
 
@@ -8000,7 +8043,7 @@ Initialize instance.
 def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
-Apply transformation.
+Absorb scalar bias into MultiThreshold when possible.
 
 <a id="finn.transformation.streamline.absorb.AbsorbSignBiasIntoMultiThreshold"></a>
 
@@ -8021,7 +8064,7 @@ and will be removed in a future release.
 #### \_\_init\_\_
 
 ```python
-def __init__(*args, **kwargs)
+def __init__(max_bitwidth_increase: int = 0) -> None
 ```
 
 Initialize instance and emit a deprecation warning.
@@ -8042,7 +8085,7 @@ values. Only scalar/1D add vectors can be absorbed.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb Add nodes into MultiThreshold thresholds.
@@ -8063,7 +8106,7 @@ values. Only *positive* scalar/1D mul vectors can be absorbed.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb Mul nodes into MultiThreshold thresholds when allowed.
@@ -8085,7 +8128,7 @@ vector of magnitudes.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Factor signed muls into sign and magnitude stages.
@@ -8106,7 +8149,7 @@ multiply.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb 1-bit muls into MatMul weights where valid.
@@ -8126,7 +8169,7 @@ Absorb bipolar or binary multiplications into the preceding convolution.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb 1-bit muls into Conv weights where valid.
@@ -8147,7 +8190,7 @@ and set its data_layout mode to NHWC.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb Transpose into MultiThreshold when applicable.
@@ -8162,14 +8205,14 @@ class AbsorbTransposeIntoFlatten(Transformation)
 
 Absorb transpose node into succeeding flatten node, if H=W=1 and the first
 dimension stays the same. Can also be applied if flatten is implemented implicitly
-by a reshape node with shape [1, -1] and the first input dimension is 1
+by a reshape node with shape [1, -1] and the first input dimension is 1.
 
 <a id="finn.transformation.streamline.absorb.AbsorbTransposeIntoFlatten.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Absorb Transpose into Flatten or equivalent Reshape.
@@ -8190,7 +8233,7 @@ the TopK output probabilities will change, but the indices won't.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Remove scalar mul/add nodes before TopK when safe.
@@ -8211,7 +8254,7 @@ of the pattern have the same layout.
 #### are\_opposite\_permutations
 
 ```python
-def are_opposite_permutations(perms1, perms2)
+def are_opposite_permutations(perms1: list[int], perms2: list[int]) -> bool
 ```
 
 Return True if two permutations are inverses.
@@ -8221,7 +8264,7 @@ Return True if two permutations are inverses.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Remove consecutive Transpose pairs that cancel.
@@ -8242,12 +8285,12 @@ change the Resize node's attributes accordingly.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Move Transpose past Resize and adjust scales if needed.
 
-<a id="finn.transformation.streamline.remove"></a>
+<a id="finn.transformation.streamline.extract_norm_scale_bias"></a>
 
 ---
 
@@ -8272,7 +8315,11 @@ return a tensor which gives the equivalent result using a single op.
 #### \_\_init\_\_
 
 ```python
-def __init__(op_name, make_collapsed_param_fxn)
+def __init__(
+    op_name: str,
+    make_collapsed_param_fxn: Callable[[npt.NDArray[Any], npt.NDArray[Any]],
+                                       npt.NDArray[Any]]
+) -> None
 ```
 
 Initialize instance.
@@ -8282,7 +8329,7 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
@@ -8302,7 +8349,7 @@ Collapse repeated adder node into a single operation.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -8322,7 +8369,7 @@ Collapse repeated multiplier node into a single operation.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -8342,12 +8389,12 @@ Transformation for collapsing repeated Transpose operations.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.round_thresholds"></a>
+<a id="finn.transformation.streamline.reorder"></a>
 
 ---
 
@@ -8363,15 +8410,16 @@ Transformation extracting MultiThreshold output scale and bias into separate nod
 class ExtractMultiThresholdScaleBias(Transformation)
 ```
 
-Extract MultiThreshold out_scale and out_bias into separate nodes
-and reset attributes to 1.0 and 0.0 respectively.
+Extract MultiThreshold out_scale and out_bias into separate nodes.
+
+The attributes are reset to 1.0 and 0.0 respectively.
 
 <a id="finn.transformation.streamline.extract_multithreshold_scale_bias.ExtractMultiThresholdScaleBias.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -8381,12 +8429,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: "ModelWrapper") -> tuple["ModelWrapper", bool]
 ```
 
 Move non-trivial out_scale/out_bias of MultiThreshold nodes into Mul/Add nodes.
 
-<a id="finn.transformation.streamline.sign_to_thres"></a>
+<a id="finn.transformation.fpgadataflow.set_loop_boundary"></a>
 
 ---
 
@@ -8410,7 +8458,7 @@ and set initializers to 1 or 0 respectively.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Initialize instance.
@@ -8420,12 +8468,12 @@ Initialize instance.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.extract_multithreshold_scale_bias"></a>
+<a id="finn.transformation.streamline"></a>
 
 ---
 
@@ -8448,7 +8496,7 @@ Transformation to remove Identity Reshape operations.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
@@ -8468,12 +8516,12 @@ Transformation to remove Identity Transpose operations.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.collapse_repeated"></a>
+<a id="finn.transformation.streamline.streamline_plus"></a>
 
 ---
 
@@ -8498,7 +8546,7 @@ a single add.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Add/Mul reordering where safe.
@@ -8519,7 +8567,7 @@ next to each other such that they can be collapsed into a single mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar Mul/MatMul reordering where possible.
@@ -8540,7 +8588,7 @@ next to each other such that they can be collapsed into a single add.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar Add/MatMul reordering where possible.
@@ -8561,7 +8609,7 @@ next to each other such that they can be collapsed into a single add.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Add/Conv reordering when padding permits.
@@ -8582,7 +8630,7 @@ next to each other such that they can be collapsed into a single mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar Mul/Conv reordering where possible.
@@ -8603,7 +8651,7 @@ next to each other such that they can be collapsed into a single mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar Mul/ConvTranspose reordering where possible.
@@ -8624,7 +8672,7 @@ next to each other such that they can be collapsed into a single mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply channelwise Mul/depthwise Conv reordering.
@@ -8646,7 +8694,7 @@ single mul.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply nonnegative Mul/MaxPool reordering when possible.
@@ -8670,7 +8718,8 @@ where x and y are dynamic inputs, A, B, C are constant tensors (in general).
 #### move\_node
 
 ```python
-def move_node(graph, n, prod0, prod1, node_ind)
+def move_node(graph: GraphProto, n: NodeProto, prod0: NodeProto,
+              prod1: NodeProto, node_ind: int) -> None
 ```
 
 Rewire the matched linear/eltwise add pattern in-place.
@@ -8680,7 +8729,7 @@ Rewire the matched linear/eltwise add pattern in-place.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply linear operation reordering past elementwise Add.
@@ -8699,14 +8748,14 @@ f(x*C) -> f(x) * C
 f(x+C) -> f(x) + C
 where x is a dynamic input, C is a constant tensor.
 Known f which obey this property are: Reshape, Flatten, Transpose,
-GlobalAveragePool
+GlobalAveragePool.
 
 <a id="finn.transformation.streamline.reorder.MoveScalarLinearPastInvariants.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar linear reordering past invariant ops.
@@ -8727,7 +8776,7 @@ and (NCHWTranspose, MaxPool) into (MaxPoolNHWC, NCHWTranspose).
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply MaxPool/NHWC transpose reordering patterns.
@@ -8748,7 +8797,7 @@ from NCHW to NHWC.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply NHWC conversions for Resize/Upsample scale inputs.
@@ -8762,14 +8811,14 @@ class MoveOpPastFork(Transformation)
 ```
 
 Move node operations past graph forks. Used when a node before a fork
-can be merged with nodes in the branches
+can be merged with nodes in the branches.
 
 <a id="finn.transformation.streamline.reorder.MoveOpPastFork.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(op_name_list)
+def __init__(op_name_list: list[str]) -> None
 ```
 
 Configure which op types should be moved past forks.
@@ -8779,7 +8828,7 @@ Configure which op types should be moved past forks.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply operation replication past fork nodes.
@@ -8799,7 +8848,7 @@ Move Add operations past fork nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure the Add-only fork transformation.
@@ -8819,7 +8868,7 @@ Move Mul operations past fork nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure the Mul-only fork transformation.
@@ -8839,7 +8888,7 @@ Move Add/Mul operations past fork nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure the Add/Mul fork transformation.
@@ -8859,7 +8908,7 @@ Move Transpose operations past fork nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure the Transpose fork transformation.
@@ -8869,7 +8918,8 @@ Configure the Transpose fork transformation.
 #### permute\_shape
 
 ```python
-def permute_shape(shape, perm)
+def permute_shape(shape: Sequence[int],
+                  perm: Sequence[int] | npt.NDArray[np.intp]) -> list[int]
 ```
 
 Return shape permuted by the given index order.
@@ -8889,7 +8939,7 @@ Move scalar Mul and Add nodes past channel split operation.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure scalar linear ops to move past Split.
@@ -8899,7 +8949,7 @@ Configure scalar linear ops to move past Split.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar linear reordering past Split nodes.
@@ -8919,7 +8969,7 @@ Move Transpose operations past Split nodes.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure transpose moves past Split.
@@ -8929,7 +8979,7 @@ Configure transpose moves past Split.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Transpose/Split reordering where safe.
@@ -8949,7 +8999,7 @@ Move MaxPool nodes past MultiThreshold nodes on linear segments of the graph.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply MaxPool/MultiThreshold reordering on linear segments.
@@ -8963,14 +9013,14 @@ class MoveFlattenPastTopK(Transformation)
 ```
 
 Move flatten node past a succeeding topk node, if the "axis" attribute in topk
-is set to -1 and the data layout before the flatten is NHWC with H=W=1
+is set to -1 and the data layout before the flatten is NHWC with H=W=1.
 
 <a id="finn.transformation.streamline.reorder.MoveFlattenPastTopK.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Flatten/TopK reordering for NHWC H=W=1 cases.
@@ -8990,7 +9040,7 @@ Moves a node that implements a (1, -1) reshape past a MatMul, Mul or Add node.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Flatten reordering past MatMul/Mul/Add ops.
@@ -9003,14 +9053,14 @@ Apply Flatten reordering past MatMul/Mul/Add ops.
 class MoveTransposePastScalarMul(Transformation)
 ```
 
-Moves a Transpose node past a scalar Mul node
+Moves a Transpose node past a scalar Mul node.
 
 <a id="finn.transformation.streamline.reorder.MoveTransposePastScalarMul.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Transpose/scalar Mul reordering where possible.
@@ -9024,14 +9074,14 @@ class MoveIdenticalOpPastJoinOp(Transformation)
 ```
 
 Move multiple identical operations on different branches past the common join node.
-It assumes the shape to be preserved by the join op in the default move_node() method
+It assumes the shape to be preserved by the join op in the default move_node() method.
 
 <a id="finn.transformation.streamline.reorder.MoveIdenticalOpPastJoinOp.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(identical_op_list, join_node_list)
+def __init__(identical_op_list: list[str], join_node_list: list[str]) -> None
 ```
 
 Configure identical ops and join op types to target.
@@ -9041,10 +9091,13 @@ Configure identical ops and join op types to target.
 #### move\_node
 
 ```python
-def move_node(model, n, producers)
+def move_node(model: ModelWrapper, n: NodeProto,
+              producers: list[NodeProto]) -> bool
 ```
 
-Should be overwritten for some operations
+Move the matched producers past the join node.
+
+Override for op-specific rewiring.
 
 **Returns**:
 
@@ -9055,18 +9108,20 @@ Should be overwritten for some operations
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
-Checks only op_types
-Should be overwritten for additional checks
+Check that all producers share the same op_type.
+
+Override for additional checks.
 
 <a id="finn.transformation.streamline.reorder.MoveIdenticalOpPastJoinOp.apply"></a>
 
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply identical-op movement past join nodes.
@@ -9086,7 +9141,7 @@ Move identical Transpose ops past Add joins.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Transpose/Add join reordering.
@@ -9096,7 +9151,8 @@ Configure Transpose/Add join reordering.
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producer permutations match.
@@ -9116,7 +9172,7 @@ Move identical Transpose ops past Mul joins.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Transpose/Mul join reordering.
@@ -9126,7 +9182,8 @@ Configure Transpose/Mul join reordering.
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producer permutations match.
@@ -9146,7 +9203,7 @@ Move identical Mul ops past Add joins.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Mul/Add join reordering.
@@ -9156,7 +9213,8 @@ Configure Mul/Add join reordering.
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producer constants match.
@@ -9169,27 +9227,28 @@ Return True when all producer constants match.
 class MoveMulPastJoinMul(MoveIdenticalOpPastJoinOp)
 ```
 
-Move constant Mul operations past a join Mul node, folding the two
-constants into a single one: (x*A) * (y*B) -> (x*y) * (A*B).
-Unlike MoveMulPastJoinAdd, the two constants need not be equal since they
-are combined into their product.
+Move constant Mul ops past a join Mul node, folding their constants.
+
+(x*A) * (y*B) -> (x*y) * (A*B). Unlike MoveMulPastJoinAdd, the two constants
+need not be equal since they are combined into their product.
 
 <a id="finn.transformation.streamline.reorder.MoveMulPastJoinMul.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
-Initialize instance.
+Configure Mul/Mul join reordering.
 
 <a id="finn.transformation.streamline.reorder.MoveMulPastJoinMul.are_producers_identical"></a>
 
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Check that all producers are Mul nodes with constant second inputs.
@@ -9199,12 +9258,13 @@ Check that all producers are Mul nodes with constant second inputs.
 #### move\_node
 
 ```python
-def move_node(model, n, producers)
+def move_node(model: ModelWrapper, n: NodeProto,
+              producers: list[NodeProto]) -> bool
 ```
 
-Fold the producer constants into their product on the surviving
-producer, then use the base move_node to move it past the join node
-(and delete the rest).
+Fold the producer constants into their product on the surviving producer.
+
+Then use the base move_node to move it past the join node (and delete the rest).
 
 <a id="finn.transformation.streamline.reorder.MoveAddPastJoinAdd"></a>
 
@@ -9221,7 +9281,7 @@ Move Add ops past Add joins when constants exist.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Add/Add join reordering.
@@ -9231,7 +9291,8 @@ Configure Add/Add join reordering.
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producers have constant addends.
@@ -9241,11 +9302,13 @@ Return True when all producers have constant addends.
 #### move\_node
 
 ```python
-def move_node(model, n, producers)
+def move_node(model: ModelWrapper, n: NodeProto,
+              producers: list[NodeProto]) -> bool
 ```
 
-We use the base move_node method to move the first producer
-past the join node (and delete the rest)
+Use the base move_node method to move the first producer past the join node.
+
+The remaining producers are deleted.
 
 <a id="finn.transformation.streamline.reorder.MoveTransposePastJoinConcat"></a>
 
@@ -9262,7 +9325,7 @@ Move identical Transpose ops past Concat joins.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Transpose/Concat join reordering.
@@ -9272,7 +9335,8 @@ Configure Transpose/Concat join reordering.
 #### are\_producers\_identical
 
 ```python
-def are_producers_identical(model, producers)
+def are_producers_identical(model: ModelWrapper,
+                            producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producer permutations match.
@@ -9282,7 +9346,8 @@ Return True when all producer permutations match.
 #### move\_node
 
 ```python
-def move_node(model, n, producers)
+def move_node(model: ModelWrapper, n: NodeProto,
+              producers: list[NodeProto]) -> bool
 ```
 
 Rewire Concat and Transpose nodes for the matched pattern.
@@ -9295,14 +9360,14 @@ Rewire Concat and Transpose nodes for the matched pattern.
 class MoveAffinePastJoinConcat(MoveIdenticalOpPastJoinOp)
 ```
 
-Applies to scalar linear or channelwise affine ops with the same parameter value
+Applies to scalar linear or channelwise affine ops with the same parameter value.
 
 <a id="finn.transformation.streamline.reorder.MoveAffinePastJoinConcat.__init__"></a>
 
 #### \_\_init\_\_
 
 ```python
-def __init__(linear_ops=["Mul", "Add"])
+def __init__(linear_ops: list[str] | None = None) -> None
 ```
 
 Configure affine ops that can be moved past Concat joins.
@@ -9312,7 +9377,8 @@ Configure affine ops that can be moved past Concat joins.
 #### are\_producers\_identical\_scalar\_ops
 
 ```python
-def are_producers_identical_scalar_ops(model, producers)
+def are_producers_identical_scalar_ops(model: ModelWrapper,
+                                       producers: list[NodeProto]) -> bool
 ```
 
 Return True when all scalar op parameters match.
@@ -9322,7 +9388,8 @@ Return True when all scalar op parameters match.
 #### are\_producers\_channelwise\_ops
 
 ```python
-def are_producers_channelwise_ops(channel_dim, model, producers)
+def are_producers_channelwise_ops(channel_dim: int, model: ModelWrapper,
+                                  producers: list[NodeProto]) -> bool
 ```
 
 Return True when all producer params are channelwise compatible.
@@ -9332,7 +9399,8 @@ Return True when all producer params are channelwise compatible.
 #### move\_node
 
 ```python
-def move_node(model, n, producers)
+def move_node(model: ModelWrapper, n: NodeProto,
+              producers: list[NodeProto]) -> bool
 ```
 
 Rewire Concat and affine ops for the matched pattern.
@@ -9352,7 +9420,7 @@ Move Mul ops past Concat joins when compatible.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Mul/Concat join reordering.
@@ -9372,7 +9440,7 @@ Move Add ops past Concat joins when compatible.
 #### \_\_init\_\_
 
 ```python
-def __init__()
+def __init__() -> None
 ```
 
 Configure Add/Concat join reordering.
@@ -9392,7 +9460,7 @@ Move Squeeze past MultiThreshold nodes on linear segments.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Squeeze/MultiThreshold reordering.
@@ -9412,7 +9480,7 @@ Move Squeeze past MatMul nodes on linear segments.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Squeeze/MatMul reordering.
@@ -9432,7 +9500,7 @@ Move Transpose past elementwise Add/Mul when possible.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Transpose/elementwise reordering.
@@ -9452,7 +9520,7 @@ Move elementwise Add past MatMul when inputs are constant.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Add/MatMul reordering for constant addends.
@@ -9472,7 +9540,7 @@ Move constant Mul past a joining Mul when possible.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply constant Mul/JoinMul reordering.
@@ -9492,7 +9560,7 @@ Move elementwise Mul past Add when constants allow.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply Mul/Add reordering for constant inputs.
@@ -9512,7 +9580,7 @@ Move scalar linear ops past fork nodes.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar linear replication across forks.
@@ -9532,7 +9600,7 @@ Move channelwise linear ops past fork nodes.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply channelwise linear replication across forks.
@@ -9552,12 +9620,12 @@ Move scalar scales past Im2Col/Col2Im/Pad when safe.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply scalar scale reordering past Im2Col/Col2Im/Pad.
 
-<a id="finn.transformation"></a>
+<a id="finn.transformation.streamline.remove"></a>
 
 ---
 
@@ -9584,12 +9652,12 @@ quantization data types.
 #### apply
 
 ```python
-def apply(model: ModelWrapper)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply the rounding and clipping to all thresholds in the model.
 
-<a id="finn.transformation.streamline"></a>
+<a id="finn.transformation.streamline.absorb"></a>
 
 ---
 
@@ -9612,30 +9680,33 @@ Convert Sign node instances to MultiThreshold with threshold at 0.
 #### apply
 
 ```python
-def apply(model)
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply transformation.
 
-<a id="finn.transformation.streamline.absorb"></a>
+<a id="finn.transformation.streamline.collapse_repeated"></a>
 
 ---
 
 ## finn.transformation.streamline.streamline\_plus
 
-Module for streamline plus.
+Exhaustive composition of ONNX graph streamlining transformations.
 
 <a id="finn.transformation.streamline.streamline_plus.StreamlinePlus"></a>
 
 #### StreamlinePlus
 
 ```python
-def StreamlinePlus()
+def StreamlinePlus() -> ComposedTransformation
 ```
 
-Return ComposedTransformation.
+Compose the exhaustive FINN+ streamlining transformation.
 
-<a id="finn.transformation.streamline.reorder"></a>
+Returns a :class:`ComposedTransformation` that applies the standard and
+residual-topology streamlining passes until the graph stops changing.
+
+<a id="finn.transformation.streamline.round_thresholds"></a>
 
 ---
 
@@ -9648,7 +9719,7 @@ Utility functions for graph transformations and node type checking.
 #### is\_threshold
 
 ```python
-def is_threshold(node: NodeProto)
+def is_threshold(node: NodeProto) -> bool
 ```
 
 Check if node is a MultiThreshold operator.
@@ -9658,7 +9729,7 @@ Check if node is a MultiThreshold operator.
 #### is\_attention
 
 ```python
-def is_attention(node: NodeProto)
+def is_attention(node: NodeProto) -> bool
 ```
 
 Check if node is an Attention operator.
@@ -9668,7 +9739,7 @@ Check if node is an Attention operator.
 #### is\_join\_matmul
 
 ```python
-def is_join_matmul(node: NodeProto, model: ModelWrapper)
+def is_join_matmul(node: NodeProto, model: ModelWrapper) -> bool
 ```
 
 Check if node is a join (two input) matrix multiplication.
@@ -9678,7 +9749,7 @@ Check if node is a join (two input) matrix multiplication.
 #### is\_matmul
 
 ```python
-def is_matmul(node: NodeProto)
+def is_matmul(node: NodeProto | None) -> bool
 ```
 
 Check if node is a MatMul operator.
@@ -9688,7 +9759,7 @@ Check if node is a MatMul operator.
 #### is\_softmax
 
 ```python
-def is_softmax(node: NodeProto)
+def is_softmax(node: NodeProto | None) -> bool
 ```
 
 Check if node is a Softmax operator.
@@ -9698,7 +9769,7 @@ Check if node is a Softmax operator.
 #### is\_mul
 
 ```python
-def is_mul(node: NodeProto)
+def is_mul(node: NodeProto | None) -> bool
 ```
 
 Check if node is an element-wise Mul.
@@ -9708,7 +9779,7 @@ Check if node is an element-wise Mul.
 #### is\_add
 
 ```python
-def is_add(node: NodeProto)
+def is_add(node: NodeProto | None) -> bool
 ```
 
 Check if node is an element-wise Add.
@@ -9718,7 +9789,7 @@ Check if node is an element-wise Add.
 #### is\_end
 
 ```python
-def is_end(node: NodeProto, model: ModelWrapper)
+def is_end(node: NodeProto, model: ModelWrapper) -> bool
 ```
 
 Check if node is an end node.
@@ -9728,7 +9799,7 @@ Check if node is an end node.
 #### is\_scalar
 
 ```python
-def is_scalar(tensor)
+def is_scalar(tensor: npt.NDArray[Any] | None) -> bool
 ```
 
 Check whether tensor is a scalar, i.e., whether all dimensions are 1.
@@ -9738,7 +9809,9 @@ Check whether tensor is a scalar, i.e., whether all dimensions are 1.
 #### all\_upstream\_to\_matmul
 
 ```python
-def all_upstream_to_matmul(node: NodeProto, model: ModelWrapper)
+def all_upstream_to_matmul(
+        node: NodeProto,
+        model: ModelWrapper) -> Iterator[list[NodeProto] | None]
 ```
 
 Get all upstream nodes to matrix multiplication.
@@ -9748,17 +9821,17 @@ Get all upstream nodes to matrix multiplication.
 #### op\_types
 
 ```python
-def op_types(nodes: list[NodeProto]) -> list[str]
+def op_types(nodes: Sequence[NodeProto | None]) -> list[str]
 ```
 
-Projects a list of ONNX graph nodes to the string representation of the operator types
+Project a list of ONNX graph nodes to the string representation of the operator types.
 
 <a id="finn.transformation.util.is_reshape"></a>
 
 #### is\_reshape
 
 ```python
-def is_reshape(node: NodeProto)
+def is_reshape(node: NodeProto) -> bool
 ```
 
 Check if node is a reshape operator.
@@ -9768,7 +9841,7 @@ Check if node is a reshape operator.
 #### is\_transpose
 
 ```python
-def is_transpose(node: NodeProto)
+def is_transpose(node: NodeProto) -> bool
 ```
 
 Check if node is a transpose operator.
@@ -9778,7 +9851,7 @@ Check if node is a transpose operator.
 #### is\_reshape\_transpose
 
 ```python
-def is_reshape_transpose(node: NodeProto, model: ModelWrapper)
+def is_reshape_transpose(node: NodeProto, model: ModelWrapper) -> bool
 ```
 
 Check if node is reshape followed by transpose.
@@ -9788,7 +9861,7 @@ Check if node is reshape followed by transpose.
 #### is\_transpose\_reshape
 
 ```python
-def is_transpose_reshape(node: NodeProto, model: ModelWrapper)
+def is_transpose_reshape(node: NodeProto, model: ModelWrapper) -> bool
 ```
 
 Check if node is transpose followed by reshape.
@@ -9798,13 +9871,14 @@ Check if node is transpose followed by reshape.
 #### group\_inputs\_by\_category
 
 ```python
-def group_inputs_by_category(node: NodeProto, model: ModelWrapper)
+def group_inputs_by_category(
+        node: NodeProto, model: ModelWrapper) -> tuple[list[str], list[str]]
 ```
 
 Group inputs by categories, i.e., groups dynamic inputs first, followed by
 initializers. Keep order of inputs in each category.
 
-<a id="finn.transformation.multi_dnn.multi_dnn_wrapper"></a>
+<a id="finn.transformation.squeeze"></a>
 
 ---
 

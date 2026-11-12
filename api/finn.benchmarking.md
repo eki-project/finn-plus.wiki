@@ -193,7 +193,7 @@ Local artifacts typically include:
 #### run
 
 ```python
-def run() -> None | Literal["skipped"]
+def run() -> Literal["skipped"] | None
 ```
 
 Execute the benchmark run.
@@ -206,7 +206,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.benchmarking.util"></a>
 
 ---
 
@@ -250,7 +250,7 @@ def run() -> None
 
 Run the multi-DNN build flow.
 
-<a id="finn.builder.passes"></a>
+<a id="finn.benchmarking.dut.mvau"></a>
 
 ---
 
@@ -300,7 +300,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
+<a id="finn.xsi.setup"></a>
 
 ---
 
@@ -339,7 +339,7 @@ Model Generation Features:
     - Adjustable spatial dimensions and channel counts
     - Flexible folding parameters (SIMD, PE, parallel_window)
 
-<a id="finn.benchmarking.dut.mvau"></a>
+<a id="finn.benchmarking.dut.bench_mvau_multi_dnn"></a>
 
 ---
 
@@ -352,7 +352,7 @@ Utility functions for benchmarking and report processing.
 #### summarize\_table
 
 ```python
-def summarize_table(table)
+def summarize_table(table: ET.Element) -> dict[str, Any]
 ```
 
 Summarize table data into a structured dictionary format.
@@ -375,7 +375,7 @@ processing and analysis of benchmarking results.
 #### summarize\_section
 
 ```python
-def summarize_section(section)
+def summarize_section(section: ET.Element) -> dict[str, Any]
 ```
 
 Summarize report section.
@@ -385,7 +385,7 @@ Summarize report section.
 #### power\_xml\_to\_dict
 
 ```python
-def power_xml_to_dict(xml_path)
+def power_xml_to_dict(xml_path: str | Path) -> dict[str, Any]
 ```
 
 Convert power XML to dictionary.
@@ -395,7 +395,7 @@ Convert power XML to dictionary.
 #### delete\_dir\_contents
 
 ```python
-def delete_dir_contents(dir)
+def delete_dir_contents(dir_path: str | Path) -> None
 ```
 
 Delete directory contents.
@@ -405,7 +405,7 @@ Delete directory contents.
 #### merge\_dicts
 
 ```python
-def merge_dicts(a: dict, b: dict)
+def merge_dicts(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]
 ```
 
 Merge multiple dictionaries.
@@ -415,12 +415,13 @@ Merge multiple dictionaries.
 #### merge\_logs
 
 ```python
-def merge_logs(log_a, log_b, log_out)
+def merge_logs(log_a: str | Path, log_b: str | Path,
+               log_out: str | Path) -> None
 ```
 
 Merge log files.
 
-<a id="finn.benchmarking.bench"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
 
 ---
 

@@ -58,7 +58,7 @@ def get_jinja_environment(*args, **kwargs) -> jinja2.Environment
 Return a jinja2 templating environment with a loader prepared for this template
 directory.
 
-<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
+<a id="finn.transformation.move_reshape"></a>
 
 ---
 
@@ -114,7 +114,7 @@ def main() -> None
 
 Main entry point for the script.
 
-<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
+<a id="finn.templates"></a>
 
 ---
 
@@ -258,7 +258,7 @@ Program entrypoint.
   Process exit code (only returned on argument/validation failure paths).
   On success, this function does not return because os.execv replaces process.
 
-<a id="finn.templates"></a>
+<a id="finn.templates.mpi_scripts.get_free_ports"></a>
 
 ---
 

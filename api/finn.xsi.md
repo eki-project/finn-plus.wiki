@@ -86,7 +86,7 @@ these names become plain module attributes and this hook is never consulted
 again. It exists for ad hoc scripts/REPL usage that import finn.xsi without
 going through FINN's usual startup path.
 
-<a id="finn.xsi.setup"></a>
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 
@@ -179,7 +179,7 @@ def main() -> int
 
 Main setup function.
 
-<a id="finn.qor.evaluation"></a>
+<a id="finn.xsi"></a>
 
 ---
 

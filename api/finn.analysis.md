@@ -2,7 +2,6 @@ This page contains the complete API reference for all modules in the `finn.analy
 
 ## Table of Contents
 
-- [finn.analysis.fpgadataflow](#finnanalysisfpgadataflow)
 - [finn.analysis.fpgadataflow.dataflow\_performance](#finnanalysisfpgadataflowdataflow_performance)
 - [finn.analysis.fpgadataflow.empirical\_qor\_estimation](#finnanalysisfpgadataflowempirical_qor_estimation)
 - [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexp_cycles_per_layer)
@@ -15,14 +14,6 @@ This page contains the complete API reference for all modules in the `finn.analy
 - [finn.analysis.fpgadataflow.res\_estimation](#finnanalysisfpgadataflowres_estimation)
 - [finn.analysis.fpgadataflow.unsupported\_layers](#finnanalysisfpgadataflowunsupported_layers)
 - [finn.analysis.verify\_custom\_nodes](#finnanalysisverify_custom_nodes)
-
----
-
-## finn.analysis.fpgadataflow
-
-Dataflow analysis utilities for FINN+.
-
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -55,7 +46,7 @@ they do not need to be specialized yet
   - max_cycles_node_name : name of slowest node
   - critical_path_cycles : pessimistic expected latency from input to output
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.op_and_param_counts"></a>
 
 ---
 
@@ -79,14 +70,14 @@ Resource types reported by the analytical estimate, in the order used in the rep
 #### node\_features
 
 ```python
-def node_features(model: ModelWrapper, node: NodeProto,
-                  inst: HWCustomOp) -> pd.DataFrame
+def node_features(model: "ModelWrapper", node: "NodeProto",
+                  inst: "HWCustomOp") -> pd.DataFrame
 ```
 
 Map a hardware node to the feature row expected by the QoR estimators of its operator.
 
 The columns must match ``OperatorFeatureSpec.feature_cols`` of the operator exactly, which
-is asserted, so that a model fitted on the microbenchmark database applies to the node.
+is checked, so that a model fitted on the microbenchmark database applies to the node.
 Raises ValueError for unsupported node types.
 
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet"></a>
@@ -104,8 +95,8 @@ All fitted QoR estimators found in a model directory, addressable by node op_typ
 #### \_\_init\_\_
 
 ```python
-def __init__(estimators: Optional[list[QoREstimator]] = None,
-             model_dir: str = "")
+def __init__(estimators: list[QoREstimator] | None = None,
+             model_dir: str = "") -> None
 ```
 
 Index the given estimators by operator name and target column.
@@ -127,7 +118,7 @@ Load every model with a JSON sidecar in ``model_dir``.
 
 ```python
 @classmethod
-def load_from_env(cls) -> Optional["QoRModelSet"]
+def load_from_env(cls) -> "QoRModelSet | None"
 ```
 
 Load models from ``$FINN_QOR_MODEL_DIR``; None if unset, missing or empty.
@@ -140,14 +131,14 @@ Load models from ``$FINN_QOR_MODEL_DIR``; None if unset, missing or empty.
 def __len__() -> int
 ```
 
-Number of loaded estimators (over all operators and targets).
+Return the number of loaded estimators (over all operators and targets).
 
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.get"></a>
 
 #### get
 
 ```python
-def get(op_type: str, target: str) -> Optional[QoREstimator]
+def get(op_type: str, target: str) -> QoREstimator | None
 ```
 
 Estimator for a node op_type and target column, or None if not available.
@@ -158,7 +149,7 @@ Estimator for a node op_type and target column, or None if not available.
 
 ```python
 def empirical_res_estimation(
-        model: ModelWrapper, fpgapart: str,
+        model: "ModelWrapper", fpgapart: str,
         models: QoRModelSet) -> dict[str, dict[str, int | float]]
 ```
 
@@ -175,7 +166,7 @@ all nodes have unique names (GiveUniqueNodeNames) prior to calling this analysis
 
 ```python
 def empirical_power_estimation(
-        model: ModelWrapper,
+        model: "ModelWrapper",
         models: QoRModelSet) -> dict[str, dict[str, float]]
 ```
 
@@ -185,7 +176,7 @@ The unit is that of the measurements in the microbenchmark database (mW for the 
 Nodes without a power model are reported as 0.0 (there is no analytical fallback); the
 number of such nodes is logged so that the coverage of the total is visible.
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -209,7 +200,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.verify_custom_nodes"></a>
+<a id="finn.analysis.fpgadataflow.fifo_transaction_counts"></a>
 
 ---
 
@@ -222,7 +213,9 @@ Analysis pass computing expected per-FIFO stream transaction counts.
 #### fifo\_transaction\_counts
 
 ```python
-def fifo_transaction_counts(model, apply_to_subgraphs=False)
+def fifo_transaction_counts(
+        model: "ModelWrapper",
+        apply_to_subgraphs: bool = False) -> dict[str, int]
 ```
 
 Return the expected number of stream transactions each FIFO should carry.
@@ -236,7 +229,7 @@ With apply_to_subgraphs=True the pass descends into subgraphs (e.g. FINNLoop
 bodies). FIFOs are keyed by their node name directly (body FIFOs should already
 be uniquely named via GiveUniqueNodeNames with the FINNLoop prefix).
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
@@ -287,7 +280,7 @@ Returns
     `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
         Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -315,7 +308,7 @@ def op_and_param_counts(model: ModelWrapper) -> dict[str, dict[str, int]]
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow.res_estimation"></a>
+<a id="finn.analysis.fpgadataflow"></a>
 
 ---
 
@@ -351,9 +344,9 @@ Initialize the ILP partitioner.
 def create_model(task_requirements: list[list[tuple[int, ...]]],
                  task_dependencies: list[tuple[int, int]],
                  task_dependencies_requirements: list[tuple[int, int]],
-                 compute_resources: np.ndarray,
-                 compute_connection_cost: list[list[float]],
-                 compute_connection_resource: list[list[list[float]]],
+                 compute_resources: list[list[int]],
+                 compute_connection_cost: NDArray[np.int_],
+                 compute_connection_resource: list[list[tuple[int, int]]],
                  compute_resource_limits: np.ndarray,
                  abs_anchors: list[tuple[int, list[int]]] | None = None,
                  rel_anchors: list[tuple[int, int]] | None = None) -> None
@@ -366,7 +359,7 @@ Build the ILP model for task-to-compute-node assignment.
 #### add\_average\_of\_utilizations\_constrain
 
 ```python
-def add_average_of_utilizations_constrain(resource_numbers: list[int],
+def add_average_of_utilizations_constrain(resource_numbers: Sequence[int],
                                           limit: float) -> None
 ```
 
@@ -381,7 +374,7 @@ def solve_model(
         emphasis: SearchEmphasis = SearchEmphasis.DEFAULT,
         max_seconds: float = np.inf,
         max_gap: float = 1e-4,
-        verbose: bool = False) -> tuple[OptimizationStatus, float, int]
+        verbose: bool = False) -> tuple[OptimizationStatus, float | None, int]
 ```
 
 Solve the ILP model and return solution status, objective value, and solution count.
@@ -554,7 +547,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.fpgadataflow.fifo_transaction_counts"></a>
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -583,7 +576,7 @@ it automatically gets assigned device ID 0.
 
 Returns {device_id: {node name : resources_dict}}.
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -596,7 +589,7 @@ Analysis passes for estimating FPGA resource usage of dataflow models.
 #### res\_estimation
 
 ```python
-def res_estimation(model: ModelWrapper,
+def res_estimation(model: "ModelWrapper",
                    fpgapart: str) -> dict[str, dict[str, int | float]]
 ```
 
@@ -615,7 +608,9 @@ Returns
 #### res\_estimation\_complete
 
 ```python
-def res_estimation_complete(model, fpgapart)
+def res_estimation_complete(
+        model: "ModelWrapper",
+        fpgapart: str) -> dict[str, list[dict[str, int | float]]]
 ```
 
 Estimates the resources needed for the given model and all values for
@@ -626,7 +621,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -651,7 +646,7 @@ def unsupported_layers(
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
@@ -675,7 +670,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.analysis"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 

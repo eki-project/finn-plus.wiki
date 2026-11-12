@@ -180,8 +180,7 @@ rtlsim watchdog. Defaults to 1000000 if unset.
 #### get\_watchdog\_timeout\_cycles
 
 ```python
-def get_watchdog_timeout_cycles(
-        cycles_estimate: int | float | None = None) -> int
+def get_watchdog_timeout_cycles(cycles_estimate: float | None = None) -> int
 ```
 
 Return the effective number of no-output cycles rtlsim will wait before
@@ -194,9 +193,9 @@ override; with no estimate, the override alone is used.
 #### get\_rtlsim\_timeout\_error\_message
 
 ```python
-def get_rtlsim_timeout_error_message(
-        threshold: int | float,
-        cycles_estimate: int | float | None = None) -> str
+def get_rtlsim_timeout_error_message(threshold: float,
+                                     cycles_estimate: float | None = None
+                                     ) -> str
 ```
 
 Return an actionable RTL simulation timeout error message.
@@ -433,7 +432,7 @@ architecture for proper resource utilization and optimization.
 #### get\_dsp\_datapath\_limits
 
 ```python
-def get_dsp_datapath_limits(dsp_block)
+def get_dsp_datapath_limits(dsp_block: str) -> tuple[int, int, int]
 ```
 
 Return the maximum (activation, weight, accumulator) operand widths in bits
@@ -488,7 +487,7 @@ index into ``node.input`` and ``is_sizes`` is True if the parameter is a
 * ``(X, roi, scales)`` (Resize-11+, no sizes)  -> ``(2, False)``
 * ``(X, roi, scales, sizes)`` (Resize-11+)     -> ``(2, False)`` or ``(3, True)``
 
-<a id="finn.util.deprecated"></a>
+<a id="finn.util.logging"></a>
 
 ---
 
@@ -542,7 +541,7 @@ def extract_model_config_consolidate_shuffles(model: "ModelWrapper",
 
 Export flow that takes into consideration how Shuffle operations have been decomposed.
 
-<a id="finn.util.hbm_mock"></a>
+<a id="finn.util.vivado"></a>
 
 ---
 
@@ -583,7 +582,7 @@ def adjacency_list(
 
 Return adjacency list of nodes based on filter function.
 
-<a id="finn.util.config"></a>
+<a id="finn.util.multiprocessing"></a>
 
 ---
 
@@ -600,11 +599,16 @@ install the full compiler. Keep both sides in sync when changing either.
 #### array2hexstring
 
 ```python
-def array2hexstring(array, dtype, pad_to_nbits, prefix="0x", reverse=False)
+def array2hexstring(array: npt.NDArray[Any],
+                    dtype: BaseDataType,
+                    pad_to_nbits: int,
+                    prefix: str = "0x",
+                    reverse: bool = False) -> str
 ```
 
 Pack given one-dimensional NumPy array with FINN DataType dtype into a hex
 string.
+
 Any BIPOLAR values will be converted to a single bit with a 0 representing
 -1.
 pad_to_nbits is used to prepend leading zeros to ensure packed strings of
@@ -614,7 +618,6 @@ packing.
 
 **Examples**:
 
-  
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 4) = "0xe"
   
   array2hexstring([1, 1, 1, 0], DataType["BINARY"], 8) = "0x0e"
@@ -628,14 +631,14 @@ packing.
 #### hexstring2npbytearray
 
 ```python
-def hexstring2npbytearray(hexstring, remove_prefix="0x")
+def hexstring2npbytearray(hexstring: str,
+                          remove_prefix: str = "0x") -> npt.NDArray[np.uint8]
 ```
 
 Convert a hex string into a NumPy array of dtype uint8.
 
 **Example**:
 
-  
   hexstring2npbytearray("0f01") = array([15,  1], dtype=uint8)
 
 <a id="finn.util.data_packing.npbytearray2hexstring"></a>
@@ -643,14 +646,14 @@ Convert a hex string into a NumPy array of dtype uint8.
 #### npbytearray2hexstring
 
 ```python
-def npbytearray2hexstring(npbytearray, prefix="0x")
+def npbytearray2hexstring(npbytearray: npt.NDArray[np.uint8],
+                          prefix: str = "0x") -> str
 ```
 
 Convert a NumPy array of uint8 dtype into a hex string.
 
 **Example**:
 
-  
   npbytearray2hexstring(array([15,  1], dtype=uint8)) = "0x0f01"
 
 <a id="finn.util.data_packing.pack_innermost_dim_as_hex_string"></a>
@@ -658,11 +661,12 @@ Convert a NumPy array of uint8 dtype into a hex string.
 #### pack\_innermost\_dim\_as\_hex\_string
 
 ```python
-def pack_innermost_dim_as_hex_string(ndarray,
-                                     dtype,
-                                     pad_to_nbits,
-                                     reverse_inner=False,
-                                     prefix="0x")
+def pack_innermost_dim_as_hex_string(
+        ndarray: npt.ArrayLike,
+        dtype: BaseDataType,
+        pad_to_nbits: int,
+        reverse_inner: bool = False,
+        prefix: str = "0x") -> npt.NDArray[np.str_]
 ```
 
 Pack the innermost dimension of the given numpy ndarray into hex
@@ -670,7 +674,6 @@ strings using array2hexstring.
 
 **Examples**:
 
-  
   A = [[1, 1, 1, 0], [0, 1, 1, 0]]
   
   eA = ["0e", "06"]
@@ -688,33 +691,37 @@ strings using array2hexstring.
 #### unpack\_innermost\_dim\_from\_hex\_string
 
 ```python
-def unpack_innermost_dim_from_hex_string(ndarray,
-                                         dtype,
-                                         out_shape,
-                                         packedBits,
-                                         reverse_inner=False)
+def unpack_innermost_dim_from_hex_string(
+        ndarray: npt.NDArray[Any],
+        dtype: BaseDataType,
+        out_shape: Sequence[int] | npt.NDArray[Any],
+        packed_bits: int,
+        reverse_inner: bool = False) -> npt.NDArray[Any]
 ```
 
 Convert a NumPy array of hex strings into a FINN NumPy array by unpacking
-the hex strings into the specified data type. out_shape can be specified
-such that any padding in the packing dimension is removed. If reverse_inner
-is set, the innermost unpacked dimension will be reversed.
+the hex strings into the specified data type.
+
+out_shape can be specified such that any padding in the packing dimension is
+removed. If reverse_inner is set, the innermost unpacked dimension will be
+reversed.
 
 <a id="finn.util.data_packing.numpy_to_hls_code"></a>
 
 #### numpy\_to\_hls\_code
 
 ```python
-def numpy_to_hls_code(ndarray,
-                      dtype,
-                      hls_var_name,
-                      pack_innermost_dim=True,
-                      no_decl=False)
+def numpy_to_hls_code(ndarray: npt.NDArray[Any],
+                      dtype: BaseDataType,
+                      hls_var_name: str,
+                      pack_innermost_dim: bool = True,
+                      no_decl: bool = False) -> str
 ```
 
 Return C++ code representation of a numpy ndarray with FINN DataType
-dtype, using hls_var_name as the resulting C++ variable name. If
-pack_innermost_dim is specified, the innermost dimension of the ndarray
+dtype, using hls_var_name as the resulting C++ variable name.
+
+If pack_innermost_dim is specified, the innermost dimension of the ndarray
 will be packed into a hex string using array2hexstring. If no_decl is
 set to True, no variable name and type will be generated as part of the
 emitted string.
@@ -724,17 +731,18 @@ emitted string.
 #### npy\_to\_rtlsim\_input
 
 ```python
-def npy_to_rtlsim_input(input_file,
-                        input_dtype,
-                        pad_to_nbits,
-                        reverse_inner=True)
+def npy_to_rtlsim_input(input_file: npt.NDArray[Any] | str | Path,
+                        input_dtype: BaseDataType,
+                        pad_to_nbits: int,
+                        reverse_inner: bool = True) -> list[int]
 ```
 
 Convert the multidimensional NumPy array of integers (stored as floats)
 from input_file into a flattened sequence of Python arbitrary-precision
-integers, packing the innermost dimension. See
-finn.util.basic.pack_innermost_dim_as_hex_string() for more info on how the
-packing works. If reverse_inner is set, the innermost dimension will be
+integers, packing the innermost dimension.
+
+See finn.util.basic.pack_innermost_dim_as_hex_string() for more info on how
+the packing works. If reverse_inner is set, the innermost dimension will be
 reversed prior to packing.
 
 <a id="finn.util.data_packing.rtlsim_output_to_npy"></a>
@@ -742,34 +750,37 @@ reversed prior to packing.
 #### rtlsim\_output\_to\_npy
 
 ```python
-def rtlsim_output_to_npy(output,
-                         path,
-                         dtype,
-                         shape,
-                         packedBits,
-                         targetBits,
-                         reverse_inner=True)
+def rtlsim_output_to_npy(output: Sequence[int] | npt.NDArray[Any],
+                         path: str | Path | None,
+                         dtype: BaseDataType,
+                         shape: Sequence[int] | npt.NDArray[Any],
+                         packed_bits: int,
+                         target_bits: int,
+                         reverse_inner: bool = True) -> npt.NDArray[Any]
 ```
 
 Convert a flattened sequence of Python arbitrary-precision integers
-output into a NumPy array, saved as npy file at path. Each arbitrary-precision
-integer is assumed to be a packed array of targetBits-bit elements, which
-will be unpacked as the innermost dimension of the NumPy array. If path is
-not None it will also be saved as a npy file.
+output into a NumPy array, saved as npy file at path.
+
+Each arbitrary-precision integer is assumed to be a packed array of
+targetBits-bit elements, which will be unpacked as the innermost dimension
+of the NumPy array. If path is not None it will also be saved as a npy file.
 
 <a id="finn.util.data_packing.finnpy_to_packed_bytearray"></a>
 
 #### finnpy\_to\_packed\_bytearray
 
 ```python
-def finnpy_to_packed_bytearray(ndarray,
-                               dtype,
-                               reverse_inner=False,
-                               reverse_endian=False)
+def finnpy_to_packed_bytearray(
+        ndarray: npt.ArrayLike,
+        dtype: BaseDataType,
+        reverse_inner: bool = False,
+        reverse_endian: bool = False) -> npt.NDArray[np.uint8]
 ```
 
 Given a numpy ndarray with FINN DataType dtype, pack the innermost
 dimension and return the packed representation as an ndarray of uint8.
+
 The packed innermost dimension will be padded to the nearest multiple
 of 8 bits. The returned ndarray has the same number of dimensions as the
 input.
@@ -787,7 +798,8 @@ make it contiguous.
 #### finnpy\_to\_int\_array
 
 ```python
-def finnpy_to_int_array(ndarray, dtype)
+def finnpy_to_int_array(ndarray: npt.NDArray[Any],
+                        dtype: BaseDataType) -> npt.NDArray[Any]
 ```
 
 Encode a float32 container ndarray into an unsigned-integer ndarray whose
@@ -799,7 +811,8 @@ smallest uint that fits target_bits.
 #### int\_array\_to\_packed\_bytearray
 
 ```python
-def int_array_to_packed_bytearray(int_array, target_bits)
+def int_array_to_packed_bytearray(int_array: npt.NDArray[Any],
+                                  target_bits: int) -> npt.NDArray[np.uint8]
 ```
 
 Pack the innermost dimension of an unsigned-integer ndarray into uint8
@@ -811,11 +824,12 @@ word left-padded to the nearest multiple of 8 bits.
 #### packed\_bytearray\_to\_finnpy
 
 ```python
-def packed_bytearray_to_finnpy(packed_bytearray,
-                               dtype,
-                               output_shape,
-                               reverse_inner=False,
-                               reverse_endian=False)
+def packed_bytearray_to_finnpy(
+        packed_bytearray: npt.NDArray[np.uint8],
+        dtype: BaseDataType,
+        output_shape: Sequence[int],
+        reverse_inner: bool = False,
+        reverse_endian: bool = False) -> npt.NDArray[Any]
 ```
 
 Given a packed numpy uint8 ndarray, unpack it into a FINN array of
@@ -829,8 +843,10 @@ packed dimension
 #### prepare\_values
 
 ```python
-def prepare_values(packed_bytearray, dtype, output_shape, reverse_inner,
-                   reverse_endian)
+def prepare_values(packed_bytearray: npt.NDArray[np.uint8],
+                   dtype: BaseDataType, output_shape: Sequence[int],
+                   reverse_inner: bool,
+                   reverse_endian: bool) -> npt.NDArray[Any]
 ```
 
 Unpack a byte array into an unsigned integer array with one element per value of `dtype`.
@@ -840,7 +856,8 @@ Unpack a byte array into an unsigned integer array with one element per value of
 #### unsiged\_array\_to\_signed
 
 ```python
-def unsiged_array_to_signed(data_array, bitsize)
+def unsiged_array_to_signed(data_array: npt.NDArray[Any],
+                            bitsize: int) -> npt.NDArray[Any]
 ```
 
 Sign-extend `bitsize`-bit unsigned values into a signed numpy integer array.
@@ -850,7 +867,9 @@ Sign-extend `bitsize`-bit unsigned values into a signed numpy integer array.
 #### packed\_bytearray\_to\_finnpy\_fast
 
 ```python
-def packed_bytearray_to_finnpy_fast(packed_bytearray, dtype, output_shape)
+def packed_bytearray_to_finnpy_fast(
+        packed_bytearray: npt.NDArray[np.uint8], dtype: BaseDataType,
+        output_shape: Sequence[int]) -> npt.NDArray[np.float32]
 ```
 
 Reinterpret the byte array with the datatype's native numpy type and cast to float32.
@@ -860,7 +879,8 @@ Reinterpret the byte array with the datatype's native numpy type and cast to flo
 #### data\_prepared\_to\_finnpy\_bipolar
 
 ```python
-def data_prepared_to_finnpy_bipolar(data_prepared)
+def data_prepared_to_finnpy_bipolar(
+        data_prepared: npt.NDArray[Any]) -> npt.NDArray[np.float32]
 ```
 
 Convert unpacked {0, 1} values into bipolar {-1, +1} float32 values.
@@ -870,7 +890,8 @@ Convert unpacked {0, 1} values into bipolar {-1, +1} float32 values.
 #### data\_prepared\_to\_finnpy\_ternary
 
 ```python
-def data_prepared_to_finnpy_ternary(data_prepared)
+def data_prepared_to_finnpy_ternary(
+        data_prepared: npt.NDArray[Any]) -> npt.NDArray[np.float32]
 ```
 
 Convert unpacked 2-bit ternary values into {-1, 0, +1} float32 values.
@@ -880,7 +901,9 @@ Convert unpacked 2-bit ternary values into {-1, 0, +1} float32 values.
 #### data\_prepared\_to\_finnpy\_fixed
 
 ```python
-def data_prepared_to_finnpy_fixed(data_prepared, dtype)
+def data_prepared_to_finnpy_fixed(
+        data_prepared: npt.NDArray[Any],
+        dtype: BaseDataType) -> npt.NDArray[np.float32]
 ```
 
 Convert unpacked fixed-point bit patterns into float32 values.
@@ -890,7 +913,9 @@ Convert unpacked fixed-point bit patterns into float32 values.
 #### data\_prepared\_to\_finnpy\_int
 
 ```python
-def data_prepared_to_finnpy_int(data_prepared, dtype)
+def data_prepared_to_finnpy_int(
+        data_prepared: npt.NDArray[Any],
+        dtype: BaseDataType) -> npt.NDArray[np.float32]
 ```
 
 Convert unpacked integer bit patterns into float32 values, sign-extending if signed.
@@ -900,10 +925,11 @@ Convert unpacked integer bit patterns into float32 values, sign-extending if sig
 #### packed\_bytearray\_to\_finnpy\_float
 
 ```python
-def packed_bytearray_to_finnpy_float(packed_bytearray,
-                                     dtype,
-                                     reverse_inner=False,
-                                     reverse_endian=False)
+def packed_bytearray_to_finnpy_float(
+        packed_bytearray: npt.NDArray[np.uint8],
+        dtype: BaseDataType,
+        reverse_inner: bool = False,
+        reverse_endian: bool = False) -> npt.NDArray[np.float32]
 ```
 
 Reinterpret the byte array as big-endian floats and return them as float32.
@@ -913,13 +939,14 @@ Reinterpret the byte array as big-endian floats and return them as float32.
 #### to\_external\_tensor
 
 ```python
-def to_external_tensor(init, w_dtype)
+def to_external_tensor(init: npt.NDArray[Any],
+                       w_dtype: BaseDataType) -> npt.NDArray[np.uint8]
 ```
 
 Return an appropriately formatted and packed numpy byte array for given
 external parameter tensor.
 
-<a id="finn.util.resources"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 
@@ -951,7 +978,7 @@ Use this decorator to mark functions as deprecated.
 Every time the decorated function runs, it will emit
 a "deprecation" warning.
 
-<a id="finn.util.onnxscript_helpers"></a>
+<a id="finn.util.torch_hw_modules"></a>
 
 ---
 
@@ -1281,7 +1308,7 @@ additional_envvars can be set to include environment variables that don't native
 FINN, but might help in debugging
 certain steps (for example LD_LIBRARY_PATH), into the snapshot.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.util.onnxscript_helpers"></a>
 
 ---
 
@@ -1515,7 +1542,7 @@ to conflicting DSP primitive initializations.
 
 Returns True if a conflict was detected (and verification should be skipped).
 
-<a id="finn.util"></a>
+<a id="finn.util.create"></a>
 
 ---
 
@@ -1585,7 +1612,7 @@ def code_clk_rst() -> list[str]
 
 Code generation for clock and reset signals.
 
-<a id="finn.util.slurmutil"></a>
+<a id="finn.util.config"></a>
 
 ---
 
@@ -1630,7 +1657,7 @@ def build() -> None
 
 Create and run a shell script to execute the Tcl script in code_gen_dir.
 
-<a id="finn.util.resource_models"></a>
+<a id="finn.util.hbm_mock"></a>
 
 ---
 
@@ -1802,7 +1829,7 @@ def __exit__(tp: type[BaseException] | None, vl: BaseException | None,
 
 Exit the context and stop the display.
 
-<a id="finn.util.create"></a>
+<a id="finn.util.exception"></a>
 
 ---
 
@@ -1850,7 +1877,7 @@ as tuples of (mem_width, mem_depth). Returns (primitive_count, efficiency, waste
 where efficiency in range [0,1] indicates how much of the total capacity is
 utilized, and waste indicates how many bits of storage are wasted.
 
-<a id="finn.util.verification"></a>
+<a id="finn.util.resource_models"></a>
 
 ---
 
@@ -1896,7 +1923,7 @@ still single-threaded, so that the start method is in effect for every later
 
   The start method now in effect.
 
-<a id="finn.util.vivado"></a>
+<a id="finn.util.basic"></a>
 
 ---
 
@@ -2238,7 +2265,7 @@ def tensor_type_to_finn_datatype_string(
 
 Map an ONNX Script tensor type to a FINN datatype string.
 
-<a id="finn.util.fpgadataflow"></a>
+<a id="finn.util"></a>
 
 ---
 
@@ -2722,7 +2749,7 @@ def compute_resources() -> list[list[int]]
 
 Return per-SLR compute resources.
 
-<a id="finn.util.basic"></a>
+<a id="finn.util.fpgadataflow"></a>
 
 ---
 
@@ -2732,7 +2759,7 @@ Resource models for hardware custom ops.
 
 So far this holds the cost/style model for finn-rtllib/fifo/hdl/fifo.sv, mirrored in
 Python so the style decision and the estimators share one description of it; further
-op resource models can be added here. W is the padded stream width.
+op resource models can be added here. W (``width`` in the code) is the padded stream width.
 
 Coefficients marked "fitted" come from out-of-context Vivado runs (2026.1, xczu7ev and
 xcvc1902) over every style, both memory geometries, widths 1..256 and depths 2..262145;
@@ -2754,7 +2781,17 @@ RAMB18 at its deepest aspect, 512 x 36
 
 URAM288 is a fixed 4096 x 72
 
-<a id="finn.util.exception"></a>
+<a id="finn.util.resource_models.FifoCost"></a>
+
+## FifoCost Objects
+
+```python
+class FifoCost(NamedTuple)
+```
+
+Resources of one fifo.sv instance: RAMB18 tiles, URAM288 tiles and LUTs.
+
+<a id="finn.util.exception_snapshot"></a>
 
 ---
 
@@ -2830,7 +2867,7 @@ per resource to fit the model. For example, {"LUT": 2.4} would mean that
 In case that a device or the model estimate does not have the requested
 resource, None is returned.
 
-<a id="finn.core.onnx_exec"></a>
+<a id="finn.util.memutil"></a>
 
 ---
 
@@ -2885,7 +2922,7 @@ def mlo_prehook_func_factory(node: NodeProto) -> Callable[["SimEngine"], None]
 Construct a prehook function to
 setup the axi memory mapped interfaces for MLO validation using a function factory.
 
-<a id="finn.util.torch_hw_modules"></a>
+<a id="finn.util.slurmutil"></a>
 
 ---
 
@@ -2930,7 +2967,7 @@ Raises
 FINNUserError
     If FINN was not properly started via run_finn.py
 
-<a id="finn.util.multiprocessing"></a>
+<a id="finn.util.hls"></a>
 
 ---
 
@@ -3026,7 +3063,7 @@ def get_slurm_mem_workers(cpus_alloc: int | None) -> int | None
 
 Return number of slurm workers while considering memory allocation.
 
-<a id="finn.util.exception_snapshot"></a>
+<a id="finn.util.verification"></a>
 
 ---
 
@@ -3057,7 +3094,9 @@ and emits the decomposed polynomial evaluation instead).
 
 ```python
 @staticmethod
-def forward(ctx, x, coeffs, neg_clamp_val, pos_clamp_val, func, K, degree)
+def forward(ctx: Any, x: torch.Tensor, coeffs: torch.Tensor,
+            neg_clamp_val: torch.Tensor, pos_clamp_val: torch.Tensor,
+            func: str, K: int, degree: int) -> torch.Tensor
 ```
 
 Evaluate the piecewise polynomial activation on `x`.
@@ -3068,7 +3107,8 @@ Evaluate the piecewise polynomial activation on `x`.
 
 ```python
 @staticmethod
-def symbolic(g, x, coeffs, neg_clamp_val, pos_clamp_val, func, K, degree)
+def symbolic(g: Any, x: Any, coeffs: Any, neg_clamp_val: Any,
+             pos_clamp_val: Any, func: str, K: int, degree: int) -> Any
 ```
 
 Emit a qonnx PWPolyFunction node carrying func, K and degree during ONNX export.
@@ -3092,7 +3132,10 @@ Horner's method to match the DSPFP32 FMA chain used by the RTL.
 #### \_\_init\_\_
 
 ```python
-def __init__(func="gelu", K=3, degree=2, fit_samples=1000)
+def __init__(func: str = "gelu",
+             K: int = 3,
+             degree: int = 2,
+             fit_samples: int = 1000) -> None
 ```
 
 Initialize the activation and fit the polynomial coefficients for `func`.
@@ -3102,12 +3145,12 @@ Initialize the activation and fit the polynomial coefficients for `func`.
 #### forward
 
 ```python
-def forward(x)
+def forward(x: torch.Tensor) -> torch.Tensor
 ```
 
 Apply the piecewise polynomial activation to `x`.
 
-<a id="finn.util.logging"></a>
+<a id="finn.util.resources"></a>
 
 ---
 
@@ -3301,7 +3344,7 @@ def check_vitis_envvars() -> None
 
 Check environment variables for Vitis installation.
 
-<a id="finn.util.data_packing"></a>
+<a id="finn.util.deprecated"></a>
 
 ---
 

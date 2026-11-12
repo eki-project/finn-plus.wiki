@@ -5,7 +5,9 @@ This page contains the complete API reference for all modules in the `finn.build
 - [finn.builder.build\_dataflow](#finnbuilderbuild_dataflow)
 - [finn.builder.build\_dataflow\_config](#finnbuilderbuild_dataflow_config)
 - [finn.builder.build\_dataflow\_steps](#finnbuilderbuild_dataflow_steps)
+- [finn.builder.custom\_step\_library](#finnbuildercustom_step_library)
 - [finn.builder.custom\_step\_library.conv1d](#finnbuildercustom_step_libraryconv1d)
+- [finn.builder.custom\_step\_library.general](#finnbuildercustom_step_librarygeneral)
 - [finn.builder.custom\_step\_library.mobilenet](#finnbuildercustom_step_librarymobilenet)
 - [finn.builder.custom\_step\_library.resnet](#finnbuildercustom_step_libraryresnet)
 - [finn.builder.custom\_step\_library.transformer\_adhoc](#finnbuildercustom_step_librarytransformer_adhoc)
@@ -186,7 +188,7 @@ is given, the ModelWrapper is constructed from a previous intermediate model.
 #### build\_dataflow\_cfg
 
 ```python
-def build_dataflow_cfg(model_filename: str | Path,
+def build_dataflow_cfg(model_filename: str | Path | None,
                        cfg: DataflowBuildConfig) -> int
 ```
 
@@ -197,7 +199,9 @@ logging, error handling, and intermediate model saving.
 
 **Arguments**:
 
-- `model_filename` - ONNX model filename to build
+- `model_filename` - ONNX model filename to build. Ignored (may be None) when
+  cfg.multi_dnn_config_path is set, since models are then loaded from the
+  multi-DNN config instead.
 - `cfg` - Build configuration specifying steps and options
   
 
@@ -205,7 +209,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder.build_dataflow_steps"></a>
+<a id="finn.builder"></a>
 
 ---
 
@@ -764,7 +768,15 @@ node whose mem_type attribute is not "DDR".
 
 Any FINNLoop whose mem_type is still unset is resolved here.
 
-<a id="finn.builder.custom_step_library.resnet"></a>
+<a id="finn.builder.build_dataflow"></a>
+
+---
+
+## finn.builder.custom\_step\_library
+
+Library of reusable custom build steps for specific model families.
+
+<a id="finn.builder.build_dataflow_steps"></a>
 
 ---
 
@@ -796,7 +808,41 @@ def step_convert_final_layers(model: ModelWrapper,
 
 Convert the final elementwise-binary and label-select layers to hardware operations.
 
-<a id="finn.builder"></a>
+<a id="finn.builder.custom_step_library.general"></a>
+
+---
+
+## finn.builder.custom\_step\_library.general
+
+General-purpose custom build steps usable across different model families.
+
+<a id="finn.builder.custom_step_library.general.add_preproc_divide_by_255"></a>
+
+#### add\_preproc\_divide\_by\_255
+
+```python
+def add_preproc_divide_by_255(model: ModelWrapper,
+                              _cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Insert a Div node to divide the raw uint8 input by 255.
+
+This is used when raw uint8 pixel data is divided by 255 prior to training (e.g., GTSRB
+example). We want to reflect this in the model, so inference can be performed directly on
+raw uint8 data.
+
+<a id="finn.builder.custom_step_library.general.add_postproc_top1"></a>
+
+#### add\_postproc\_top1
+
+```python
+def add_postproc_top1(model: ModelWrapper,
+                      _cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Insert a TopK node to get the predicted Top-1 class.
+
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
@@ -809,7 +855,8 @@ Custom build steps for MobileNet model processing.
 #### step\_mobilenet\_streamline
 
 ```python
-def step_mobilenet_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_mobilenet_streamline(model: ModelWrapper,
+                              cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Streamline a MobileNet model, optionally verifying the result afterward.
@@ -819,7 +866,8 @@ Streamline a MobileNet model, optionally verifying the result afterward.
 #### step\_mobilenet\_lower\_convs
 
 ```python
-def step_mobilenet_lower_convs(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_mobilenet_lower_convs(model: ModelWrapper,
+                               _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Lower convolutions to matrix multiplications for a MobileNet model.
@@ -829,8 +877,8 @@ Lower convolutions to matrix multiplications for a MobileNet model.
 #### step\_mobilenet\_convert\_to\_hw\_layers
 
 ```python
-def step_mobilenet_convert_to_hw_layers(model: ModelWrapper,
-                                        cfg: DataflowBuildConfig)
+def step_mobilenet_convert_to_hw_layers(
+        model: ModelWrapper, _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert MobileNet model layers to hardware-specific operations.
@@ -841,7 +889,7 @@ Convert MobileNet model layers to hardware-specific operations.
 
 ```python
 def step_mobilenet_slr_floorplan(model: ModelWrapper,
-                                 cfg: DataflowBuildConfig)
+                                 cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Apply SLR floorplanning to a MobileNet model when targeting Vitis Alveo.
@@ -851,13 +899,13 @@ Apply SLR floorplanning to a MobileNet model when targeting Vitis Alveo.
 #### step\_mobilenet\_convert\_to\_hw\_layers\_separate\_th
 
 ```python
-def step_mobilenet_convert_to_hw_layers_separate_th(model: ModelWrapper,
-                                                    cfg: DataflowBuildConfig)
+def step_mobilenet_convert_to_hw_layers_separate_th(
+        model: ModelWrapper, _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.custom_step_library.resnet"></a>
 
 ---
 
@@ -886,7 +934,7 @@ Tidy up ResNet models.
 
 ```python
 def step_resnet_streamline(model: ModelWrapper,
-                           cfg: DataflowBuildConfig) -> ModelWrapper
+                           _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Streamline ResNet models.
@@ -897,7 +945,7 @@ Streamline ResNet models.
 
 ```python
 def step_resnet_convert_to_hw(model: ModelWrapper,
-                              cfg: DataflowBuildConfig) -> ModelWrapper
+                              _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert ResNet models to hardware-specific operations.
@@ -907,7 +955,8 @@ Convert ResNet models to hardware-specific operations.
 #### step\_resnet50\_tidy
 
 ```python
-def step_resnet50_tidy(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_resnet50_tidy(model: ModelWrapper,
+                       _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Tidy up ResNet-50 models (backwards-compatible legacy step).
@@ -921,7 +970,7 @@ inserts a TopK layer at the output.
 
 ```python
 def step_resnet50_streamline_linear(model: ModelWrapper,
-                                    cfg: DataflowBuildConfig)
+                                    _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Apply linear streamlining transformations to a ResNet-50 model.
@@ -935,8 +984,8 @@ to thresholds, and absorbs values into multithreshold nodes.
 #### step\_resnet50\_streamline\_nonlinear
 
 ```python
-def step_resnet50_streamline_nonlinear(model: ModelWrapper,
-                                       cfg: DataflowBuildConfig)
+def step_resnet50_streamline_nonlinear(
+        model: ModelWrapper, _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Apply non-linear streamlining transformations to a ResNet-50 model.
@@ -949,7 +998,8 @@ enable further fusion in subsequent linear streamlining passes.
 #### step\_resnet50\_streamline
 
 ```python
-def step_resnet50_streamline(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_resnet50_streamline(model: ModelWrapper,
+                             cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Streamline a ResNet-50 model (backwards-compatible legacy step).
@@ -962,7 +1012,8 @@ to matrix multiplications and absorbs the resulting transpose operations.
 #### step\_resnet50\_convert\_to\_hw
 
 ```python
-def step_resnet50_convert_to_hw(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_resnet50_convert_to_hw(model: ModelWrapper,
+                                _cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
 Convert a ResNet-50 model to hardware-specific operations (backwards-compatible legacy step).
@@ -972,7 +1023,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -1067,7 +1118,7 @@ Integrates ONNX Passes and ONNX Script passes into the FINN build steps.
 def prepare(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Prepares a model to be processed by ONNX Passes.
+Prepare a model to be processed by ONNX Passes.
 
 <a id="finn.builder.passes.inline"></a>
 
@@ -1077,7 +1128,7 @@ Prepares a model to be processed by ONNX Passes.
 def inline(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Applies ONNX Passes inlining transformations.
+Apply ONNX Passes inlining transformations.
 
 <a id="finn.builder.passes.streamline"></a>
 
@@ -1087,7 +1138,7 @@ Applies ONNX Passes inlining transformations.
 def streamline(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Applies ONNX Passes streamlining transformations.
+Apply ONNX Passes streamlining transformations.
 
 <a id="finn.builder.passes._ExportThresholdsToFINN"></a>
 
@@ -1104,30 +1155,32 @@ Exports MultiThreshold representation from ONNX Passes to FINN format.
 #### pattern
 
 ```python
-def pattern(op, x, thresholds, weights)
+def pattern(op: Any, x: Var, thresholds: Var, weights: Var) -> Any
 ```
 
-Target pattern to match.
+Return the target pattern to match.
 
 <a id="finn.builder.passes._ExportThresholdsToFINN.check"></a>
 
 #### check
 
 ```python
-def check(op, x, thresholds, weights)
+def check(context: Any, x: ir.Value, thresholds: ir.Value,
+          weights: ir.Value) -> MatchResult
 ```
 
-Match condition.
+Return the match condition.
 
 <a id="finn.builder.passes._ExportThresholdsToFINN.rewrite"></a>
 
 #### rewrite
 
 ```python
-def rewrite(op, x, thresholds, weights)
+def rewrite(op: Any, x: ir.Value, thresholds: ir.Value,
+            weights: ir.Value) -> Any
 ```
 
-Replacement pattern.
+Return the replacement pattern.
 
 <a id="finn.builder.passes._ExportIm2ColToFINN"></a>
 
@@ -1144,30 +1197,33 @@ Exports Im2Col representation from ONNX Passes to FINN format.
 #### pattern
 
 ```python
-def pattern(op, x, indices, dilations, kernel_shape, strides)
+def pattern(op: Any, x: Var, indices: Var, dilations: Var, kernel_shape: Var,
+            strides: Var) -> Any
 ```
 
-Target pattern to match.
+Return the target pattern to match.
 
 <a id="finn.builder.passes._ExportIm2ColToFINN.check"></a>
 
 #### check
 
 ```python
-def check(op, x, indices, dilations, kernel_shape, strides)
+def check(context: Any, x: ir.Value, indices: ir.Value, dilations: ir.Attr,
+          kernel_shape: ir.Attr, strides: ir.Attr) -> MatchResult
 ```
 
-Match condition.
+Return the match condition.
 
 <a id="finn.builder.passes._ExportIm2ColToFINN.rewrite"></a>
 
 #### rewrite
 
 ```python
-def rewrite(op, x, indices, dilations, kernel_shape, strides)
+def rewrite(op: Any, x: ir.Value, indices: ir.Value, dilations: ir.Attr,
+            kernel_shape: ir.Attr, strides: ir.Attr) -> Any
 ```
 
-Replacement pattern.
+Return the replacement pattern.
 
 <a id="finn.builder.passes.export"></a>
 
@@ -1177,19 +1233,20 @@ Replacement pattern.
 def export(model: ModelWrapper, cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Converts the model back to the FINN compatible format.
+Convert the model back to the FINN compatible format.
 
 <a id="finn.builder.passes.step_passes_frontend"></a>
 
 #### step\_passes\_frontend
 
 ```python
-def step_passes_frontend(model: ModelWrapper, cfg: DataflowBuildConfig)
+def step_passes_frontend(model: ModelWrapper,
+                         cfg: DataflowBuildConfig) -> ModelWrapper
 ```
 
-Meta build step calling the ONNX Passes steps in the expected order.
+Call the ONNX Passes steps in the expected order as a meta build step.
 
-<a id="finn.builder.build_dataflow_config"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 

@@ -111,7 +111,7 @@ Every operator module decorates its op class(es) with ``@register_custom_op``;
 importing the submodule (below) is enough to make the op resolvable via
 ``qonnx.custom_op.registry``. There is no hand-maintained list of ops.
 
-<a id="finn.custom_op.fpgadataflow.squeeze"></a>
+<a id="finn.custom_op.fpgadataflow.labelselect"></a>
 
 ---
 
@@ -156,7 +156,7 @@ Create a custom-op dictionary and the decorator that registers into it.
   to class; ``register_custom_op`` is a pass-through decorator that inserts
   a class into it and into qonnx's registry for ``domain``.
 
-<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter"></a>
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
 
 ---
 
@@ -454,7 +454,7 @@ def get_exp_cycles() -> int
 
 Derive the expected cycles given the folding configuration.
 
-<a id="finn.custom_op.fpgadataflow.thresholding"></a>
+<a id="finn.custom_op.fpgadataflow.requant"></a>
 
 ---
 
@@ -950,7 +950,7 @@ def get_exp_cycles() -> int
 
 Derive the expected cycles of the operator given the folding configuration.
 
-<a id="finn.custom_op.fpgadataflow.hwwhere"></a>
+<a id="finn.custom_op.fpgadataflow.attention"></a>
 
 ---
 
@@ -1165,7 +1165,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
+<a id="finn.custom_op.fpgadataflow.selecttoken"></a>
 
 ---
 
@@ -1497,7 +1497,7 @@ Execute node.
 
 Uses an Im2Col node to calculate the output.
 
-<a id="finn.custom_op.fpgadataflow.concat"></a>
+<a id="finn.custom_op.fpgadataflow"></a>
 
 ---
 
@@ -1745,7 +1745,7 @@ def get_exp_cycles() -> int
 
 Return exp cycles.
 
-<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
+<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
 
 ---
 
@@ -1867,7 +1867,7 @@ Verify that the DNNContainer node has the correct number of attributes.
 Note: the qonnx ``CustomOp.verify_node`` base is annotated ``-> None`` but
 the FINN verification passes expect a list of messages.
 
-<a id="finn.custom_op.fpgadataflow.pwpolyf"></a>
+<a id="finn.custom_op.fpgadataflow.hwwhere"></a>
 
 ---
 
@@ -2104,7 +2104,7 @@ Execute node.
 
 Passes the input to every output to make the abstraction layer executable.
 
-<a id="finn.custom_op.fpgadataflow.inner_shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
 
 ---
 
@@ -2815,7 +2815,7 @@ def minimize_weight_bit_width(model: ModelWrapper,
 
 Skip minimization when float comparisons would be incompatible.
 
-<a id="finn.custom_op.fpgadataflow.memstream"></a>
+<a id="finn.custom_op.fpgadataflow.pool"></a>
 
 ---
 
@@ -3033,7 +3033,7 @@ Execute node.
 
 Simulates the behavior with plain Python.
 
-<a id="finn.custom_op.fpgadataflow.reshape"></a>
+<a id="finn.custom_op.fpgadataflow.thresholding"></a>
 
 ---
 
@@ -3246,7 +3246,7 @@ Execute node.
 
 Simulates the behavior with plain Python.
 
-<a id="finn.custom_op.fpgadataflow.dnncontainer"></a>
+<a id="finn.custom_op.fpgadataflow.crop"></a>
 
 ---
 
@@ -3259,7 +3259,7 @@ Every ``*_hls`` module in this package decorates its op class(es) with
 op resolvable via ``qonnx.custom_op.registry``. There is no hand-maintained
 list of ops.
 
-<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
 
 ---
 
@@ -3531,7 +3531,7 @@ def get_verilog_top_module_intf_names(
 
 Return interface names grouped by protocol.
 
-<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
 
 ---
 
@@ -3670,7 +3670,7 @@ Return the names of input and output interfaces grouped by protocol.
 Collects interface names in a dictionary organized by protocol type
 (clock, reset, AXI stream, etc.) for Verilog module generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.split_hls"></a>
 
 ---
 
@@ -3958,7 +3958,7 @@ def get_verilog_top_module_intf_names() -> dict
 
 Return verilog top module intf names.
 
-<a id="finn.custom_op.fpgadataflow.hls.requant_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
 
 ---
 
@@ -4059,7 +4059,7 @@ def pragmas() -> None
 
 Return pragmas.
 
-<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls"></a>
 
 ---
 
@@ -4158,7 +4158,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
 
 ---
 
@@ -4287,7 +4287,7 @@ def timeout_read_stream() -> None
 
 Return timeout read stream.
 
-<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls"></a>
 
 ---
 
@@ -4905,7 +4905,7 @@ def blackboxfunction() -> None
 
 Return blackboxfunction.
 
-<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
 
 ---
 
@@ -5028,7 +5028,7 @@ def timeout_value() -> None
 
 Set the timeout value for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
 
 ---
 
@@ -5119,7 +5119,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.hls.lookup_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.requant_hls"></a>
 
 ---
 
@@ -5415,7 +5415,7 @@ def get_verilog_top_module_intf_names() -> dict
 
 Return verilog top module intf names.
 
-<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
 
 ---
 
@@ -5524,7 +5524,7 @@ def blackboxfunction() -> None
 
 Return blackboxfunction.
 
-<a id="finn.custom_op.fpgadataflow.hls.duplicatestreams_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.lookup_hls"></a>
 
 ---
 
@@ -5635,7 +5635,7 @@ def timeout_value() -> None
 
 Set the timeout value for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.unsqueeze_hls"></a>
 
 ---
 
@@ -5777,7 +5777,7 @@ def get_ap_int_max_w() -> int
 
 Return ap int max w.
 
-<a id="finn.custom_op.fpgadataflow.hls.tlastmarker_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.globalaccpool_hls"></a>
 
 ---
 
@@ -6016,7 +6016,7 @@ def instantiate_ip(cmd: list[str]) -> None
 
 Append Vivado IPI commands that instantiate the HLS IP for this node.
 
-<a id="finn.custom_op.fpgadataflow.hls.vectorvectoractivation_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
 
 ---
 
@@ -6139,7 +6139,7 @@ def timeout_value() -> None
 
 Set the timeout value for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.hls.labelselect_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.layernorm_hls"></a>
 
 ---
 
@@ -6254,7 +6254,7 @@ def execute_node(context: dict[str, np.ndarray], graph: GraphProto) -> None
 
 Execute the node in HLS C++ simulation.
 
-<a id="finn.custom_op.fpgadataflow.hls.concat_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.streamingfifo_hls"></a>
 
 ---
 
@@ -6435,7 +6435,7 @@ Execute the node using cppsim or rtlsim.
 Custom implementation that only passes input 0 (data), since scale and
 bias are embedded as parameters in the generated code.
 
-<a id="finn.custom_op.fpgadataflow.hls.crop_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls"></a>
 
 ---
 
@@ -6640,7 +6640,7 @@ def blackboxfunction() -> None
 
 Generate the C++ function signature for IP block generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.iodma_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
 
 ---
 
@@ -6772,7 +6772,7 @@ def execute_node(context: dict[str, np.ndarray], graph: GraphProto) -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.hls.attention_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.elementwise_binary_hls"></a>
 
 ---
 
@@ -6897,7 +6897,7 @@ Execute node.
 Only ``cppsim`` (a shape-preserving no-op) is supported; the virtual
 HLS FIFO has no standalone RTL simulation model.
 
-<a id="finn.custom_op.fpgadataflow.hls.squeeze_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.hwsoftmax_hls"></a>
 
 ---
 
@@ -7312,7 +7312,7 @@ input datatype.
 
   The (possibly widened) threshold datatype.
 
-<a id="finn.custom_op.fpgadataflow.hls.attention_heads_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.checksum_hls"></a>
 
 ---
 
@@ -7620,7 +7620,7 @@ def get_verilog_top_module_intf_names(
 
 Return verilog top module intf names.
 
-<a id="finn.custom_op.fpgadataflow.hls.upsampler_hls"></a>
+<a id="finn.custom_op.fpgadataflow.streamingfifo"></a>
 
 ---
 
@@ -7704,7 +7704,7 @@ def blackboxfunction() -> None
 
 Generate the C++ function signature for IP block generation.
 
-<a id="finn.custom_op.fpgadataflow.hls.split_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.matrixvectoractivation_hls"></a>
 
 ---
 
@@ -7796,7 +7796,7 @@ def execute_node(context: dict[str, np.ndarray], graph: GraphProto) -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.hls.outer_shuffle_hls"></a>
+<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls"></a>
 
 ---
 
@@ -8027,7 +8027,7 @@ def instantiate_ip(cmd: list[str]) -> None
 
 Return instantiate ip.
 
-<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator"></a>
+<a id="finn.custom_op.fpgadataflow.hls.thresholding_hls"></a>
 
 ---
 
@@ -8374,7 +8374,7 @@ def timeout_read_stream() -> None
 
 Set reading output stream procedure for HLS functions defined for one clock cycle.
 
-<a id="finn.custom_op.fpgadataflow.elementwise_binary"></a>
+<a id="finn.custom_op.fpgadataflow.duplicatestreams"></a>
 
 ---
 
@@ -8883,7 +8883,7 @@ their behavior when placed in loops should override this method.
   in a loop context (PARAMETER type), it might need to change
   an attribute like `rhs_style` from "const" to "input".
 
-<a id="finn.custom_op.fpgadataflow._registry"></a>
+<a id="finn.custom_op.fpgadataflow.streamingdatawidthconverter"></a>
 
 ---
 
@@ -9319,7 +9319,7 @@ def get_op_and_param_counts() -> dict[str, int]
 
 Return a dictionary with the number of where operations per inference.
 
-<a id="finn.custom_op.fpgadataflow.upsampler"></a>
+<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
 
 ---
 
@@ -9519,7 +9519,7 @@ must be fully written before reads can begin, adding one extra page of
 latency beyond the streaming throughput. Empirically verified to match
 cycles_rtlsim within atol=10.
 
-<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
+<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
 
 ---
 
@@ -9772,7 +9772,7 @@ Execute node.
 
 Simulates the behavior with plain Python.
 
-<a id="finn.custom_op.fpgadataflow.lookup"></a>
+<a id="finn.custom_op.fpgadataflow.dnncontainer"></a>
 
 ---
 
@@ -9979,7 +9979,7 @@ def get_exp_cycles() -> int
 
 Return exp cycles.
 
-<a id="finn.custom_op.fpgadataflow.pad1d"></a>
+<a id="finn.custom_op.general.pwpolyfunction"></a>
 
 ---
 
@@ -10159,7 +10159,7 @@ def get_outstream_width(ind: int = 0) -> int
 
 Return outstream width.
 
-<a id="finn.custom_op.fpgadataflow.pool"></a>
+<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
 
 ---
 
@@ -10487,7 +10487,7 @@ def get_verilog_top_module_intf_names(
 
 Return the names of the interface signals for the verilog top module.
 
-<a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
+<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
 
 ---
 
@@ -11227,7 +11227,7 @@ bus-aligned, so offs == size == LAYER_OFFS in fetch_weights.sv.
 
   Tuple of the weight matrix size and the offset to the next layer in bytes.
 
-<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.pad1d"></a>
 
 ---
 
@@ -11355,7 +11355,7 @@ style taken from the node. A caller whose memstream differs (RTL Requant) passes
   generation directory if None.
 - `ram_style` - RAM style, the node's ``ram_style`` if None.
 
-<a id="finn.custom_op.fpgadataflow.requant"></a>
+<a id="finn.custom_op.fpgadataflow.split"></a>
 
 ---
 
@@ -11662,7 +11662,7 @@ The HLS pipeline has three stall sources:
 
 When buf_size > 262144 (URAM), pipeline II=3 due to read latency.
 
-<a id="finn.custom_op.fpgadataflow.input_dilation"></a>
+<a id="finn.custom_op.fpgadataflow.upsampler"></a>
 
 ---
 
@@ -11927,7 +11927,7 @@ def get_op_and_param_counts() -> dict[str, int]
 
 Return a dictionary with the number of stored pad token parameters.
 
-<a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
+<a id="finn.custom_op.fpgadataflow.shuffle"></a>
 
 ---
 
@@ -12221,7 +12221,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node with inputs from context, writing outputs to context.
 
-<a id="finn.custom_op.fpgadataflow"></a>
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
 
 ---
 
@@ -12512,7 +12512,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node in Python via segment lookup, Horner evaluation and clamping.
 
-<a id="finn.custom_op.fpgadataflow.selecttoken"></a>
+<a id="finn.custom_op.fpgadataflow.hls.attention_hls"></a>
 
 ---
 
@@ -12791,7 +12791,7 @@ def get_outstream_width(ind: int = 0) -> int
 
 Return output stream width.
 
-<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
+<a id="finn.custom_op.fpgadataflow.elementwise_binary"></a>
 
 ---
 
@@ -12994,7 +12994,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute reshape operation (Python fallback).
 
-<a id="finn.custom_op.fpgadataflow.attention"></a>
+<a id="finn.custom_op.fpgadataflow.input_dilation"></a>
 
 ---
 
@@ -13007,7 +13007,7 @@ Every ``*_rtl`` module in this package decorates its op class(es) with
 op resolvable via ``qonnx.custom_op.registry``. There is no hand-maintained
 list of ops.
 
-<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtlbackend"></a>
 
 ---
 
@@ -13258,7 +13258,7 @@ Return a configuration dict to re-configure FM dimension during runtime.
 Stride and dilation can also be changed. Certain restrictions apply
 (e.g. component must be synthesized for largest buffer size).
 
-<a id="finn.custom_op.fpgadataflow.rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl"></a>
 
 ---
 
@@ -13337,7 +13337,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node via Python (cppsim) or rtlsim depending on exec_mode.
 
-<a id="finn.custom_op.fpgadataflow.split"></a>
+<a id="finn.custom_op.fpgadataflow.rtl"></a>
 
 ---
 
@@ -13607,7 +13607,7 @@ class ElementwiseMul_rtl(ElementwiseBinary_rtl,
 
 RTL implementation of elementwise multiplication.
 
-<a id="finn.custom_op.fpgadataflow.rtl.pad1d_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
 
 ---
 
@@ -13968,7 +13968,7 @@ Return the DDR bytes reserved for intermediate frames.
 
   The number of outstanding DMAs times the (bus-aligned) frame size in bytes.
 
-<a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.selecttoken_rtl"></a>
 
 ---
 
@@ -14123,7 +14123,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute this FMPadding node via C++ or RTL simulation.
 
-<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.pad1d_rtl"></a>
 
 ---
 
@@ -14216,7 +14216,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node via Python (cppsim) or rtlsim depending on exec_mode.
 
-<a id="finn.custom_op.fpgadataflow.rtl.elementwise_binary_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.vectorvectoractivation_rtl"></a>
 
 ---
 
@@ -14296,7 +14296,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node via Python (cppsim) or rtlsim depending on exec_mode.
 
-<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.layernorm_rtl"></a>
 
 ---
 
@@ -14398,7 +14398,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
 
 ---
 
@@ -14490,7 +14490,7 @@ def get_exp_cycles() -> int
 
 Return exp cycles.
 
-<a id="finn.custom_op.fpgadataflow.rtl.matrixvectoractivation_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.pwpolyf_rtl"></a>
 
 ---
 
@@ -14724,7 +14724,7 @@ def get_verilog_paths() -> list[str]
 
 Return the Verilog include paths, adding the mvu or mvu_tiled rtllib directory.
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.hwwhere_rtl"></a>
 
 ---
 
@@ -15044,7 +15044,7 @@ def generate_hdl_stream_tap() -> None
 
 Generate the verilog code for the stream tap components.
 
-<a id="finn.custom_op.fpgadataflow.rtl.hwwhere_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.streamingdatawidthconverter_rtl"></a>
 
 ---
 
@@ -15123,7 +15123,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node via Python (cppsim) or rtlsim on the streamed token input.
 
-<a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.finn_loop"></a>
 
 ---
 
@@ -15202,7 +15202,7 @@ def code_generation_ipi() -> list[str]
 
 Construct and return the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.selecttoken_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl"></a>
 
 ---
 
@@ -15499,7 +15499,7 @@ Return the output data type.
 
 - `FINNInternalError` - If dataType attribute is invalid.
 
-<a id="finn.custom_op.fpgadataflow.rtl.pwpolyf_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.hwsoftmax_rtl"></a>
 
 ---
 
@@ -15685,7 +15685,7 @@ def execute_node(context: dict[str, np.ndarray], graph: GraphProto) -> None
 
 Execute the node, using RTL simulation if exec_mode is rtlsim.
 
-<a id="finn.custom_op.fpgadataflow.rtl.finn_loop"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.crop_rtl"></a>
 
 ---
 
@@ -15772,7 +15772,7 @@ def code_generation_ipi() -> list[str]
 
 Construct and return the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
 
 ---
 
@@ -15811,7 +15811,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node via Python (cppsim) or rtlsim depending on exec_mode.
 
-<a id="finn.custom_op.fpgadataflow.rtl.crop_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.reshape_rtl"></a>
 
 ---
 
@@ -15909,7 +15909,7 @@ def code_generation_ipi() -> list[str]
 
 Construct and return the TCL for node instantiation in Vivado IPI.
 
-<a id="finn.custom_op.fpgadataflow.rtl.nodecontainer"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.thresholding_rtl"></a>
 
 ---
 
@@ -16094,7 +16094,7 @@ passthrough is pinned ahead of RTLBackend's rtlsim implementation.
 - `context` - Dictionary mapping tensor names to numpy arrays.
 - `graph` - ONNX graph containing this node.
 
-<a id="finn.custom_op.fpgadataflow.rtl.hwsoftmax_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.requant_rtl"></a>
 
 ---
 
@@ -16331,7 +16331,7 @@ be able to represent [min_threshold - 1 : max_threshold].
 
   The (possibly widened) threshold datatype.
 
-<a id="finn.custom_op.fpgadataflow.rtl.removedatapath_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl"></a>
 
 ---
 
@@ -16458,7 +16458,7 @@ def get_verilog_paths() -> list[str]
 
 Get the list of Verilog paths required for this node.
 
-<a id="finn.custom_op.fpgadataflow.rtl.streamingfifo_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.inner_shuffle_rtl"></a>
 
 ---
 
@@ -16636,7 +16636,7 @@ Execute this node's RTL simulation.
 
 - `Exception` - If exec_mode is not set to "rtlsim"
 
-<a id="finn.custom_op.fpgadataflow.hwcustomop"></a>
+<a id="finn.custom_op.fpgadataflow.outer_shuffle"></a>
 
 ---
 
@@ -16830,7 +16830,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute the node in Python by slicing the selected token from the sequence.
 
-<a id="finn.custom_op.general.pwpolyfunction"></a>
+<a id="finn.custom_op.fpgadataflow.pwpolyf"></a>
 
 ---
 
@@ -17072,7 +17072,7 @@ operations (inner_shuffle / outer_shuffle), creates temporary nodes
 for each stage, and returns the MAX of their cycle estimates
 (stages are pipelined, so throughput is limited by the slowest).
 
-<a id="finn.custom_op.fpgadataflow.rtl.fmpadding_rtl"></a>
+<a id="finn.custom_op.fpgadataflow.rtl.nodecontainer"></a>
 
 ---
 
@@ -17319,7 +17319,7 @@ def get_instream_width_padded(ind: int = 0) -> int
 
 Return instream width padded.
 
-<a id="finn.custom_op.fpgadataflow.labelselect"></a>
+<a id="finn.custom_op.fpgadataflow.vectorvectoractivation"></a>
 
 ---
 
@@ -17561,7 +17561,7 @@ def get_exp_cycles() -> int
 
 Return the expected number of cycles for the squeeze operation.
 
-<a id="finn.custom_op.fpgadataflow.hls.streamingdatawidthconverter_hls"></a>
+<a id="finn.custom_op.fpgadataflow.lookup"></a>
 
 ---
 
@@ -17637,7 +17637,7 @@ Verify node.
 Note: the qonnx ``CustomOp.verify_node`` base is annotated ``-> None`` but
 the FINN verification passes expect a list of messages.
 
-<a id="finn.custom_op.fpgadataflow.hwsoftmax"></a>
+<a id="finn.custom_op.fpgadataflow.reshape"></a>
 
 ---
 
@@ -17792,7 +17792,7 @@ def lut_estimation(fpgapart: str) -> int
 
 Calculate resource estimations for LUTs.
 
-<a id="finn.custom_op.fpgadataflow.crop"></a>
+<a id="finn.custom_op.fpgadataflow._registry"></a>
 
 ---
 
@@ -18102,7 +18102,7 @@ def uram_efficiency_estimation(fpgapart: str) -> float
 
 Return the fraction of estimated URAM capacity actually used by the FIFO.
 
-<a id="finn.custom_op.fpgadataflow.unsqueeze"></a>
+<a id="finn.custom_op.fpgadataflow.squeeze"></a>
 
 ---
 
@@ -18395,7 +18395,7 @@ def get_verilog_top_module_intf_names(
 
 Return the signal names for the Verilog top module.
 
-<a id="finn.custom_op.fpgadataflow.shuffle"></a>
+<a id="finn.custom_op.fpgadataflow.memstream"></a>
 
 ---
 
@@ -18637,7 +18637,7 @@ def get_exp_cycles() -> int
 
 Return the expected number of cycles for the unsqueeze operation.
 
-<a id="finn.custom_op.fpgadataflow.fmpadding"></a>
+<a id="finn.custom_op.fpgadataflow.concat"></a>
 
 ---
 
@@ -18863,7 +18863,7 @@ def execute_node(context: dict[str, np.ndarray], graph: "GraphProto") -> None
 
 Execute node.
 
-<a id="finn.custom_op.fpgadataflow.matrixvectoractivation"></a>
+<a id="finn.custom_op.fpgadataflow.globalaccpool"></a>
 
 ---
 
@@ -19415,7 +19415,7 @@ def code_generation_ipi() -> list[str]
 
 Generate IP integrator (IPI) commands for hardware synthesis.
 
-<a id="finn.custom_op.fpgadataflow.hlsbackend"></a>
+<a id="finn.custom_op.fpgadataflow.streamingdataflowpartition"></a>
 
 ---
 
@@ -19441,7 +19441,7 @@ The registration flow:
 Any constants or helpers needed by the PyTorch modules should be re-exported here
 to ensure this __init__.py is always executed (triggering the registration).
 
-<a id="finn.templates.mpi_scripts.get_free_ports"></a>
+<a id="finn.qor.database"></a>
 
 ---
 

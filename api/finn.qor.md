@@ -2,10 +2,19 @@ This page contains the complete API reference for all modules in the `finn.qor` 
 
 ## Table of Contents
 
+- [finn.qor](#finnqor)
 - [finn.qor.database](#finnqordatabase)
 - [finn.qor.estimator](#finnqorestimator)
 - [finn.qor.evaluation](#finnqorevaluation)
 - [finn.qor.features](#finnqorfeatures)
+
+---
+
+## finn.qor
+
+Empirical (learned) QoR estimation from the CI microbenchmark database.
+
+<a id="finn.util.platforms"></a>
 
 ---
 
@@ -70,7 +79,7 @@ One-line summary of the row counts for log output.
 #### resolve\_database\_path
 
 ```python
-def resolve_database_path(database_path: Optional[str] = None) -> str
+def resolve_database_path(database_path: str | None = None) -> str
 ```
 
 Return the given path or fall back to ``$FINN_MICROBENCHMARK_DATABASE``.
@@ -105,7 +114,7 @@ pipeline_id, ...) is repeated on every run row.
 
 ```python
 def derive_power_target(df: pd.DataFrame,
-                        power_cols: Optional[list[tuple[str, float]]] = None,
+                        power_cols: list[tuple[str, float]] | None = None,
                         out_col: str = POWER_TARGET_COL) -> pd.DataFrame
 ```
 
@@ -125,13 +134,13 @@ none of the columns exists, the DataFrame is returned unchanged with a warning.
 ```python
 def load_microbenchmark_database(
         operator: str,
-        database_path: Optional[str] = None,
-        include_commit: Optional[list[str]] = None,
-        exclude_commit: Optional[list[str]] = None,
-        include_pipeline_id: Optional[list[int]] = None,
-        exclude_pipeline_id: Optional[list[int]] = None,
+        database_path: str | None = None,
+        include_commit: list[str] | None = None,
+        exclude_commit: list[str] | None = None,
+        include_pipeline_id: list[int] | None = None,
+        exclude_pipeline_id: list[int] | None = None,
         derive_power: bool = True,
-        spec: Optional[OperatorFeatureSpec] = None,
+        spec: OperatorFeatureSpec | None = None,
         **column_filters: Any) -> tuple[pd.DataFrame, LoadStats]
 ```
 
@@ -229,9 +238,9 @@ Regression model predicting one QoR target metric for one operator type.
 ```python
 def __init__(operator: str,
              target: str,
-             spec: Optional[OperatorFeatureSpec] = None,
-             pipeline: Optional[Pipeline] = None,
-             metadata: Optional[dict[str, Any]] = None)
+             spec: OperatorFeatureSpec | None = None,
+             pipeline: Pipeline | None = None,
+             metadata: dict[str, Any] | None = None) -> None
 ```
 
 Create an estimator for operator/target, unfitted unless ``pipeline`` is given.
@@ -295,7 +304,7 @@ measurement have NaN there and cannot be used for fitting).
 
 ```python
 def fit(df: pd.DataFrame,
-        regressor: Optional[BaseEstimator] = None) -> "QoREstimator"
+        regressor: BaseEstimator | None = None) -> "QoREstimator"
 ```
 
 Fit ``regressor`` (default: :class:`KNeighborsRegressor`) on all rows of ``df``
@@ -406,12 +415,11 @@ Per regressor: fold scores of the best parameter set.
 def select_regressor(
     estimator: QoREstimator,
     df: pd.DataFrame,
-    scoring: Optional[str] = None,
+    scoring: str | None = None,
     cv: int = 5,
     n_repeats: int = 1,
     n_jobs: int = -1,
-    grid: Optional[list[tuple[type[BaseEstimator], dict[str,
-                                                        list[Any]]]]] = None
+    grid: list[tuple[type[BaseEstimator], dict[str, list[Any]]]] | None = None
 ) -> SelectionResult
 ```
 
@@ -433,14 +441,13 @@ def learning_curve(
     estimator: QoREstimator,
     df: pd.DataFrame,
     fractions: list[float],
-    scoring: Optional[str] = None,
+    scoring: str | None = None,
     cv: int = 5,
     n_repeats: int = 1,
     n_jobs: int = -1,
     test_size: float = 0.2,
     evaluation: str = "holdout",
-    grid: Optional[list[tuple[type[BaseEstimator], dict[str,
-                                                        list[Any]]]]] = None
+    grid: list[tuple[type[BaseEstimator], dict[str, list[Any]]]] | None = None
 ) -> pd.DataFrame
 ```
 
@@ -454,7 +461,7 @@ complete dataset (``evaluation="full_dataset"``, optimistic, but uses all data).
 Returns a DataFrame indexed by fraction with one column per regressor (NaN where a
 fraction had too few samples for the CV or the regressor failed).
 
-<a id="finn.qor"></a>
+<a id="finn.qor.evaluation"></a>
 
 ---
 
@@ -524,7 +531,7 @@ def estimation_error_table(
         df: pd.DataFrame,
         actual_col: str,
         estimate_cols: dict[str, str],
-        subsets: Optional[dict[str, pd.Series]] = None) -> pd.DataFrame
+        subsets: dict[str, pd.Series] | None = None) -> pd.DataFrame
 ```
 
 Compare estimators (rows) on data subsets (columns) by RMSE and MAPE.
@@ -557,8 +564,8 @@ Render a DataFrame as a GitHub-flavoured Markdown table (no tabulate dependency)
 ```python
 def breakdown_resources(
     report: dict[str, dict[str, Any]],
-    categories: Optional[dict[str, list[str]]] = None
-) -> Optional[dict[str, dict[str, float]]]
+    categories: dict[str, list[str]] | None = None
+) -> dict[str, dict[str, float]] | None
 ```
 
 Summarize a per-layer resource report into operator categories.
@@ -582,7 +589,7 @@ def plot_resource_breakdown(
         out_path: str,
         prefix: str = MEASURED_RESOURCES,
         resources: tuple[str, ...] = ("LUT", "DSP", "BRAM", "URAM"),
-        categories: Optional[dict[str, list[str]]] = None) -> None
+        categories: dict[str, list[str]] | None = None) -> None
 ```
 
 One row of bar charts per model: resources per operator category, annotated with the
@@ -598,7 +605,7 @@ def plot_estimates_vs_measured(
         out_path: str,
         category: str = "Total",
         resources: tuple[str, ...] = ("LUT", "DSP", "BRAM"),
-        estimators: Optional[dict[str, str]] = None) -> None
+        estimators: dict[str, str] | None = None) -> None
 ```
 
 Per model and resource: bars for the measured value and each estimator's estimate of one
@@ -612,8 +619,8 @@ operator category (default: the whole design).
 def mean_relative_error_by_category(
         df: pd.DataFrame,
         resource: str,
-        estimators: Optional[dict[str, str]] = None,
-        categories: Optional[dict[str, list[str]]] = None) -> pd.DataFrame
+        estimators: dict[str, str] | None = None,
+        categories: dict[str, list[str]] | None = None) -> pd.DataFrame
 ```
 
 Mean absolute relative error of each estimator (columns) per operator category (rows)
@@ -624,14 +631,14 @@ for one resource type, averaged over all models with a non-zero measured value.
 #### plot\_mean\_relative\_error
 
 ```python
-def plot_mean_relative_error(
-        df: pd.DataFrame,
-        out_path: str,
-        resources: tuple[str, ...] = ("LUT", "DSP", "BRAM"),
-        estimators: Optional[dict[str, str]] = None) -> None
+def plot_mean_relative_error(df: pd.DataFrame,
+                             out_path: str,
+                             resources: tuple[str,
+                                              ...] = ("LUT", "DSP", "BRAM"),
+                             estimators: dict[str, str] | None = None) -> None
 ```
 
-Grouped bar chart per resource type: mean relative estimation error per operator
+Plot a grouped bar chart per resource type: mean relative estimation error per operator
 category for each estimator.
 
 <a id="finn.qor.evaluation.end2end_results_table"></a>
@@ -643,7 +650,7 @@ def end2end_results_table(
         df: pd.DataFrame,
         categories: tuple[str, ...] = ("Total", "MVAU"),
         resource: str = "LUT",
-        estimators: Optional[dict[str, str]] = None,
+        estimators: dict[str, str] | None = None,
         measured_power_col: str = "measured_power.avg_0V85_power",
         estimated_power_col: str = "estimate_power_empirical.Total.power",
         power_unit: str = "mW") -> pd.DataFrame
@@ -653,7 +660,7 @@ Per-model summary: measured resource and relative error of each estimator for th
 categories, plus measured and estimated power (in the unit of the measurement reports).
 Two-level columns ``(group, quantity)``.
 
-<a id="finn.qor.database"></a>
+<a id="finn.qor.features"></a>
 
 ---
 
@@ -714,12 +721,12 @@ All known operator feature specs, keyed by operator name.
 #### spec\_for\_op\_type
 
 ```python
-def spec_for_op_type(op_type: str) -> Optional[OperatorFeatureSpec]
+def spec_for_op_type(op_type: str) -> OperatorFeatureSpec | None
 ```
 
 Return the spec covering a FINN node op_type, or None if the operator is unsupported.
 
-<a id="finn.interface.manage_deps"></a>
+<a id="finn.qor"></a>
 
 ---
 

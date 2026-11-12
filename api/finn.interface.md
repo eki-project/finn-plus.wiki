@@ -134,7 +134,7 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
-<a id="finn.interface.settings"></a>
+<a id="finn.interface"></a>
 
 ---
 
@@ -422,7 +422,7 @@ def update() -> None
 
 With a live display and multithreading update all dependencies that are outdated.
 
-<a id="finn.interface.manage_tests"></a>
+<a id="finn.interface.run_finn"></a>
 
 ---
 
@@ -474,7 +474,7 @@ package: pytest picks up the pyproject.toml of the checkout as its configuration
 puts the checkout root on sys.path for the tests package, while "import finn" resolves
 like in any other process of this interpreter.
 
-<a id="finn.interface.run_finn"></a>
+<a id="finn.interface.manage_deps"></a>
 
 ---
 
@@ -806,7 +806,7 @@ Launch a FINN hardware build.
 )
 def run(accept_defaults: bool, finn_deps: Path | None,
         finn_deps_definitions: Path | None, finn_build_dir: Path | None,
-        skip_dep_update: bool, num_workers: int, script: Path,
+        skip_dep_update: bool, num_default_workers: int, script: Path,
         batch: bool) -> None
 ```
 
@@ -1052,7 +1052,7 @@ def main() -> None
 
 Clicks entrypoint function.
 
-<a id="finn.interface"></a>
+<a id="finn.interface.settings"></a>
 
 ---
 
@@ -1210,7 +1210,7 @@ following order.
 3. In the FINN+ repository root
 4. In ~/.finn/
 If the file does not exist, the function will still return the path for 1,2 and 4.
-It must then be created by another function.
+It must then be created by another function, which also creates missing directories.
 
 <a id="finn.interface.settings.FINNSettings.init"></a>
 
@@ -1330,7 +1330,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.custom_op.fpgadataflow.attention_heads"></a>
+<a id="finn.interface.interface_utils"></a>
 
 ---
 
