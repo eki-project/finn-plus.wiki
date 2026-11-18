@@ -1127,6 +1127,87 @@ def __init__(*args: object) -> None
 
 Create a new FINNConfigurationError.
 
+<a id="finn.util.exception.FINNNodeError"></a>
+
+## FINNNodeError Objects
+
+```python
+class FINNNodeError(FINNUserError)
+```
+
+User-facing error that can be attributed to a single node of the model graph.
+
+The message is available as ``msg`` (and via ``str()``), the name and the op type of the
+node as ``node_name`` and ``op_type``. Both are ``None`` if the error could not be
+attributed to a single node.
+
+<a id="finn.util.exception.FINNNodeError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(msg: str,
+             node_name: str | None = None,
+             op_type: str | None = None) -> None
+```
+
+Create a new FINNNodeError.
+
+<a id="finn.util.exception.FINNUnsupportedOpError"></a>
+
+## FINNUnsupportedOpError Objects
+
+```python
+class FINNUnsupportedOpError(FINNNodeError)
+```
+
+Error emitted if a node has no hardware mapping or no hardware implementation.
+
+``unmapped_nodes`` is filled by the dataflow partitioning step with one entry per node
+that is not mapped to a hardware layer, in the format of the ``unmapped_layer_report``
+analysis (keys ``name``, ``op_type``, ``domain`` and ``position``). It is empty otherwise.
+
+<a id="finn.util.exception.FINNUnsupportedOpError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(msg: str,
+             node_name: str | None = None,
+             op_type: str | None = None,
+             unmapped_nodes: list[dict[str, str]] | None = None) -> None
+```
+
+Create a new FINNUnsupportedOpError.
+
+<a id="finn.util.exception.FINNFoldingError"></a>
+
+## FINNFoldingError Objects
+
+```python
+class FINNFoldingError(FINNNodeError)
+```
+
+Error emitted if a folding (parallelization) configuration is illegal or cannot be
+achieved.
+
+``violations`` is filled by ``step_apply_folding_config``, which checks the whole model:
+it maps the name of every node with an illegal folding to its message, and ``node_name``
+and ``op_type`` describe the first of them. It is empty otherwise.
+
+<a id="finn.util.exception.FINNFoldingError.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(msg: str,
+             node_name: str | None = None,
+             op_type: str | None = None,
+             violations: dict[str, str] | None = None) -> None
+```
+
+Create a new FINNFoldingError.
+
 <a id="finn.util.exception.FINNDataflowError"></a>
 
 ## FINNDataflowError Objects

@@ -1345,6 +1345,16 @@ def get_normal_input_shape(ind: int = 0) -> tuple[int, ...]
 
 Return normal input shape.
 
+<a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: SIMD must divide IFMChannels.
+
 <a id="finn.custom_op.fpgadataflow.convolutioninputgenerator.ConvolutionInputGenerator.get_folded_input_shape"></a>
 
 #### get\_folded\_input\_shape
@@ -1969,6 +1979,16 @@ def get_normal_input_shape(ind: int = 0) -> tuple[int, ...]
 ```
 
 Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: PE must divide NumChannels.
 
 <a id="finn.custom_op.fpgadataflow.duplicatestreams.DuplicateStreams.get_folded_input_shape"></a>
 
@@ -2951,6 +2971,16 @@ def get_normal_output_shape(ind: int = 0) -> tuple[int, ...]
 
 Return normal output shape.
 
+<a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: SIMD must divide NumChannels.
+
 <a id="finn.custom_op.fpgadataflow.fmpadding.FMPadding.get_folded_input_shape"></a>
 
 #### get\_folded\_input\_shape
@@ -3117,6 +3147,16 @@ def get_normal_input_shape(ind: int = 0) -> tuple[int, ...]
 ```
 
 Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: PE must divide NumChannels.
 
 <a id="finn.custom_op.fpgadataflow.globalaccpool.GlobalAccPool.get_folded_input_shape"></a>
 
@@ -8646,6 +8686,26 @@ Can be implemented to verify that all attributes the node needs
 are there and that particular attributes are set correctly. Can also
 check if the number of inputs is equal to the expected number.
 
+<a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check that the folding (parallelization) attributes of this node are legal, i.e.
+that the node can be implemented with them. Can be implemented by nodes whose folding
+is constrained, e.g. because a folding factor has to divide the number of channels.
+
+The check only reads the node attributes: it neither needs the model nor generates
+any files, so it can be called at any time, e.g. right after a folding configuration
+was applied (see the ``folding_violations`` analysis pass).
+
+**Raises**:
+
+- `FINNFoldingError` - If a folding attribute is set to an illegal value.
+
 <a id="finn.custom_op.fpgadataflow.hwcustomop.HWCustomOp.generate_params"></a>
 
 #### generate\_params
@@ -9690,6 +9750,16 @@ def get_normal_output_shape(ind: int = 0) -> tuple[int, ...]
 
 Return normal output shape.
 
+<a id="finn.custom_op.fpgadataflow.input_dilation.InputDilation.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: SIMD must divide NumChannels.
+
 <a id="finn.custom_op.fpgadataflow.input_dilation.InputDilation.get_folded_input_shape"></a>
 
 #### get\_folded\_input\_shape
@@ -9866,6 +9936,16 @@ def get_normal_input_shape(ind: int = 0) -> tuple[int, ...]
 ```
 
 Return normal input shape.
+
+<a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: PE must divide Labels.
 
 <a id="finn.custom_op.fpgadataflow.labelselect.LabelSelect.get_folded_input_shape"></a>
 
@@ -10775,6 +10855,16 @@ Infer and set the input, weight and output datatypes from the model tensors.
 **Arguments**:
 
 - `model` - FINN ModelWrapper containing this node.
+
+<a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: PE must divide MH and SIMD must divide MW.
 
 <a id="finn.custom_op.fpgadataflow.matrixvectoractivation.MVAU.get_input_datatype"></a>
 
@@ -12100,6 +12190,16 @@ def get_normal_input_shape(ind: int = 0) -> tuple[int, ...]
 
 Return shape of the input tensor.
 
+<a id="finn.custom_op.fpgadataflow.pool.Pool.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: PE must divide Channels.
+
 <a id="finn.custom_op.fpgadataflow.pool.Pool.get_folded_input_shape"></a>
 
 #### get\_folded\_input\_shape
@@ -13181,6 +13281,26 @@ the loop controller configuration and partitioning the fixed buffer into
 shift-registers (for parallel read access) and line buffers (for efficient
 LUTRAM/BRAM/URAM implementation).
 
+<a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: SIMD must divide IFMChannels, and equal it if the full window
+is output in parallel (parallel_window) unless the kernel is depthwise or 1x1.
+
+The constraints depend on the implementation style, so this runs the checks of
+select_impl_style().
+
+**Raises**:
+
+- `FINNFoldingError` - If SIMD is illegal for the selected implementation style.
+- `FINNUnsupportedOpError` - If the kernel or stride exceeds the feature map dimension,
+  which no folding can implement.
+
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl.select_impl_style"></a>
 
 #### select\_impl\_style
@@ -13190,6 +13310,11 @@ def select_impl_style() -> Literal["parallel", "default"]
 ```
 
 Select implementation style based on folding configuration.
+
+**Raises**:
+
+- `FINNFoldingError` - If SIMD is illegal for the selected implementation style.
+- `FINNUnsupportedOpError` - If the kernel or stride exceeds the feature map dimension.
 
 <a id="finn.custom_op.fpgadataflow.rtl.convolutioninputgenerator_rtl.ConvolutionInputGenerator_rtl.generate_hdl"></a>
 
@@ -19120,6 +19245,17 @@ def get_outstream_width(ind: int = 0) -> int
 ```
 
 Return the output stream width in bits.
+
+<a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.check_folding"></a>
+
+#### check\_folding
+
+```python
+def check_folding() -> None
+```
+
+Check the folding: SIMD must divide the kernel size (k_h * k_w) and PE must
+divide Channels.
 
 <a id="finn.custom_op.fpgadataflow.vectorvectoractivation.VVAU.get_folded_input_shape"></a>
 

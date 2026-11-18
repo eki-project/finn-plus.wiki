@@ -7,6 +7,7 @@ This page contains the complete API reference for all modules in the `finn.analy
 - [finn.analysis.fpgadataflow.exp\_cycles\_per\_layer](#finnanalysisfpgadataflowexp_cycles_per_layer)
 - [finn.analysis.fpgadataflow.fifo\_transaction\_counts](#finnanalysisfpgadataflowfifo_transaction_counts)
 - [finn.analysis.fpgadataflow.floorplan\_params](#finnanalysisfpgadataflowfloorplan_params)
+- [finn.analysis.fpgadataflow.folding\_violations](#finnanalysisfpgadataflowfolding_violations)
 - [finn.analysis.fpgadataflow.hls\_synth\_res\_estimation](#finnanalysisfpgadataflowhls_synth_res_estimation)
 - [finn.analysis.fpgadataflow.op\_and\_param\_counts](#finnanalysisfpgadataflowop_and_param_counts)
 - [finn.analysis.fpgadataflow.partitioning](#finnanalysisfpgadataflowpartitioning)
@@ -252,6 +253,41 @@ Gathers SLR and partition IDs from nodes.
 Returns {node name : {slr, device id, partition id, memory port}}.
 
 <a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+
+---
+
+## finn.analysis.fpgadataflow.folding\_violations
+
+Analysis for detecting illegal folding (parallelization) configurations.
+
+This module runs the folding legality check of every hardware layer, so that a folding
+that cannot be implemented is reported before any code is generated.
+
+<a id="finn.analysis.fpgadataflow.folding_violations.folding_violations"></a>
+
+#### folding\_violations
+
+```python
+def folding_violations(model: ModelWrapper,
+                       apply_to_subgraphs: bool = False) -> dict[str, str]
+```
+
+Check the folding (parallelization) attributes of all hardware layers, i.e. of all
+nodes whose domain starts with ``finn.custom_op.fpgadataflow``, by calling their
+``check_folding`` method. The check only reads node attributes: it neither modifies the
+model nor generates any files.
+
+Returns {node name : message} for every node with an illegal folding, which is empty if
+the folding of all nodes is legal. Ensure that all nodes have unique names (by calling
+the GiveUniqueNodeNames transformation) prior to calling this analysis pass.
+
+With apply_to_subgraphs=True the pass descends into subgraphs (e.g. FINNLoop bodies).
+
+Only ``FINNFoldingError`` is collected. Any other error raised by a ``check_folding``
+implementation, e.g. for a node configuration that cannot be implemented with any
+folding, is not a folding violation and propagates to the caller.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -547,7 +583,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
+<a id="finn.analysis.fpgadataflow.folding_violations"></a>
 
 ---
 
@@ -645,6 +681,38 @@ def unsupported_layers(
 
 Check if all sink nodes are only reachable by paths with at most one
 connected section of nodes which are supported by the FPGA.
+
+<a id="finn.analysis.fpgadataflow.unsupported_layers.unmapped_layer_report"></a>
+
+#### unmapped\_layer\_report
+
+```python
+def unmapped_layer_report(model: ModelWrapper) -> list[dict[str, str]]
+```
+
+Report every node that is not mapped to a hardware layer, i.e. whose domain does not
+start with ``finn.custom_op.fpgadataflow``, together with its position relative to the
+hardware layers.
+
+Returns one dict per unmapped node, in graph order, with the keys ``name``, ``op_type``,
+``domain`` and ``position``. The position considers all paths through the node, where an
+ancestor (descendant) is any node from which the node can be reached (that can be reached
+from the node) along the edges of the graph:
+
+* ``"interior"``: at least one hardware layer is an ancestor and at least one hardware
+  layer is a descendant of the node. The node lies on a path between two hardware layers,
+  even if other paths through it do not, e.g. if it also feeds a graph output.
+* ``"start"``: no hardware layer is an ancestor of the node. This includes nodes that have
+  no hardware layer on any path through them, e.g. in a branch that bypasses the
+  accelerator or in a graph without hardware layers.
+* ``"end"``: at least one hardware layer is an ancestor, but none is a descendant.
+
+The ``"interior"`` nodes are exactly the nodes that prevent the hardware layers from being
+extracted into a single dataflow partition: ``unsupported_layers`` rejects a model if and
+only if this report contains an ``"interior"`` node (given that all hardware layers are
+reachable from the graph inputs, which is what ``unsupported_layers`` traverses).
+``"start"`` and ``"end"`` nodes stay outside of the partition and have to be implemented
+separately, e.g. in software.
 
 <a id="finn.analysis.fpgadataflow.res_estimation"></a>
 

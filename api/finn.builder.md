@@ -472,6 +472,11 @@ def step_apply_folding_config(model: ModelWrapper,
 Apply the folding configuration file onto the model to set folding (parallelization)
 and other attributes, if config file is specified.
 
+Afterwards the folding of all layers is checked (see the `folding_violations` analysis),
+no matter whether it was set by this step, by `step_target_fps_parallelization` or before
+the build: a folding that cannot be implemented raises a FINNFoldingError here instead of
+failing later, e.g. during code generation or FIFO insertion.
+
 <a id="finn.builder.build_dataflow_steps.generate_empirical_estimate_reports"></a>
 
 #### generate\_empirical\_estimate\_reports

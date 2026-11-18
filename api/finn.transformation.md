@@ -5022,6 +5022,30 @@ or spatial reduction ops (Pool_Batch):
   PE ("channels"), but current ConvInpGen limitations require PE to be fully
   unfolded before SIMD is increased
 
+Besides logging warnings, SetFolding records what it could not achieve in attributes of
+the transformation instance. They describe the most recent call of apply() (so with
+apply_to_subgraphs=True the graph that was visited last) and always refer to the requested
+target_cycles_per_frame, also if the two-pass relaxation folded the model for a lower
+throughput afterwards:
+
+* unhandled_op_types: op types of the HLS/RTL nodes that SetFolding does not know how to
+  fold. Their folding attributes, if they have any, are left untouched.
+* achieved_cycles_per_frame: cycle estimate of the slowest HLS/RTL node after folding
+  towards the requested target (None before the first call of apply()). The requested
+  target was missed if and only if this is larger than target_cycles_per_frame.
+* any_throughput_target_missed: True if the search for at least one folding attribute
+  ended without reaching the target, which is what the "did not reach the target
+  throughput" warning reports. This is only a hint: it is also set if another folding
+  attribute of the same node (e.g. PE after SIMD of an MVAU, SIMD after PE of a VVAU or
+  the parallel window mode of a sliding window generator) reached the target afterwards,
+  and it is not set for every op type. Use achieved_cycles_per_frame to decide whether
+  the target was met.
+
+If strict is set, SetFolding raises a FINNFoldingError after folding towards the requested
+target if unhandled_op_types is not empty or the requested target was missed. The
+two-pass relaxation, which would only rebalance the model for the lower throughput that
+was achieved, is not run in this case. Without strict (the default) this is only logged.
+
 <a id="finn.transformation.fpgadataflow.set_folding.SetFolding.__init__"></a>
 
 #### \_\_init\_\_
@@ -5029,7 +5053,8 @@ or spatial reduction ops (Pool_Batch):
 ```python
 def __init__(target_cycles_per_frame: int = 1000,
              mvau_wwidth_max: int = 36,
-             two_pass_relaxation: bool = True) -> None
+             two_pass_relaxation: bool = True,
+             strict: bool = False) -> None
 ```
 
 Initialize the folding target and constraints.
