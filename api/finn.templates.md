@@ -58,7 +58,7 @@ def get_jinja_environment(*args, **kwargs) -> jinja2.Environment
 Return a jinja2 templating environment with a loader prepared for this template
 directory.
 
-<a id="finn.transformation.move_reshape"></a>
+<a id="finn.templates.mpi_scripts.mpi_run_script"></a>
 
 ---
 
@@ -114,7 +114,7 @@ def main() -> None
 
 Main entry point for the script.
 
-<a id="finn.templates"></a>
+<a id="finn.builder"></a>
 
 ---
 

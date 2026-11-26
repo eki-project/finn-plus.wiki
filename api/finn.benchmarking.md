@@ -82,7 +82,7 @@ distributing work across available tasks.
 
 - `int` - Exit code (0 for success, 1 for failure)
 
-<a id="finn.benchmarking.bench_base"></a>
+<a id="finn.benchmarking.util"></a>
 
 ---
 
@@ -206,7 +206,7 @@ overridden by subclasses to implement custom benchmark sequences.
 - `str` - Status of the benchmark run. Returns "skipped" if the benchmark
   cannot be executed with the given parameters.
 
-<a id="finn.benchmarking.util"></a>
+<a id="finn.interface"></a>
 
 ---
 
@@ -300,7 +300,7 @@ Supported Features:
     - Memory modes: const, internal_embedded, internal_decoupled
     - Activation functions: configurable threshold-based quantization
 
-<a id="finn.xsi.setup"></a>
+<a id="finn.benchmarking.bench"></a>
 
 ---
 
@@ -421,7 +421,7 @@ def merge_logs(log_a: str | Path, log_b: str | Path,
 
 Merge log files.
 
-<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
+<a id="finn.benchmarking.bench_base"></a>
 
 ---
 

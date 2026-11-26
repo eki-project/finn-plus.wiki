@@ -80,8 +80,6 @@ Execute two ONNX models and compare their outputs using given function.
 
 compare_fxn should take in two tensors and return a Boolean
 
-<a id="finn.core.rtlsim_exec"></a>
-
 ---
 
 ## finn.core.rtlsim\_exec
@@ -158,7 +156,7 @@ sim object as their first argument:
 - pre_hook : hook function to be called before sim start (after reset)
 - post_hook : hook function to be called after sim end.
 
-<a id="finn.core"></a>
+<a id="finn.core.onnx_exec"></a>
 
 ---
 

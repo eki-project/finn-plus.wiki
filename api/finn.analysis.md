@@ -177,7 +177,7 @@ The unit is that of the measurements in the microbenchmark database (mW for the 
 Nodes without a power model are reported as 0.0 (there is no analytical fallback); the
 number of such nodes is logged so that the coverage of the total is visible.
 
-<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
+<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
 
 ---
 
@@ -201,7 +201,7 @@ visible in the results.
 
 Returns {node name : cycle estimation}.
 
-<a id="finn.analysis.fpgadataflow.fifo_transaction_counts"></a>
+<a id="finn.analysis.fpgadataflow.unsupported_layers"></a>
 
 ---
 
@@ -230,7 +230,7 @@ With apply_to_subgraphs=True the pass descends into subgraphs (e.g. FINNLoop
 bodies). FIFOs are keyed by their node name directly (body FIFOs should already
 be uniquely named via GiveUniqueNodeNames with the FINNLoop prefix).
 
-<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
+<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
 
 ---
 
@@ -252,7 +252,7 @@ Gathers SLR and partition IDs from nodes.
 
 Returns {node name : {slr, device id, partition id, memory port}}.
 
-<a id="finn.analysis.fpgadataflow.exp_cycles_per_layer"></a>
+<a id="finn.benchmarking.dut.synthetic_nonlinear"></a>
 
 ---
 
@@ -287,7 +287,7 @@ Only ``FINNFoldingError`` is collected. Any other error raised by a ``check_fold
 implementation, e.g. for a node configuration that cannot be implemented with any
 folding, is not a folding violation and propagates to the caller.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
+<a id="finn.analysis.fpgadataflow.partitioning"></a>
 
 ---
 
@@ -316,7 +316,7 @@ Returns
     `dict[str, dict[str, int | float]]`: Maps node names to resource dicts.
         Result example: `res_estimation(...)["MVAU_hls_0"]["LUT"]`
 
-<a id="finn.analysis.fpgadataflow.post_synth_res"></a>
+<a id="finn.analysis.fpgadataflow.dataflow_performance"></a>
 
 ---
 
@@ -344,7 +344,7 @@ def op_and_param_counts(model: ModelWrapper) -> dict[str, dict[str, int]]
 
 Return per-node and aggregate op counts per inference.
 
-<a id="finn.analysis.fpgadataflow"></a>
+<a id="finn.analysis.fpgadataflow.res_estimation"></a>
 
 ---
 
@@ -583,7 +583,7 @@ Partition a FINN model across multiple compute nodes using ILP optimization.
 
 Returns a list of floorplan dicts (one per replica) or None if infeasible.
 
-<a id="finn.analysis.fpgadataflow.folding_violations"></a>
+<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
 
 ---
 
@@ -612,7 +612,7 @@ it automatically gets assigned device ID 0.
 
 Returns {device_id: {node name : resources_dict}}.
 
-<a id="finn.analysis.fpgadataflow.partitioning"></a>
+<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
 
 ---
 
@@ -657,7 +657,7 @@ visible in the results.
 
 Returns {node name : [resource estimation(s)]}.
 
-<a id="finn.analysis.fpgadataflow.floorplan_params"></a>
+<a id="finn.analysis.fpgadataflow.fifo_transaction_counts"></a>
 
 ---
 
@@ -714,7 +714,7 @@ reachable from the graph inputs, which is what ``unsupported_layers`` traverses)
 ``"start"`` and ``"end"`` nodes stay outside of the partition and have to be implemented
 separately, e.g. in software.
 
-<a id="finn.analysis.fpgadataflow.res_estimation"></a>
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation"></a>
 
 ---
 
@@ -738,7 +738,7 @@ Returns {node op_type : info_messages}
 
 * info_messages: is list of strings about the result of the verification.
 
-<a id="finn.analysis.fpgadataflow.hls_synth_res_estimation"></a>
+<a id="finn.analysis.fpgadataflow"></a>
 
 ---
 

@@ -134,7 +134,7 @@ def set_synthesis_tools_paths() -> None
 
 Check that all synthesis tools can be found. If not, give a warning.
 
-<a id="finn.interface"></a>
+<a id="finn.interface.run_finn"></a>
 
 ---
 
@@ -422,7 +422,7 @@ def update() -> None
 
 With a live display and multithreading update all dependencies that are outdated.
 
-<a id="finn.interface.run_finn"></a>
+<a id="finn.interface.interface_utils"></a>
 
 ---
 
@@ -1052,7 +1052,7 @@ def main() -> None
 
 Clicks entrypoint function.
 
-<a id="finn.interface.settings"></a>
+<a id="finn.transformation"></a>
 
 ---
 
@@ -1330,7 +1330,7 @@ def get_path() -> Path
 
 Get the settings file path.
 
-<a id="finn.interface.interface_utils"></a>
+<a id="finn.interface.manage_tests"></a>
 
 ---
 

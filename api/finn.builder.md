@@ -209,7 +209,7 @@ logging, error handling, and intermediate model saving.
 
   Exit code (0=success, non-zero=failure)
 
-<a id="finn.builder"></a>
+<a id="finn.custom_op.fpgadataflow.crop"></a>
 
 ---
 
@@ -773,7 +773,7 @@ node whose mem_type attribute is not "DDR".
 
 Any FINNLoop whose mem_type is still unset is resolved here.
 
-<a id="finn.builder.build_dataflow"></a>
+<a id="finn.builder.custom_step_library"></a>
 
 ---
 
@@ -781,7 +781,7 @@ Any FINNLoop whose mem_type is still unset is resolved here.
 
 Library of reusable custom build steps for specific model families.
 
-<a id="finn.builder.build_dataflow_steps"></a>
+<a id="finn.builder.custom_step_library.mobilenet"></a>
 
 ---
 
@@ -847,7 +847,26 @@ def add_postproc_top1(model: ModelWrapper,
 
 Insert a TopK node to get the predicted Top-1 class.
 
-<a id="finn.builder.custom_step_library"></a>
+<a id="finn.builder.custom_step_library.general.flatten_global_input"></a>
+
+#### flatten\_global\_input
+
+```python
+def flatten_global_input(model: ModelWrapper,
+                         _cfg: DataflowBuildConfig) -> ModelWrapper
+```
+
+Remove a Reshape or Flatten that directly consumes the graph input and give the graph
+the flattened [N, C] input instead.
+
+Reshaping the input is free in software (the driver reshapes its input to the
+accelerator's input shape anyway), while the hardware Reshape folds along the last axis
+of its input and so limits a [N, 1, H, W] image to W elements per cycle. Without it the
+first layer sees all H*W elements as channels and can be parallelized up to one frame
+per cycle (e.g. the MLPs of the BNN-PYNQ examples). To be run after streamlining and
+before the conversion to HW layers.
+
+<a id="finn.builder.build_dataflow_config"></a>
 
 ---
 
@@ -910,7 +929,7 @@ def step_mobilenet_convert_to_hw_layers_separate_th(
 
 Convert MobileNet model layers to hardware operations, keeping thresholding separate.
 
-<a id="finn.builder.custom_step_library.resnet"></a>
+<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
 
 ---
 
@@ -1028,7 +1047,7 @@ linear layers, pooling, matrix-vector activations, thresholding, convolution
 input generators, stream duplication/addition, and label selection to their
 corresponding HLS hardware layer variants.
 
-<a id="finn.builder.custom_step_library.transformer_adhoc"></a>
+<a id="finn.builder.custom_step_library.conv1d"></a>
 
 ---
 
@@ -1107,7 +1126,7 @@ defaults (``mem_mode``, ``ram_style``, etc.).
 - `FINNUserError` - If neither a throughput target nor a folding config file
   is provided.
 
-<a id="finn.builder.custom_step_library.conv1d"></a>
+<a id="finn.builder.custom_step_library.resnet"></a>
 
 ---
 
@@ -1251,7 +1270,7 @@ def step_passes_frontend(model: ModelWrapper,
 
 Call the ONNX Passes steps in the expected order as a meta build step.
 
-<a id="finn.builder.custom_step_library.mobilenet"></a>
+<a id="finn.builder.build_dataflow"></a>
 
 ---
 

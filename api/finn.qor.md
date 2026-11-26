@@ -14,7 +14,7 @@ This page contains the complete API reference for all modules in the `finn.qor` 
 
 Empirical (learned) QoR estimation from the CI microbenchmark database.
 
-<a id="finn.util.platforms"></a>
+<a id="finn.qor.features"></a>
 
 ---
 
@@ -660,7 +660,7 @@ Per-model summary: measured resource and relative error of each estimator for th
 categories, plus measured and estimated power (in the unit of the measurement reports).
 Two-level columns ``(group, quantity)``.
 
-<a id="finn.qor.features"></a>
+<a id="finn.core"></a>
 
 ---
 
@@ -726,7 +726,7 @@ def spec_for_op_type(op_type: str) -> OperatorFeatureSpec | None
 
 Return the spec covering a FINN node op_type, or None if the operator is unsupported.
 
-<a id="finn.qor"></a>
+<a id="finn.qor.database"></a>
 
 ---
 
