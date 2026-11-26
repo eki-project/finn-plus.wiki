@@ -255,6 +255,16 @@ physical optimisation and routing, and post-route physical optimisation.
 
 ---
 
+### 📝 `enable_da_mvau`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | Whether MVAU layers that the folding implements fully unrolled (SIMD=MW, PE=MH) with constant on-chip weights and standalone thresholds are switched to the distributed-arithmetic RTL MVAU (MVAU_rtl with mem_mode=internal_embedded, see finn-rtllib/mvu_da/README.md) after the folding has been applied: their weight matrix is compiled into a pipelined, multiplier-free adder graph instead of a MAC array. The folding itself is never changed by this option, partially folded layers keep their implementation. |
+
+---
+
 ### 📝 `enable_exception_snapshots`
 
 | Property | Value |
@@ -937,5 +947,5 @@ physical optimisation and routing, and post-route physical optimisation.
 
 
 
-*Last updated: 2026-11-12 21:40:12 UTC by GitHub Actions*
-*Generated from commit: b51ce5f9b55f62c6c08fc7a8d80f16eee0a35089*
+*Last updated: 2026-11-26 10:08:52 UTC by GitHub Actions*
+*Generated from commit: c424f2ba238399357a8e0bbd8879d03884180bda*
