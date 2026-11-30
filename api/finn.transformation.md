@@ -3246,10 +3246,22 @@ def __init__(platform: str,
              period_ns: float,
              enable_debug: bool = False,
              enable_finn_switch: bool = False,
-             live_fifo_sizing: bool = False) -> None
+             live_fifo_sizing: bool = False,
+             reset_pipeline_stages: int = 0) -> None
 ```
 
 Initialize MakeZYNQProject with the target platform and clock period.
+
+**Arguments**:
+
+- `platform` - Target board name.
+- `period_ns` - Target clock period.
+- `enable_debug` - Whether to insert debug cores.
+- `enable_finn_switch` - Whether to insert the FINN switch.
+- `live_fifo_sizing` - Whether this is a live FIFO-sizing build.
+- `reset_pipeline_stages` - Reset stages the kernels were stitched with (see
+  `CreateStitchedIP`); the DFX wrappers wait for this pipelined reset
+  after every partial reconfiguration.
 
 <a id="finn.transformation.fpgadataflow.make_zynq_proj.MakeZYNQProject.apply"></a>
 
@@ -5443,10 +5455,24 @@ If simulation binaries already exist, enter their directory and only re-compile.
 def __init__(fpgapart: str,
              clk_ns: float,
              functional_sim: bool,
-             performance_sim: bool = False) -> None
+             performance_sim: bool = False,
+             node_name_prefix: str | None = None) -> None
 ```
 
 Create a new BuildSimulation transform.
+
+**Arguments**:
+
+- `fpgapart` - FPGA part to build for.
+- `clk_ns` - Clock period in ns.
+- `functional_sim` - Whether to build a functional simulation.
+- `performance_sim` - Whether to build a performance simulation.
+- `node_name_prefix` - Prefix of the node names the model must keep (as given to
+  GiveUniqueNodeNamesRecursive by the caller). The IPs generated here are
+  reused by the final build, so they must be generated under the final node
+- `names` - the bodies of a multi-DNN NodeContainer are named
+  <container>_body_<i>_<op>, and without the prefix every body's IPs would be
+  named alike and collide in the final Vivado project.
 
 <a id="finn.transformation.fpgadataflow.simulation_build.BuildSimulation.apply"></a>
 
