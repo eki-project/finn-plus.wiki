@@ -259,6 +259,21 @@ def __str__() -> str
 Return a string representation of the error,
 including captured stdout and stderr if available.
 
+<a id="finn.util.basic.default_tool_timeout"></a>
+
+#### default\_tool\_timeout
+
+```python
+def default_tool_timeout() -> float | None
+```
+
+Time limit in seconds for external tool calls, from FINN_TOOL_TIMEOUT_S.
+
+Returns None when the variable is unset, empty, not a number or not positive, i.e.
+no limit. Used by launch_process_helper for calls without an explicit timeout, so
+that a single runaway synthesis (hours of Vitis HLS or Vivado) fails the build it
+belongs to instead of blocking a whole batch of builds.
+
 <a id="finn.util.basic.launch_process_helper"></a>
 
 #### launch\_process\_helper
@@ -278,6 +293,10 @@ Launch a helper process in a way that facilitates logging
 stdout/stderr with Python loggers.
 Returns (cmd_out, cmd_err) if successful, raises CalledProcessError otherwise.
 If timeout is set, subprocess.run/communicate may raise TimeoutExpired.
+Without an explicit timeout, FINN_TOOL_TIMEOUT_S (see default_tool_timeout) applies;
+a call that exceeds it raises FINNUserError instead. Any time-limited call runs in its
+own session and its whole process group is terminated when the limit is hit, so the
+tool's helper processes (e.g. Vitis HLS and Vivado fork several) do not survive it.
 When kill_process_group is True, the whole process group is
 terminated after completion or timeout cleanup.
 

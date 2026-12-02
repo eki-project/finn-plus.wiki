@@ -869,13 +869,20 @@ Run the wizard helping to set up the FINN+ settings.
 @click.command(help="Run a given benchmark configuration.")
 @click.option("--bench_config",
               help="Name or path of experiment configuration file",
-              required=True)
+              default=None)
+@click.option(
+    "--sample",
+    default=None,
+    help=
+    "Instead of a configuration file, sample N new microbenchmark configurations for a "
+    "DUT (see finn.benchmarking.sampling): DUT:N[:SEED], e.g. mvau:100",
+)
 @finn_deps
 @finn_deps_definitions
 @finn_build_dir
 @num_default_workers
 @batch
-def bench(bench_config: str, finn_deps: Path | None,
+def bench(bench_config: str | None, sample: str | None, finn_deps: Path | None,
           finn_deps_definitions: Path | None, num_default_workers: int,
           finn_build_dir: Path | None, batch: bool) -> None
 ```

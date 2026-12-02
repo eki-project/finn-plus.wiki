@@ -60,89 +60,98 @@ The estimators are regression models fitted on the CI microbenchmark database (s
 environment variable and applied per node; nodes or resource types without a fitted model
 fall back to the analytical FINN estimate (resources) or are reported as 0 (power).
 
+Every supported operator registers a node feature extractor with
+:func:`register_node_features`. The extractor must produce exactly the columns of the
+operator's :class:`~finn.qor.features.OperatorFeatureSpec`, using the same pure helpers as
+the database side (:mod:`finn.qor.features`) for derived values.
+
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.RESOURCE_TYPES"></a>
 
 #### RESOURCE\_TYPES
 
 Resource types reported by the analytical estimate, in the order used in the reports.
 
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.NODE_FEATURE_EXTRACTORS"></a>
+
+#### NODE\_FEATURE\_EXTRACTORS
+
+Operator (spec) name -> function mapping a node to its feature dict
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.register_node_features"></a>
+
+#### register\_node\_features
+
+```python
+def register_node_features(
+        spec_name: str
+) -> Callable[[NodeFeatureExtractor], NodeFeatureExtractor]
+```
+
+Register the node feature extractor of an operator spec (decorator).
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.backend_of"></a>
+
+#### backend\_of
+
+```python
+def backend_of(node: NodeProto) -> str
+```
+
+``"hls"`` or ``"rtl"`` from a specialized node's op_type.
+
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.uncovered_variant"></a>
+
+#### uncovered\_variant
+
+```python
+def uncovered_variant(node: NodeProto, inst: HWCustomOp) -> str | None
+```
+
+Reason why a node of a supported operator must not be estimated empirically, or None.
+
+Catches implementation variants that share every categorical feature value with sampled
+variants (so ``QoREstimator.covers`` passes) but are a different circuit: the
+distributed-arithmetic core of ``MVAU_rtl`` with embedded weights is LUT-only, while
+every sampled RTL MVAU is the DSP-based core with streamed weights.
+
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.node_features"></a>
 
 #### node\_features
 
 ```python
-def node_features(model: "ModelWrapper", node: "NodeProto",
-                  inst: "HWCustomOp") -> pd.DataFrame
+def node_features(
+        model: ModelWrapper,
+        node: NodeProto,
+        inst: HWCustomOp,
+        clk_period_ns: float = DEFAULT_CLOCK_PERIOD_NS) -> pd.DataFrame
 ```
 
 Map a hardware node to the feature row expected by the QoR estimators of its operator.
 
 The columns must match ``OperatorFeatureSpec.feature_cols`` of the operator exactly, which
-is checked, so that a model fitted on the microbenchmark database applies to the node.
-Raises ValueError for unsupported node types.
+is asserted, so that a model fitted on the microbenchmark database applies to the node.
+``clk_period_ns`` is the clock period the design is built for (a feature of every
+operator, see :data:`finn.qor.features.CLOCK_PERIOD_COL`). Raises ValueError for
+unsupported node types.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet"></a>
+<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.node_feature_report"></a>
 
-## QoRModelSet Objects
-
-```python
-class QoRModelSet()
-```
-
-All fitted QoR estimators found in a model directory, addressable by node op_type.
-
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.__init__"></a>
-
-#### \_\_init\_\_
+#### node\_feature\_report
 
 ```python
-def __init__(estimators: list[QoREstimator] | None = None,
-             model_dir: str = "") -> None
+def node_feature_report(
+    model: ModelWrapper,
+    clk_period_ns: float = DEFAULT_CLOCK_PERIOD_NS
+) -> dict[str, dict[str, Any]]
 ```
 
-Index the given estimators by operator name and target column.
+Return the feature row of every hardware node, keyed by node name.
 
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.load"></a>
-
-#### load
-
-```python
-@classmethod
-def load(cls, model_dir: str) -> "QoRModelSet"
-```
-
-Load every model with a JSON sidecar in ``model_dir``.
-
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.load_from_env"></a>
-
-#### load\_from\_env
-
-```python
-@classmethod
-def load_from_env(cls) -> "QoRModelSet | None"
-```
-
-Load models from ``$FINN_QOR_MODEL_DIR``; None if unset, missing or empty.
-
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.__len__"></a>
-
-#### \_\_len\_\_
-
-```python
-def __len__() -> int
-```
-
-Return the number of loaded estimators (over all operators and targets).
-
-<a id="finn.analysis.fpgadataflow.empirical_qor_estimation.QoRModelSet.get"></a>
-
-#### get
-
-```python
-def get(op_type: str, target: str) -> QoREstimator | None
-```
-
-Estimator for a node op_type and target column, or None if not available.
+Each entry carries the node's op_type, backend, operator (feature spec name) and the
+feature dict exactly as :func:`node_features` hands it to the models, so that any QoR
+model can be evaluated on the node offline (ci/qor/end2end_models.py) without rebuilding
+the design. Nodes of unsupported operators are listed with ``"operator": None`` and no
+features; nodes whose features cannot be extracted carry the error message instead.
 
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.empirical_res_estimation"></a>
 
@@ -150,16 +159,20 @@ Estimator for a node op_type and target column, or None if not available.
 
 ```python
 def empirical_res_estimation(
-        model: "ModelWrapper", fpgapart: str,
-        models: QoRModelSet) -> dict[str, dict[str, int | float]]
+    model: ModelWrapper,
+    fpgapart: str,
+    models: QoRModelSet,
+    clk_period_ns: float = DEFAULT_CLOCK_PERIOD_NS
+) -> dict[str, dict[str, int | float]]
 ```
 
 Estimate the resources of every hardware node using the fitted QoR models.
 
 Resource types without a model for the node's operator (and nodes of unsupported
-operators) use the analytical ``node_res_estimation`` instead, so the result has the
-same shape as ``finn.analysis.fpgadataflow.res_estimation.res_estimation``. Ensure that
-all nodes have unique names (GiveUniqueNodeNames) prior to calling this analysis pass.
+operators, or whose categorical features were not covered by the training data) use the
+analytical ``node_res_estimation`` instead, so the result has the same shape as
+``finn.analysis.fpgadataflow.res_estimation.res_estimation``. Ensure that all nodes have
+unique names (GiveUniqueNodeNames) prior to calling this analysis pass.
 
 <a id="finn.analysis.fpgadataflow.empirical_qor_estimation.empirical_power_estimation"></a>
 
@@ -167,8 +180,10 @@ all nodes have unique names (GiveUniqueNodeNames) prior to calling this analysis
 
 ```python
 def empirical_power_estimation(
-        model: "ModelWrapper",
-        models: QoRModelSet) -> dict[str, dict[str, float]]
+    model: ModelWrapper,
+    models: QoRModelSet,
+    clk_period_ns: float = DEFAULT_CLOCK_PERIOD_NS
+) -> dict[str, dict[str, float]]
 ```
 
 Estimate the (dynamic) power of every hardware node using the fitted QoR models.

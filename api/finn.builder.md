@@ -491,6 +491,10 @@ def generate_empirical_estimate_reports(model: ModelWrapper,
 Write empirical (learned) resource and power estimate reports next to the analytical
 ones, if fitted QoR models are available via the FINN_QOR_MODEL_DIR environment variable.
 
+The feature rows of the hardware nodes (``qor_node_features.json``) are written in any
+case: they let ci/qor/end2end_models.py evaluate any set of QoR models on the design
+offline, without the models or their dependencies being present at build time.
+
 <a id="finn.builder.build_dataflow_steps.step_generate_estimate_reports"></a>
 
 #### step\_generate\_estimate\_reports
