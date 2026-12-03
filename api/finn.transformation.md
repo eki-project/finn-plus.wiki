@@ -2528,10 +2528,15 @@ Generate instrumentation IP for performance monitoring.
 def __init__(fpga_part: str,
              clk_period_ns: float,
              avg_n: int = 64,
-             output_format: str = "ip") -> None
+             output_format: str = "ip",
+             steady_state: bool = False) -> None
 ```
 
 Initialize instrumentation IP generation with FPGA part and clock settings.
+
+``steady_state`` adds the steady-state registers (window min/max, idle cycles, oldest
+pending age) used by the live FIFO sizing driver; without it the generated wrapper is
+the plain one with the unchanged register map.
 
 <a id="finn.transformation.fpgadataflow.instrumentation.GenerateInstrumentationIP.apply"></a>
 
@@ -3129,6 +3134,13 @@ Apply the MakeCPPDriver transformation to generate C++ driver code.
 
   Tuple of (modified model, transformation success flag)
 
+<a id="finn.transformation.fpgadataflow.make_driver.FIFO_COST_TABLE_MAX_DEPTH"></a>
+
+#### FIFO\_COST\_TABLE\_MAX\_DEPTH
+
+Largest depth the FIFO cost tables exported for the live FIFO sizing driver cover (the
+fitted range of the cost model ends at 262145). The driver extrapolates beyond it.
+
 <a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriver"></a>
 
 ## MakePYNQDriver Objects
@@ -3160,7 +3172,9 @@ def __init__(platform: str,
              validation_datset: str | None = None,
              experiment_info: str | None = None,
              board: str | None = None,
-             multidnn_mode: str | None = None) -> None
+             multidnn_mode: str | None = None,
+             fpgapart: str | None = None,
+             fifo_cost_max_depth: int = FIFO_COST_TABLE_MAX_DEPTH) -> None
 ```
 
 Initialize PYNQ driver generation.
@@ -3173,8 +3187,13 @@ Initialize PYNQ driver generation.
 - `clk_period_ns` - Clock period in nanoseconds used for performance calculations.
 - `validation_datset` - Validation dataset path or identifier.
 - `experiment_info` - Path to a JSON file containing experiment metadata.
-- `board` - Board name recorded in the experiment metadata, if not already present.
+- `board` - Board name recorded in the experiment metadata, if not already present;
+  together with ``fpgapart`` it selects the FIFO cost tables of the live FIFO
+  sizing driver.
 - `multidnn_mode` - Multi-DNN generation mode recorded in the driver settings.
+- `fpgapart` - FPGA part the design is built for; selects the Versal variant of the
+  FIFO cost model. Looked up from ``board`` when omitted.
+- `fifo_cost_max_depth` - Largest depth the exported FIFO cost tables cover.
 
 <a id="finn.transformation.fpgadataflow.make_driver.MakePYNQDriver.apply"></a>
 
@@ -3297,6 +3316,7 @@ def __init__(platform: str,
              instrumentation_avg_n: int = 64,
              live_fifo_sizing: bool = False,
              partition_model_dir: Path | str | None = None,
+             instrumentation_steady_state: bool = False,
              reset_pipeline_stages: int = 0,
              stream_register_slices: bool = False) -> None
 ```
@@ -3313,6 +3333,8 @@ Initialize ZynqBuild with platform and build settings.
 - `instrumentation_avg_n` - Instrumentation averaging window.
 - `live_fifo_sizing` - Whether this is a live FIFO-sizing build.
 - `partition_model_dir` - Where to write SDP child models.
+- `instrumentation_steady_state` - Generate the steady-state registers of the
+  instrumentation wrapper (always on for live FIFO-sizing builds).
 - `reset_pipeline_stages` - Reset stages in front of every node, passed on to the
   kernels (see `CreateStitchedIP`).
 - `stream_register_slices` - Register slice in front of every node input another
