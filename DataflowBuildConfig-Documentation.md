@@ -495,6 +495,16 @@ physical optimisation and routing, and post-route physical optimisation.
 
 ---
 
+### 📝 `instrumentation_steady_state`
+
+| Property | Value |
+|----------|-------|
+| **Type** | `bool` |
+| **Default** | `False` |
+| **Description** | (Only relevant if enable_instrumentation is True) Add the steady-state registers to the instrumentation wrapper: minimum/maximum of latency and interval over the averaging window, cycles since the last completed frame and the age of the oldest frame in flight. They are required by the steady-state detection of live FIFO sizing (the PYNQ driver falls back to a fixed observation time without them) and cost about 1500 LUTs and 700 FFs. Enabled automatically for builds with auto_fifo_strategy == live_fifo. |
+
+---
+
 ### 📝 `large_fifo_mem_style`
 
 | Property | Value |
@@ -947,5 +957,5 @@ physical optimisation and routing, and post-route physical optimisation.
 
 
 
-*Last updated: 2026-11-26 10:08:52 UTC by GitHub Actions*
-*Generated from commit: c424f2ba238399357a8e0bbd8879d03884180bda*
+*Last updated: 2026-12-03 10:50:45 UTC by GitHub Actions*
+*Generated from commit: b873bcdd9a2b8fcf63a8bba051fb728994c1ed33*
