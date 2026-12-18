@@ -8808,6 +8808,11 @@ Move non-negative scalar or channelwise mul operations past max pool operations.
 We want to have muls next to each other such that they can be collapsed into a
 single mul.
 
+Handles both layouts: ``MaxPool`` (NCHW, channelwise parameter shaped ``(1, C, 1, 1)``)
+and ``MaxPoolNHWC`` (NHWC, channelwise parameter shaped ``(1, 1, 1, C)``). The NHWC
+case matters for graphs where a trained model leaves a genuinely per-channel scale in
+front of the pool; with per-tensor scales the Mul is scalar and either layout works.
+
 <a id="finn.transformation.streamline.reorder.MoveMulPastMaxPool.apply"></a>
 
 #### apply
@@ -8817,6 +8822,43 @@ def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
 ```
 
 Apply nonnegative Mul/MaxPool reordering when possible.
+
+<a id="finn.transformation.streamline.reorder.MoveAddPastMaxPool"></a>
+
+## MoveAddPastMaxPool Objects
+
+```python
+class MoveAddPastMaxPool(Transformation)
+```
+
+Move scalar or channelwise add operations past max pool operations.
+
+Valid because a max pool takes the maximum over a spatial window within one channel,
+and a per-channel bias is constant across that window::
+
+    max(x + b) == max(x) + b
+
+so the two commute. This mirrors :class:`MoveMulPastMaxPool` (which additionally has
+to reject negative scales, since those turn a max into a min - an additive bias has no
+such restriction).
+
+Motivation: a trained network can leave a per-channel scale *and* bias in front of a
+pool. Moving only the Mul still leaves the Add, and the pool input stays float, so the
+pool cannot be mapped to hardware. Both have to move for the following MultiThreshold
+to absorb them.
+
+Handles ``MaxPool`` (NCHW, bias ``(1, C, 1, 1)``) and ``MaxPoolNHWC``
+(NHWC, bias ``(1, 1, 1, C)``).
+
+<a id="finn.transformation.streamline.reorder.MoveAddPastMaxPool.apply"></a>
+
+#### apply
+
+```python
+def apply(model: ModelWrapper) -> tuple[ModelWrapper, bool]
+```
+
+Apply Add/MaxPool reordering when possible.
 
 <a id="finn.transformation.streamline.reorder.MoveLinearPastEltwiseAdd"></a>
 
